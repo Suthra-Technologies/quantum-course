@@ -1,0 +1,843 @@
+{
+ "classId": "B4_03",
+ "title": "Global vs Relative Phase & the Bloch Sphere",
+ "moduleId": "B4",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Global vs Relative Phase & the Bloch Sphere",
+   "subtitle": "The hidden angle in every qubit",
+   "badge": "Beginner · Module B4",
+   "narration": "Two qubits can give identical measurement odds and still be different states. Today we find the hidden ingredient, phase, and draw every qubit state on a sphere.",
+   "id": "seg_01_s1",
+   "section": "Same Odds, Different States",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 269"
+   ],
+   "heading": "Same Odds, Different States",
+   "leftTitle": "(|0⟩ + |1⟩)/√2",
+   "leftPoints": [
+    "Z measurement: 50/50",
+    "After H: always 0"
+   ],
+   "rightTitle": "(|0⟩ − |1⟩)/√2",
+   "rightPoints": [
+    "Z measurement: 50/50",
+    "After H: always 1"
+   ],
+   "narration": "Measured in Z, both states give zero or one with equal odds. But after a Hadamard, the first always gives zero, while the second always gives one. The only difference was a sign, a phase.",
+   "id": "seg_01_s2",
+   "section": "Same Odds, Different States",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 269",
+    "Slide 276",
+    "Slide 278",
+    "Slide 285"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will tell global phase from relative phase. You will see how interference reveals a phase. You will place any state on the Bloch sphere. And you will picture gates and noise as geometry.",
+   "variant": "recap",
+   "steps": [
+    "Tell global from relative phase",
+    "See how interference reveals phase",
+    "Place states on the Bloch sphere",
+    "Picture gates and noise geometrically"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Same Odds, Different States",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 269"
+   ],
+   "heading": "What Is a Phase?",
+   "formula": "e^(iθ) = cos θ + i sin θ",
+   "explanation": "A complex number of size one that multiplies an amplitude",
+   "points": [
+    "Size always 1",
+    "Only its angle θ varies",
+    "Examples: 1, i, −1, −i"
+   ],
+   "narration": "A phase is a complex factor e to the i theta multiplying an amplitude. Its size is always one. Only its angle changes. Simple examples are one, i, minus one and minus i.",
+   "id": "seg_02_s1",
+   "section": "Two Kinds of Phase",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 269"
+   ],
+   "heading": "Global versus Relative Phase",
+   "leftTitle": "Global phase",
+   "leftPoints": [
+    "e^(iθ)|ψ⟩: multiplies everything",
+    "Never measurable",
+    "Physically the same state"
+   ],
+   "rightTitle": "Relative phase",
+   "rightPoints": [
+    "|0⟩ + e^(iφ)|1⟩: between amplitudes",
+    "Changes later interference",
+    "A different physical state"
+   ],
+   "narration": "A global phase multiplies the whole state, while a relative phase sits between the zero and one amplitudes. A global phase can never be measured, but a relative phase changes how amplitudes interfere later. So a global phase leaves the same physical state, while a relative phase makes a different one.",
+   "id": "seg_02_s2",
+   "section": "Two Kinds of Phase",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 269"
+   ],
+   "heading": "Pause and Classify",
+   "subheading": "Global or relative?",
+   "steps": [
+    "−|0⟩ − |1⟩: global (−1 on everything)",
+    "|0⟩ − |1⟩: relative (−1 on |1⟩ only)",
+    "i|0⟩ + i|1⟩: global"
+   ],
+   "narration": "Pause: global or relative? Minus ket zero minus ket one has minus one on everything, so it is global. Ket zero minus ket one has minus one only on ket one, so it is relative. And i ket zero plus i ket one is global again.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Two Kinds of Phase",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 270",
+    "Slide 271"
+   ],
+   "heading": "Why Global Phase Is Invisible",
+   "subheading": "Every probability is a squared size",
+   "steps": [
+    "Multiply every amplitude a by e^(iθ)",
+    "Size: |e^(iθ)·a| = |a|",
+    "So every probability stays the same"
+   ],
+   "narration": "Suppose we multiply every amplitude by the same phase. The size of e to the i theta times a is just the size of a. So every probability, in every basis, stays exactly the same.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_03_s1",
+   "section": "Global Phase Is Unobservable",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 270"
+   ],
+   "heading": "Worked Example: Multiply by i",
+   "subheading": "[0.6, 0.8] becomes [0.6i, 0.8i]",
+   "bars": [
+    {
+     "label": "|0⟩",
+     "value": 0.36
+    },
+    {
+     "label": "|1⟩",
+     "value": 0.64
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "Identical bars before and after the global phase",
+   "narration": "Take amplitudes zero point six and zero point eight, and multiply both by i. The chance of zero is still zero point three six. The chance of one is still zero point six four.",
+   "id": "seg_03_s2",
+   "section": "Global Phase Is Unobservable",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 270",
+    "Slide 271"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Two sources write different matrices for one operation",
+   "steps": [
+    "Check if they differ by one overall phase",
+    "Software often defines operations up to such a factor",
+    "Then they behave identically in every computation"
+   ],
+   "narration": "Pause: two sources write different matrices for the same operation. Is one wrong? First check whether they differ by one overall phase. Software often defines operations only up to such a factor. If so, they behave identically in every computation.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Global Phase Is Unobservable",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "bloch",
+   "beat": "intuition",
+   "sources": [
+    "Slide 272",
+    "Slide 273"
+   ],
+   "heading": "Relative Phase Moves the State",
+   "subheading": "From |+⟩ around the equator to |−⟩",
+   "fromThetaDeg": 90,
+   "thetaDeg": 90,
+   "phiDeg": 180,
+   "stateLabel": "|−⟩",
+   "points": [
+    "Equator: all 50/50 states",
+    "φ is the relative phase",
+    "|+⟩ and |−⟩: opposite, orthogonal"
+   ],
+   "narration": "Every point on the equator is an equal mix of zero and one. Moving around the equator changes only the relative phase, phi. Ket plus and ket minus sit at opposite points, so they are orthogonal, despite identical Z odds.",
+   "id": "seg_04_s1",
+   "section": "Relative Phase Is Physical",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 272"
+   ],
+   "heading": "Three Values of φ",
+   "subheading": "|0⟩ + e^(iφ)|1⟩, normalised",
+   "steps": [
+    "φ = 0: |+⟩, on the +x axis",
+    "φ = π: |−⟩, on the −x axis",
+    "φ = π/2: |+i⟩, on the +y axis"
+   ],
+   "narration": "With phi equal to zero, we get ket plus on the plus x axis. With phi equal to pi, we get ket minus on the minus x axis. With phi equal to pi over two, we get ket plus i on the plus y axis.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "Relative Phase Is Physical",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 272",
+    "Slide 273"
+   ],
+   "heading": "Pause and Decide",
+   "subheading": "Equal probabilities, so the same state?",
+   "steps": [
+    "|+⟩ and |−⟩ both give 50/50 in Z",
+    "But their overlap is zero",
+    "Equal odds do not mean the same state"
+   ],
+   "narration": "Pause: if two states give equal probabilities, are they the same state? Ket plus and ket minus both give fifty-fifty in Z. Yet their overlap is zero. So equal odds do not mean the same state.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Relative Phase Is Physical",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 274",
+    "Slide 275"
+   ],
+   "heading": "Phase Gates Act on |1⟩ Only",
+   "subheading": "Z, S, T and Rz",
+   "steps": [
+    "Z multiplies |1⟩ by −1",
+    "S multiplies |1⟩ by i",
+    "T multiplies |1⟩ by e^(iπ/4)",
+    "Rz multiplies by any phase, up to a global phase"
+   ],
+   "narration": "Phase gates leave ket zero alone and change only the ket one amplitude. Z multiplies it by minus one. S multiplies it by i. T multiplies it by e to the i pi over four. And R z applies any phase you choose.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s1",
+   "section": "Phase Gates",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 274",
+    "Slide 275"
+   ],
+   "heading": "S|+⟩ = |+i⟩, Measured in Z",
+   "subheading": "Did the S gate do anything?",
+   "stateLabel": "(|0⟩ + i|1⟩)/√2",
+   "outcomes": [
+    {
+     "label": "0",
+     "probability": 0.5
+    },
+    {
+     "label": "1",
+     "probability": 0.5
+    }
+   ],
+   "shots": 100,
+   "caption": "Same 50/50 as before: the change is a rotation about Z",
+   "narration": "Apply S to ket plus, and we get ket plus i. Measure it in Z many times. We still see half zeros and half ones. The gate did act, but it rotated the state around the Z axis, which Z counts cannot see.",
+   "id": "seg_05_s2",
+   "section": "Phase Gates",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 274"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "What does Z do to |+⟩?",
+   "steps": [
+    "|+⟩ = (|0⟩ + |1⟩)/√2",
+    "Z flips the sign of |1⟩",
+    "Result: (|0⟩ − |1⟩)/√2 = |−⟩"
+   ],
+   "narration": "Pause: what does Z do to ket plus? Ket plus is ket zero plus ket one, over root two. Z flips the sign of the ket one part. So the result is ket minus.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Phase Gates",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 276"
+   ],
+   "heading": "H, Z, H on |0⟩, Revisited",
+   "subheading": "Recall from Module B3",
+   "steps": [
+    "H: |0⟩ → |+⟩",
+    "Z: |+⟩ → |−⟩, only a sign changes",
+    "H: |−⟩ → |1⟩",
+    "Result 1, every time"
+   ],
+   "narration": "Recall this sequence from Module B3, now with the language of phase. Start in ket zero; H makes ket plus. Z only adds a minus sign, a relative phase, giving ket minus. The second H turns ket minus into ket one. So the result is one every time.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s1",
+   "section": "Interference Reveals Phase",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 276",
+    "Slide 277"
+   ],
+   "heading": "Interference",
+   "leftTitle": "Constructive",
+   "leftPoints": [
+    "Amplitudes with the same sign add",
+    "Probability rises"
+   ],
+   "rightTitle": "Destructive",
+   "rightPoints": [
+    "Opposite signs cancel",
+    "Probability falls, even to zero"
+   ],
+   "narration": "When H recombines amplitudes with the same sign they add, but with opposite signs they cancel. Constructive interference raises a probability, while destructive interference lowers it, even to zero.",
+   "id": "seg_06_s2",
+   "section": "Interference Reveals Phase",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 276",
+    "Slide 277"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "H then H on |0⟩, with no Z?",
+   "steps": [
+    "H|0⟩ = |+⟩",
+    "H|+⟩ = |0⟩",
+    "Result: 0 every time; the |1⟩ parts cancel"
+   ],
+   "narration": "Pause: what happens with H then H, and no Z in between? The first H gives ket plus. The second H returns ket zero. So we get zero every time, because the two ket one contributions cancel.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Interference Reveals Phase",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 278"
+   ],
+   "heading": "Every State from Two Angles",
+   "formula": "|ψ⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩",
+   "explanation": "Ignoring global phase, two angles fix any qubit state",
+   "points": [
+    "θ from 0° to 180°: the polar angle",
+    "φ from 0° to 360°: the relative phase",
+    "Each (θ, φ) is one point on a sphere"
+   ],
+   "narration": "Ignoring global phase, any qubit state can be written with two angles. Theta runs from zero to one hundred eighty degrees. Phi runs from zero to three hundred sixty degrees. Together, they mark one point on the surface of a sphere.",
+   "id": "seg_07_s1",
+   "section": "The Bloch Sphere",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "bloch",
+   "beat": "intuition",
+   "sources": [
+    "Slide 278"
+   ],
+   "heading": "The Bloch Sphere",
+   "subheading": "Tilting from the north pole to |+⟩",
+   "fromThetaDeg": 0,
+   "thetaDeg": 90,
+   "phiDeg": 0,
+   "stateLabel": "|+⟩",
+   "points": [
+    "North pole: |0⟩",
+    "South pole: |1⟩",
+    "θ = 90°, φ = 0°: |+⟩"
+   ],
+   "narration": "This sphere is the Bloch sphere. Its north pole is ket zero. Its south pole is ket one. Tilting ninety degrees with phi equal to zero lands on ket plus.",
+   "id": "seg_07_s2",
+   "section": "The Bloch Sphere",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 278"
+   ],
+   "heading": "Pause and Locate",
+   "subheading": "Where is θ = 180°?",
+   "steps": [
+    "cos(90°) = 0, sin(90°) = 1",
+    "The state is |1⟩",
+    "The south pole"
+   ],
+   "narration": "Pause: where does theta equal one hundred eighty degrees put the state? Cos of ninety degrees is zero, and sin is one. So the state is ket one. That is the south pole.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "The Bloch Sphere",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "bloch",
+   "beat": "formal",
+   "sources": [
+    "Slide 279",
+    "Slide 280"
+   ],
+   "heading": "Angle Sets the Odds",
+   "subheading": "θ = 60°, φ = 0°",
+   "fromThetaDeg": 0,
+   "thetaDeg": 60,
+   "phiDeg": 0,
+   "stateLabel": "cos 30°|0⟩ + sin 30°|1⟩",
+   "points": [
+    "P(0) = cos²(θ/2)",
+    "P(1) = sin²(θ/2)",
+    "φ never changes Z odds"
+   ],
+   "narration": "Only the polar angle sets the Z odds. The chance of zero is cos squared of theta over two. The chance of one is sin squared of theta over two. The phase phi never changes them.",
+   "id": "seg_08_s1",
+   "section": "From Angles to Probabilities",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 279"
+   ],
+   "heading": "Worked Example: θ = 60°",
+   "subheading": "cos²(30°) and sin²(30°)",
+   "bars": [
+    {
+     "label": "|0⟩",
+     "value": 0.75
+    },
+    {
+     "label": "|1⟩",
+     "value": 0.25
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "Closer to the north pole, so 0 is more likely",
+   "narration": "At sixty degrees, half the angle is thirty degrees. Cos squared of thirty degrees gives zero point seven five for zero. Sin squared gives zero point two five for one.",
+   "id": "seg_08_s2",
+   "section": "From Angles to Probabilities",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 280"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "The height of the point is ⟨Z⟩ = cos θ",
+   "steps": [
+    "θ = 60°: cos 60° = 0.5",
+    "Check: P(0) − P(1) = 0.75 − 0.25 = 0.5",
+    "Height and measurement agree"
+   ],
+   "narration": "Pause: the height of the point is the Z expectation value, cos theta. What is it here? Cos of sixty degrees is zero point five. And P zero minus P one is also zero point five. Geometry and measurement agree.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "From Angles to Probabilities",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 281",
+    "Slide 282"
+   ],
+   "heading": "Six Cardinal States",
+   "leftTitle": "Positive axis",
+   "leftPoints": [
+    "+z: |0⟩",
+    "+x: |+⟩",
+    "+y: |+i⟩"
+   ],
+   "rightTitle": "Negative axis",
+   "rightPoints": [
+    "−z: |1⟩",
+    "−x: |−⟩",
+    "−y: |−i⟩"
+   ],
+   "narration": "On the z axis sit ket zero at the top and ket one at the bottom. On the x axis sit ket plus and ket minus. On the y axis sit ket plus i and ket minus i.",
+   "id": "seg_09_s1",
+   "section": "Six Key Points",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 281",
+    "Slide 282"
+   ],
+   "heading": "Reading the Sphere",
+   "subheading": "Three rules worth memorising",
+   "steps": [
+    "Opposite points are orthogonal",
+    "Each axis is a measurement basis",
+    "Equator points give 50/50 in Z"
+   ],
+   "narration": "Opposite points are always orthogonal states. So each axis is a possible measurement basis: Z, X or Y. And any point on the equator gives fifty-fifty in Z, being equally far from both poles.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_09_s2",
+   "section": "Six Key Points",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 281"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "|+i⟩ measured in the X basis?",
+   "steps": [
+    "+y is 90° from both +x and −x",
+    "Equally far from |+⟩ and |−⟩",
+    "So + or − with 50/50 odds"
+   ],
+   "narration": "Pause: what happens if we measure ket plus i in the X basis? The plus y point is ninety degrees from both ends of the x axis. It is equally far from ket plus and ket minus. So we get plus or minus with equal odds.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Six Key Points",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 283",
+    "Slide 284"
+   ],
+   "heading": "Gates Are Rotations",
+   "subheading": "Every one-qubit gate turns the sphere",
+   "steps": [
+    "X, Y, Z: half turns about their own axes",
+    "H: a half turn about the x–z diagonal",
+    "Other matrices turn by other angles, in Module B6"
+   ],
+   "narration": "Every single-qubit gate rotates the sphere about some axis. X, Y and Z are half turns about their own axes. H is a half turn about the axis halfway between x and z. Other gates turn by other angles; we meet them in Module B6.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_10_s1",
+   "section": "Gates Are Rotations",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "bloch",
+   "beat": "example",
+   "sources": [
+    "Slide 283",
+    "Slide 284"
+   ],
+   "heading": "Reaching |+i⟩ from |0⟩",
+   "subheading": "A quarter turn about y, then a quarter turn about z",
+   "fromThetaDeg": 0,
+   "thetaDeg": 90,
+   "phiDeg": 90,
+   "stateLabel": "|+i⟩",
+   "points": [
+    "Start at the north pole",
+    "Quarter turn about y: to +x",
+    "Quarter turn about z: to +y"
+   ],
+   "narration": "Start at the north pole, ket zero. A quarter turn about the y axis tilts the arrow down onto the plus x axis. Then a quarter turn about the z axis spins it around to plus y, which is ket plus i. Two turns can reach any point.",
+   "id": "seg_10_s2",
+   "section": "Gates Are Rotations",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 283"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "X applied to |0⟩, as a rotation?",
+   "steps": [
+    "X is a 180° turn about the x axis",
+    "The north pole swings to the south pole",
+    "X|0⟩ = |1⟩"
+   ],
+   "narration": "Pause: what does X do to ket zero, pictured as a rotation? X is a half turn about the x axis. The north pole swings over to the south pole. So X turns ket zero into ket one, exactly as expected.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Gates Are Rotations",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 285",
+    "Slide 286"
+   ],
+   "heading": "Pure versus Mixed",
+   "leftTitle": "Pure state",
+   "leftPoints": [
+    "On the surface",
+    "Vector length 1"
+   ],
+   "rightTitle": "Mixed state",
+   "rightPoints": [
+    "Inside the sphere",
+    "Shorter than 1"
+   ],
+   "narration": "A pure state sits on the surface, while noise pulls a mixed state inside the sphere. A pure state's vector has length one, while a mixed state's vector is shorter.",
+   "id": "seg_11_s1",
+   "section": "Noise Shrinks the Vector",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 285"
+   ],
+   "heading": "Worked Example: |+⟩ and Noise",
+   "subheading": "Coordinates (⟨X⟩, ⟨Y⟩, ⟨Z⟩)",
+   "steps": [
+    "Pure |+⟩: (1, 0, 0), length 1",
+    "Noisy: (0.8, 0, 0), length 0.8",
+    "Maximally mixed: (0, 0, 0), the centre"
+   ],
+   "narration": "A pure ket plus has coordinates one, zero, zero, so length one. After noise it might be zero point eight, zero, zero, with length zero point eight. At the very centre, the qubit is completely random and carries no information.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_11_s2",
+   "section": "Noise Shrinks the Vector",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 285",
+    "Slide 286"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "How can we measure the vector?",
+   "steps": [
+    "Measure ⟨X⟩ with many shots",
+    "Measure ⟨Y⟩ and ⟨Z⟩ the same way",
+    "The three values are the coordinates"
+   ],
+   "narration": "Pause: how could we find a real qubit's Bloch vector? Estimate the X expectation value from many shots. Do the same for Y and Z. Those three numbers are the coordinates, and their length shows how noisy the qubit is.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_11_s3",
+   "section": "Noise Shrinks the Vector",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 271",
+    "Slide 277",
+    "Slide 280",
+    "Slide 284",
+    "Slide 286"
+   ],
+   "heading": "What We Learned",
+   "narration": "A global phase is invisible. A relative phase is physical. Interference turns phase into probability. On the Bloch sphere, the chance of zero is cos squared of half theta. And gates rotate the sphere, while noise shrinks the vector.",
+   "variant": "recap",
+   "steps": [
+    "Global phase is invisible",
+    "Relative phase is physical",
+    "Interference reveals phase",
+    "P(0) = cos²(θ/2) on the sphere",
+    "Gates rotate; noise shrinks"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_12_s1",
+   "section": "Recap",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 279",
+    "Slide 280"
+   ],
+   "heading": "Quick Check",
+   "formula": "θ = 120°:  P(0) = ?",
+   "explanation": "P(0) = cos²(θ/2)",
+   "points": [
+    "θ/2 = 60°",
+    "cos²(60°) = 0.25"
+   ],
+   "narration": "Quick check: at theta equal to one hundred twenty degrees, what is the chance of zero? Half the angle is sixty degrees. Cos squared of sixty degrees is zero point two five.",
+   "id": "seg_12_s2",
+   "section": "Recap",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Measurement & the Born Rule",
+   "subtext": "Collapse and measuring in any basis",
+   "callToAction": "Practise: place θ = 90°, φ = 270° on the sphere",
+   "narration": "Next class, we look closely at measurement: the Born rule, collapse, and measuring in any basis. Until then, find where theta ninety, phi two seventy sits on the sphere.",
+   "id": "seg_12_s3",
+   "section": "Recap",
+   "durationInSeconds": 15
+  }
+ ]
+}

@@ -1,0 +1,747 @@
+{
+ "classId": "B10_01",
+ "title": "Setting Up and Building Circuits in Qiskit",
+ "moduleId": "B10",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Setting Up and Building Circuits in Qiskit",
+   "subtitle": "From pencil and paper to running code",
+   "badge": "Beginner · Module B10",
+   "narration": "So far we have computed circuits by hand. Now we write them as code. Today we set up a clean environment, and build, draw and inspect our first Qiskit circuits.",
+   "id": "seg_01_s1",
+   "section": "From Paper to Code",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 517"
+   ],
+   "heading": "Two Ways to Get Started",
+   "leftTitle": "Local install",
+   "leftPoints": [
+    "Python plus a virtual environment",
+    "Full control, works offline"
+   ],
+   "rightTitle": "Google Colab",
+   "rightPoints": [
+    "Runs in the browser",
+    "No installation, resets each session"
+   ],
+   "narration": "A local install uses Python with a virtual environment, while Google Colab runs in the browser. A local setup gives full control and works offline, while Colab needs no installation but resets each session.",
+   "id": "seg_01_s2",
+   "section": "From Paper to Code",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 517",
+    "Slide 522",
+    "Slide 526",
+    "Slide 533"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will set up a reproducible environment. You will pin package versions and track your work with Git. You will build and draw a circuit. And you will inspect its exact quantum state.",
+   "variant": "recap",
+   "steps": [
+    "Set up a reproducible environment",
+    "Pin versions and use Git",
+    "Build and draw a circuit",
+    "Inspect its exact state"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "From Paper to Code",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 518",
+    "Slide 519"
+   ],
+   "heading": "Creating a Virtual Environment",
+   "language": "bash",
+   "code": "python -m venv qenv\n\n# activate it\nsource qenv/bin/activate     # Mac / Linux\nqenv\\Scripts\\activate        # Windows",
+   "explanation": "One isolated folder of packages per project",
+   "narration": "The venv module creates an environment folder called q env. On Mac or Linux, we activate it with source. On Windows, we run the activate script instead.",
+   "id": "seg_02_s1",
+   "section": "Virtual Environments",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 518",
+    "Slide 519"
+   ],
+   "heading": "Why Isolate Each Project?",
+   "subheading": "Standard software practice",
+   "steps": [
+    "Each project keeps its own package versions",
+    "One project cannot break another",
+    "Activate before working"
+   ],
+   "narration": "Each project keeps its own package versions. So upgrading one project cannot break another. Just remember to activate the environment before you start working.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "Virtual Environments",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 518"
+   ],
+   "heading": "Pause and Diagnose",
+   "subheading": "An old lab breaks after you upgrade Qiskit",
+   "steps": [
+    "Both labs shared one environment",
+    "The upgrade changed the old lab's packages",
+    "Fix: one environment per project"
+   ],
+   "narration": "Pause: an old lab stops working after you upgrade Qiskit for a new one. What went wrong? Both labs shared a single environment. The upgrade changed the old lab's packages too. The fix is one environment per project.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Virtual Environments",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 520",
+    "Slide 521"
+   ],
+   "heading": "Installing the Quantum Stack",
+   "language": "bash",
+   "code": "pip install qiskit qiskit-aer matplotlib\n\n# confirm what was installed\npython -c \"import qiskit; print(qiskit.__version__)\"",
+   "explanation": "SDK, simulator and plotting, as ordinary packages",
+   "narration": "One pip command installs Qiskit, the Aer simulator and Matplotlib. Then we print Qiskit's version, to confirm exactly what was installed.",
+   "id": "seg_03_s1",
+   "section": "Installing the Quantum Stack",
+   "durationInSeconds": 11
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 520",
+    "Slide 521"
+   ],
+   "heading": "Local versus Colab Installs",
+   "leftTitle": "Local",
+   "leftPoints": [
+    "pip install in the terminal",
+    "Packages persist"
+   ],
+   "rightTitle": "Colab",
+   "rightPoints": [
+    "!pip install in a notebook cell",
+    "Reinstall after each reset"
+   ],
+   "narration": "Locally, we run pip install in the terminal, while in Colab we put an exclamation mark before pip, in a notebook cell. Local packages persist, but Colab must reinstall them whenever the session resets.",
+   "id": "seg_03_s2",
+   "section": "Installing the Quantum Stack",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 520",
+    "Slide 521"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why check the version straight away?",
+   "steps": [
+    "SDKs change quickly between major versions",
+    "Examples must match your version",
+    "Follow the matching documentation"
+   ],
+   "narration": "Pause: why check the version immediately after installing? Quantum SDKs change quickly between major versions. Example code must match the version you have. So follow the documentation for that version, avoiding many beginner errors.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Installing the Quantum Stack",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 522",
+    "Slide 523"
+   ],
+   "heading": "Pinning Exact Versions",
+   "language": "bash",
+   "code": "pip freeze > requirements.txt\n\n# later, or on another machine:\npip install -r requirements.txt",
+   "explanation": "Rebuild an identical environment with one command",
+   "narration": "Pip freeze writes every installed package and its exact version into requirements dot text. Later, or on another machine, one install command rebuilds the identical environment.",
+   "id": "seg_04_s1",
+   "section": "Pinning Versions",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 522",
+    "Slide 523"
+   ],
+   "heading": "Reproducibility",
+   "subheading": "The single most effective step",
+   "steps": [
+    "Record versions with the project",
+    "Anyone can rebuild the environment",
+    "No more 'it works on my machine'"
+   ],
+   "narration": "Store the requirements file with your project. Then anyone, including your future self, can rebuild the environment. And the classic excuse, it works on my machine, disappears.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "Pinning Versions",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 522"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "A reviewer runs your portfolio project next year",
+   "steps": [
+    "Without pinned versions: newer packages, errors likely",
+    "With requirements.txt: same versions",
+    "The notebook runs as you left it"
+   ],
+   "narration": "Pause: a reviewer runs your portfolio project a year from now. What happens? Without pinned versions, newer packages may break your code. With a requirements file, they install the same versions. So the notebook runs exactly as you left it.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Pinning Versions",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 524",
+    "Slide 525"
+   ],
+   "heading": "Saving and Sharing with Git",
+   "language": "bash",
+   "code": "git init\ngit add .\ngit commit -m \"Bell state lab\"\ngit push",
+   "explanation": "Four commands save and publish a lab",
+   "narration": "Git init starts tracking a project folder. Git add stages the changed files. Git commit saves them with a message. And git push publishes them, for example to GitHub.",
+   "id": "seg_05_s1",
+   "section": "Version Control with Git",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 524",
+    "Slide 525"
+   ],
+   "heading": "Good Repository Habits",
+   "subheading": "Each lab is a repository",
+   "steps": [
+    "Commit often with clear messages",
+    "Undo mistakes by returning to a saved version",
+    "Add a README explaining how to run it"
+   ],
+   "narration": "Commit often, with clear messages. When something breaks, return to an earlier saved version. And add a README that explains how to run the project.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "Version Control with Git",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 524"
+   ],
+   "heading": "Pause and Choose",
+   "subheading": "Which commit message helps most?",
+   "steps": [
+    "\"update\"",
+    "\"Add CHSH circuits and S estimate\"",
+    "The second says exactly what changed"
+   ],
+   "narration": "Pause: which commit message helps more, update, or add CHSH circuits and S estimate? The second one says exactly what changed. Months later, it lets you find that step instantly.",
+   "stageCues": [
+    0,
+    1,
+    1,
+    2
+   ],
+   "id": "seg_05_s3",
+   "section": "Version Control with Git",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "code_snippet",
+   "beat": "define",
+   "sources": [
+    "Slide 527",
+    "Slide 528"
+   ],
+   "heading": "Creating a Circuit",
+   "language": "python",
+   "code": "from qiskit import QuantumCircuit\n\nqc = QuantumCircuit(2, 2)   # 2 qubits, 2 classical bits\nprint(qc.num_qubits, qc.num_clbits)   # 2 2",
+   "explanation": "All qubits start in |0⟩; indices start at 0",
+   "narration": "We import QuantumCircuit. Then QuantumCircuit two comma two creates two qubits and two classical bits. Printing the counts confirms two of each.",
+   "id": "seg_06_s1",
+   "section": "Creating a Circuit",
+   "durationInSeconds": 12
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 527",
+    "Slide 528"
+   ],
+   "heading": "QuantumCircuit(n, m)",
+   "subheading": "What you get",
+   "steps": [
+    "n qubits, all starting in |0⟩",
+    "m classical bits for results",
+    "Qubits numbered 0 to n − 1",
+    "Registers can be named for clarity"
+   ],
+   "narration": "You get n qubits, all starting in ket zero. You get m classical bits to hold results. Qubits are numbered from zero up to n minus one. And for larger circuits, registers can be given names.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s2",
+   "section": "Creating a Circuit",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 527"
+   ],
+   "heading": "Pause and Spot the Bug",
+   "subheading": "qc = QuantumCircuit(2, 2); qc.h(2)",
+   "steps": [
+    "Two qubits have indices 0 and 1",
+    "Index 2 does not exist",
+    "Qiskit raises an error"
+   ],
+   "narration": "Pause: a circuit is created with two qubits, then H is applied to qubit two. What happens? Two qubits have indices zero and one. Index two does not exist. So Qiskit raises an error.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Creating a Circuit",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 529",
+    "Slide 530"
+   ],
+   "heading": "Adding Gates and Measurements",
+   "language": "python",
+   "code": "qc.h(0)\nqc.cx(0, 1)\nqc.rz(0.5, 1)\nqc.measure([0, 1], [0, 1])\n# or: qc.measure_all()",
+   "explanation": "One method call per gate, in order",
+   "narration": "Each gate is one method call. H acts on qubit zero. Then c x adds a CNOT from zero to one. R z takes an angle, here zero point five, on qubit one. Finally, measure copies each qubit into its classical bit.",
+   "id": "seg_07_s1",
+   "section": "Adding Gates and Measurements",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "circuit",
+   "beat": "intuition",
+   "sources": [
+    "Slide 529",
+    "Slide 530"
+   ],
+   "heading": "The Circuit We Just Built",
+   "subheading": "Same program, drawn",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "RZ(0.5)",
+     "target": 1,
+     "step": 2
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 3
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 3
+    }
+   ],
+   "caption": "qc.h, qc.cx, qc.rz, qc.measure",
+   "narration": "Drawn as a diagram, the Hadamard comes first on qubit zero. Then the CNOT links the two qubits. Then R z acts on qubit one. And both qubits end in measurements.",
+   "id": "seg_07_s2",
+   "section": "Adding Gates and Measurements",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 530"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Does Rz(0.5) change the counts here?",
+   "steps": [
+    "Rz only changes relative phase",
+    "A Z measurement follows directly",
+    "No: counts stay about 50% 00, 50% 11"
+   ],
+   "narration": "Pause: will the R z gate change the measured counts here? R z only changes a relative phase. A Z measurement follows straight after. So no, the counts stay about half zero zero and half one one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Adding Gates and Measurements",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 531",
+    "Slide 532"
+   ],
+   "heading": "Drawing a Circuit",
+   "language": "python",
+   "code": "print(qc.draw())    # quick text diagram\nqc.draw('mpl')      # Matplotlib figure for reports",
+   "explanation": "Look before you run",
+   "narration": "Calling draw with no arguments prints a quick text diagram. Passing m p l produces a polished Matplotlib figure, suitable for reports.",
+   "id": "seg_08_s1",
+   "section": "Drawing Circuits",
+   "durationInSeconds": 12
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 531",
+    "Slide 532"
+   ],
+   "heading": "Mistakes a Drawing Catches",
+   "leftTitle": "Mistake",
+   "leftPoints": [
+    "Gate on the wrong qubit",
+    "CNOT direction reversed",
+    "Measurement missing"
+   ],
+   "rightTitle": "What you see",
+   "rightPoints": [
+    "Box on the wrong wire",
+    "⊕ on the control's wire",
+    "No meter at the end"
+   ],
+   "narration": "A gate on the wrong qubit shows up as a box on the wrong wire. A reversed CNOT puts the circled plus on the intended control. And a missing measurement shows no meter at the end.",
+   "id": "seg_08_s2",
+   "section": "Drawing Circuits",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 531"
+   ],
+   "heading": "Pause and Fix",
+   "subheading": "You meant control 0, target 1, but drew ⊕ on qubit 0",
+   "steps": [
+    "The call was qc.cx(1, 0)",
+    "Arguments are control, then target",
+    "Fix: qc.cx(0, 1)"
+   ],
+   "narration": "Pause: you wanted control zero and target one, but the drawing shows the circled plus on qubit zero. What happened? The call was c x one comma zero. The arguments are control first, then target. So the fix is c x zero comma one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Drawing Circuits",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 533",
+    "Slide 534"
+   ],
+   "heading": "Exact Amplitudes with Statevector",
+   "language": "python",
+   "code": "from qiskit import QuantumCircuit\nfrom qiskit.quantum_info import Statevector\nbell = QuantumCircuit(2)\nbell.h(0); bell.cx(0, 1)      # no measurements!\nsv = Statevector(bell)\nprint(sv.probabilities_dict())  # {'00': 0.5, '11': 0.5}",
+   "explanation": "Remove measurements before building a Statevector",
+   "narration": "We build the Bell circuit without measurements. Statevector computes its exact amplitudes. Then probabilities dict turns them into a table: one half for zero zero, and one half for one one.",
+   "id": "seg_09_s1",
+   "section": "Inspecting the Statevector",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "bar_chart",
+   "beat": "intuition",
+   "sources": [
+    "Slide 533"
+   ],
+   "heading": "Exact, Not Sampled",
+   "subheading": "probabilities_dict() for the Bell circuit",
+   "bars": [
+    {
+     "label": "00",
+     "value": 0.5
+    },
+    {
+     "label": "01",
+     "value": 0
+    },
+    {
+     "label": "10",
+     "value": 0
+    },
+    {
+     "label": "11",
+     "value": 0.5
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "Matches the hand calculation exactly",
+   "narration": "Zero zero has probability exactly one half. Zero one is zero. One zero is zero. And one one is one half, matching our hand calculation.",
+   "id": "seg_09_s2",
+   "section": "Inspecting the Statevector",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 533",
+    "Slide 534"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why not use Statevector for a 50-qubit circuit?",
+   "steps": [
+    "It stores all 2ⁿ amplitudes",
+    "About 30 qubits is the limit on typical machines",
+    "Use it to verify small circuits"
+   ],
+   "narration": "Pause: why not inspect a fifty-qubit circuit this way? Statevector stores all two to the n amplitudes. Typical machines manage about thirty qubits at most. So use it to verify small circuits exactly.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Inspecting the Statevector",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 526",
+    "Slide 533"
+   ],
+   "heading": "A Reliable Lab Workflow",
+   "subheading": "Every lab in this course",
+   "steps": [
+    "Build the circuit without measurements",
+    "Draw it and check the gates",
+    "Compare Statevector with your hand calculation",
+    "Add measurements and run for counts"
+   ],
+   "narration": "First, build the circuit without measurements. Second, draw it and check every gate. Third, compare its statevector with your hand calculation. Only then add measurements and run it for counts.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s1",
+   "section": "A Lab Workflow",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 526",
+    "Slide 533"
+   ],
+   "heading": "Statevector versus Counts",
+   "leftTitle": "Statevector",
+   "leftPoints": [
+    "Exact amplitudes and phases",
+    "No measurements allowed"
+   ],
+   "rightTitle": "Counts",
+   "rightPoints": [
+    "Sampled bit-strings",
+    "What real hardware gives"
+   ],
+   "narration": "A statevector shows exact amplitudes and phases, while counts show sampled bit-strings. A statevector needs a circuit without measurements, while counts are what real hardware gives you.",
+   "id": "seg_10_s2",
+   "section": "A Lab Workflow",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 526"
+   ],
+   "heading": "Pause and Debug",
+   "subheading": "Counts look wrong. Where do you start?",
+   "steps": [
+    "Remove the measurements",
+    "Inspect the statevector",
+    "Compare with the expected amplitudes"
+   ],
+   "narration": "Pause: your counts look wrong. Where do you start? Remove the measurements. Inspect the statevector. Then compare it with the amplitudes you expected, to find the faulty gate.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "A Lab Workflow",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 519",
+    "Slide 523",
+    "Slide 525",
+    "Slide 530",
+    "Slide 534"
+   ],
+   "heading": "What We Learned",
+   "narration": "Use one virtual environment per project. Pin versions with a requirements file. Track your work with Git. Build circuits with QuantumCircuit, gate methods, measure and draw. And check the statevector before measuring.",
+   "variant": "recap",
+   "steps": [
+    "One virtual environment per project",
+    "Pin versions with requirements.txt",
+    "Track work with Git",
+    "QuantumCircuit, gates, measure, draw",
+    "Statevector before measuring"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 533",
+    "Slide 534"
+   ],
+   "heading": "Quick Check",
+   "formula": "QuantumCircuit(1); qc.h(0) → probabilities_dict() = ?",
+   "explanation": "H|0⟩ = |+⟩",
+   "points": [
+    "Amplitudes 1/√2 and 1/√2",
+    "{'0': 0.5, '1': 0.5}"
+   ],
+   "narration": "Quick check: one qubit with a Hadamard. What does probabilities dict return? The amplitudes are both one over root two. So the table shows one half for zero, and one half for one.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Simulators & Real Cloud Hardware",
+   "subtext": "Running circuits for counts",
+   "callToAction": "Practise: build a GHZ circuit and inspect its statevector",
+   "narration": "Next class, we run circuits on simulators and on real quantum hardware in the cloud. Until then, build a three-qubit GHZ circuit and inspect its statevector.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 13
+  }
+ ]
+}

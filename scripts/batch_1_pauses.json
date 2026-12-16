@@ -1,0 +1,538 @@
+[
+  {
+    "classId": "B1/B1_02",
+    "file": "seg_02.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compute",
+    "subheading": "i · [1, i] = ?",
+    "narration": "Pause: what is i times the vector one, i? The top entry becomes i times one, which is i. The bottom entry becomes i times i, which is minus one. So the result is the column i, minus one."
+  },
+  {
+    "classId": "B1/B1_02",
+    "file": "seg_03.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Translate",
+    "subheading": "Write [0.8, −0.6]ᵀ with kets",
+    "narration": "Pause: how would you write the column zero point eight, minus zero point six using kets? The top entry goes with ket zero. The bottom entry goes with ket one. So it is zero point eight ket zero, minus zero point six ket one."
+  },
+  {
+    "classId": "B1/B1_02",
+    "file": "seg_04.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "Is superposition mysterious mathematics?",
+    "narration": "Pause: is superposition mysterious mathematics? No, mathematically it is just adding scaled vectors. What is special is its physical meaning. The amplitudes set the probabilities, and their phases will matter later in the course."
+  },
+  {
+    "classId": "B1/B1_02",
+    "file": "seg_05.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Test",
+    "subheading": "Are [1, 1] and [2, 2] independent?",
+    "narration": "Pause: are the vectors one, one and two, two independent? Two, two is just two times one, one. So one is built from the other. They are not independent, and cannot form a basis."
+  },
+  {
+    "classId": "B1/B1_02",
+    "file": "seg_06.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Count",
+    "subheading": "Basis labels for 3 qubits?",
+    "narration": "Pause: what are the basis labels for three qubits? Every three-bit string is one label. They run from zero zero zero up to one one one. That is two cubed, eight entries."
+  },
+  {
+    "classId": "B1/B1_02",
+    "file": "seg_07.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "What is ⟨b|a⟩?",
+    "narration": "Pause: what happens if we swap the order and compute b with a? Swapping the order conjugates the result. So it becomes one plus i, over two. Its size is unchanged, so the squared size is still zero point five."
+  },
+  {
+    "classId": "B1/B1_02",
+    "file": "seg_08.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Normalise",
+    "subheading": "Fix [3, 4]",
+    "narration": "Pause: how would you normalise the vector three, four? Its inner product with itself is nine plus sixteen, twenty-five. So its length is five. Dividing gives zero point six, zero point eight, whose squares add to one."
+  },
+  {
+    "classId": "B1/B1_02",
+    "file": "seg_09.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "Why does cryptography use overlapping states?",
+    "narration": "Pause: why would quantum cryptography deliberately use overlapping states? Overlapping states can never be told apart with certainty. So anyone trying to read them makes mistakes. And those mistakes can be detected."
+  },
+  {
+    "classId": "B1/B1_02",
+    "file": "seg_10.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "Read |+⟩ in the basis {|+⟩, |−⟩}",
+    "narration": "Pause: what if we read ket plus in the basis ket plus and ket minus instead? Its overlap with ket plus is one, so that result is certain. Its overlap with ket minus is zero. So the basis we choose decides what we see."
+  },
+  {
+    "classId": "B1/B1_03",
+    "file": "seg_02.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compute",
+    "subheading": "What is X|1⟩? And how big is a 3-qubit matrix?",
+    "narration": "Pause: what does X do to ket one, and how big is a matrix acting on three qubits? X on ket one gives one on top and zero below, which is ket zero. In quantum computing, a matrix that acts on a state is called a gate. Three qubits have eight entries, so their gates are eight by eight."
+  },
+  {
+    "classId": "B1/B1_03",
+    "file": "seg_03.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Read",
+    "subheading": "What is H|1⟩?",
+    "narration": "Pause: what does H do to ket one? Just read its second column. That is one, minus one, over root two. So H sends ket one to ket minus."
+  },
+  {
+    "classId": "B1/B1_03",
+    "file": "seg_04.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "Does the order of Z and S matter?",
+    "narration": "Pause: does it matter whether we apply Z before S, or after? Both are diagonal, so each only scales ket zero and ket one. Scaling in either order gives the same result. So no, diagonal matrices commute."
+  },
+  {
+    "classId": "B1/B1_03",
+    "file": "seg_05.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Undo",
+    "subheading": "Undo 'X, then S'",
+    "narration": "Pause: how would you undo X followed by S? The combined operation is S times X. Its dagger is X dagger times S dagger. So apply S dagger first, and then X."
+  },
+  {
+    "classId": "B1/B1_03",
+    "file": "seg_06.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Check by Eye",
+    "subheading": "Is H unitary?",
+    "narration": "Pause: is H unitary? Look at its columns, one, one and one, minus one, each over root two. Each has length one, and their overlap is one minus one, over two, which is zero. Orthonormal columns, so yes, H is unitary."
+  },
+  {
+    "classId": "B1/B1_03",
+    "file": "seg_07.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "Can a unitary erase a bit of information?",
+    "narration": "Pause: could a unitary ever erase information? Erasing would send two different states to the same state. That would change their overlap, which unitaries never do. So no: unitary operations are always reversible."
+  },
+  {
+    "classId": "B1/B1_03",
+    "file": "seg_08.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Test",
+    "subheading": "Is S Hermitian?",
+    "narration": "Pause: is the matrix S Hermitian? S has one and i on its diagonal. Its dagger has one and minus i. They differ, so S is unitary, but not Hermitian."
+  },
+  {
+    "classId": "B1/B1_03",
+    "file": "seg_09.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "Why learn just four matrices?",
+    "narration": "Pause: why are just four matrices so important? Every two by two Hermitian matrix is a times I, plus b X, plus c Y, plus d Z. Here a, b, c and d are real numbers. So the identity and the three Paulis describe every one-qubit observable."
+  },
+  {
+    "classId": "B1/B1_04",
+    "file": "seg_02.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Test",
+    "subheading": "Is |+⟩ an eigenvector of Z?",
+    "narration": "Pause: is ket plus an eigenvector of Z? Ket plus is one, one, over root two. Z flips the sign of the second entry, giving ket minus. Ket minus is not a multiple of ket plus, so no, it is not an eigenvector."
+  },
+  {
+    "classId": "B1/B1_04",
+    "file": "seg_03.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Solve",
+    "subheading": "Eigenvalues of Z?",
+    "narration": "Pause: can you find the eigenvalues of Z the same way? Subtracting lambda gives one minus lambda, and minus one minus lambda, on the diagonal. The determinant is their product. It is zero when lambda is one or minus one, matching what we found directly."
+  },
+  {
+    "classId": "B1/B1_04",
+    "file": "seg_04.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "Why normalise eigenvectors?",
+    "narration": "Pause: why do we divide by the length? Any multiple of an eigenvector is also an eigenvector. So one, one and five, five both work. Only the version with length one is a valid quantum state."
+  },
+  {
+    "classId": "B1/B1_04",
+    "file": "seg_05.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "Measure X on |+⟩",
+    "narration": "Pause: what happens if we measure X on ket plus instead? Ket plus is the eigenvector for plus one. Its overlap with itself is one. So the result is plus one, every single time."
+  },
+  {
+    "classId": "B1/B1_04",
+    "file": "seg_06.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Read the Order",
+    "subheading": "Which label is the third entry?",
+    "narration": "Pause: which combination does the third entry stand for? Entries count in binary: zero zero, zero one, one zero, one one. So the third is one zero. Here the first part is written on the left; some software, as we will see in Module B10, prints it on the right instead."
+  },
+  {
+    "classId": "B1/B1_04",
+    "file": "seg_07.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Factor",
+    "subheading": "Is [0.5, 0.5, 0.5, 0.5] a product?",
+    "narration": "Pause: is the vector with four entries of one half a product? Try ket plus for both parts. Every entry becomes zero point seven oh seven squared, which is one half. So yes, it is ket plus tensor ket plus."
+  },
+  {
+    "classId": "B1/B1_04",
+    "file": "seg_08.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Estimate",
+    "subheading": "Entries in a 10-part matrix?",
+    "narration": "Pause: how many entries does a matrix for ten parts have? It has two to the ten, ten twenty-four, rows and as many columns. Ten twenty-four squared is about a million. That is a million numbers for just ten parts."
+  },
+  {
+    "classId": "B2/B2_01",
+    "file": "seg_02.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compute",
+    "subheading": "Fair die: P(even)?",
+    "narration": "Pause and compute: what is the probability of rolling an even number? An event's probability is the sum of its outcomes' probabilities. That gives one sixth, three times, which equals one half. Next, we see how to combine different events."
+  },
+  {
+    "classId": "B2/B2_01",
+    "file": "seg_03.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compute",
+    "subheading": "|+⟩|+⟩: P(at least one 1)?",
+    "narration": "Notice the key question: for ket plus ket plus, what is the chance of at least one one? At least one one is the complement of zero-zero. The outcome zero-zero has probability one quarter. So the answer is one minus a quarter, which is three quarters. Next, notice the universal rule that keeps our odds physically meaningful."
+  },
+  {
+    "classId": "B2/B2_01",
+    "file": "seg_04.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Spot the Error",
+    "subheading": "Amplitudes 0.6, 0.6, 0.4, 0.2",
+    "narration": "Pause: suppose an experiment yields amplitudes of zero point six, zero point six, zero point four, and zero point two. Is this a valid state? Squaring them gives zero point three six twice, zero point one six, and zero point zero four. Their sum is zero point nine two, not one, so normalisation failed. Next, we test whether separate measurements influence each other."
+  },
+  {
+    "classId": "B2/B2_01",
+    "file": "seg_05.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "Correlated hardware readings: proof of a quantum link?",
+    "narration": "Notice the question: do correlated hardware readings prove a quantum link? Not necessarily. Classical crosstalk between qubits can also correlate them. When qubits are correlated, how do we update odds once one is known? Next, we meet conditional probability."
+  },
+  {
+    "classId": "B2/B2_01",
+    "file": "seg_06.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compare",
+    "subheading": "Same question for product state |+⟩|+⟩",
+    "narration": "Pause and compare: what is the conditional probability for ket plus ket plus? The outcome zero-zero has probability one quarter, while the first qubit reads zero half the time. Dividing one quarter by one half leaves one half, showing the first measurement taught us nothing. Next, we attach real numbers to outcomes using random variables."
+  },
+  {
+    "classId": "B2/B2_01",
+    "file": "seg_07.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compute",
+    "subheading": "Assigned parity value of '11'?",
+    "narration": "Pause: what value does one-one get? Each one contributes minus one. Minus one times minus one is plus one, confirming even parity. Next, we find the long-run average using the expectation value."
+  },
+  {
+    "classId": "B2/B2_01",
+    "file": "seg_08.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compute",
+    "subheading": "Expected value of a fair six-sided die",
+    "narration": "Notice the check: what is the expected value of a fair die? Sum one through six to get twenty-one, and divide by six. The answer is three point five, a value no single roll can show. Next, we measure spread with variance."
+  },
+  {
+    "classId": "B2/B2_01",
+    "file": "seg_09.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "Four times as many runs?",
+    "narration": "Pause: what happens to uncertainty with four times as many runs? Uncertainty scales as one over the square root of N. The square root of four is two, so quadrupling runs cuts error in half. Next, we see how expectation values add."
+  },
+  {
+    "classId": "B2/B2_01",
+    "file": "seg_10.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "Can Z and X be measured in the exact same run?",
+    "narration": "Pause: can Z and X be read in the exact same run? No, because Pauli Z and X do not commute, requiring different detector settings. Each term gets its own batch of runs, and linearity safely combines their averages."
+  },
+  {
+    "classId": "B2/B2_02",
+    "file": "seg_02.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "Strong evidence versus weak evidence",
+    "narration": "Pause: does every result change our belief by the same amount? No. Strong evidence moves the posterior far from the prior. Weak evidence moves it only a little. But both the prior and the data always contribute."
+  },
+  {
+    "classId": "B2/B2_02",
+    "file": "seg_03.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compute",
+    "subheading": "Posterior P(was 1 | read 1)?",
+    "narration": "Pause: what is the chance the qubit was really one, given the reading? Likelihood times prior is zero point four seven five. Divide by the evidence, zero point five. The posterior is zero point nine five."
+  },
+  {
+    "classId": "B2/B2_02",
+    "file": "seg_04.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "Prior only 0.01?",
+    "narration": "Pause: what if the prior were only one percent? The true route gives zero point zero zero nine five. The misread route gives about zero point zero four nine five. The posterior is only about zero point one six, so the reading is probably a mistake: ignoring this is called base-rate neglect."
+  },
+  {
+    "classId": "B2/B2_02",
+    "file": "seg_05.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Update",
+    "subheading": "Prior 0.68; the device reads 1 again",
+    "narration": "Pause: after one reading our belief is zero point six eight. The device reads one again. What now? The true route gives about zero point six four six. The misread route gives zero point zero one six. The new posterior is about zero point nine eight."
+  },
+  {
+    "classId": "B2/B2_02",
+    "file": "seg_06.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Judge",
+    "subheading": "7 zeros in 10 shots: is P(0) really 0.7?",
+    "narration": "Pause: seven zeros in ten shots. Should we conclude the probability is zero point seven? Ten shots are very few. Chance alone easily produces seven out of ten. So run more shots before deciding."
+  },
+  {
+    "classId": "B2/B2_02",
+    "file": "seg_07.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Classify",
+    "subheading": "Which error does Bayes-style readout correction target?",
+    "narration": "Pause: which kind of error does readout correction target? Readout bias is systematic. More shots cannot remove it. So it needs a correction using the device's measured error rates, exactly the Bayesian reasoning we just did."
+  },
+  {
+    "classId": "B2/B2_02",
+    "file": "seg_08.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Decide",
+    "subheading": "Is the true value 0.55?",
+    "narration": "Pause: could the true value be zero point five five? The interval runs from zero point four seven five to zero point five three nine. Zero point five five lies outside it, so it is unlikely. That is why we always report results with their error bar."
+  },
+  {
+    "classId": "B2/B2_02",
+    "file": "seg_09.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compute",
+    "subheading": "Halve the error: how many more shots?",
+    "narration": "Pause: how many more shots does it take to halve the error? Error is proportional to one over root N. To halve it, root N must double. So N must grow four times."
+  },
+  {
+    "classId": "B2/B2_02",
+    "file": "seg_10.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "Why plan shots at all?",
+    "narration": "Pause: why bother planning shots in advance? Cloud providers often charge per shot or per second. Totals multiply very quickly. So planning precision first saves real money."
+  },
+  {
+    "classId": "B3/B3_01",
+    "file": "seg_02.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compute",
+    "subheading": "Double the frequency: what happens to E?",
+    "narration": "Pause: if we double the frequency of light, what happens to the energy of each quantum? The energy is h times f. Planck's constant never changes. So doubling the frequency doubles the energy per quantum."
+  },
+  {
+    "classId": "B3/B3_01",
+    "file": "seg_03.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "Dim blue light or very bright red light?",
+    "narration": "Pause: suppose blue light is above a metal's threshold, and red light is below it. Which ejects electrons: dim blue, or very bright red? Each red photon is too weak, however many arrive. So only the dim blue light ejects electrons."
+  },
+  {
+    "classId": "B3/B3_01",
+    "file": "seg_04.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "Why must the drive be tuned exactly?",
+    "narration": "Pause: why must the laser or microwave be tuned so precisely? A jump needs a photon carrying exactly the gap energy. Since energy is h f, that means one exact frequency. Other frequencies cannot make the jump."
+  },
+  {
+    "classId": "B3/B3_01",
+    "file": "seg_05.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "Record which slit each particle used",
+    "narration": "Pause: what happens if detectors record which slit each particle went through? Then only one path counts for each particle. There is no second amplitude to cancel with. So the stripes disappear."
+  },
+  {
+    "classId": "B3/B3_01",
+    "file": "seg_06.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Decide",
+    "subheading": "\"A qubit in superposition is really 0 or 1\"",
+    "narration": "Pause: someone says a qubit in superposition is really zero or one, we just do not know which. Is that right? That description fits a mixture. But a mixture is random in every basis. Ket plus is certain in one basis, so the claim is wrong."
+  },
+  {
+    "classId": "B3/B3_01",
+    "file": "seg_07.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compare",
+    "subheading": "What would classical probabilities predict?",
+    "narration": "Pause: what would ordinary probability predict for these two paths? Each path alone has probability a quarter. Adding them classically gives one half. Classical probability can never reach zero or one here: only amplitudes can cancel."
+  },
+  {
+    "classId": "B3/B3_01",
+    "file": "seg_08.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Explain",
+    "subheading": "Why does H act like the two slits?",
+    "narration": "Pause: in what sense does H act like the two slits? The first H splits ket zero into two equal amplitudes, like two paths. The middle step can change the sign of one path. The second H recombines them, so they interfere."
+  },
+  {
+    "classId": "B3/B3_01",
+    "file": "seg_09.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "The right answer has probability 2/3",
+    "narration": "Pause: an algorithm gives the right answer with probability two thirds. Is that useful? A single run may well be wrong. But repeating a few times and taking the majority answer is right with near certainty."
+  },
+  {
+    "classId": "B3/B3_02",
+    "file": "seg_02.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Check",
+    "subheading": "Is [0.6, 0.8i] a valid state?",
+    "narration": "Pause: is the vector zero point six, zero point eight i a valid state? The first squared size is zero point three six. The second is zero point six four, because the i does not change the size. They add to one, so yes."
+  },
+  {
+    "classId": "B3/B3_02",
+    "file": "seg_03.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "Why can't a unitary delete information?",
+    "narration": "Pause: why can't a unitary delete information? Deleting would send different states to the same state. But unitaries always keep different states different. So deleting needs a non-unitary step, such as measurement and reset."
+  },
+  {
+    "classId": "B3/B3_02",
+    "file": "seg_04.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "We got 1. Measure again at once?",
+    "narration": "Pause: we measured and got one. What happens if we measure again straight away? The state has collapsed to ket one. So we get one with certainty. The original amplitudes, zero point six and zero point eight, are gone for good."
+  },
+  {
+    "classId": "B3/B3_02",
+    "file": "seg_05.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compute",
+    "subheading": "Three joined qubits: dimension?",
+    "narration": "Pause: what is the dimension of three joined qubits? Each one has dimension two. Joining multiplies them: two times two times two. So the joint space has dimension eight."
+  },
+  {
+    "classId": "B3/B3_02",
+    "file": "seg_06.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "What do we need to predict the future state?",
+    "narration": "Pause: what do we need to know to predict a closed system's future state? The starting state. The Hamiltonian. For a closed system, nothing else is needed."
+  },
+  {
+    "classId": "B3/B3_02",
+    "file": "seg_07.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Connect",
+    "subheading": "Measuring energy: what results are possible?",
+    "narration": "Pause: if we measure this qubit's energy, what results can we get? Energy is the observable H. Measurement results are its eigenvalues. So only plus omega over two, or minus omega over two."
+  },
+  {
+    "classId": "B3/B3_02",
+    "file": "seg_08.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "What is much of quantum engineering about?",
+    "narration": "Pause: what is much of quantum engineering really about? Real qubits interact with their surroundings. That makes their evolution non-unitary, and noisy. So engineers fight to keep qubits isolated, yet still controllable."
+  },
+  {
+    "classId": "B3/B3_02",
+    "file": "seg_09.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "The pulse lasts 5% too long",
+    "narration": "Pause: a pulse lasts five percent too long. What happens? The angle grows with the duration. So the rotation is about five percent too large. That over-rotation repeats every time the gate is used."
+  },
+  {
+    "classId": "B3/B3_02",
+    "file": "seg_10.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "A qubit in |0⟩ sits idle for a while",
+    "narration": "Pause: a qubit in ket zero sits idle for a while. What do we measure afterwards? Ket zero is an energy eigenstate. It only gains an overall phase, which changes nothing. So we still measure zero with certainty."
+  },
+  {
+    "classId": "B3/B3_03",
+    "file": "seg_02.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "|+⟩ gave 1. Measure again in the same basis?",
+    "narration": "Pause: ket plus was measured and gave one. What does a second measurement in the same basis give? The state collapsed to ket one. The same basis gives the same result. So one, with certainty."
+  },
+  {
+    "classId": "B3/B3_03",
+    "file": "seg_03.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Decide",
+    "subheading": "Can a qubit have a definite X and a definite Z?",
+    "narration": "Pause: can a qubit have a definite X value and a definite Z value at the same time? X and Z are incompatible. Incompatible observables cannot both be definite in one state. So no, only one at a time."
+  },
+  {
+    "classId": "B3/B3_03",
+    "file": "seg_04.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Compute",
+    "subheading": "⟨Z⟩ = 0.6 and ⟨Y⟩ = 0: largest possible ⟨X⟩?",
+    "narration": "Pause: the Z average is zero point six and the Y average is zero. How large can the X average be? Its square is at most one minus zero point three six, which is zero point six four. So the X average is at most zero point eight."
+  },
+  {
+    "classId": "B3/B3_03",
+    "file": "seg_05.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Explain",
+    "subheading": "Why about 25%, not 50%?",
+    "narration": "Pause: why is the error rate about a quarter, and not a half? Eve picks the wrong basis only half the time. When she does, Bob's result is wrong half the time. A half times a half is a quarter."
+  },
+  {
+    "classId": "B3/B3_03",
+    "file": "seg_06.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "What does a good qubit need?",
+    "narration": "Pause: what does a physical system need to make a good qubit? Two states that can be clearly told apart. A way to control and change it. And a way to read it out."
+  },
+  {
+    "classId": "B3/B3_03",
+    "file": "seg_07.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Predict",
+    "subheading": "Measure spin along z, then x, then z",
+    "narration": "Pause: measure a spin along z, then along x, then along z again. What do you expect? The first z measurement gives a definite result. The x measurement is a fifty-fifty gamble. And the final z result is random again, exactly like a qubit."
+  },
+  {
+    "classId": "B3/B3_03",
+    "file": "seg_08.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Choose",
+    "subheading": "Best qubit for sending between cities?",
+    "narration": "Pause: which physical qubit would you use to send quantum information between cities? It must travel far. And it must suffer little disturbance on the way. So photons are the natural choice."
+  },
+  {
+    "classId": "B3/B3_03",
+    "file": "seg_09.json",
+    "sceneIndex": 2,
+    "heading": "Pause and Think",
+    "subheading": "Why does leakage worry hardware teams?",
+    "narration": "Pause: why does leakage worry hardware teams so much? A leaked qubit sits outside ket zero and ket one. Simple error models and most codes ignore that possibility. So teams use special operations to bring leaked qubits back."
+  }
+]

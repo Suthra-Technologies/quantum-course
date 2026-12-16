@@ -1,0 +1,792 @@
+{
+ "classId": "B7_03",
+ "title": "No-Cloning & Partial Measurement",
+ "moduleId": "B7",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "No-Cloning & Partial Measurement",
+   "subtitle": "What quantum information forbids, and allows",
+   "badge": "Beginner · Module B7",
+   "narration": "You copy files every day without thinking. Quantum information refuses to be copied. Today we prove why, and learn what happens when we measure only part of a system.",
+   "id": "seg_01_s1",
+   "section": "Copying: Easy for Bits, Impossible for Qubits",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 388"
+   ],
+   "heading": "Copying Information",
+   "leftTitle": "Classical bits",
+   "leftPoints": [
+    "Copy freely",
+    "Back up and broadcast"
+   ],
+   "rightTitle": "Unknown quantum states",
+   "rightPoints": [
+    "Cannot be copied",
+    "No backups, no broadcasting"
+   ],
+   "narration": "Classical bits can be copied freely, but an unknown quantum state cannot be copied at all. So classical data can be backed up and broadcast, while quantum data cannot.",
+   "id": "seg_01_s2",
+   "section": "Copying: Easy for Bits, Impossible for Qubits",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 388",
+    "Slide 395",
+    "Slide 397",
+    "Slide 404"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will prove the no-cloning theorem. You will explain its consequences for security and error correction. You will measure one qubit of a pair, and find the state left behind. And you will explain why no signal travels faster than light.",
+   "variant": "recap",
+   "steps": [
+    "Prove the no-cloning theorem",
+    "Explain its consequences",
+    "Measure one qubit of two",
+    "Explain why no signal travels"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Copying: Easy for Bits, Impossible for Qubits",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 389",
+    "Slide 390"
+   ],
+   "heading": "The No-Cloning Theorem",
+   "formula": "No U with  U|ψ⟩|0⟩ = |ψ⟩|ψ⟩  for all |ψ⟩",
+   "explanation": "No universal quantum copier exists",
+   "points": [
+    "|ψ⟩: any unknown state",
+    "|0⟩: a blank qubit",
+    "Helper qubits do not help"
+   ],
+   "narration": "The theorem says no operation U turns an unknown state and a blank qubit into two perfect copies. It must fail for some state psi. And adding extra helper qubits does not get around the limit.",
+   "id": "seg_02_s1",
+   "section": "The Statement",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 389",
+    "Slide 390"
+   ],
+   "heading": "What Can Be Copied",
+   "subheading": "Orthogonal sets are the exception",
+   "steps": [
+    "|0⟩ and |1⟩ are orthogonal",
+    "A copier for just these two is easy",
+    "That is ordinary classical copying"
+   ],
+   "narration": "Ket zero and ket one are orthogonal states. A copier that works for just these two is easy to build. That is simply classical copying, which is why ordinary bits copy without difficulty.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "The Statement",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 389"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Can one copier handle |0⟩ and |+⟩?",
+   "steps": [
+    "|0⟩ and |+⟩ are not orthogonal",
+    "Overlap ⟨0|+⟩ = 1/√2",
+    "No single device copies both"
+   ],
+   "narration": "Pause: could one device copy both ket zero and ket plus? These two states are not orthogonal. Their overlap is one over root two. So no single device can copy both of them.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "The Statement",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 388"
+   ],
+   "heading": "CNOT as a Copier",
+   "subheading": "Copy qubit 0 onto a blank qubit 1",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 1
+    }
+   ],
+   "caption": "Qubit 1 starts as |0⟩, the blank",
+   "narration": "Let's try CNOT as a copier. Qubit zero holds the state to copy. Qubit one starts blank, in ket zero. CNOT flips the blank whenever qubit zero is one.",
+   "id": "seg_03_s1",
+   "section": "CNOT as a Would-Be Copier",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 388"
+   ],
+   "heading": "Does CNOT Copy?",
+   "leftTitle": "Input",
+   "leftPoints": [
+    "|0⟩|0⟩",
+    "|1⟩|0⟩",
+    "|+⟩|0⟩"
+   ],
+   "rightTitle": "Output",
+   "rightPoints": [
+    "|00⟩: a copy ✓",
+    "|11⟩: a copy ✓",
+    "(|00⟩ + |11⟩)/√2: not |+⟩|+⟩ ✗"
+   ],
+   "narration": "Ket zero with a blank gives zero zero, a perfect copy. Ket one with a blank gives one one, also a copy. But ket plus gives the Bell state, which is not two copies of ket plus.",
+   "id": "seg_03_s2",
+   "section": "CNOT as a Would-Be Copier",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 388"
+   ],
+   "heading": "Pause and Explain",
+   "subheading": "Why does |+⟩ fail?",
+   "steps": [
+    "CNOT acts on |0⟩ and |1⟩ separately",
+    "The results stay in one joint superposition",
+    "We get entanglement, not two copies"
+   ],
+   "narration": "Pause: why does ket plus fail when zero and one work? CNOT acts on the zero part and the one part separately. Those results stay together in one joint superposition. So we get entanglement, not two independent copies.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "CNOT as a Would-Be Copier",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 391",
+    "Slide 392"
+   ],
+   "heading": "Linearity versus a True Copy of |+⟩",
+   "leftTitle": "What linearity forces",
+   "leftPoints": [
+    "(|00⟩ + |11⟩)/√2",
+    "No 01 or 10 terms"
+   ],
+   "rightTitle": "What a copy needs",
+   "rightPoints": [
+    "(|00⟩ + |01⟩ + |10⟩ + |11⟩)/2",
+    "All four terms"
+   ],
+   "narration": "Suppose a device copies zero and one. Linearity then forces it to turn ket plus into the Bell state, while a true copy would be ket plus twice. The Bell state has no zero one or one zero terms, but a real copy needs all four.",
+   "id": "seg_04_s1",
+   "section": "Proof by Linearity",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 391"
+   ],
+   "heading": "What a True Copy |+⟩|+⟩ Would Give",
+   "subheading": "Compare with the Bell state's 0.5, 0, 0, 0.5",
+   "bars": [
+    {
+     "label": "00",
+     "value": 0.25
+    },
+    {
+     "label": "01",
+     "value": 0.25
+    },
+    {
+     "label": "10",
+     "value": 0.25
+    },
+    {
+     "label": "11",
+     "value": 0.25
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "Linearity cannot produce the cross terms 01 and 10",
+   "narration": "Two real copies of ket plus would give zero zero a quarter of the time. Zero one would also appear a quarter of the time. So would one zero. And one one gets the last quarter, unlike the Bell state.",
+   "id": "seg_04_s2",
+   "section": "Proof by Linearity",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 391",
+    "Slide 392"
+   ],
+   "heading": "Pause and Connect",
+   "subheading": "What happens when someone tries to copy anyway?",
+   "steps": [
+    "The attempt creates entanglement or disturbance",
+    "That disturbance can be detected",
+    "This is the root of QKD security"
+   ],
+   "narration": "Pause: what happens if an eavesdropper tries to copy anyway? The attempt creates entanglement or disturbance instead of a copy. That disturbance can be detected. This is the root of security in quantum key distribution.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Proof by Linearity",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 393",
+    "Slide 394"
+   ],
+   "heading": "Re-Preparing versus Copying",
+   "leftTitle": "Known state",
+   "leftPoints": [
+    "You know the recipe, e.g. Ry(0.3)|0⟩",
+    "Re-run it as often as you like"
+   ],
+   "rightTitle": "Unknown state",
+   "rightPoints": [
+    "Handed to you with no description",
+    "No circuit can duplicate it"
+   ],
+   "narration": "A known state comes with a recipe, like R y of zero point three on ket zero, while an unknown state arrives with no description. You can re-run a known recipe as often as you like, but no circuit can duplicate an unknown state.",
+   "id": "seg_05_s1",
+   "section": "Known versus Unknown States",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 393",
+    "Slide 394"
+   ],
+   "heading": "Shots Are Not Copies",
+   "subheading": "How 1000 shots really work",
+   "steps": [
+    "Each shot restarts from |0⟩",
+    "It re-runs the same preparation circuit",
+    "Nothing is ever copied"
+   ],
+   "narration": "When we run a thousand shots, each shot restarts from ket zero. It re-runs the same known preparation circuit. So nothing is ever copied, and no-cloning is never violated.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "Known versus Unknown States",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 393"
+   ],
+   "heading": "Pause and Decide",
+   "subheading": "A photon arrives from a sender. Can you clone it?",
+   "steps": [
+    "You do not know its state",
+    "So it is an unknown state",
+    "No: the eavesdropper is stuck"
+   ],
+   "narration": "Pause: a photon arrives from a sender. Could you clone it to study it twice? You were not told its state. So it is an unknown state. No, you cannot, and that is exactly why an eavesdropper is stuck.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Known versus Unknown States",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 395",
+    "Slide 396"
+   ],
+   "heading": "Three Consequences",
+   "subheading": "No-cloning shapes the whole field",
+   "steps": [
+    "QKD: photons cannot be copied unnoticed",
+    "Error correction: measure parities, not copies",
+    "Networks: need repeaters, not amplifiers"
+   ],
+   "narration": "First, quantum key distribution is secure because photons cannot be copied unnoticed. Second, error correction must measure parities instead of storing spare copies. Third, quantum networks need repeaters, not ordinary amplifiers.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s1",
+   "section": "Consequences of No-Cloning",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 395",
+    "Slide 396"
+   ],
+   "heading": "Boosting a Signal over Distance",
+   "leftTitle": "Classical fibre",
+   "leftPoints": [
+    "Amplifiers copy and boost the signal",
+    "Distance limited mainly by cost"
+   ],
+   "rightTitle": "Quantum fibre",
+   "rightPoints": [
+    "Amplifying would mean copying: forbidden",
+    "Distance limited without repeaters"
+   ],
+   "narration": "In classical fibre, amplifiers copy and boost the signal, but amplifying a quantum signal would mean copying it, which is forbidden. So classical links reach far, while quantum links are limited without repeaters.",
+   "id": "seg_06_s2",
+   "section": "Consequences of No-Cloning",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 395"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why not protect a qubit by storing three copies?",
+   "steps": [
+    "Copies of an unknown state are impossible",
+    "Codes spread information across qubits instead",
+    "Errors are found by parity checks"
+   ],
+   "narration": "Pause: why not protect a qubit by simply storing three copies of it? Copying an unknown state is impossible. Instead, codes spread the information across several qubits. Errors are then found through parity checks.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Consequences of No-Cloning",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 397",
+    "Slide 398",
+    "Slide 399"
+   ],
+   "heading": "Measuring Only the First Qubit",
+   "formula": "|ψ⟩ = (|00⟩ + |01⟩ + |11⟩)/√3",
+   "explanation": "Sum |amplitude|² over every term that matches",
+   "points": [
+    "First = 0 in |00⟩ and |01⟩",
+    "First = 1 only in |11⟩",
+    "The second qubit can be anything"
+   ],
+   "narration": "Now measure only the first qubit of this state. The first qubit is zero in two terms, zero zero and zero one. It is one only in the term one one. The unmeasured qubit can take any value, so we sum over it.",
+   "id": "seg_07_s1",
+   "section": "Measuring One Qubit of Two",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 397",
+    "Slide 398"
+   ],
+   "heading": "Outcome Probabilities",
+   "subheading": "Each term has probability 1/3",
+   "bars": [
+    {
+     "label": "first = 0",
+     "value": 0.667
+    },
+    {
+     "label": "first = 1",
+     "value": 0.333
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "1/3 + 1/3 = 2/3 and 1/3; together they make 1",
+   "narration": "Each term has probability one third. So the first qubit reads zero with probability one third plus one third, two thirds. It reads one with probability one third.",
+   "id": "seg_07_s2",
+   "section": "Measuring One Qubit of Two",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 398",
+    "Slide 399"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "Measure the second qubit of the same state",
+   "steps": [
+    "Second = 1 in |01⟩ and |11⟩",
+    "P(second = 1) = 2/3",
+    "P(second = 0) = 1/3"
+   ],
+   "narration": "Pause: what if we measure the second qubit instead? The second qubit is one in zero one and in one one. So it reads one with probability two thirds. And it reads zero with probability one third.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Measuring One Qubit of Two",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 400",
+    "Slide 401"
+   ],
+   "heading": "Finding the State Left Behind",
+   "subheading": "Outcome: first = 0",
+   "steps": [
+    "Keep matching terms: (|00⟩ + |01⟩)/√3",
+    "Drop the measured qubit: (|0⟩ + |1⟩)/√3",
+    "Divide by √(2/3)",
+    "Result: (|0⟩ + |1⟩)/√2"
+   ],
+   "narration": "Keep only the terms that match, zero zero and zero one. Drop the measured first qubit, leaving ket zero plus ket one over root three. Divide by the square root of two thirds. The second qubit is left in ket plus.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s1",
+   "section": "The State Left Behind",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 397",
+    "Slide 400"
+   ],
+   "heading": "Both Outcomes",
+   "leftTitle": "First = 0, P = 2/3",
+   "leftPoints": [
+    "Terms kept: |00⟩, |01⟩",
+    "Second qubit: (|0⟩ + |1⟩)/√2"
+   ],
+   "rightTitle": "First = 1, P = 1/3",
+   "rightPoints": [
+    "Term kept: |11⟩",
+    "Second qubit: |1⟩"
+   ],
+   "narration": "If the first qubit reads zero, two terms survive, but if it reads one, only one one survives. So outcome zero leaves the second qubit in ket plus, while outcome one leaves it in ket one.",
+   "id": "seg_08_s2",
+   "section": "The State Left Behind",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 400"
+   ],
+   "heading": "Pause and Check",
+   "subheading": "Forgot to renormalise?",
+   "steps": [
+    "(|0⟩ + |1⟩)/√3 has length² = 2/3",
+    "Not a valid state",
+    "Always divide by √P"
+   ],
+   "narration": "Pause: what goes wrong if we forget to renormalise? Ket zero plus ket one over root three has squared length two thirds. That is not a valid state. So always divide by the square root of the outcome probability.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "The State Left Behind",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 402",
+    "Slide 403"
+   ],
+   "heading": "Measuring Half of |Φ⁺⟩",
+   "leftTitle": "First qubit reads",
+   "leftPoints": [
+    "0",
+    "1"
+   ],
+   "rightTitle": "Second qubit becomes",
+   "rightPoints": [
+    "|0⟩",
+    "|1⟩"
+   ],
+   "narration": "If the first qubit of phi plus reads zero, the second becomes ket zero. If the first reads one, the second becomes ket one. The two results always agree.",
+   "id": "seg_09_s1",
+   "section": "Measuring Half a Bell Pair",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 402",
+    "Slide 403"
+   ],
+   "heading": "A Resource, Not a Curiosity",
+   "subheading": "Where this correlation is used",
+   "steps": [
+    "Sending quantum states (Module B11)",
+    "Sharing secret keys",
+    "Bell tests"
+   ],
+   "narration": "This perfect agreement is a resource. Protocols that send quantum states use it, as we see in Module B11. Quantum cryptography uses it to share secret keys. And Bell tests use it to prove entanglement is real.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_09_s2",
+   "section": "Measuring Half a Bell Pair",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 402",
+    "Slide 403"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "|Ψ⁻⟩ = (|01⟩ − |10⟩)/√2: first reads 0",
+   "steps": [
+    "Keep the matching term: |01⟩",
+    "Second qubit: |1⟩",
+    "Ψ states give opposite results"
+   ],
+   "narration": "Pause: in psi minus, the first qubit reads zero. What is the second? Only the term zero one matches. So the second qubit is ket one. Psi states always give opposite results.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Measuring Half a Bell Pair",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "bar_chart",
+   "beat": "intuition",
+   "sources": [
+    "Slide 404",
+    "Slide 405"
+   ],
+   "heading": "What Bob Sees on His Own",
+   "subheading": "Whether or not Alice measured first",
+   "bars": [
+    {
+     "label": "Bob reads 0",
+     "value": 0.5
+    },
+    {
+     "label": "Bob reads 1",
+     "value": 0.5
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "Bob's local statistics never change",
+   "narration": "Look only at Bob's results. He reads zero half the time. He reads one the other half, whatever Alice does.",
+   "id": "seg_10_s1",
+   "section": "No Faster-than-Light Signalling",
+   "durationInSeconds": 11
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 404",
+    "Slide 405"
+   ],
+   "heading": "No-Signalling",
+   "subheading": "Consistent with relativity",
+   "steps": [
+    "Alice's choice cannot change Bob's statistics",
+    "Correlation appears only when lists are compared",
+    "Comparing needs a classical channel"
+   ],
+   "narration": "Alice's choice cannot change Bob's own statistics. The correlation appears only when the two lists of results are compared. And comparing them needs an ordinary classical channel, no faster than light.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_10_s2",
+   "section": "No Faster-than-Light Signalling",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 404"
+   ],
+   "heading": "Pause and Evaluate",
+   "subheading": "\"Measure your half to send me a 1\"",
+   "steps": [
+    "Alice cannot choose her outcome",
+    "Bob still sees random 50/50 bits",
+    "No message gets through"
+   ],
+   "narration": "Pause: could Alice send Bob a one by measuring her half? She cannot choose her own outcome. Bob still sees random fifty-fifty bits. So no message gets through.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "No Faster-than-Light Signalling",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 390",
+    "Slide 392",
+    "Slide 396",
+    "Slide 401",
+    "Slide 405"
+   ],
+   "heading": "What We Learned",
+   "narration": "No device can copy an unknown quantum state. Linearity turns a copy attempt into entanglement. No-cloning secures key distribution and shapes error correction. To measure part of a system, sum matching terms, keep them, and renormalise. And entanglement never carries messages faster than light.",
+   "variant": "recap",
+   "steps": [
+    "No copier for unknown states",
+    "Linearity makes entanglement, not copies",
+    "No-cloning secures QKD",
+    "Partial: sum, keep, renormalise",
+    "No faster-than-light messages"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 398",
+    "Slide 400"
+   ],
+   "heading": "Quick Check",
+   "formula": "(|00⟩ + |10⟩ + |11⟩)/√3:  first = 1?",
+   "explanation": "Probability, then the state left behind",
+   "points": [
+    "P(first = 1) = 2/3",
+    "Second qubit: (|0⟩ + |1⟩)/√2"
+   ],
+   "narration": "Quick check: in this state, what is the chance the first qubit reads one, and what is left? Two terms match, so the chance is two thirds. The second qubit is left in ket plus.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: CNOT, CZ, SWAP & Controlled Gates",
+   "subtext": "Module B8 begins",
+   "callToAction": "Practise: measure the second qubit of (|00⟩ + |01⟩ + |11⟩)/√3",
+   "narration": "That completes Module B7. Next, we study two-qubit gates in depth: CNOT, CZ, SWAP and controlled gates. Until then, find the state left after measuring the second qubit of today's example.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 16
+  }
+ ]
+}

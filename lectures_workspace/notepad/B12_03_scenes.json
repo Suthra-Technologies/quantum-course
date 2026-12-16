@@ -1,0 +1,868 @@
+{
+ "classId": "B12_03",
+ "title": "Simon's Algorithm & What These Algorithms Teach",
+ "moduleId": "B12",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Simon's Algorithm & What These Algorithms Teach",
+   "subtitle": "A hidden period, and the lessons of the first algorithms",
+   "badge": "Beginner · Module B12",
+   "narration": "Deutsch–Jozsa beat deterministic classical methods, but not randomised ones. Simon's algorithm beats both. Today we see how, and what all these first algorithms teach us.",
+   "id": "seg_01_s1",
+   "section": "Beating Randomised Classical Methods",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 654",
+    "Slide 666",
+    "Slide 671"
+   ],
+   "heading": "How Strong Is the Advantage?",
+   "leftTitle": "Deutsch–Jozsa",
+   "leftPoints": [
+    "Exponential vs deterministic",
+    "Randomised: a few queries suffice"
+   ],
+   "rightTitle": "Simon",
+   "rightPoints": [
+    "Exponential vs randomised too",
+    "Classical needs ~2^(n/2) queries"
+   ],
+   "narration": "Deutsch–Jozsa is exponentially better than deterministic classical methods, while Simon's algorithm is exponentially better even than randomised ones. For Deutsch–Jozsa a few random queries suffice, but for Simon's problem classical methods need about two to the n over two.",
+   "id": "seg_01_s2",
+   "section": "Beating Randomised Classical Methods",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 654",
+    "Slide 659",
+    "Slide 664",
+    "Slide 670"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will state Simon's problem. You will turn measurement runs into equations, and solve them for s. You will name the recipe shared by every algorithm so far. And you will evaluate claims of quantum advantage.",
+   "variant": "recap",
+   "steps": [
+    "State Simon's problem",
+    "Turn runs into equations for s",
+    "Name the universal recipe",
+    "Evaluate advantage claims"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Beating Randomised Classical Methods",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 655",
+    "Slide 656"
+   ],
+   "heading": "Pairs Linked by s = 110",
+   "leftTitle": "Input x",
+   "leftPoints": [
+    "000",
+    "001",
+    "010"
+   ],
+   "rightTitle": "Partner x ⊕ s, same f",
+   "rightPoints": [
+    "110",
+    "111",
+    "100"
+   ],
+   "narration": "With s equal to one one zero, input zero zero zero is paired with one one zero. Zero zero one is paired with one one one. And zero one zero is paired with one zero zero.",
+   "id": "seg_02_s1",
+   "section": "The Hidden XOR Period",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 654",
+    "Slide 655",
+    "Slide 656"
+   ],
+   "heading": "Simon's Problem",
+   "subheading": "f maps n bits to n bits",
+   "steps": [
+    "f(x) = f(y) exactly when y = x or y = x ⊕ s",
+    "s is unknown and non-zero",
+    "So f is two-to-one",
+    "Goal: find s, the hidden XOR period"
+   ],
+   "narration": "Two inputs give the same output exactly when they are equal, or differ by XOR with s. The string s is unknown and not all zeros. So f is two-to-one. The goal is to find s, the hidden period under XOR.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s2",
+   "section": "The Hidden XOR Period",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 655"
+   ],
+   "heading": "Pause and Pair",
+   "subheading": "s = 110: which input shares f(011)?",
+   "steps": [
+    "XOR 011 with 110",
+    "0⊕1, 1⊕1, 1⊕0 = 101",
+    "f(011) = f(101)"
+   ],
+   "narration": "Pause: with s equal to one one zero, which input shares its output with zero one one? XOR zero one one with one one zero. Bit by bit that gives one zero one. So f of zero one one equals f of one zero one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "The Hidden XOR Period",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 657",
+    "Slide 658"
+   ],
+   "heading": "Simon's Circuit for n = 3",
+   "subheading": "q0–q2: input register; q3–q5: output register",
+   "qubits": 6,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 2,
+     "step": 0
+    },
+    {
+     "gate": "CX",
+     "control": 1,
+     "target": 4,
+     "step": 1
+    },
+    {
+     "gate": "CX",
+     "control": 2,
+     "target": 5,
+     "step": 1
+    },
+    {
+     "gate": "CX",
+     "control": 0,
+     "target": 4,
+     "step": 2
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 3
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 3
+    },
+    {
+     "gate": "H",
+     "target": 2,
+     "step": 3
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 4
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 4
+    },
+    {
+     "gate": "M",
+     "target": 2,
+     "step": 4
+    }
+   ],
+   "caption": "One possible oracle for s = 110: f(x) = (0, x₀ ⊕ x₁, x₂)",
+   "narration": "Hadamards spread the input register over all eight inputs. The three C X gates form one possible oracle for s equal to one one zero, writing f of x into the output register. Hadamards on the inputs again. Then we measure the input register, to get a string y.",
+   "id": "seg_03_s1",
+   "section": "The Quantum Circuit",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 657",
+    "Slide 658"
+   ],
+   "heading": "What Each Part Does",
+   "subheading": "Two n-qubit registers",
+   "steps": [
+    "H on the first register: every x at once",
+    "Oracle: entangles x with f(x)",
+    "Measuring the second register is optional",
+    "H then measure the first register: a string y"
+   ],
+   "narration": "Hadamards put every input x into superposition. The oracle entangles each x with its f of x. Measuring the second register is optional; it collapses the first into a pair, x plus x XOR s. Finally, Hadamards and a measurement give a string y.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s2",
+   "section": "The Quantum Circuit",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 655",
+    "Slide 657"
+   ],
+   "heading": "Pause and Check",
+   "subheading": "Is f(x) = (0, x₀ ⊕ x₁, x₂) really two-to-one with s = 110?",
+   "steps": [
+    "Flipping x₀ and x₁ together keeps x₀ ⊕ x₁",
+    "x₂ is unchanged by s = 110",
+    "So f(x) = f(x ⊕ 110) for every x"
+   ],
+   "narration": "Pause: does this oracle really have period one one zero? Flipping both x zero and x one keeps their XOR the same. And x two is not touched by s. So f of x equals f of x XOR one one zero, for every x.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "The Quantum Circuit",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 654",
+    "Slide 659",
+    "Slide 660"
+   ],
+   "heading": "What One Run Gives",
+   "subheading": "s = 110: uniform over strings with y·s = 0",
+   "stateLabel": "first register after H⊗ⁿ",
+   "outcomes": [
+    {
+     "label": "000",
+     "probability": 0.25
+    },
+    {
+     "label": "001",
+     "probability": 0.25
+    },
+    {
+     "label": "110",
+     "probability": 0.25
+    },
+    {
+     "label": "111",
+     "probability": 0.25
+    }
+   ],
+   "shots": 100,
+   "caption": "Every y satisfies y·s = 0 (mod 2)",
+   "narration": "Each run gives a random string y. Here zero zero zero appears a quarter of the time. So do zero zero one and one one zero. And one one one takes the last quarter.",
+   "id": "seg_04_s1",
+   "section": "Each Run Gives an Equation",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 659",
+    "Slide 660"
+   ],
+   "heading": "One Run, One Equation",
+   "subheading": "y·s = y₀s₀ ⊕ y₁s₁ ⊕ y₂s₂ = 0",
+   "steps": [
+    "Every output satisfies y·s = 0",
+    "So each y is a linear equation about s",
+    "Different runs give different equations",
+    "About n runs are needed"
+   ],
+   "narration": "Every measured string satisfies y dot s equals zero, modulo two. So each run hands us one linear equation about the bits of s. Different runs usually give different equations. About n runs are enough.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s2",
+   "section": "Each Run Gives an Equation",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 659"
+   ],
+   "heading": "Pause and Test",
+   "subheading": "s = 110: is y = 010 possible?",
+   "steps": [
+    "y·s = 0·1 ⊕ 1·1 ⊕ 0·0",
+    "= 1, not 0",
+    "So 010 never appears"
+   ],
+   "narration": "Pause: with s equal to one one zero, can the string zero one zero ever appear? Compute y dot s: zero times one, plus one times one, plus zero times zero. That is one, not zero. So zero one zero never appears.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Each Run Gives an Equation",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 659",
+    "Slide 661"
+   ],
+   "heading": "Solving for s",
+   "subheading": "Two runs gave y = 001 and y = 111",
+   "steps": [
+    "y = 001 → s₂ = 0",
+    "y = 111 → s₀ ⊕ s₁ ⊕ s₂ = 0",
+    "So s₀ = s₁, with s₂ = 0",
+    "s is non-zero → s = 110"
+   ],
+   "narration": "Suppose two runs gave zero zero one and one one one. The first says s two equals zero. The second says s zero XOR s one XOR s two equals zero. So s zero equals s one. Since s is not all zeros, s must be one one zero.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s1",
+   "section": "Classical Post-Processing",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 661",
+    "Slide 662"
+   ],
+   "heading": "A Hybrid Algorithm",
+   "leftTitle": "Quantum part",
+   "leftPoints": [
+    "About n runs of the circuit",
+    "Each gives a random equation"
+   ],
+   "rightTitle": "Classical part",
+   "rightPoints": [
+    "Gaussian elimination mod 2",
+    "Cheap, polynomial work"
+   ],
+   "narration": "The quantum part runs the circuit about n times, while the classical part solves the equations by Gaussian elimination modulo two. Each quantum run gives a random equation, and the classical solving is cheap, polynomial work.",
+   "id": "seg_05_s2",
+   "section": "Classical Post-Processing",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 661"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "What if a run returns y = 000?",
+   "steps": [
+    "0·s = 0 for every s",
+    "It gives no information",
+    "Just run again"
+   ],
+   "narration": "Pause: what if a run returns all zeros? Zero dot s is zero for every possible s. So that run gives no information. We simply run again, which is why we need a few extra runs.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Classical Post-Processing",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 654",
+    "Slide 662"
+   ],
+   "heading": "Queries to Find s",
+   "leftTitle": "n",
+   "leftPoints": [
+    "n = 20",
+    "n = 40"
+   ],
+   "rightTitle": "Quantum ~n vs classical ~2^(n/2)",
+   "rightPoints": [
+    "~20 vs ~1000",
+    "~40 vs ~1,000,000"
+   ],
+   "narration": "For twenty bits, the quantum algorithm needs about twenty runs, while a classical method needs about a thousand queries. For forty bits, it is about forty, against about a million.",
+   "id": "seg_06_s1",
+   "section": "Quantum versus Classical Queries",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 654"
+   ],
+   "heading": "Why Simon Matters Historically",
+   "subheading": "The first of its kind",
+   "steps": [
+    "First exponential speedup over probabilistic algorithms",
+    "Pattern: quantum sampling + classical post-processing",
+    "It directly inspired Shor's algorithm"
+   ],
+   "narration": "Simon's algorithm was the first to show an exponential speedup over probabilistic classical algorithms. Its pattern, quantum sampling plus classical post-processing, became a template. And it directly inspired Shor's factoring algorithm.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "Quantum versus Classical Queries",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 662"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "n = 60: classical queries?",
+   "steps": [
+    "~2^(n/2) = 2³⁰",
+    "≈ 1,000,000,000",
+    "Quantum: about 60 runs"
+   ],
+   "narration": "Pause: for sixty bits, roughly how many classical queries are needed? Two to the sixty over two is two to the thirty. That is about a billion. The quantum algorithm needs only about sixty runs.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Quantum versus Classical Queries",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 663",
+    "Slide 664",
+    "Slide 665"
+   ],
+   "heading": "The Universal Recipe",
+   "subheading": "Every algorithm in this module",
+   "steps": [
+    "H⊗ⁿ: superposition creates many paths",
+    "Uf: the oracle writes phases",
+    "H⊗ⁿ or QFT: interference concentrates probability",
+    "Measure: read the answer"
+   ],
+   "narration": "First, Hadamards create superposition, many computational paths at once. Second, the oracle writes information into phases. Third, Hadamards or a Q F T make the paths interfere, concentrating probability. Fourth, we measure the answer.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s1",
+   "section": "The Universal Recipe",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 663",
+    "Slide 664"
+   ],
+   "heading": "What Each Algorithm Contributes",
+   "leftTitle": "Algorithm",
+   "leftPoints": [
+    "Deutsch–Jozsa",
+    "Bernstein–Vazirani",
+    "Simon"
+   ],
+   "rightTitle": "Key idea",
+   "rightPoints": [
+    "Phase kickback and cancellation",
+    "Building oracles; reading a string",
+    "Hidden periods and sampling"
+   ],
+   "narration": "Deutsch–Jozsa contributes phase kickback and perfect cancellation. Bernstein–Vazirani contributes oracle building, and reading out a whole string. Simon contributes hidden periods, found by repeated sampling.",
+   "id": "seg_07_s2",
+   "section": "The Universal Recipe",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 664"
+   ],
+   "heading": "Pause and Identify",
+   "subheading": "In Simon's circuit, which stage is which?",
+   "steps": [
+    "First H layer: superposition",
+    "CX block: the oracle",
+    "Second H layer and measure: interference and readout"
+   ],
+   "narration": "Pause: in Simon's circuit, can you name each stage? The first Hadamard layer creates superposition. The CX block is the oracle. The second Hadamard layer and the measurement are the interference and the readout.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "The Universal Recipe",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 666",
+    "Slide 667"
+   ],
+   "heading": "Quantum versus Classical Queries",
+   "leftTitle": "Algorithm (quantum)",
+   "leftPoints": [
+    "Deutsch–Jozsa: 1",
+    "Bernstein–Vazirani: 1",
+    "Simon: ~n"
+   ],
+   "rightTitle": "Classical",
+   "rightPoints": [
+    "2ⁿ⁻¹ + 1 (deterministic)",
+    "n",
+    "~2^(n/2)"
+   ],
+   "narration": "Deutsch–Jozsa uses one query, against two to the n minus one, plus one, deterministically. Bernstein–Vazirani uses one query, against n. And Simon uses about n, against about two to the n over two.",
+   "id": "seg_08_s1",
+   "section": "Query Speedups under Promises",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 666",
+    "Slide 667"
+   ],
+   "heading": "Reading These Results Carefully",
+   "subheading": "What they do and do not show",
+   "steps": [
+    "Counted in oracle queries, not total run time",
+    "Most rely on a promise about f",
+    "Real cost includes building the oracle",
+    "They show what is possible in principle"
+   ],
+   "narration": "These speedups are counted in oracle queries, not total run time. Most rely on a promise about f. Real cost also includes implementing the oracle. So they show what is possible in principle, not a guaranteed real-world speedup.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s2",
+   "section": "Query Speedups under Promises",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 666"
+   ],
+   "heading": "Pause and Weigh",
+   "subheading": "One query, but the oracle needs a million gates",
+   "steps": [
+    "One query is still a million gates",
+    "Total time may exceed a classical method",
+    "Query counts alone can mislead"
+   ],
+   "narration": "Pause: an algorithm needs one query, but each query costs a million gates. Is it fast? One query is still a million gates of work. The total time may exceed a classical method. So query counts alone can mislead.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Query Speedups under Promises",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 668",
+    "Slide 669"
+   ],
+   "heading": "From Here to the Intermediate Level",
+   "leftTitle": "Beginner idea",
+   "leftPoints": [
+    "Simon's period finding + QFT",
+    "Oracle + amplification",
+    "Phase kickback"
+   ],
+   "rightTitle": "Leads to",
+   "rightPoints": [
+    "Shor's factoring algorithm",
+    "Grover's search",
+    "Phase estimation"
+   ],
+   "narration": "Simon's period finding, combined with the quantum Fourier transform, leads to Shor's factoring algorithm. Oracles plus amplitude amplification lead to Grover's search. And phase kickback grows into full phase estimation.",
+   "id": "seg_09_s1",
+   "section": "The Path to Shor and Grover",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 663",
+    "Slide 668"
+   ],
+   "heading": "Why Learn Toy Problems?",
+   "subheading": "Artificial problems, real ideas",
+   "steps": [
+    "No business needs these problems solved",
+    "But the circuits are small and fully understandable",
+    "The same ideas power Shor and Grover"
+   ],
+   "narration": "No business needs these particular problems solved. But their circuits are small enough to understand completely. And the same ideas power Shor's and Grover's algorithms, at the Intermediate level.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_09_s2",
+   "section": "The Path to Shor and Grover",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 668",
+    "Slide 669"
+   ],
+   "heading": "Pause and Connect",
+   "subheading": "Shor finds the period of modular exponentiation",
+   "steps": [
+    "Simon finds a period under XOR",
+    "Shor finds a period under multiplication",
+    "Swap Hadamards for a QFT and the idea carries over"
+   ],
+   "narration": "Pause: Shor's algorithm finds the period of modular exponentiation. Which Beginner algorithm does that echo? Simon finds a hidden period under XOR. Shor finds one under multiplication. Replace the Hadamards with a Q F T, and the idea carries over.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "The Path to Shor and Grover",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 670",
+    "Slide 671"
+   ],
+   "heading": "Checklist for Any Advantage Claim",
+   "subheading": "Applied in every project",
+   "steps": [
+    "Queries or total run time?",
+    "Is there a special promise?",
+    "Against the best classical method, including randomised?",
+    "At a realistic problem size?"
+   ],
+   "narration": "First, ask whether the claim counts queries or total run time. Second, ask whether it depends on a special promise. Third, ask whether it beats the best classical method, including randomised ones. Fourth, ask whether the problem size is realistic.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s1",
+   "section": "Evaluating Advantage Claims",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 670",
+    "Slide 671"
+   ],
+   "heading": "Applying It to Deutsch–Jozsa",
+   "leftTitle": "Question",
+   "leftPoints": [
+    "What is counted?",
+    "Promise?",
+    "Best classical?"
+   ],
+   "rightTitle": "Answer",
+   "rightPoints": [
+    "Oracle queries only",
+    "Yes: constant or balanced",
+    "Randomised needs only a few queries"
+   ],
+   "narration": "What is counted? Only oracle queries. Is there a promise? Yes, constant or balanced. And the best classical method, a randomised one, needs only a few queries, so the advantage is much smaller than it first looks.",
+   "id": "seg_10_s2",
+   "section": "Evaluating Advantage Claims",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 670"
+   ],
+   "heading": "Pause and Apply",
+   "subheading": "\"Our quantum method is 1000× faster\"",
+   "steps": [
+    "Faster than which classical method?",
+    "Measured in queries or real time?",
+    "On what problem size, and under what promise?"
+   ],
+   "narration": "Pause: a company claims its quantum method is a thousand times faster. What do you ask? Faster than which classical method? Measured in queries, or in real time? And on what problem size, under what promise?",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Evaluating Advantage Claims",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 656",
+    "Slide 660",
+    "Slide 662",
+    "Slide 665",
+    "Slide 671"
+   ],
+   "heading": "What We Learned",
+   "narration": "Simon's function satisfies f of x equals f of x XOR s. Each run gives an equation y dot s equals zero. About n runs plus Gaussian elimination reveal s. Every algorithm here follows superposition, oracle, interference, measurement. And every advantage claim needs checking: what is counted, which promise, which baseline.",
+   "variant": "recap",
+   "steps": [
+    "Simon: f(x) = f(x ⊕ s)",
+    "Each run: y·s = 0",
+    "~n runs + Gaussian elimination",
+    "Superposition, oracle, interference, measure",
+    "Check what is counted, promise, baseline"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 659",
+    "Slide 661"
+   ],
+   "heading": "Quick Check",
+   "formula": "Runs: y = 011 and y = 100.  s = ? (n = 3)",
+   "explanation": "Solve y·s = 0 for non-zero s",
+   "points": [
+    "100 → s₀ = 0;  011 → s₁ ⊕ s₂ = 0",
+    "s₁ = s₂ = 1 → s = 011"
+   ],
+   "narration": "Quick check: two runs gave zero one one and one zero zero. What is s? One zero zero says s zero is zero. Zero one one says s one equals s two. Since s is non-zero, s is zero one one.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: The Quantum Landscape",
+   "subtext": "What quantum can and cannot do",
+   "callToAction": "Practise: run Simon's circuit for s = 110 and solve for s from your counts",
+   "narration": "Next, in the final class of the Beginner level, we step back and map the whole field: what quantum computers can and cannot do. Until then, run Simon's circuit, and recover s from your own counts.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 18
+  }
+ ]
+}

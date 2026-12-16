@@ -1,0 +1,773 @@
+{
+ "classId": "B12_04",
+ "title": "The Quantum Landscape: What Quantum Can and Cannot Do",
+ "moduleId": "B12",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "The Quantum Landscape",
+   "subtitle": "What quantum can and cannot do",
+   "badge": "Beginner · Module B12",
+   "narration": "Will quantum computers replace your laptop one day? They will not. Today we map the whole field, and learn where quantum truly helps.",
+   "id": "seg_01_s1",
+   "section": "Specialised Machines, Not Faster PCs",
+   "durationInSeconds": 12
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 222"
+   ],
+   "heading": "Two Views of Quantum Computers",
+   "leftTitle": "The myth",
+   "leftPoints": [
+    "A faster ordinary computer",
+    "Speeds up every task"
+   ],
+   "rightTitle": "The reality",
+   "rightPoints": [
+    "A specialised machine",
+    "Excels at problems with quantum structure"
+   ],
+   "narration": "The myth says a quantum computer is a faster ordinary computer, but in reality it is a specialised machine. The myth says it speeds up everything, while in reality it excels only where a problem's structure matches quantum mechanics.",
+   "id": "seg_01_s2",
+   "section": "Specialised Machines, Not Faster PCs",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 213",
+    "Slide 220",
+    "Slide 222",
+    "Slide 229"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will name the three pillars of quantum technology. You will describe today's noisy devices. You will sort applications by how well they fit. And you will count the full cost of a claimed speedup.",
+   "variant": "recap",
+   "steps": [
+    "Name the three pillars",
+    "Describe today's NISQ devices",
+    "Sort applications by fit",
+    "Count the full cost of a speedup"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Specialised Machines, Not Faster PCs",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 213"
+   ],
+   "heading": "Three Pillars of Quantum Technology",
+   "subheading": "Technologies built on superposition and entanglement",
+   "steps": [
+    "Computing: process information with qubits",
+    "Communication: send information in quantum states",
+    "Sensing: measure time, fields and gravity precisely"
+   ],
+   "narration": "Quantum computing processes information using qubits. Quantum communication transmits information in quantum states, most notably to share secret keys. And quantum sensing measures time, magnetic fields and gravity with extreme precision.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s1",
+   "section": "The Three Pillars",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 213"
+   ],
+   "heading": "Pillars and Examples",
+   "leftTitle": "Pillar",
+   "leftPoints": [
+    "Computing",
+    "Communication",
+    "Sensing"
+   ],
+   "rightTitle": "Example today",
+   "rightPoints": [
+    "Cloud quantum processors",
+    "QKD links over optical fibre",
+    "Atomic clocks, NV magnetometers"
+   ],
+   "narration": "For computing, the example is a cloud quantum processor. For communication, it is a quantum-secured fibre link. For sensing, it is the atomic clock, already used for timekeeping and satellite navigation.",
+   "id": "seg_02_s2",
+   "section": "The Three Pillars",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 213"
+   ],
+   "heading": "Pause and Sort",
+   "subheading": "Which pillar does an atomic clock belong to?",
+   "steps": [
+    "It measures time very precisely",
+    "Measuring precisely is sensing",
+    "So it belongs to the sensing pillar"
+   ],
+   "narration": "Pause: which pillar does an atomic clock belong to? It measures time with extreme precision. Precise measurement is the job of sensing. So the atomic clock sits in the sensing pillar, not computing.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "The Three Pillars",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 213",
+    "Slide 215"
+   ],
+   "heading": "Competing Hardware Platforms",
+   "subheading": "Each with different strengths",
+   "steps": [
+    "Superconducting devices",
+    "Trapped ions",
+    "Neutral atoms",
+    "Photons",
+    "Semiconductor spins"
+   ],
+   "narration": "Quantum computers are being built on several competing platforms. Superconducting devices are one. Trapped ions are another. Neutral atoms and photons follow. And semiconductor spins complete the list, mostly reached through the cloud.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_03_s1",
+   "section": "Quantum Computing Today",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 214",
+    "Slide 215"
+   ],
+   "heading": "How to Judge a Quantum Computer",
+   "leftTitle": "Misleading",
+   "leftPoints": [
+    "Raw qubit count",
+    "Bigger always wins"
+   ],
+   "rightTitle": "Informative",
+   "rightPoints": [
+    "Error rates, connectivity, coherence",
+    "Benchmarks like Quantum Volume"
+   ],
+   "narration": "The raw qubit count is misleading, while error rates, connectivity and coherence times are informative. Bigger does not always win, so look at benchmarks such as Quantum Volume, or logical-qubit demonstrations.",
+   "id": "seg_03_s2",
+   "section": "Quantum Computing Today",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 214"
+   ],
+   "heading": "Pause and Choose",
+   "subheading": "A large noisy device or a smaller precise one?",
+   "steps": [
+    "Noise spoils long computations",
+    "Low error rates let results be trusted",
+    "The smaller, precise device can be more useful"
+   ],
+   "narration": "Pause: which is more useful, a large noisy device or a smaller one with low error rates? Noise spoils long computations. Low error rates let us trust the results. So the smaller, precise device can be the more useful one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Quantum Computing Today",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 216",
+    "Slide 217"
+   ],
+   "heading": "Where Key Security Comes From",
+   "leftTitle": "Today's encryption",
+   "leftPoints": [
+    "Hard maths problems",
+    "Safe while computers are too slow"
+   ],
+   "rightTitle": "QKD",
+   "rightPoints": [
+    "The laws of physics",
+    "Security does not rely on computing difficulty"
+   ],
+   "narration": "Today's encryption rests on hard maths problems, while quantum key distribution, or Q K D, rests on the laws of physics. Ordinary keys stay safe only while computers are too slow, but Q K D security does not rely on computing difficulty.",
+   "id": "seg_04_s1",
+   "section": "Quantum Communication",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 216",
+    "Slide 217"
+   ],
+   "heading": "How Far Can Quantum Keys Travel?",
+   "subheading": "Photons are lost along the way",
+   "steps": [
+    "Optical fibre: a few hundred kilometres",
+    "Satellite experiments: thousands of kilometres",
+    "Quantum repeaters: still under development"
+   ],
+   "narration": "Photons are lost in optical fibre, so direct links reach only a few hundred kilometres. Satellite experiments have reached thousands of kilometres. And quantum repeaters, still under development, aim to extend links further.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "Quantum Communication",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 216"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Is QKD automatically perfectly secure?",
+   "steps": [
+    "Physics protects the key itself",
+    "Real devices can leak through side channels",
+    "An authenticated classical channel is still needed"
+   ],
+   "narration": "Pause: does physics make a real Q K D system perfectly secure? Physics protects the key itself. But real devices must still guard against side-channel attacks. And they still need an authenticated classical channel.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Quantum Communication",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 218",
+    "Slide 219"
+   ],
+   "heading": "One Property, Two Effects",
+   "leftTitle": "In a quantum computer",
+   "leftPoints": [
+    "Sensitive to its surroundings",
+    "Causes errors"
+   ],
+   "rightTitle": "In a quantum sensor",
+   "rightPoints": [
+    "Sensitive to its surroundings",
+    "Measures tiny changes"
+   ],
+   "narration": "Quantum states are extremely sensitive to their surroundings, both in computers and in sensors. In a computer that sensitivity causes errors, but in a sensor it measures tiny changes with record precision.",
+   "id": "seg_05_s1",
+   "section": "Quantum Sensing",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 218",
+    "Slide 219"
+   ],
+   "heading": "Sensors Already in Use",
+   "subheading": "Mature quantum technology",
+   "steps": [
+    "Atomic clocks: timekeeping and GPS",
+    "NV-diamond sensors: tiny magnetic fields",
+    "Also: acceleration and gravity"
+   ],
+   "narration": "Atomic clocks keep time for satellite navigation systems such as G P S. N V diamond sensors map tiny magnetic fields at the nanoscale. Other quantum sensors measure acceleration and gravity.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "Quantum Sensing",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 218"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Which pillar should pay off first?",
+   "steps": [
+    "Sensing works without large error-corrected machines",
+    "Atomic clocks are already commercial products",
+    "So sensing is expected to pay off earlier"
+   ],
+   "narration": "Pause: which pillar do you expect to create commercial value first? Sensing does not need large error-corrected machines. Atomic clocks are already commercial products. So sensing is expected to pay off earlier than large-scale computing.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Quantum Sensing",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 220",
+    "Slide 221"
+   ],
+   "heading": "The NISQ Era",
+   "formula": "NISQ = Noisy Intermediate-Scale Quantum",
+   "explanation": "A name for today's devices, introduced in 2018",
+   "points": [
+    "Noisy: errors are not yet corrected",
+    "Intermediate-scale: tens to thousands of qubits",
+    "Hard to simulate, too noisy for long tasks"
+   ],
+   "narration": "Today's machines belong to the NISQ era, short for noisy intermediate-scale quantum. Noisy means their errors are not yet fully corrected. Intermediate-scale means tens to a few thousand qubits. They are hard to simulate, yet too noisy for long algorithms.",
+   "id": "seg_06_s1",
+   "section": "The NISQ Era",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 220",
+    "Slide 221"
+   ],
+   "heading": "A Typical NISQ Workflow",
+   "subheading": "Making noisy hardware useful",
+   "steps": [
+    "Noisy physical qubits",
+    "Short quantum programs",
+    "Classical optimisation",
+    "Error mitigation"
+   ],
+   "narration": "Useful NISQ work starts from noisy physical qubits. It keeps the quantum programs short. It hands much of the work to a classical computer for optimisation. And it applies error mitigation to clean up the results.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s2",
+   "section": "The NISQ Era",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "check",
+   "sources": [
+    "Slide 220",
+    "Slide 221"
+   ],
+   "heading": "Where Is the Field Heading?",
+   "leftTitle": "NISQ today",
+   "leftPoints": [
+    "Noisy physical qubits",
+    "Short programs only"
+   ],
+   "rightTitle": "Early fault tolerance",
+   "rightPoints": [
+    "Logical qubits beating physical ones",
+    "Longer, reliable computations"
+   ],
+   "narration": "So where is the field heading? Today's noisy physical qubits are giving way to logical qubits that outperform physical ones. And short programs should grow into longer, reliable computations as early fault tolerance arrives.",
+   "id": "seg_06_s3",
+   "section": "The NISQ Era",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 222"
+   ],
+   "heading": "Good Fit for a Quantum Computer?",
+   "subheading": "Four candidate tasks",
+   "steps": [
+    "✓ Molecule ground-state energy",
+    "✓ Breaking RSA, in the future",
+    "? Portfolio optimisation",
+    "✗ Spreadsheets, video, email"
+   ],
+   "narration": "Finding a molecule's ground-state energy is a strong fit. Breaking R S A encryption is also a strong fit, but only in the future. Portfolio optimisation is uncertain. And spreadsheets, video and email are not sensible uses at all.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s1",
+   "section": "What Is a Good Fit?",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 222"
+   ],
+   "heading": "Three Groups of Applications",
+   "leftTitle": "Group",
+   "leftPoints": [
+    "Strong theoretical cases",
+    "Promising, unproven",
+    "Not expected to help"
+   ],
+   "rightTitle": "Examples",
+   "rightPoints": [
+    "Simulation, factoring",
+    "Optimisation, machine learning",
+    "Everyday office tasks"
+   ],
+   "narration": "Strong theoretical cases include simulating molecules and factoring. Promising but unproven areas include optimisation and machine learning. And everyday office tasks are not expected to benefit at all.",
+   "id": "seg_07_s2",
+   "section": "What Is a Good Fit?",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 222"
+   ],
+   "heading": "Pause and Reflect",
+   "subheading": "Why do employers value this boundary?",
+   "steps": [
+    "Clients hear many bold claims",
+    "Experts separate real opportunities from hype",
+    "Always compare with a strong classical baseline"
+   ],
+   "narration": "Pause: why would an employer care whether you know this boundary? Clients hear many bold claims. People who separate genuine opportunities from hype are valuable. That is why every project compares quantum results with strong classical baselines.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "What Is a Good Fit?",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 223",
+    "Slide 224"
+   ],
+   "heading": "The Two Strongest Cases",
+   "leftTitle": "Chemistry simulation",
+   "leftPoints": [
+    "Nature itself is quantum",
+    "Catalyst energies"
+   ],
+   "rightTitle": "Shor's factoring",
+   "rightPoints": [
+    "Uses hidden periodicity",
+    "Breaking RSA and ECC"
+   ],
+   "narration": "Chemistry simulation should benefit because nature itself is quantum, while Shor's factoring exploits a hidden periodic structure. Examples include catalyst energies on one side, and breaking R S A and E C C encryption on the other.",
+   "id": "seg_08_s1",
+   "section": "Strong Theoretical Cases",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 223",
+    "Slide 224"
+   ],
+   "heading": "What Both Require",
+   "subheading": "Why they are not here yet",
+   "steps": [
+    "Many logical qubits",
+    "Very long sequences of operations",
+    "Working error correction, so fault-tolerant hardware"
+   ],
+   "narration": "Both cases need large numbers of logical qubits. Both need very long sequences of operations. So both depend on working error correction, meaning fault-tolerant hardware that does not exist yet.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "Strong Theoretical Cases",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 223"
+   ],
+   "heading": "Pause and Explain",
+   "subheading": "What do the strong cases have in common?",
+   "steps": [
+    "Problem structure matches quantum mechanics",
+    "Factoring: periodicity",
+    "Chemistry: the physics of electrons"
+   ],
+   "narration": "Pause: what do these two strong cases share? In both, the problem's structure matches quantum mechanics. For factoring, that structure is periodicity. For chemistry, it is the quantum physics of electrons themselves.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Strong Theoretical Cases",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 225",
+    "Slide 226"
+   ],
+   "heading": "Active Research, Open Questions",
+   "leftTitle": "Quantum method",
+   "leftPoints": [
+    "QAOA for optimisation",
+    "Quantum machine learning"
+   ],
+   "rightTitle": "Classical rival",
+   "rightPoints": [
+    "Classical heuristics",
+    "Classical machine learning"
+   ],
+   "narration": "Quantum optimisation methods such as Q A O A are compared against classical heuristics. Quantum machine learning is compared against classical machine learning. So far, neither has shown a general advantage on practical problems.",
+   "id": "seg_09_s1",
+   "section": "Promising but Unproven",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 225",
+    "Slide 226"
+   ],
+   "heading": "Why the Bar Keeps Rising",
+   "subheading": "Classical methods do not stand still",
+   "steps": [
+    "Results are mostly small-scale",
+    "Classical algorithms keep improving",
+    "Some past advantage claims were later matched"
+   ],
+   "narration": "Most results so far are small-scale, or simply match classical methods. Meanwhile, classical algorithms keep improving. In fact, several past claims of quantum advantage were later matched by better classical methods.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_09_s2",
+   "section": "Promising but Unproven",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 225"
+   ],
+   "heading": "Pause and Evaluate",
+   "subheading": "A headline claims quantum advantage in optimisation",
+   "steps": [
+    "Ask: which classical method was beaten?",
+    "Was it the best known classical method?",
+    "Has anyone since matched the result?"
+   ],
+   "narration": "Pause: a headline claims quantum advantage in optimisation. What should you ask? First, which classical method was beaten? Second, was it the best known method? And third, has a classical method since matched the result?",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Promising but Unproven",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 227",
+    "Slide 228"
+   ],
+   "heading": "Why Everyday Tasks Stay Classical",
+   "leftTitle": "Classical computer",
+   "leftPoints": [
+    "Billions of operations per second",
+    "Cheap and reliable"
+   ],
+   "rightTitle": "Quantum computer",
+   "rightPoints": [
+    "Slower per operation",
+    "Costly, needs special conditions"
+   ],
+   "narration": "A classical computer performs billions of operations per second, while quantum operations are slower. Classical hardware is cheap and reliable, while quantum hardware is costly and needs special conditions. So browsing, word processing and streaming stay classical.",
+   "id": "seg_10_s1",
+   "section": "Where Quantum Does Not Help",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "example",
+   "sources": [
+    "Slide 229",
+    "Slide 230"
+   ],
+   "heading": "A Speedup Meets Its Overheads",
+   "formula": "√N gain  vs  1000× overhead",
+   "explanation": "Grover-type gain against error-correction cost",
+   "points": [
+    "Grover-type search gains a factor of about √N",
+    "Error correction can cost about 1000×",
+    "Advantage only when N is very large"
+   ],
+   "narration": "Suppose a search algorithm gains a factor of about the square root of N. Now suppose error correction makes each step about a thousand times more expensive. The quantum method wins only when N is extremely large.",
+   "id": "seg_10_s2",
+   "section": "Where Quantum Does Not Help",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 229",
+    "Slide 230"
+   ],
+   "heading": "Pause and Count the Full Cost",
+   "subheading": "What must a real advantage include?",
+   "steps": [
+    "Loading the input data",
+    "Error correction and repeated runs",
+    "Processing the outputs",
+    "Beat the best classical total"
+   ],
+   "narration": "Pause: what belongs in a fair comparison? Loading the input data, which can be slow. Running error correction and repeating runs for statistics. Processing the outputs. Only if the total beats the best classical approach is the advantage real.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_10_s3",
+   "section": "Where Quantum Does Not Help",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 213",
+    "Slide 221",
+    "Slide 222",
+    "Slide 230"
+   ],
+   "heading": "What We Learned",
+   "narration": "Quantum technology has three pillars: computing, communication and sensing. Today's NISQ devices are noisy, so judge them by quality, not size. Applications are strong cases, unproven areas, or tasks that stay classical. And only the full end-to-end cost proves an advantage.",
+   "variant": "recap",
+   "steps": [
+    "Three pillars: computing, communication, sensing",
+    "NISQ devices: judge quality, not size",
+    "Strong, unproven, or stays classical",
+    "Only end-to-end cost proves advantage"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "check",
+   "sources": [
+    "Slide 222",
+    "Slide 224",
+    "Slide 228"
+   ],
+   "heading": "Quick Check: Good Fit?",
+   "leftTitle": "Task",
+   "leftPoints": [
+    "Simulating a catalyst molecule",
+    "Streaming a video"
+   ],
+   "rightTitle": "Verdict",
+   "rightPoints": [
+    "Strong case, needs fault tolerance",
+    "Stays classical"
+   ],
+   "narration": "Quick check: is simulating a catalyst molecule a good fit? Yes, it is a strong case, once fault-tolerant hardware exists. And is streaming a video a good fit? No, that task stays classical.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Beginner Level Complete",
+   "subtext": "Next: the Intermediate level",
+   "callToAction": "Practise: sort five quantum news headlines into strong, unproven or classical",
+   "narration": "Congratulations, that completes the Beginner level, from your first complex number to real quantum algorithms. Next, the Intermediate level begins with quantum algorithms and transform architectures. Until then, sort a few quantum news headlines into strong, unproven or classical.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 20
+  }
+ ]
+}

@@ -1,0 +1,746 @@
+{
+ "classId": "B1_01",
+ "title": "Complex Numbers",
+ "moduleId": "B1",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Complex Numbers",
+   "subtitle": "The Master Flight Plan & 2D Amplitudes",
+   "badge": "Beginner · Module B1",
+   "narration": "Welcome to Quantum Computing! In this masterclass series, we take you from scratch to running real quantum programs. We begin with the mathematical language of quantum amplitudes.",
+   "id": "seg_01_s1",
+   "section": "A New Kind of Number",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "line_to_plane",
+   "heading": "Two Kinds of Number",
+   "subheading": "A line has one direction; a plane has two",
+   "real": 3,
+   "imaginary": 2,
+   "explanation": "Across and up give a size and an angle.",
+   "beat": "intuition",
+   "sources": [
+    "Slide 12"
+   ],
+   "narration": "An ordinary real number lives on a one-dimensional line: it can only move forward or backward. But quantum amplitudes need both size and direction: they live on a whole two-dimensional plane. Think of a single road versus an open canvas.",
+   "id": "seg_01_s2",
+   "section": "A New Kind of Number",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "variant": "recap",
+   "heading": "By the End of This Class",
+   "steps": [
+    "i² = −1",
+    "z = a + bi",
+    "z*   and   |z|",
+    "e^(iθ) = cos θ + i sin θ"
+   ],
+   "notes": [
+    "use the imaginary unit i",
+    "plot and calculate with complex numbers",
+    "find the conjugate and the size",
+    "use angles and Euler’s formula"
+   ],
+   "beat": "define",
+   "sources": [
+    "Slide 12",
+    "Slide 13",
+    "Slide 15",
+    "Slide 17"
+   ],
+   "narration": "In this first class, you will master the imaginary unit i. Then you will plot and calculate with complex numbers on a plane. Next you will find the conjugate and the size of any number. Finally, you will use angles and Euler's formula to rotate arrows.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "A New Kind of Number",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 12"
+   ],
+   "heading": "The Imaginary Unit",
+   "formula": "i² = −1",
+   "explanation": "No ordinary number squares to −1, so we name one that does",
+   "points": [
+    "Ordinary squares are never negative",
+    "i is a new number with i × i = −1",
+    "Everything else follows from this rule"
+   ],
+   "narration": "In everyday math, squares are never negative. But quantum mechanics needs something more. So we define a brand-new number, the imaginary unit i, where i squared equals minus one.",
+   "id": "seg_02_s1",
+   "section": "The Imaginary Unit",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "heading": "Powers of i Repeat",
+   "subheading": "A cycle of four",
+   "steps": [
+    "i¹ = i",
+    "i² = −1",
+    "i³ = i² × i = −i",
+    "i⁴ = i² × i² = 1"
+   ],
+   "notes": [
+    "the first power",
+    "by definition",
+    "minus one times i",
+    "minus one times minus one, then the cycle restarts"
+   ],
+   "marks": [
+    "i",
+    "−1",
+    "−i",
+    "1"
+   ],
+   "beat": "example",
+   "sources": [
+    "Slide 14"
+   ],
+   "narration": "Now, notice what happens as powers of i build up. The first power is i. Squaring it gives minus one. Cubing it yields minus i. And i to the fourth brings us right back to positive one, repeating every four steps.",
+   "stageCues": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_02_s2",
+   "section": "The Imaginary Unit",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_check",
+   "heading": "Simplifying Higher Powers of i",
+   "subheading": "What is i⁷?",
+   "steps": [
+    "7 = 4 + 3",
+    "i⁷ = i³",
+    "i⁷ = −i"
+   ],
+   "notes": [
+    "seven is four plus three",
+    "the four-step cycle drops away",
+    "i³ is minus i"
+   ],
+   "beat": "check",
+   "sources": [
+    "Slide 14"
+   ],
+   "narration": "Now, notice what happens when we simplify higher powers: what is i to the seventh power? Seven breaks into four plus three. The four-step lap resets to one, leaving i cubed, which evaluates directly to minus i.",
+   "id": "seg_02_s3",
+   "section": "The Imaginary Unit",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "complex_plane",
+   "beat": "define",
+   "sources": [
+    "Slide 12"
+   ],
+   "heading": "Complex Numbers on a Plane",
+   "subheading": "Real part across, imaginary part up",
+   "plotPoints": [
+    {
+     "label": "3 + 2i",
+     "re": 3,
+     "im": 2
+    },
+    {
+     "label": "−1 + i",
+     "re": -1,
+     "im": 1
+    },
+    {
+     "label": "2 − i",
+     "re": 2,
+     "im": -1
+    }
+   ],
+   "caption": "z = a + bi sits at the point (a, b)",
+   "narration": "Write z as a plus b i, and plot three plus two i: three across, two up. Minus one plus i sits one step left and one step up. Two minus i sits two across and one down, below the real axis.",
+   "id": "seg_03_s1",
+   "section": "The Complex Plane",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "complex_number_motion",
+   "heading": "Reading z = a + bi",
+   "subheading": "Two ordinary numbers in one",
+   "real": 3,
+   "imaginary": 2,
+   "label": "z = 3 + 2i",
+   "explanation": "a is how far across, b is how far up.",
+   "beat": "formal",
+   "sources": [
+    "Slide 12"
+   ],
+   "narration": "Take a close look at z equals three plus two i. The real part a moves across horizontally, while the imaginary part b moves vertically upward. Two numbers, one point.",
+   "id": "seg_03_s2",
+   "section": "The Complex Plane",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_check",
+   "heading": "Locating Purely Imaginary Numbers",
+   "subheading": "Where does −2i sit on the plane?",
+   "steps": [
+    "real part = 0, so no movement across",
+    "imaginary part = −2: two steps down, on the vertical axis"
+   ],
+   "notes": [
+    "no movement across",
+    "below the origin"
+   ],
+   "beat": "check",
+   "sources": [
+    "Slide 12"
+   ],
+   "narration": "Where on this plane would minus two i sit? The real part is zero, so there is no movement across. The imaginary part is minus two, dropping straight down on the vertical axis.",
+   "id": "seg_03_s3",
+   "section": "The Complex Plane",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "heading": "The Two Basic Rules",
+   "subheading": "Add part by part, multiply by expanding",
+   "steps": [
+    "(a + bi) + (c + di) = (a + c) + (b + d)i",
+    "(a + bi)(c + di) = (ac − bd) + (ad + bc)i"
+   ],
+   "notes": [
+    "adding: real with real, imaginary with imaginary",
+    "multiplying: expand the brackets, then i² = −1"
+   ],
+   "marks": [
+    "(a + c) + (b + d)i",
+    "(ac − bd) + (ad + bc)i"
+   ],
+   "beat": "formal",
+   "sources": [
+    "Slide 13",
+    "Slide 14"
+   ],
+   "narration": "Adding complex numbers is intuitive: just combine like parts. To multiply, expand the brackets like ordinary algebra, and then convert every i squared into minus one.",
+   "id": "seg_04_s1",
+   "section": "Adding and Multiplying",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "equation_build",
+   "heading": "Worked Example",
+   "subheading": "(2 + 3i)(1 − i)",
+   "steps": [
+    "2 − 2i + 3i − 3i²",
+    "2 − 2i + 3i + 3",
+    "(2 + 3) + (−2i + 3i) = 5 + i"
+   ],
+   "notes": [
+    "expand: four terms",
+    "i² = −1, so −3i² = +3",
+    "collect real and imaginary parts"
+   ],
+   "marks": [
+    "2 − 2i + 3i − 3i²",
+    "+ 3",
+    "5 + i"
+   ],
+   "beat": "example",
+   "sources": [
+    "Slide 13"
+   ],
+   "narration": "Let's work through two plus three i, times one minus i. Expanding gives four terms. Since i squared is minus one, minus three i squared turns into plus three. Grouping the parts gives five plus i.",
+   "variant": "morph",
+   "stageCues": [
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s2",
+   "section": "Adding and Multiplying",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_check",
+   "heading": "Squaring a Complex Number",
+   "subheading": "What is (1 + i)²?",
+   "steps": [
+    "(1 + i)(1 + i) = 1 + i + i + i², and 1 + i² = 0",
+    "(1 + i)² = i + i = 2i"
+   ],
+   "notes": [
+    "expand, then the 1 and the i² cancel",
+    "what is left is i + i"
+   ],
+   "beat": "check",
+   "sources": [
+    "Slide 13"
+   ],
+   "narration": "Let's see how multiplication works in practice: what is one plus i squared? Expanding the brackets gives one plus two i plus i squared. Since i squared is minus one, the real parts cancel out, leaving exactly two i.",
+   "id": "seg_04_s3",
+   "section": "Adding and Multiplying",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "conjugate_motion",
+   "heading": "A Number and Its Conjugate",
+   "subheading": "z* flips the sign of the imaginary part",
+   "real": 0.6,
+   "imaginary": 0.8,
+   "explanation": "Mirror images across the real axis, at the same distance from the origin.",
+   "beat": "define",
+   "sources": [
+    "Slide 15",
+    "Slide 16"
+   ],
+   "narration": "Meet an indispensable tool: the complex conjugate, written z star. It simply flips the sign of the imaginary part, creating a mirror reflection across the horizontal real axis.",
+   "id": "seg_05_s1",
+   "section": "Conjugate and Magnitude",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "heading": "Size from the Conjugate",
+   "subheading": "|z| is the distance from the origin",
+   "steps": [
+    "(a + bi)(a − bi) = a² + b² ≥ 0",
+    "z · z* = |z|²",
+    "0.6² + 0.8² = 0.36 + 0.64 = 1"
+   ],
+   "notes": [
+    "the imaginary terms cancel; a sum of squares is never negative",
+    "the squared size, or magnitude",
+    "so |z|² = 1 for 0.6 + 0.8i"
+   ],
+   "marks": [
+    "≥ 0",
+    "|z|²",
+    "1"
+   ],
+   "beat": "formal",
+   "sources": [
+    "Slide 15",
+    "Slide 16"
+   ],
+   "narration": "Now watch what happens when you multiply any number by its conjugate. The cross-terms cancel, leaving a squared plus b squared, which is never negative. That sum is the squared length, written magnitude of z, squared. Try zero point six plus zero point eight i: the squares add to one.",
+   "stageCues": [
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s2",
+   "section": "Conjugate and Magnitude",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_check",
+   "heading": "Dividing with the Complex Conjugate",
+   "subheading": "What is 1 / (1 + i)?",
+   "steps": [
+    "1 / (1 + i) = (1 − i) / ((1 + i)(1 − i)) = (1 − i) / 2",
+    "1 / (1 + i) = 0.5 − 0.5i"
+   ],
+   "notes": [
+    "multiply top and bottom by 1 − i; the bottom becomes 2",
+    "divide each part by 2"
+   ],
+   "beat": "check",
+   "sources": [
+    "Slide 13"
+   ],
+   "narration": "Now, let's look at division: what is one divided by one plus i? We multiply both numerator and denominator by the complex conjugate, one minus i. The denominator simplifies to two, giving zero point five minus zero point five i.",
+   "id": "seg_05_s3",
+   "section": "Conjugate and Magnitude",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "unit_circle_motion",
+   "variant": "stops",
+   "heading": "Measuring Angles in Radians",
+   "subheading": "Degrees and radians measure the same turn",
+   "angleStops": [
+    359.9,
+    180,
+    90
+   ],
+   "angleEndDeg": 90,
+   "stopLabels": [
+    "360° = 2π",
+    "180° = π",
+    "90° = π/2"
+   ],
+   "explanation": "Full turn, half turn, quarter turn.",
+   "beat": "define",
+   "sources": [
+    "Slide 17",
+    "Slide 18"
+   ],
+   "narration": "To navigate this two-dimensional canvas with precision, we measure rotations in radians. A full circle is two pi radians, a half-turn is pi, and a quarter-turn is pi over two.",
+   "id": "seg_06_s1",
+   "section": "Angles, Sine and Cosine",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "unit_circle_motion",
+   "variant": "cossin",
+   "heading": "Cosine and Sine",
+   "subheading": "On a circle of radius 1 around the origin",
+   "angleStartDeg": 0,
+   "angleEndDeg": 330,
+   "beat": "intuition",
+   "sources": [
+    "Slide 17",
+    "Slide 18"
+   ],
+   "narration": "Imagine a pointer anchored at the origin, sweeping around a circle of radius one. Cosine simply tells you how far across the pointer reaches horizontally, while sine tells you how high it reaches vertically.",
+   "id": "seg_06_s2",
+   "section": "Angles, Sine and Cosine",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_check",
+   "heading": "Evaluating Angles on the Unit Circle",
+   "subheading": "Angle 90°: cos and sin?",
+   "steps": [
+    "90° is a quarter turn: the top of the circle",
+    "across = 0, so cos 90° = 0",
+    "up = 1, so sin 90° = 1"
+   ],
+   "notes": [
+    "",
+    "cosine is how far across",
+    "sine is how far up"
+   ],
+   "beat": "check",
+   "sources": [
+    "Slide 17"
+   ],
+   "narration": "Now, test your geometric intuition: at ninety degrees, what are cosine and sine? A ninety-degree quarter-turn points straight to the top of the unit circle. Its horizontal reach is zero, so cosine is zero, while its vertical height is one, giving sine equal to one.",
+   "id": "seg_06_s3",
+   "section": "Angles, Sine and Cosine",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "unit_circle_motion",
+   "variant": "euler",
+   "heading": "Euler’s Formula",
+   "subheading": "e^(iθ) = cos θ + i·sin θ",
+   "angleStartDeg": 0,
+   "angleEndDeg": 300,
+   "beat": "formal",
+   "sources": [
+    "Slide 17",
+    "Slide 18"
+   ],
+   "narration": "Euler's formula states: e to the i theta equals cosine theta plus i sine theta. As theta increases, this point glides around the unit circle, rotating by angle theta with constant length one.",
+   "id": "seg_07_s1",
+   "section": "Euler’s Formula and Polar Form",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 17",
+    "Slide 18"
+   ],
+   "heading": "Polar Form",
+   "subheading": "Size times a point on the unit circle",
+   "steps": [
+    "z = r · e^(iθ)",
+    "tan θ = b/a",
+    "θ = atan2(b, a)"
+   ],
+   "notes": [
+    "polar form: size r, angle θ",
+    "the right triangle gives the angle",
+    "the signs of a and b choose the quadrant"
+   ],
+   "marks": [
+    "r",
+    "b/a",
+    "atan2"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "narration": "This gives the polar form: z equals r times e to the i theta. Magnitude r scales the arrow, while theta sets its direction. Tangent theta equals b over a.",
+   "id": "seg_07_s2",
+   "section": "Euler’s Formula and Polar Form",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_check",
+   "heading": "Determining the Polar Phase Angle",
+   "subheading": "What angle does 1 + i make?",
+   "steps": [
+    "z = 1 + 1i, so a = 1, b = 1",
+    "tan θ = 1/1 = 1",
+    "θ = 45° = π/4"
+   ],
+   "notes": [
+    "equal across and up",
+    "ratio of parts",
+    "quarter of a half-turn"
+   ],
+   "beat": "check",
+   "sources": [
+    "Slide 17"
+   ],
+   "narration": "Now, consider the phase angle: what angle does one plus i make? Both a and b equal one, so tangent theta is one. That places our angle theta at pi over four, or exactly forty-five degrees.",
+   "id": "seg_07_s3",
+   "section": "Euler’s Formula and Polar Form",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "heading": "Multiplying Adds Angles",
+   "subheading": "e^(iα) · e^(iβ) = e^(i(α + β))",
+   "steps": [
+    "|z_1 · z_2| = |z_1| × |z_2|, angle = α + β",
+    "z · e^(iθ): same size, turned by θ"
+   ],
+   "notes": [
+    "sizes multiply, angles add",
+    "e^(iθ) has size 1, so it only turns a number"
+   ],
+   "marks": [
+    "× |z_2|",
+    "turned by θ"
+   ],
+   "beat": "formal",
+   "sources": [
+    "Slide 17",
+    "Slide 18"
+   ],
+   "narration": "Multiplying complex numbers multiplies their sizes and adds their angles. Since e to the i theta has length one, multiplying by it simply rotates the number by angle theta.",
+   "id": "seg_08_s1",
+   "section": "Multiplying Rotates",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "unit_circle_motion",
+   "variant": "stops",
+   "heading": "Turning 1 by Quarter Turns",
+   "subheading": "Each multiplication by i turns the point 90° counter-clockwise",
+   "angleStops": [
+    0,
+    90,
+    180,
+    270
+   ],
+   "angleEndDeg": 270,
+   "stopLabels": [
+    "1",
+    "i",
+    "−1",
+    "−i"
+   ],
+   "multiplier": "i",
+   "explanation": "Each × i is a quarter turn. The size stays 1.",
+   "beat": "example",
+   "sources": [
+    "Slide 19",
+    "Slide 20"
+   ],
+   "narration": "Start at one and multiply by i. It rotates ninety degrees to i. Multiply again, reaching minus one. A third turn reaches minus i, and four quarter-turns complete a full circle.",
+   "id": "seg_08_s2",
+   "section": "Multiplying Rotates",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_check",
+   "heading": "Geometric Multiplication by Adding Angles",
+   "subheading": "(1 + i)² again, using sizes and angles",
+   "steps": [
+    "|1 + i| = √2, angle = 45°",
+    "squared: size 2, angle 90°, so (1 + i)² = 2i"
+   ],
+   "notes": [
+    "polar form of 1 + i",
+    "square the size, double the angle"
+   ],
+   "beat": "check",
+   "sources": [
+    "Slide 17",
+    "Slide 19"
+   ],
+   "narration": "Notice how elegant this is using angles: what is one plus i squared? The number has magnitude root two and angle forty-five degrees. Squaring doubles the angle to ninety degrees and squares the length to two, landing precisely on two i.",
+   "id": "seg_08_s3",
+   "section": "Multiplying Rotates",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 15",
+    "Slide 16",
+    "Slide 19",
+    "Slide 20"
+   ],
+   "heading": "What Each Part Will Do in Quantum Computing",
+   "leftTitle": "Size |z|",
+   "leftPoints": [
+    "Squared, it gives a probability",
+    "|z|² is never negative"
+   ],
+   "rightTitle": "Angle (phase)",
+   "rightPoints": [
+    "Does not change that probability",
+    "Decides how numbers add or cancel"
+   ],
+   "narration": "Quantum mechanics relies on complex numbers because of phase. Magnitude squared gives an outcome probability, but the angle decides whether two competing paths reinforce each other or cancel.",
+   "id": "seg_09_s1",
+   "section": "Why Quantum Needs Complex Numbers",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "vector_plane",
+   "beat": "example",
+   "sources": [
+    "Slide 15",
+    "Slide 19"
+   ],
+   "heading": "Cancelling Amplitudes",
+   "subheading": "Equal size, opposite phase",
+   "arrows": [
+    {
+     "label": "1e^(i0°)",
+     "x": 1,
+     "y": 0,
+     "color": "real",
+     "stage": 0,
+     "dy": -22
+    },
+    {
+     "label": "1e^(i180°)",
+     "x": -1,
+     "y": 0,
+     "color": "imag",
+     "stage": 1,
+     "dy": -22
+    }
+   ],
+   "steps": [
+    "1e^(i0°) = 1",
+    "1e^(i180°) = −1",
+    "1e^(i0°) + 1e^(i180°) = 0",
+    "equal sizes, opposite phase: cancel"
+   ],
+   "lineStages": [
+    0,
+    1,
+    2,
+    2
+   ],
+   "narration": "Look at these two arrows: each has length one, but their phases point in opposite directions. Added together, they make zero! This destructive cancellation is the secret engine behind quantum algorithms.",
+   "id": "seg_09_s2",
+   "section": "Why Quantum Needs Complex Numbers",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_check",
+   "heading": "Amplitudes versus Classical Probabilities",
+   "subheading": "Why can't classical probabilities cancel?",
+   "steps": [
+    "classical probability: real number ≥ 0",
+    "adding positives only grows: 0.5 + 0.5 = 1",
+    "quantum amplitudes have phase: 1 + (−1) = 0"
+   ],
+   "notes": [
+    "real probabilities",
+    "no negative probabilities",
+    "phase enables cancellation"
+   ],
+   "beat": "check",
+   "sources": [
+    "Slide 15",
+    "Slide 19"
+   ],
+   "narration": "Consider this fundamental distinction: why cannot classical probabilities cancel? Real probabilities are strictly non-negative, so they only accumulate. In quantum mechanics, complex amplitudes carry phase angles, allowing opposite signs to subtract and cancel destructively to zero.",
+   "id": "seg_09_s3",
+   "section": "Why Quantum Needs Complex Numbers",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "variant": "recap",
+   "heading": "What We Learned",
+   "steps": [
+    "i² = −1",
+    "z = r · e^(iθ)",
+    "1e^(i0°) + 1e^(i180°) = 0"
+   ],
+   "notes": [
+    "size and direction; powers repeat every four",
+    "size r, angle θ",
+    "equal size, opposite phase: zero"
+   ],
+   "beat": "recap",
+   "sources": [
+    "Slide 12",
+    "Slide 14",
+    "Slide 16",
+    "Slide 18",
+    "Slide 20"
+   ],
+   "narration": "Let's recap our journey. The rule i squared equals minus one gives numbers both size and direction. Polar form writes z as r times e to the i theta, which rotates arrows. Equal sizes with opposite phases cancel to zero.",
+   "stageCues": [
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s1",
+   "section": "Recap",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_check",
+   "heading": "Quick Check",
+   "subheading": "|3 + 4i| = ?",
+   "steps": [
+    "3² + 4² = 9 + 16 = 25",
+    "|3 + 4i| = √25 = 5"
+   ],
+   "notes": [
+    "square the parts",
+    "take the square root"
+   ],
+   "beat": "check",
+   "sources": [
+    "Slide 15",
+    "Slide 16"
+   ],
+   "narration": "Quick check: what is the size of three plus four i? Square three and four to get nine and sixteen, summing to twenty-five. The square root is five.",
+   "id": "seg_10_s2",
+   "section": "Recap",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Vectors & Inner Products",
+   "subtext": "Lists of complex numbers",
+   "callToAction": "Homework: expand (1 − 2i)(3 + i) and find its size",
+   "narration": "Next class in Module B1, we stack these numbers into state vectors and measure their inner products. Until then, compute the magnitude of one minus two i times three plus i.",
+   "id": "seg_10_s3",
+   "section": "Recap",
+   "durationInSeconds": 16
+  }
+ ]
+}

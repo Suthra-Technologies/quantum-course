@@ -1,0 +1,346 @@
+{
+  "classId": "B3_02",
+  "classTitle": "The Four Bell States (EPR Pairs)",
+  "moduleId": "B3",
+  "searchTermsUsed": [
+    "four",
+    "bell",
+    "states",
+    "epr",
+    "pairs"
+  ],
+  "relevantSlidesCount": 55,
+  "topRelevantSlides": [
+    {
+      "slideNumber": 351,
+      "score": 3,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  MODULE B3 OVERVIEW  ·  ~7 HRS",
+        "Two-Qubit States & Entanglement",
+        "Correlations with no classical explanation  —  each topic is explained in depth on the following slides",
+        "1",
+        "Multi-qubit state space",
+        "Two qubits have four basis states |00⟩, |01⟩, |10⟩, |11⟩, built with the tensor product. n qubits need 2ⁿ amplitudes — the reason exact classical simulation becomes impractical around 50 qubits.",
+        "2",
+        "Product vs. entangled states",
+        "A product state can be written as |a⟩ ⊗ |b⟩; an entangled state cannot. Entangled qubits give correlated measurement results that no description of the individual qubits can explain.",
+        "3",
+        "Bell states",
+        "The four maximally entangled states (|00⟩ ± |11⟩)/√2 and (|01⟩ ± |10⟩)/√2, created with an H gate followed by a CNOT. They power teleportation, superdense coding and entanglement-based QKD.",
+        "4",
+        "Bell's inequality & the CHSH test",
+        "Any 'local hidden variable' theory limits a certain correlation value to 2. Entangled qubits reach up to 2√2 ≈ 2.83. Learners run the CHSH experiment on a simulator and observe the violation.",
+        "5",
+        "No-cloning theorem",
+        "An unknown quantum state cannot be copied. Consequences: no quantum 'copy-paste', secure quantum key distribution, and the need for special methods in quantum error correction.",
+        "6",
+        "Partial measurement",
+        "Measuring one qubit of an entangled pair fixes the outcome probabilities of the other, yet no usable information travels faster than light. Learners compute post-measurement states step by step.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "351",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 370,
+      "score": 3,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 3 OF 6  ·  INTRODUCTION",
+        "B3.3  Bell states",
+        "Module B3: Two-Qubit States & Entanglement  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "The Bell states are the four simplest and most important examples of entanglement. They are maximally entangled two-qubit states: |Φ⁺⟩ = (|00⟩+|11⟩)/√2, |Φ⁻⟩ = (|00⟩−|11⟩)/√2, |Ψ⁺⟩ = (|01⟩+|10⟩)/√2 and |Ψ⁻⟩ = (|01⟩−|10⟩)/√2. Measuring either qubit alone gives a completely random result, yet the two results are perfectly correlated.\nThe four Bell states are orthogonal and form a basis of the two-qubit space (the Bell basis). They are created with a Hadamard and a CNOT, starting from |00⟩, |01⟩, |10⟩ or |11⟩. Reversing the circuit — CNOT then Hadamard, followed by measurement — performs a Bell measurement, which identifies which of the four Bell states was present. Bell states are the core resource in teleportation, superdense coding and entanglement-based QKD.",
+        "WHY IT MATTERS",
+        "Bell states are used as a benchmark of two-qubit gate quality and as the building block of quantum communication protocols. Being able to create, recognise and measure them is a practical skill used throughout the course.",
+        "WORKED EXAMPLE",
+        "qc = QuantumCircuit(2)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure_all()\n→ {'00': ~50%, '11': ~50%}",
+        "HOW TO READ IT",
+        "H on qubit 0 followed by CNOT(0→1) turns |00⟩ into |Φ⁺⟩. Measuring gives only '00' or '11', each about half the time — never '01' or '10'.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "370",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 371,
+      "score": 3,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 3 OF 6  ·  KEY CONCEPT 1 OF 4  ·  EXPLAINED",
+        "B3.3  Bell states",
+        "Module B3: Two-Qubit States & Entanglement",
+        "1",
+        "The four Bell states",
+        "WHAT IT SAYS",
+        "Φ states correlate equal bits (00 and 11); Ψ states correlate opposite bits (01 and 10). The + and − versions differ by relative phase, which shows up as correlation in the X basis.\nKnowing all four Bell states lets learners follow teleportation and superdense coding, where each of the four corresponds to one message or correction.\nGoing deeper: The two letters tell you the pattern: Φ states agree in Z (00 and 11), Ψ states disagree (01 and 10). The ± sign is a relative phase visible in the X basis.",
+        "EXAMPLE",
+        "|Φ⁺⟩ = (|00⟩+|11⟩)/√2\n|Φ⁻⟩ = (|00⟩−|11⟩)/√2\n|Ψ⁺⟩ = (|01⟩+|10⟩)/√2\n|Ψ⁻⟩ = (|01⟩−|10⟩)/√2",
+        "WHAT THE EXAMPLE SHOWS",
+        "The four states differ in which bit patterns appear and in the sign between them.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "371",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 372,
+      "score": 3,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 3 OF 6  ·  KEY CONCEPT 1 OF 4  ·  POINTS TO REMEMBER",
+        "B3.3  Bell states",
+        "Module B3: Two-Qubit States & Entanglement",
+        "1",
+        "The four Bell states",
+        "Φ: equal bits; Ψ: opposite bits.",
+        "Φ states pair equal bits, Ψ states pair opposite bits.",
+        "± sign = relative phase.",
+        "The plus and minus versions differ by relative phase.",
+        "Four states form an orthonormal basis.",
+        "The four are mutually orthogonal and span the two-qubit space.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "372",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 373,
+      "score": 3,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 3 OF 6  ·  KEY CONCEPT 2 OF 4  ·  EXPLAINED",
+        "B3.3  Bell states",
+        "Module B3: Two-Qubit States & Entanglement",
+        "2",
+        "Creating Bell states",
+        "WHAT IT SAYS",
+        "Start from a basis state, apply H to the first qubit and then CNOT from first to second. The input determines which Bell state appears.\nOn real hardware the measured Bell state fidelity (how close the result is to ideal) is a common quick benchmark for the quality of a qubit pair.\nGoing deeper: Preparing a Bell state and measuring it is the standard first test of a pair of qubits: ideal results show only two outcomes, any others are errors.",
+        "EXAMPLE",
+        "|00⟩ → |Φ⁺⟩   |10⟩ → |Φ⁻⟩\n|01⟩ → |Ψ⁺⟩   |11⟩ → |Ψ⁻⟩\n(circuit: H on q0, CNOT q0→q1)",
+        "WHAT THE EXAMPLE SHOWS",
+        "Each of the four inputs produces a different Bell state through the same circuit.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "373",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 375,
+      "score": 3,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 3 OF 6  ·  KEY CONCEPT 3 OF 4  ·  EXPLAINED",
+        "B3.3  Bell states",
+        "Module B3: Two-Qubit States & Entanglement",
+        "3",
+        "Correlations in different bases",
+        "WHAT IT SAYS",
+        "In |Φ⁺⟩, Z measurements always agree, and X measurements also always agree. This correlation in more than one basis is what distinguishes entanglement from simple classical correlation.\nClassical correlation (for example two coins both showing heads) can agree in one basis but not in all bases. Entanglement shows correlations in complementary bases simultaneously.\nGoing deeper: A classical coin pair can be perfectly correlated in one way, but not in several incompatible ways at once. Bell states are correlated in Z and in X, which classical randomness cannot reproduce.",
+        "EXAMPLE",
+        "|Φ⁺⟩: ⟨Z⊗Z⟩ = +1\n        ⟨X⊗X⟩ = +1\n        ⟨Y⊗Y⟩ = −1",
+        "WHAT THE EXAMPLE SHOWS",
+        "In |Φ⁺⟩, both ZZ and XX correlations equal +1, which classical coins cannot reproduce.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "375",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 379,
+      "score": 3,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 4 OF 6  ·  INTRODUCTION",
+        "B3.4  Bell's inequality & the CHSH test",
+        "Module B3: Two-Qubit States & Entanglement  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "In 1964 John Bell proved that quantum mechanics makes predictions that no 'local hidden variable' theory can reproduce. Such theories assume that measurement results are determined in advance by hidden properties and that nothing travels faster than light. Bell showed that these assumptions impose a limit on how strongly measurement results can be correlated.\nThe CHSH inequality turns this into a practical test. Two parties each choose between two measurement settings and compute a combination S of their correlations. Any local hidden-variable theory gives |S| ≤ 2, but entangled qubits can reach 2√2 ≈ 2.83. Experiments — including loophole-free tests in 2015 — confirm the quantum prediction, proving that entanglement is genuinely non-classical.",
+        "WHY IT MATTERS",
+        "Bell tests demonstrate that entanglement cannot be faked by classical correlations. The same idea certifies security in device-independent QKD and is used to benchmark entanglement on real hardware.",
+        "WORKED EXAMPLE",
+        "Bell pair |Φ⁺⟩\nAlice: Z or X\nBob:  (Z+X)/√2 or (Z−X)/√2\nSimulator → S ≈ 2.83 > 2",
+        "HOW TO READ IT",
+        "With a Bell pair, Alice measures Z or X and Bob measures along two diagonal axes. Simulated correlations give S ≈ 2.83, clearly above the classical limit of 2.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "379",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 382,
+      "score": 3,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 4 OF 6  ·  KEY CONCEPT 2 OF 4  ·  EXPLAINED",
+        "B3.4  Bell's inequality & the CHSH test",
+        "Module B3: Two-Qubit States & Entanglement",
+        "2",
+        "The CHSH quantity",
+        "WHAT IT SAYS",
+        "Alice chooses setting a or a′; Bob chooses b or b′. Correlations E are averages of the product of ±1 results. The CHSH combination is S = E(a,b) − E(a,b′) + E(a′,b) + E(a′,b′).\nEach correlation E ranges from −1 (always opposite) to +1 (always equal). Computing S requires four separate experiment settings.\nGoing deeper: Four separate experiments are needed because each correlation uses a different pair of settings. S is built from these four numbers.",
+        "EXAMPLE",
+        "E(a,b) = P(same) − P(different)\nS = E(a,b) − E(a,b′)\n  + E(a′,b) + E(a′,b′)",
+        "WHAT THE EXAMPLE SHOWS",
+        "Each correlation is the probability of equal results minus the probability of different ones.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "382",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 383,
+      "score": 3,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 4 OF 6  ·  KEY CONCEPT 2 OF 4  ·  POINTS TO REMEMBER",
+        "B3.4  Bell's inequality & the CHSH test",
+        "Module B3: Two-Qubit States & Entanglement",
+        "2",
+        "The CHSH quantity",
+        "Two settings per party.",
+        "Alice and Bob each pick one of two measurement settings.",
+        "Correlations E from ±1 results.",
+        "Each correlation is an average of products of ±1 results.",
+        "S combines four correlations.",
+        "S adds and subtracts the four correlations.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "383",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 386,
+      "score": 3,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 4 OF 6  ·  KEY CONCEPT 4 OF 4  ·  EXPLAINED",
+        "B3.4  Bell's inequality & the CHSH test",
+        "Module B3: Two-Qubit States & Entanglement",
+        "4",
+        "Running the CHSH experiment",
+        "WHAT IT SAYS",
+        "Prepare |Φ⁺⟩; Alice measures Z or X; Bob measures along (Z+X)/√2 or (Z−X)/√2 using Ry rotations before measuring. Estimate the four correlations from shots and compute S.\nMeasuring S on hardware is a good exercise in basis rotations, expectation values and statistical error, as every correlation is estimated from finite shots.\nGoing deeper: Bob's measurement axes are set by rotating his qubit by ±45° before the Z measurement. The four circuits differ only in these rotations.",
+        "EXAMPLE",
+        "Bob's axes: Ry(−π/4) or Ry(π/4)\nbefore measuring\n4 circuits × 4000 shots\n→ S ≈ 2.8 (simulator)",
+        "WHAT THE EXAMPLE SHOWS",
+        "Rotating Bob's measurement axes by ±45° and combining four experiments gives S ≈ 2.8.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "386",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 387,
+      "score": 3,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 4 OF 6  ·  KEY CONCEPT 4 OF 4  ·  POINTS TO REMEMBER",
+        "B3.4  Bell's inequality & the CHSH test",
+        "Module B3: Two-Qubit States & Entanglement",
+        "4",
+        "Running the CHSH experiment",
+        "Four measurement settings.",
+        "Four combinations of settings are measured.",
+        "Rotate Bob's qubit before measuring.",
+        "Rotate Bob's qubit with Ry before measuring.",
+        "Estimate S with error bars.",
+        "Report S with its statistical uncertainty.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "387",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 402,
+      "score": 3,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 6 OF 6  ·  KEY CONCEPT 3 OF 4  ·  EXPLAINED",
+        "B3.6  Partial measurement",
+        "Module B3: Two-Qubit States & Entanglement",
+        "3",
+        "Entangled pairs are correlated",
+        "WHAT IT SAYS",
+        "In |Φ⁺⟩, measuring the first qubit as 0 leaves the second in |0⟩; measuring 1 leaves it in |1⟩. The results always agree.\nThis perfect correlation is what teleportation exploits, together with classical communication of the measurement result.\nGoing deeper: Perfect agreement between measured halves of a Bell pair is the resource behind teleportation and QKD, and also the source of the Bell test.",
+        "EXAMPLE",
+        "|Φ⁺⟩ = (|00⟩ + |11⟩)/√2\nfirst = 0 → second |0⟩\nfirst = 1 → second |1⟩",
+        "WHAT THE EXAMPLE SHOWS",
+        "For |Φ⁺⟩, the second qubit always ends up matching the first.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "402",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 352,
+      "score": 2,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 1 OF 6  ·  INTRODUCTION",
+        "B3.1  Multi-qubit state space",
+        "Module B3: Two-Qubit States & Entanglement  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "When several qubits are combined, their joint state lives in the tensor product of the individual state spaces. Two qubits have four basis states — |00⟩, |01⟩, |10⟩ and |11⟩ — and their general state is a|00⟩ + b|01⟩ + c|10⟩ + d|11⟩ with |a|² + |b|² + |c|² + |d|² = 1.\nEach additional qubit doubles the number of basis states, so n qubits need 2ⁿ complex amplitudes. A single-qubit gate on qubit k of an n-qubit system is written as I ⊗ … ⊗ U ⊗ … ⊗ I. This exponential growth means that exactly simulating around 50 qubits already exceeds the memory of the world's largest supercomputers, which is one reason quantum computers could be genuinely more powerful.",
+        "WHY IT MATTERS",
+        "Every multi-qubit algorithm depends on this structure. Understanding it explains entanglement, why simulation is hard, and why qubit ordering conventions matter when reading SDK output.",
+        "WORKED EXAMPLE",
+        "Qubits   amplitudes   memory\n10       1,024        16 KB\n30       ~10⁹         16 GB\n50       ~10¹⁵        16 PB",
+        "HOW TO READ IT",
+        "Memory doubles with each qubit: 10 qubits need about 16 KB, 30 qubits about 16 GB and 50 qubits about 16 petabytes to store every amplitude in double precision.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "352",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 353,
+      "score": 2,
+      "text": [
+        "LEVEL 01 · BEGINNER  ·  B3  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 1 OF 4  ·  EXPLAINED",
+        "B3.1  Multi-qubit state space",
+        "Module B3: Two-Qubit States & Entanglement",
+        "1",
+        "Four basis states for two qubits",
+        "WHAT IT SAYS",
+        "Two qubits form four combined basis states from the tensor products |0⟩⊗|0⟩, |0⟩⊗|1⟩, |1⟩⊗|0⟩, |1⟩⊗|1⟩. The joint state is a 4-entry vector listing their amplitudes.\nUsing binary labels for basis states makes it easy to connect quantum states with classical data: the basis state |5⟩ of three qubits is |101⟩.\nGoing deeper: Binary labels connect quantum states to ordinary data: |5⟩ on three qubits is |101⟩. Keeping this mapping in mind makes it easy to read outputs and design oracles.",
+        "EXAMPLE",
+        "|00⟩ = [1,0,0,0]ᵀ\n|01⟩ = [0,1,0,0]ᵀ\n|10⟩ = [0,0,1,0]ᵀ\n|11⟩ = [0,0,0,1]ᵀ",
+        "WHAT THE EXAMPLE SHOWS",
+        "Each of the four basis states is a 4-entry vector with a single 1.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "353",
+        "↑ Back to index"
+      ],
+      "images": []
+    }
+  ],
+  "diagramAssets": [],
+  "textbookExcerpts": [
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 158,
+      "relevanceScore": 4,
+      "snippet": "behavior. Surprisingly, in the 1960s, John Bell [41] devised entanglement-based experiments whose behaviorcannot be reproduced by any local realist theory. In other words, we can let Alice and Bob do certain measurements on an entangled state, and the resulting distributions on their outputs pre- dicted by quantum mechanics,cannot be obtainedfrom any local realist theory. This phenomenon is known as “quantum non-locality.” It could of course be that the quantum mechanical predictions of the resulting correlations are just wrong. However, in the early 1980s, such experiments were actually done by Aspect and others [32], and they gave the outcomes that quantum mechanics predicted.2 Note that such experiments don’tprovequantum mechanics, but theydisproveany local realist physical theory.3 Such experiments, which realize correlations that areprovably impossibleto realize with local realist models, are among the deepest and most philosophical results of 20th century physics: the commonsense idea of local realism is most probably false! Since Bell’s seminal work, the concept of quantum non-locality has been extensively studied, by physicists, philosophers, and more recently In the next sections we review some interesting examples. The two-party setting of these"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 173,
+      "relevanceScore": 4,
+      "snippet": "•Experimentally it is much easier to realize quantum key distribution than general quantum computation, because you basically just need to prepare qubits (usually photons) in either the computational or the Hadamard basis, send them across a channel (usually an optical fibre, but sometimes free space), and measure them in either the computational or the Hadamard basis. Many sophisticated experiments have already been done. Somewhat surprisingly, you can already commercially buy quantum key distribution machinery. Unfortunately the im- plementations are typically not perfect (for instance, we don’t have perfect photon sources or perfect photon detectors), and once in a while another loophole is exposed in the implemen- tation, which the vendor then tries to patch, etc. 1. Here we will consider in more detail the information-disturbance tradeoff for measuring a qubit in one of the four BB84 states (each of which occurs with probability 25%). (a) Suppose Eve measures the qubit in the orthonormal basis given by cos(θ)|0⟩+ sin(θ)|1⟩ and sin(θ)|0⟩ −cos(θ)|1⟩, for some parameterθ∈[0, π/4]. The first basis vector corre- sponds to output 0, the second to output 1. For each of the four possible BB84 states,"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 8,
+      "relevanceScore": 3,
+      "snippet": "5 Shor’s Factoring Algorithm 37 5.1 Factoring . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37 5.2 Reduction from factoring to period-finding . . . . . . . . . . . . . . . . . . . . . . . . 37 5.3 Shor’s period-finding algorithm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39 5.4 Continued fractions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41 6 Hidden Subgroup Problem 45 6.1 Hidden Subgroup Problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45 6.1.1 Group theory reminder . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45 6.1.2 Definition and some instances of the HSP . . . . . . . . . . . . . . . . . . . . 46 6.2 An efficient quantum algorithm ifGis Abelian . . . . . . . . . . . . . . . . . . . . . 47 6.2.1 Representation theory and the quantum Fourier transform . . . . . . . . . . . 47 6.2.2 A general algorithm for Abelian HSP . . . . . . . . . . . . . . . . . . . . . . . 48 6.3 General non-Abelian HSP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50 6.3.1 The symmetric group and the graph isomorphism problem . . . . . . . . . . 50"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 20,
+      "relevanceScore": 3,
+      "snippet": "Measuring this in the computational basis, we obtain then-bit state|j⟩with probability|α j|2. Measuring just the first qubit of a state would correspond to the projective measurement that has the two projectorsP 0 =|0⟩⟨0| ⊗I 2n−1 andP 1 =|1⟩⟨1| ⊗I 2n−1. For example, applying this measurement to the state 1√ 3 |1⟩|ψ⟩gives outcome 0 with probability 1/3; the state then becomes|0⟩|ϕ⟩. We get outcome 1 with probability 2/3; the state then becomes|1⟩|ψ⟩. Similarly, measuring the firstnqubits of an (n+m)-qubit state in the computational basis corresponds to the projective measurement that has 2 n projectorsP j =|j⟩⟨j| ⊗I 2m forj∈ {0,1} n. An important property that deserves to be mentioned isentanglement, which refers to quantum correlations between different qubits. For instance, consider a 2-qubit register that is in the state Such 2-qubit states are sometimes calledEPR-pairsin honor of Einstein, Podolsky, and Rosen [111], who examined such states and their seemingly paradoxical properties. Initially neither of the two qubits has a classical value|0⟩or|1⟩. However, if we measure the first qubit and observe, say, a |0⟩, then the whole state collapses to|00⟩. Thus observing the first qubit immediately fixes also"
+    }
+  ]
+}

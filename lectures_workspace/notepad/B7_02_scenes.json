@@ -1,0 +1,829 @@
+{
+ "classId": "B7_02",
+ "title": "Bell States & the CHSH Test",
+ "moduleId": "B7",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Bell States & the CHSH Test",
+   "subtitle": "Proving that entanglement is real",
+   "badge": "Beginner · Module B7",
+   "narration": "Could two coins, secretly prepared alike, imitate entangled qubits? In nineteen sixty-four, John Bell showed how to test this. Today we meet the Bell states, and run that test.",
+   "id": "seg_01_s1",
+   "section": "Stronger Than Classical",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 370",
+    "Slide 375"
+   ],
+   "heading": "Two Kinds of Correlation",
+   "leftTitle": "Two coins prepared alike",
+   "leftPoints": [
+    "Each looks random",
+    "Agree in one way only"
+   ],
+   "rightTitle": "A Bell pair",
+   "rightPoints": [
+    "Each qubit looks random",
+    "Agree in Z and in X"
+   ],
+   "narration": "Two coins prepared alike each look random, and so does each qubit of a Bell pair. But the coins can agree in only one way, while the Bell pair agrees in Z and in X at once.",
+   "id": "seg_01_s2",
+   "section": "Stronger Than Classical",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 370",
+    "Slide 377",
+    "Slide 379",
+    "Slide 386"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will write all four Bell states. You will create them and identify them with a Bell measurement. You will explain what local hidden variables assume. And you will compute and interpret the CHSH value S.",
+   "variant": "recap",
+   "steps": [
+    "Write all four Bell states",
+    "Create and identify them",
+    "Explain local hidden variables",
+    "Compute and interpret CHSH S"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Stronger Than Classical",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 370",
+    "Slide 371",
+    "Slide 372"
+   ],
+   "heading": "The Four Bell States",
+   "leftTitle": "Φ: equal bits",
+   "leftPoints": [
+    "|Φ⁺⟩ = (|00⟩ + |11⟩)/√2",
+    "|Φ⁻⟩ = (|00⟩ − |11⟩)/√2"
+   ],
+   "rightTitle": "Ψ: opposite bits",
+   "rightPoints": [
+    "|Ψ⁺⟩ = (|01⟩ + |10⟩)/√2",
+    "|Ψ⁻⟩ = (|01⟩ − |10⟩)/√2"
+   ],
+   "narration": "Phi plus pairs zero zero with one one, while psi plus pairs zero one with one zero. Phi minus and psi minus are the same patterns, but with a minus sign between the terms.",
+   "id": "seg_02_s1",
+   "section": "The Four Bell States",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 371",
+    "Slide 372"
+   ],
+   "heading": "Reading the Names",
+   "subheading": "Letter for the pattern, sign for the phase",
+   "steps": [
+    "Φ: the bits agree in Z",
+    "Ψ: the bits disagree in Z",
+    "±: a relative phase, visible in the X basis",
+    "All four orthogonal: the Bell basis"
+   ],
+   "narration": "The letter phi means the bits agree in a Z measurement. The letter psi means they disagree. The plus or minus sign is a relative phase, visible only in the X basis. And the four states are orthogonal, forming the Bell basis.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s2",
+   "section": "The Four Bell States",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 371"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Measure |Ψ⁻⟩ in Z. Which strings appear?",
+   "steps": [
+    "Ψ means opposite bits",
+    "Only 01 and 10 appear",
+    "Each about half the time"
+   ],
+   "narration": "Pause: if we measure psi minus in Z, which bit-strings appear? Psi means opposite bits. So only zero one and one zero appear. Each shows up about half the time.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "The Four Bell States",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 373",
+    "Slide 374"
+   ],
+   "heading": "Making |Φ⁻⟩ from |10⟩",
+   "subheading": "X prepares the input, then H and CNOT",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "X",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 2
+    }
+   ],
+   "caption": "|10⟩ → (|00⟩ − |10⟩)/√2 → (|00⟩ − |11⟩)/√2",
+   "narration": "First, X sets qubit zero to one, giving ket one zero. The Hadamard turns that one into a minus superposition. Then CNOT copies the bit pattern onto qubit one, producing phi minus.",
+   "id": "seg_03_s1",
+   "section": "Creating Bell States",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 373"
+   ],
+   "heading": "Same Circuit, Four Inputs",
+   "leftTitle": "Input",
+   "leftPoints": [
+    "|00⟩",
+    "|10⟩",
+    "|01⟩",
+    "|11⟩"
+   ],
+   "rightTitle": "Output after H, CNOT",
+   "rightPoints": [
+    "|Φ⁺⟩",
+    "|Φ⁻⟩",
+    "|Ψ⁺⟩",
+    "|Ψ⁻⟩"
+   ],
+   "narration": "Ket zero zero gives phi plus. Ket one zero gives phi minus. Ket zero one gives psi plus. And ket one one gives psi minus.",
+   "id": "seg_03_s2",
+   "section": "Creating Bell States",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 373"
+   ],
+   "heading": "Pause and Explain",
+   "subheading": "Why does |01⟩ give a Ψ state?",
+   "steps": [
+    "Qubit 1 starts as 1",
+    "CNOT flips it whenever qubit 0 is 1",
+    "So the two bits always end up opposite"
+   ],
+   "narration": "Pause: why does starting from ket zero one give a psi state? Qubit one starts as one. CNOT flips it exactly when qubit zero is one. So the two bits always end up opposite, which is the psi pattern.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Creating Bell States",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 370"
+   ],
+   "heading": "The Bell State in NumPy",
+   "language": "python",
+   "code": "import numpy as np\nH = np.array([[1, 1], [1, -1]]) / np.sqrt(2)\nCNOT = np.array([[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0]])\npsi = CNOT @ np.kron(H, np.eye(2)) @ np.array([1, 0, 0, 0])\nprint(np.round(np.abs(psi)**2, 2))   # [0.5 0.  0.  0.5]",
+   "explanation": "H on qubit 0, then CNOT from qubit 0 to qubit 1",
+   "narration": "We can simulate this with the NumPy tools from Module B5. H tensor identity acts on qubit zero. Then the CNOT matrix, the reversible XOR from Module B5, acts on the pair. The probabilities print as one half for zero zero, and one half for one one.",
+   "id": "seg_04_s1",
+   "section": "Reading the Counts",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "bar_chart",
+   "beat": "intuition",
+   "sources": [
+    "Slide 370",
+    "Slide 373"
+   ],
+   "heading": "Ideal Bell-State Counts",
+   "subheading": "|Φ⁺⟩ measured in Z",
+   "bars": [
+    {
+     "label": "00",
+     "value": 0.5
+    },
+    {
+     "label": "01",
+     "value": 0
+    },
+    {
+     "label": "10",
+     "value": 0
+    },
+    {
+     "label": "11",
+     "value": 0.5
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "Any 01 or 10 on hardware is an error",
+   "narration": "Ideally, zero zero has probability one half. Zero one never appears. One zero never appears either. And one one has the other half.",
+   "id": "seg_04_s2",
+   "section": "Reading the Counts",
+   "durationInSeconds": 12
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 373",
+    "Slide 374"
+   ],
+   "heading": "Pause and Judge",
+   "subheading": "Hardware gives 3% of 01 and 10 combined",
+   "steps": [
+    "Ideal Φ⁺ never gives 01 or 10",
+    "Those 3% are errors",
+    "A quick benchmark for this qubit pair"
+   ],
+   "narration": "Pause: on real hardware, three percent of the shots give zero one or one zero. What does that mean? An ideal phi plus never produces them. So those shots are errors. This makes a quick benchmark of the qubit pair.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Reading the Counts",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 375",
+    "Slide 376"
+   ],
+   "heading": "Correlations of |Φ⁺⟩",
+   "formula": "⟨Z⊗Z⟩ = +1,  ⟨X⊗X⟩ = +1,  ⟨Y⊗Y⟩ = −1",
+   "explanation": "Products of the two ±1 results, averaged",
+   "points": [
+    "Z results always agree",
+    "X results always agree too",
+    "Y results always disagree"
+   ],
+   "narration": "Measure both qubits of phi plus in Z, and the results always agree. Measure both in X instead, and they still always agree. Measure both in Y, and they always disagree. The signs identify which Bell state we have.",
+   "id": "seg_05_s1",
+   "section": "Correlated in Every Basis",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 375",
+    "Slide 376"
+   ],
+   "heading": "Where Classical Coins Fail",
+   "leftTitle": "Classical shared randomness",
+   "leftPoints": [
+    "Can agree in one basis",
+    "Fails in a complementary basis"
+   ],
+   "rightTitle": "Entangled Bell pair",
+   "rightPoints": [
+    "Agrees in Z",
+    "Also agrees in X"
+   ],
+   "narration": "Classical shared randomness can make results agree in one basis, and so can a Bell pair agree in Z. But classical randomness fails in a complementary basis, while the Bell pair agrees in X as well.",
+   "id": "seg_05_s2",
+   "section": "Correlated in Every Basis",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 375"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Two coins both heads: measure \"in X\"?",
+   "steps": [
+    "Agreement was fixed only for one question",
+    "A complementary question gets random answers",
+    "Agreement drops to chance"
+   ],
+   "narration": "Pause: two coins were prepared to agree. What happens if we ask a complementary question? Their agreement was fixed only for one question. A complementary one gets independent random answers. So agreement drops to chance, unlike the Bell pair.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Correlated in Every Basis",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "circuit",
+   "beat": "define",
+   "sources": [
+    "Slide 377",
+    "Slide 378"
+   ],
+   "heading": "The Bell Measurement",
+   "subheading": "Run the creation circuit backwards",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 2
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 2
+    }
+   ],
+   "caption": "Each Bell state lands on a distinct bit pair",
+   "narration": "To find out which Bell state we hold, run the creation circuit backwards. First CNOT. Then H on qubit zero. Finally, measure both qubits.",
+   "id": "seg_06_s1",
+   "section": "The Bell Measurement",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 377",
+    "Slide 373"
+   ],
+   "heading": "Decoding Table",
+   "subheading": "Bell state → measured bits",
+   "steps": [
+    "|Φ⁺⟩ → 00",
+    "|Φ⁻⟩ → 10",
+    "|Ψ⁺⟩ → 01",
+    "|Ψ⁻⟩ → 11"
+   ],
+   "narration": "Phi plus comes out as zero zero. Phi minus comes out as one zero. Psi plus gives zero one. And psi minus gives one one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s2",
+   "section": "The Bell Measurement",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 378"
+   ],
+   "heading": "Pause and Connect",
+   "subheading": "Where will this circuit appear again?",
+   "steps": [
+    "Sending a qubit state (Module B11)",
+    "Sending two bits in one qubit (Module B11)",
+    "Linking distant pairs (Module B11)"
+   ],
+   "narration": "Pause: will this reverse circuit appear again? Yes, in the protocols of Module B11. There it helps send a qubit state, send two bits with one qubit, and link distant pairs. Keep it in mind, because we build all three in Module B11.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "The Bell Measurement",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 380",
+    "Slide 381"
+   ],
+   "heading": "The Classical Picture",
+   "leftTitle": "Hidden variables",
+   "leftPoints": [
+    "Answers fixed at the source",
+    "A hidden list for every setting"
+   ],
+   "rightTitle": "Locality",
+   "rightPoints": [
+    "No instant influence",
+    "One side's choice cannot change the other"
+   ],
+   "narration": "Hidden variables mean the answers are fixed at the source, while locality means nothing travels faster than light. Each pair would carry a hidden list of answers, and one side's choice could not change the other side's result.",
+   "id": "seg_07_s1",
+   "section": "Local Hidden Variables",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 379",
+    "Slide 381"
+   ],
+   "heading": "Bell's Theorem (1964)",
+   "subheading": "A limit on classical correlations",
+   "steps": [
+    "Assume hidden variables and locality",
+    "These limit how strong correlations can be",
+    "Quantum mechanics predicts stronger ones",
+    "So both assumptions cannot hold together"
+   ],
+   "narration": "Bell assumed hidden variables and locality together. He showed these assumptions limit how strongly results can be correlated. Quantum mechanics predicts stronger correlations. So the two assumptions cannot both be true.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s2",
+   "section": "Local Hidden Variables",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 380"
+   ],
+   "heading": "Pause and Clarify",
+   "subheading": "Does this allow faster-than-light messages?",
+   "steps": [
+    "No: each side still sees random results",
+    "Quantum theory forbids such messages",
+    "It just does not fit the classical picture"
+   ],
+   "narration": "Pause: if locality fails in this sense, can we send messages faster than light? No, each side still sees only random results. Quantum mechanics forbids such messages. It simply does not fit the classical picture either.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Local Hidden Variables",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 382",
+    "Slide 383"
+   ],
+   "heading": "The CHSH Quantity",
+   "formula": "S = E(a,b) − E(a,b′) + E(a′,b) + E(a′,b′)",
+   "explanation": "Alice picks a or a′, Bob picks b or b′",
+   "points": [
+    "Each result is +1 or −1",
+    "E: average product of the two results",
+    "Four experiments, one per setting pair"
+   ],
+   "narration": "Alice chooses setting a or a prime, and Bob chooses b or b prime. Each records plus one or minus one. A correlation E is the average product of their two results. S combines four such correlations, one per pair of settings.",
+   "id": "seg_08_s1",
+   "section": "The CHSH Quantity",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 382"
+   ],
+   "heading": "Computing One Correlation",
+   "subheading": "Results agree in 85% of shots",
+   "steps": [
+    "E = P(same) − P(different)",
+    "E = 0.85 − 0.15",
+    "E = 0.70"
+   ],
+   "narration": "A correlation equals the chance of equal results, minus the chance of different ones. If results agree in eighty-five percent of shots, that is zero point eight five minus zero point one five. So E is zero point seven.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "The CHSH Quantity",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 382",
+    "Slide 383"
+   ],
+   "heading": "Pause and Bound",
+   "subheading": "What range can each E take?",
+   "steps": [
+    "Always equal: E = +1",
+    "Always opposite: E = −1",
+    "So each E lies between −1 and +1"
+   ],
+   "narration": "Pause: what values can a single correlation take? If results are always equal, E is plus one. If always opposite, E is minus one. So every E lies between minus one and plus one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "The CHSH Quantity",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "bar_chart",
+   "beat": "formal",
+   "sources": [
+    "Slide 384",
+    "Slide 385"
+   ],
+   "heading": "How Large Can S Be?",
+   "subheading": "Maximum |S| allowed by each theory",
+   "bars": [
+    {
+     "label": "Local hidden variables",
+     "value": 2
+    },
+    {
+     "label": "Quantum (Tsirelson)",
+     "value": 2.83
+    }
+   ],
+   "yLabel": "Maximum |S|",
+   "caption": "The gap between 2 and 2.83 is the signature of entanglement",
+   "narration": "Any local hidden-variable model keeps S at or below two. Quantum mechanics allows up to two root two, about two point eight three, known as Tsirelson's bound.",
+   "id": "seg_09_s1",
+   "section": "Classical Limit versus Quantum Value",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 379",
+    "Slide 384"
+   ],
+   "heading": "Reaching 2√2",
+   "subheading": "A Bell pair with the best settings",
+   "steps": [
+    "Each correlation has size 1/√2 ≈ 0.71",
+    "The four signs line up in S",
+    "S = 4 × 0.71 ≈ 2.83"
+   ],
+   "narration": "With a Bell pair and the best settings, each correlation has size one over root two, about zero point seven one. Their signs line up inside S. So S is four times zero point seven one, about two point eight three. Loophole-free experiments in twenty fifteen confirmed this.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_09_s2",
+   "section": "Classical Limit versus Quantum Value",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 384",
+    "Slide 385"
+   ],
+   "heading": "Pause and Interpret",
+   "subheading": "Hardware gives S = 2.4. Failure?",
+   "steps": [
+    "Noise pulls S below 2.83",
+    "But 2.4 is still above 2",
+    "No classical model fits: entanglement confirmed"
+   ],
+   "narration": "Pause: a real device measures S equal to two point four. Did the experiment fail? Noise always pulls S below two point eight three. But two point four is still above two. So no classical model fits, and entanglement is confirmed.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Classical Limit versus Quantum Value",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 386",
+    "Slide 387"
+   ],
+   "heading": "One of the Four CHSH Circuits",
+   "subheading": "Alice measures Z; Bob rotates first",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "RY(π/4)",
+     "target": 1,
+     "step": 2
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 3
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 3
+    }
+   ],
+   "caption": "Bob's axis is set by Ry(±π/4) before measuring",
+   "narration": "First, H and CNOT prepare phi plus. Then Bob rotates his qubit with R y of plus or minus pi over four, setting his diagonal axis. Finally both qubits are measured; Alice uses H first when her setting is X.",
+   "id": "seg_10_s1",
+   "section": "Running the CHSH Experiment",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 386",
+    "Slide 387"
+   ],
+   "heading": "The Lab Procedure",
+   "subheading": "Four settings, many shots",
+   "steps": [
+    "Alice: Z or X",
+    "Bob: (Z+X)/√2 or (Z−X)/√2",
+    "Run 4 circuits × 4000 shots",
+    "Combine the four E values: S ≈ 2.8"
+   ],
+   "narration": "Alice measures Z or X. Bob measures along one of two diagonal axes. We run all four circuits, four thousand shots each. Combining the four correlations on a simulator gives S of about two point eight.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s2",
+   "section": "Running the CHSH Experiment",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 386",
+    "Slide 387"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why report S with error bars?",
+   "steps": [
+    "Each E comes from finite shots",
+    "So S has statistical uncertainty",
+    "The claim needs S clearly above 2"
+   ],
+   "narration": "Pause: why must we report S with error bars? Each correlation is estimated from a finite number of shots. So S carries statistical uncertainty. To claim entanglement, S must sit clearly above two, beyond its error bar.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Running the CHSH Experiment",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 372",
+    "Slide 374",
+    "Slide 376",
+    "Slide 378",
+    "Slide 385"
+   ],
+   "heading": "What We Learned",
+   "narration": "Phi states pair equal bits, and psi states pair opposite bits. H then CNOT creates them. CNOT then H identifies them. Bell pairs are correlated in Z and in X at once. And CHSH separates the classical limit two from the quantum value two point eight three.",
+   "variant": "recap",
+   "steps": [
+    "Φ: equal bits, Ψ: opposite bits",
+    "Create with H, then CNOT",
+    "Identify with CNOT, then H",
+    "Correlated in Z and X",
+    "CHSH: classical 2, quantum 2.83"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 384",
+    "Slide 385"
+   ],
+   "heading": "Quick Check",
+   "formula": "Measured S = 1.9 ± 0.05.  Entangled?",
+   "explanation": "Compare with the classical bound of 2",
+   "points": [
+    "1.9 is not above 2",
+    "A classical model could explain it"
+   ],
+   "narration": "Quick check: a noisy device measures S equal to one point nine. Does that prove entanglement? It is not above two. So a classical model could still explain it, and the test is inconclusive.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: The No-Cloning Theorem",
+   "subtext": "And measuring only part of a system",
+   "callToAction": "Practise: build all four Bell states and decode them with a Bell measurement",
+   "narration": "Next class, we prove that unknown quantum states cannot be copied, and see what happens when we measure just one qubit. Until then, build all four Bell states, and decode each one.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 16
+  }
+ ]
+}

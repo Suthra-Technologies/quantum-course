@@ -1,0 +1,63 @@
+{
+  "scenes": [
+    {
+      "type": "title",
+      "title": "Complex Numbers, Made Visual",
+      "subtitle": "From a + bi to magnitude and phase",
+      "badge": "B1 · SAMPLE REDESIGN",
+      "theme": "tech-dark",
+      "durationInSeconds": 5,
+      "narration": "A complex number is more than a symbol on a page. We can see it as a point and a vector on a plane."
+    },
+    {
+      "type": "complex_number_motion",
+      "heading": "A Complex Number Has Two Coordinates",
+      "subheading": "z = a + bi · real part horizontally, imaginary part vertically",
+      "real": 3,
+      "imaginary": 2,
+      "label": "z = 3 + 2i",
+      "explanation": "The vector reaches three units along the real axis and two units along the imaginary axis.",
+      "durationInSeconds": 9,
+      "theme": "tech-dark",
+      "narration": "For z equals three plus two i, move three units along the real axis and two units up the imaginary axis. The endpoint represents the complex number."
+    },
+    {
+      "type": "unit_circle_motion",
+      "heading": "Angle Changes the Direction",
+      "subheading": "A point moves around the unit circle as θ changes",
+      "angleStartDeg": 0,
+      "angleEndDeg": 120,
+      "durationInSeconds": 10,
+      "theme": "tech-dark",
+      "narration": "On the unit circle, the angle determines the point's direction. As the angle increases, the point moves around the circle. Its coordinates are cosine theta and sine theta."
+    },
+    {
+      "type": "math_formula",
+      "heading": "Euler Connects Exponential and Trigonometric Forms",
+      "formula": "e^(iθ) = cos θ + i sin θ",
+      "explanation": "The same unit-circle point can be described in two ways.",
+      "points": ["cos θ gives the real coordinate", "sin θ gives the imaginary coordinate"],
+      "durationInSeconds": 8,
+      "theme": "tech-dark",
+      "narration": "Euler's formula connects the exponential form e to the i theta with cosine theta plus i sine theta. These are two descriptions of the same point on the unit circle."
+    },
+    {
+      "type": "math_formula",
+      "heading": "A Worked Complex Multiplication",
+      "formula": "(2 + 3i)(1 − i) = 5 + i",
+      "explanation": "Expand, use i² = −1, then collect real and imaginary parts.",
+      "points": ["2 − 2i + 3i − 3i²", "i² = −1, so −3i² = +3", "Real part 5; imaginary part 1"],
+      "durationInSeconds": 10,
+      "theme": "tech-dark",
+      "narration": "Multiply each term: two minus two i plus three i minus three i squared. Since i squared is negative one, the last term becomes plus three. Combine terms to get five plus i."
+    },
+    {
+      "type": "outro",
+      "headline": "Read the Plane, Not Just the Symbol",
+      "subtext": "Complex numbers have real and imaginary coordinates, magnitude and direction.",
+      "callToAction": "Next: practise representing and calculating with complex numbers",
+      "theme": "tech-dark",
+      "durationInSeconds": 5
+    }
+  ]
+}

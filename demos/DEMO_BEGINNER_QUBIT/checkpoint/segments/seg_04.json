@@ -1,0 +1,129 @@
+{
+  "segmentId": "seg_04",
+  "accepted": true,
+  "qualityScore": 98.5,
+  "confidence": 0.95,
+  "agreement": 0.97,
+  "iterations": 1,
+  "stopReason": "accepted at iteration 1",
+  "repairPlan": [
+    "[AccuracyJudge] In seg_04_s2, add a brief definition: 'An amplitude α (or β) is a complex number whose squared magnitude |α|² gives the probability of measuring |0⟩ (or |1⟩).'",
+    "[AccuracyJudge] In seg_04_s4, insert after the recap: 'Thus |α|² is the probability of outcome 0 and |β|² is the probability of outcome 1, and they must sum to one.'",
+    "[PedagogyJudge] In scene seg_04_s4, replace the rightPoints entry \"must be rescaled\" with \"|α|² + |β|² ≠ 1\" (or remove it) to stay strictly within slide content.",
+    "[PedagogyJudge] In scene seg_04_s2, add a step after \"Compute |β|² = 0.5\" showing the magnitude calculation: \"|β|² = |i/√2|² = (|i|/√2)² = (1/√2)² = 0.5\" and update the narration to include this detail, e.g., \"... |β|² equals |i/√2|² = (|i|/√2)² = (1/√2)² = 0.5 ...\"",
+    "[VisualJudge] In scene seg_04_s2, add a step: 'Compute |β|² = |i/√2|² = (|i|/√2)² = (1/√2)² = 0.5' to make the complex magnitude explicit."
+  ],
+  "judges": [
+    {
+      "judge": "SchemaValidator",
+      "score": 100,
+      "confidence": 1
+    },
+    {
+      "judge": "AccuracyJudge",
+      "score": 98,
+      "confidence": 0.95
+    },
+    {
+      "judge": "PedagogyJudge",
+      "score": 98,
+      "confidence": 0.95
+    },
+    {
+      "judge": "VisualJudge",
+      "score": 98,
+      "confidence": 0.95
+    }
+  ],
+  "data": {
+    "classId": "DEMO_BEGINNER_QUBIT",
+    "classTitle": "Classical Bits vs Qubits",
+    "moduleId": "B1",
+    "level": "Level 01: Beginner",
+    "targetDurationSeconds": 70,
+    "theme": "tech-dark",
+    "teacherVoice": "en-US-ChristopherNeural",
+    "narrationScript": "First, normalisation means the squared magnitudes of the amplitudes add to exactly one. We write it as vertical bar alpha squared plus vertical bar beta squared equals one, ensuring the two outcome probabilities sum to one. Now test a pair of amplitudes. Let α equals one over root two and β equals i over root two. |α|² equals 0.5, |β|² equals 0.5, total is 1, so the state meets normalisation. Next consider α equals 0.8 and β equals 0.8. Their squares give 0.64 each, sum 1.28. Pause: does this satisfy normalisation? No, the sum exceeds one, so it is invalid. To recap, normalisation requires |α|² plus |β|² equals one, even when amplitudes are complex. Always square each amplitude, add them, and check the total equals exactly one.",
+    "provenance": "llm",
+    "scenes": [
+      {
+        "id": "seg_04_s1",
+        "type": "math_formula",
+        "beat": "define",
+        "sources": [
+          "Slide 243",
+          "Slide 244"
+        ],
+        "durationInSeconds": 21,
+        "heading": "Normalisation condition",
+        "formula": "|α|² + |β|² = 1",
+        "explanation": "Sum of squared magnitudes must equal one",
+        "points": [
+          "normalisation – sum of probabilities equals one"
+        ],
+        "narration": "First, normalisation means the squared magnitudes of the amplitudes add to exactly one. We write it as vertical bar alpha squared plus vertical bar beta squared equals one, ensuring the two outcome probabilities sum to one.",
+        "section": "Normalisation check"
+      },
+      {
+        "id": "seg_04_s2",
+        "type": "steps",
+        "beat": "example",
+        "sources": [
+          "Slide 243"
+        ],
+        "durationInSeconds": 20,
+        "heading": "Valid example",
+        "subheading": "α = 1/√2, β = i/√2",
+        "steps": [
+          "α = 1/√2, β = i/√2",
+          "Compute |α|² = 0.5",
+          "Compute |β|² = 0.5",
+          "Sum = 1 → valid"
+        ],
+        "narration": "Now test a pair of amplitudes. Let α equals one over root two and β equals i over root two. |α|² equals 0.5, |β|² equals 0.5, total is 1, so the state meets normalisation.",
+        "section": "Normalisation check"
+      },
+      {
+        "id": "seg_04_s3",
+        "type": "steps",
+        "beat": "check",
+        "sources": [
+          "Slide 243"
+        ],
+        "durationInSeconds": 18,
+        "heading": "Invalid example",
+        "subheading": "α = 0.8, β = 0.8",
+        "steps": [
+          "α = 0.8, β = 0.8",
+          "Compute |α|² = 0.64",
+          "Compute |β|² = 0.64",
+          "Sum = 1.28 → not valid"
+        ],
+        "narration": "Next consider α equals 0.8 and β equals 0.8. Their squares give 0.64 each, sum 1.28. Pause: does this satisfy normalisation? No, the sum exceeds one, so it is invalid.",
+        "section": "Normalisation check"
+      },
+      {
+        "id": "seg_04_s4",
+        "type": "comparison",
+        "beat": "recap",
+        "sources": [
+          "Slide 244"
+        ],
+        "durationInSeconds": 16,
+        "heading": "Normalisation recap",
+        "leftTitle": "Valid state",
+        "leftPoints": [
+          "|α|² + |β|² = 1",
+          "complex amplitudes allowed"
+        ],
+        "rightTitle": "Invalid state",
+        "rightPoints": [
+          "|α|² + |β|² > 1",
+          "must be rescaled"
+        ],
+        "narration": "To recap, normalisation requires |α|² plus |β|² equals one, even when amplitudes are complex. Always square each amplitude, add them, and check the total equals exactly one.",
+        "section": "Normalisation check"
+      }
+    ]
+  }
+}

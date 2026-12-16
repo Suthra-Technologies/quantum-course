@@ -1,0 +1,760 @@
+{
+ "classId": "B5_01",
+ "title": "Boolean Logic & Reversible Computing",
+ "moduleId": "B5",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Boolean Logic & Reversible Computing",
+   "subtitle": "Classical bits, and the logic quantum computers can use",
+   "badge": "Beginner · Module B5",
+   "narration": "Every quantum algorithm still contains ordinary logic, such as additions and comparisons. But a quantum computer can only run logic that can be undone. Today we learn classical logic, and how to make it reversible.",
+   "id": "seg_01_s1",
+   "section": "Bits and Logic",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 177"
+   ],
+   "heading": "Classical Gates versus Quantum Gates",
+   "leftTitle": "Classical logic gates",
+   "leftPoints": [
+    "Act on bits, 0 or 1",
+    "Mostly irreversible"
+   ],
+   "rightTitle": "Quantum gates",
+   "rightPoints": [
+    "Act on states, even superpositions",
+    "Must be reversible"
+   ],
+   "narration": "Classical logic gates act on bits, each zero or one, while quantum gates act on states, even superpositions. And most classical gates are irreversible, but quantum gates must be reversible, because they are unitary.",
+   "id": "seg_01_s2",
+   "section": "Bits and Logic",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 177",
+    "Slide 182",
+    "Slide 186",
+    "Slide 189"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will read binary numbers. You will use logic gates and their truth tables. You will explain why quantum computers need reversible logic. And you will use two reversible gates, CNOT and Toffoli.",
+   "variant": "recap",
+   "steps": [
+    "Read binary numbers",
+    "Use logic gates and truth tables",
+    "Explain why reversibility matters",
+    "Use CNOT and Toffoli gates"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Bits and Logic",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 178",
+    "Slide 179"
+   ],
+   "heading": "Binary: Base 2",
+   "subheading": "Positions are powers of two, from the right",
+   "steps": [
+    "Positions: 8, 4, 2, 1",
+    "13 = 8 + 4 + 1",
+    "So 13 = 1101 in binary",
+    "n bits hold 2ⁿ values: 4 bits give 0 to 15"
+   ],
+   "narration": "In binary, each position stands for a power of two, starting from one on the right. With four bits the positions are eight, four, two and one. Thirteen is eight plus four plus one, so it is one one zero one. And n bits can hold two to the n values: four bits give zero to fifteen.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s1",
+   "section": "Binary Numbers",
+   "durationInSeconds": 28
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 178",
+    "Slide 179"
+   ],
+   "heading": "Bit-Strings and Numbers",
+   "leftTitle": "Bit-string",
+   "leftPoints": [
+    "0101",
+    "1101",
+    "1111"
+   ],
+   "rightTitle": "Value",
+   "rightPoints": [
+    "4 + 1 = 5",
+    "8 + 4 + 1 = 13",
+    "8 + 4 + 2 + 1 = 15"
+   ],
+   "narration": "Zero one zero one is four plus one, which is five. One one zero one is thirteen. And one one one one is fifteen, the largest four-bit value. Qubit basis states use exactly these bit-string labels.",
+   "id": "seg_02_s2",
+   "section": "Binary Numbers",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 178"
+   ],
+   "heading": "Pause and Convert",
+   "subheading": "What is 1011 in decimal?",
+   "steps": [
+    "Positions 8, 4, 2, 1",
+    "1·8 + 0·4 + 1·2 + 1·1",
+    "= 11"
+   ],
+   "narration": "Pause: what number is one zero one one? Use the positions eight, four, two and one. That gives eight, plus zero, plus two, plus one. The answer is eleven.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Binary Numbers",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 180",
+    "Slide 181"
+   ],
+   "heading": "Truth Tables",
+   "name": "Truth table",
+   "rows": [
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     "1",
+     "0"
+    ]
+   ],
+   "explanation": "Columns: A, B, AND, OR, XOR. One row per input.",
+   "points": [
+    "AND: 1 only if both inputs are 1",
+    "OR: 1 if at least one input is 1",
+    "XOR: 1 if the inputs differ"
+   ],
+   "narration": "A truth table lists a gate's output for every input. AND outputs one only when both inputs are one. OR outputs one when at least one input is one. XOR, exclusive or, outputs one exactly when the inputs differ. And NOT simply flips a single bit.",
+   "id": "seg_03_s1",
+   "section": "Basic Logic Gates",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 180",
+    "Slide 181"
+   ],
+   "heading": "Why XOR Matters Most",
+   "subheading": "The parity gate",
+   "steps": [
+    "XOR tells whether two bits differ",
+    "XOR of many bits gives their parity",
+    "Keeping one input makes XOR reversible"
+   ],
+   "narration": "XOR tells us whether two bits differ. Chaining XORs over many bits gives their parity, whether the number of ones is even or odd. And if we keep one of the inputs, XOR can be undone, which makes it special.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_03_s2",
+   "section": "Basic Logic Gates",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 181"
+   ],
+   "heading": "Pause and Read",
+   "subheading": "XOR(1, 1) and OR(1, 1)?",
+   "steps": [
+    "XOR: the inputs are equal, so 0",
+    "OR: at least one is 1, so 1",
+    "They differ only on this row"
+   ],
+   "narration": "Pause: what are XOR and OR of one and one? The inputs are equal, so XOR gives zero. At least one is one, so OR gives one. This is the only row where they differ.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Basic Logic Gates",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 182",
+    "Slide 183"
+   ],
+   "heading": "NAND Can Build Any Logic",
+   "subheading": "NAND = NOT(AND)",
+   "steps": [
+    "NAND outputs 0 only when both inputs are 1",
+    "NOT A = A NAND A",
+    "A AND B = NOT(A NAND B)",
+    "So any Boolean function can be built from NAND"
+   ],
+   "narration": "The NAND gate is AND followed by NOT: it outputs zero only when both inputs are one. Feeding the same bit into both inputs gives NOT. Following NAND with NOT gives AND. From these, any Boolean function at all can be built: NAND alone is universal.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s1",
+   "section": "NAND Builds Everything",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 182",
+    "Slide 183"
+   ],
+   "heading": "A Small Set Builds Everything",
+   "leftTitle": "Classical computing",
+   "leftPoints": [
+    "Any logic circuit from NAND gates",
+    "Designers perfect one building block"
+   ],
+   "rightTitle": "Quantum computing",
+   "rightPoints": [
+    "A few gates approximate any operation",
+    "Hardware perfects a small set"
+   ],
+   "narration": "In classical computing, any logic circuit can be built from NAND gates, a logic circuit being gates wired together. In quantum computing, a few chosen gates can approximate any operation, which we meet in Module B6. So classical designers perfect one building block, and quantum hardware perfects a small set.",
+   "id": "seg_04_s2",
+   "section": "NAND Builds Everything",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 182"
+   ],
+   "heading": "Pause and Build",
+   "subheading": "Make OR from NAND",
+   "steps": [
+    "A OR B = NOT(NOT A AND NOT B)",
+    "That is (NOT A) NAND (NOT B)",
+    "= (A NAND A) NAND (B NAND B)"
+   ],
+   "narration": "Pause: how could you build OR from NAND gates alone? A or B equals NOT of, NOT A and NOT B. That is NOT A, NAND, NOT B. And each NOT is a NAND with itself, so three NAND gates do the job.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "NAND Builds Everything",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 184",
+    "Slide 185"
+   ],
+   "heading": "The Half Adder",
+   "leftTitle": "Output",
+   "leftPoints": [
+    "Sum bit",
+    "Carry bit"
+   ],
+   "rightTitle": "Gate",
+   "rightPoints": [
+    "A XOR B",
+    "A AND B"
+   ],
+   "narration": "To add two bits, the sum bit comes from A XOR B. And the carry bit, which moves to the next position, comes from A AND B. This little circuit is called a half adder.",
+   "id": "seg_05_s1",
+   "section": "Adding with Logic",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 184",
+    "Slide 185"
+   ],
+   "heading": "Adding Longer Numbers",
+   "subheading": "Chaining adders",
+   "steps": [
+    "A full adder also accepts a carry in",
+    "Chaining full adders adds many-bit numbers",
+    "Quantum algorithms later need reversible adders"
+   ],
+   "narration": "A full adder also accepts a carry coming in from the previous position. Chaining full adders adds numbers with many bits. Famous quantum algorithms, later in the course, need reversible versions of these adders, acting on superpositions.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "Adding with Logic",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 184"
+   ],
+   "heading": "Pause and Add",
+   "subheading": "1 + 1 with a half adder",
+   "steps": [
+    "Sum: 1 XOR 1 = 0",
+    "Carry: 1 AND 1 = 1",
+    "Result: carry 1, sum 0 = 10₂ = 2 ✓"
+   ],
+   "narration": "Pause: what does a half adder give for one plus one? The sum bit is one XOR one, which is zero. The carry bit is one AND one, which is one. So the result is one zero in binary: two, as it should be.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Adding with Logic",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 187",
+    "Slide 188"
+   ],
+   "heading": "Irreversible versus Reversible",
+   "leftTitle": "AND (irreversible)",
+   "leftPoints": [
+    "(0, 1) → 0 and (1, 0) → 0",
+    "Input cannot be recovered"
+   ],
+   "rightTitle": "Unitary gate (reversible)",
+   "rightPoints": [
+    "Different inputs → different outputs",
+    "Can always be undone"
+   ],
+   "narration": "AND sends both zero one and one zero to the output zero, while a unitary gate always sends different inputs to different outputs. So from AND's output we cannot recover the input, but a unitary can always be undone.",
+   "id": "seg_06_s1",
+   "section": "The Problem with Irreversible Gates",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 187",
+    "Slide 188"
+   ],
+   "heading": "Erasing Has a Physical Cost",
+   "subheading": "Landauer's principle",
+   "steps": [
+    "Erasing one bit releases at least kT·ln 2 of heat",
+    "Reversible computing avoids erasure",
+    "In quantum computers, reversibility is compulsory"
+   ],
+   "narration": "Landauer's principle says erasing one bit of information releases at least a tiny amount of heat, k T log two. Reversible computing avoids erasing anything. In quantum computers, reversibility is not optional at all, because every gate must be unitary.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "The Problem with Irreversible Gates",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 188"
+   ],
+   "heading": "Pause and Classify",
+   "subheading": "Is NOT reversible?",
+   "steps": [
+    "NOT: 0 → 1 and 1 → 0",
+    "Different inputs give different outputs",
+    "Yes: applying NOT again undoes it"
+   ],
+   "narration": "Pause: is the NOT gate reversible? It sends zero to one and one to zero. Different inputs always give different outputs. So yes, and applying NOT again undoes it.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "The Problem with Irreversible Gates",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 180",
+    "Slide 181",
+    "Slide 186"
+   ],
+   "heading": "The CNOT Truth Table",
+   "name": "CNOT table",
+   "rows": [
+    [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     "0"
+    ]
+   ],
+   "explanation": "Columns: control, target in, then control, target out",
+   "points": [
+    "Control 0: target unchanged",
+    "Control 1: target flipped",
+    "Four different outputs: reversible"
+   ],
+   "narration": "The trick for reversibility is to keep the inputs. The controlled-NOT, or CNOT, keeps its control bit, and replaces the target with target XOR control. When the control is zero, the target is unchanged. When the control is one, the target flips, and the four outputs are all different.",
+   "id": "seg_07_s1",
+   "section": "Reversible XOR: the CNOT",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 186"
+   ],
+   "heading": "The General Recipe",
+   "subheading": "(x, y) → (x, y ⊕ f(x))",
+   "steps": [
+    "Keep the input x",
+    "Write f(x) into an extra bit y by XOR",
+    "With y = 0, the extra bit ends as f(x)",
+    "Every function can be made reversible this way"
+   ],
+   "narration": "The general recipe keeps the input x unchanged. It writes f of x into an extra bit y, using XOR. If y starts at zero, it ends holding f of x. Every classical function can be made reversible this way.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s2",
+   "section": "Reversible XOR: the CNOT",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 181"
+   ],
+   "heading": "Pause and Undo",
+   "subheading": "Apply CNOT twice to (1, 0)",
+   "steps": [
+    "First: (1, 0) → (1, 1)",
+    "Second: (1, 1) → (1, 0)",
+    "Back to the start: CNOT undoes itself"
+   ],
+   "narration": "Pause: what happens if we apply CNOT twice to one, zero? The first application gives one, one. The second gives one, zero again. We are back at the start: CNOT undoes itself.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Reversible XOR: the CNOT",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 189",
+    "Slide 190"
+   ],
+   "heading": "The Toffoli Gate: (a, b, c) → (a, b, c ⊕ ab)",
+   "leftTitle": "Input",
+   "leftPoints": [
+    "(1, 1, 0)",
+    "(1, 0, 0)",
+    "(0, 1, 1)"
+   ],
+   "rightTitle": "Output",
+   "rightPoints": [
+    "(1, 1, 1): target flipped",
+    "(1, 0, 0): unchanged",
+    "(0, 1, 1): unchanged"
+   ],
+   "narration": "The Toffoli gate has two controls and one target, and flips the target only when both controls are one. So one, one, zero becomes one, one, one. But one, zero, zero is unchanged. And zero, one, one is unchanged as well.",
+   "id": "seg_08_s1",
+   "section": "The Toffoli Gate",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 189",
+    "Slide 190"
+   ],
+   "heading": "Why Toffoli Matters",
+   "subheading": "Reversible AND, and more",
+   "steps": [
+    "With c = 0, the target becomes a AND b",
+    "With NOT gates and helper bits: any reversible logic",
+    "On hardware: about six CNOTs, so it is costly"
+   ],
+   "narration": "If the target starts at zero, it ends holding a AND b: a reversible AND. Together with NOT gates and helper bits, Toffolis can build any reversible logic. On real quantum hardware, each Toffoli costs about six CNOTs, so it is expensive.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "The Toffoli Gate",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 190"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Toffoli on (1, 1, 1)?",
+   "steps": [
+    "Both controls are 1",
+    "So the target flips: 1 → 0",
+    "Output: (1, 1, 0)"
+   ],
+   "narration": "Pause: what does a Toffoli do to one, one, one? Both controls are one. So the target flips from one to zero. The output is one, one, zero.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "The Toffoli Gate",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 191",
+    "Slide 192"
+   ],
+   "heading": "Using an Ancilla",
+   "subheading": "Compute x₁ AND x₂ AND x₃",
+   "steps": [
+    "An ancilla a starts at 0",
+    "Toffoli: a ← x₁ AND x₂",
+    "Toffoli: output ← a AND x₃",
+    "More ancillas: fewer gates; fewer: more gates"
+   ],
+   "narration": "An ancilla is a helper bit that starts at zero. To compute the AND of three bits, a Toffoli first stores x one AND x two in the ancilla. A second Toffoli combines that with x three into the output. Using more ancillas usually saves gates, while fewer ancillas cost more gates.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s1",
+   "section": "Ancillas and Uncomputation",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 193",
+    "Slide 194"
+   ],
+   "heading": "With and Without Uncomputation",
+   "leftTitle": "Ancilla left holding a value",
+   "leftPoints": [
+    "Stays entangled with the main bits",
+    "Spoils later interference"
+   ],
+   "rightTitle": "Ancilla uncomputed",
+   "rightPoints": [
+    "Steps run backwards: back to 0",
+    "Clean, reusable helper"
+   ],
+   "narration": "If an ancilla is left holding a value, it stays entangled with the main register, while uncomputation runs the steps backwards to reset it to zero. A leftover value spoils the interference algorithms rely on, while an uncomputed ancilla is clean and reusable.",
+   "id": "seg_09_s2",
+   "section": "Ancillas and Uncomputation",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 193"
+   ],
+   "heading": "Pause and Order",
+   "subheading": "How do we uncompute the ancilla?",
+   "steps": [
+    "Its value came from the first Toffoli",
+    "Apply that Toffoli again after use",
+    "Toffoli undoes itself, so a returns to 0"
+   ],
+   "narration": "Pause: in our example, how do we reset the ancilla after using it? Its value came from the first Toffoli. So apply that same Toffoli again, after the output is computed. Since Toffoli undoes itself, the ancilla returns to zero.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Ancillas and Uncomputation",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 179",
+    "Slide 181",
+    "Slide 183",
+    "Slide 188",
+    "Slide 190",
+    "Slide 194"
+   ],
+   "heading": "What We Learned",
+   "narration": "n bits hold two to the n values. XOR outputs one when its inputs differ. NAND alone can build any logic. Logic inside a quantum computer must be reversible, so we keep the inputs. CNOT is a reversible XOR, Toffoli a reversible AND, and helpers are uncomputed afterwards.",
+   "variant": "recap",
+   "steps": [
+    "n bits hold 2ⁿ values",
+    "XOR: 1 when inputs differ",
+    "NAND alone builds any logic",
+    "Quantum logic must be reversible",
+    "CNOT = reversible XOR; Toffoli = reversible AND"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_10_s1",
+   "section": "Recap",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 189",
+    "Slide 190"
+   ],
+   "heading": "Quick Check",
+   "formula": "Toffoli on (1, 0, 1) = ?",
+   "explanation": "(a, b, c) → (a, b, c ⊕ ab)",
+   "points": [
+    "ab = 1 × 0 = 0",
+    "Target unchanged: (1, 0, 1)"
+   ],
+   "narration": "Quick check: what does a Toffoli do to one, zero, one? The product of the controls is one times zero, which is zero. So the target is unchanged, and the output is one, zero, one.",
+   "id": "seg_10_s2",
+   "section": "Recap",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Calculus, Gradients & Optimization",
+   "subtext": "Finding the lowest point",
+   "callToAction": "Practise: write 25 in binary, and add 0110 + 0011 by hand",
+   "narration": "Next class, we learn slopes, gradients and how to find the lowest point of a function, a tool for tuning quantum programs. Until then, write twenty-five in binary.",
+   "id": "seg_10_s3",
+   "section": "Recap",
+   "durationInSeconds": 14
+  }
+ ]
+}

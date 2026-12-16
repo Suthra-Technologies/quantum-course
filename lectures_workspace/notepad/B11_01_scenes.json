@@ -1,0 +1,905 @@
+{
+ "classId": "B11_01",
+ "title": "Quantum Teleportation, Step by Step",
+ "moduleId": "B11",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Quantum Teleportation, Step by Step",
+   "subtitle": "Moving a quantum state without moving the qubit",
+   "badge": "Beginner · Module B11",
+   "narration": "How do you send an unknown quantum state, when you cannot copy it or even look at it? With entanglement and two ordinary bits. Today we teleport a qubit, step by step.",
+   "id": "seg_01_s1",
+   "section": "Moving a State without Moving a Qubit",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 572"
+   ],
+   "heading": "What Teleportation Is, and Is Not",
+   "leftTitle": "It does",
+   "leftPoints": [
+    "Transfer an unknown qubit state",
+    "Use a Bell pair and two bits"
+   ],
+   "rightTitle": "It does not",
+   "rightPoints": [
+    "Send the qubit itself, or matter",
+    "Copy, or act faster than light"
+   ],
+   "narration": "Teleportation transfers an unknown qubit state, but it does not send the qubit itself, or any matter. It uses a Bell pair and two classical bits, and it never copies the state or acts faster than light.",
+   "id": "seg_01_s2",
+   "section": "Moving a State without Moving a Qubit",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 572",
+    "Slide 577",
+    "Slide 581",
+    "Slide 588"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will list the resources teleportation needs. You will explain why it respects no-cloning and the speed of light. You will build the circuit. And you will apply all four of Bob's corrections.",
+   "variant": "recap",
+   "steps": [
+    "List the resources",
+    "Explain the physical limits",
+    "Build the circuit",
+    "Apply all four corrections"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Moving a State without Moving a Qubit",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 573",
+    "Slide 574"
+   ],
+   "heading": "What Alice and Bob Need",
+   "subheading": "Per teleported qubit",
+   "steps": [
+    "One shared Bell pair: (|00⟩ + |11⟩)/√2",
+    "A classical channel for two bits",
+    "Nothing else"
+   ],
+   "narration": "For each qubit they teleport, Alice and Bob need one shared Bell pair, half each. They need a classical channel able to carry two bits. And nothing else.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s1",
+   "section": "The Resources",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 573",
+    "Slide 574"
+   ],
+   "heading": "Before and During",
+   "leftTitle": "Before (any time)",
+   "leftPoints": [
+    "Create the Bell pair",
+    "Give one half to each side"
+   ],
+   "rightTitle": "During",
+   "rightPoints": [
+    "Alice measures her two qubits",
+    "Alice sends Bob two bits"
+   ],
+   "narration": "Long before, someone creates the Bell pair, while during the protocol Alice measures her two qubits. In advance, each side receives one half, and later Alice sends Bob just two bits.",
+   "id": "seg_02_s2",
+   "section": "The Resources",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 573"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why distribute entanglement in advance?",
+   "steps": [
+    "Sharing entanglement is the slow part",
+    "Done early, teleportation is quick when needed",
+    "Quantum networks aim to provide this as a service"
+   ],
+   "narration": "Pause: why share the Bell pair before the state even exists? Distributing entanglement is the slow part. Done early, teleportation is quick when it is finally needed. That is exactly the service quantum networks aim to provide.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "The Resources",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 575",
+    "Slide 576"
+   ],
+   "heading": "Where the State Lives",
+   "leftTitle": "Before",
+   "leftPoints": [
+    "|ψ⟩ at Alice",
+    "Bell pair shared"
+   ],
+   "rightTitle": "After",
+   "rightPoints": [
+    "|ψ⟩ at Bob only",
+    "Bell pair used up; Alice holds 2 bits"
+   ],
+   "narration": "Before, the state psi sits with Alice, but afterwards it exists only at Bob. Before, the Bell pair is shared, and afterwards it is used up, leaving Alice with just two classical bits.",
+   "id": "seg_03_s1",
+   "section": "The Original Is Destroyed",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 575",
+    "Slide 576"
+   ],
+   "heading": "Moving, Not Copying",
+   "subheading": "No-cloning in action",
+   "steps": [
+    "Alice's measurement collapses her qubits",
+    "No copy of |ψ⟩ remains with her",
+    "Only one copy ever exists"
+   ],
+   "narration": "Alice's measurement collapses her qubits. No copy of the original state remains with her. So only one copy ever exists, exactly as the no-cloning theorem demands.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_03_s2",
+   "section": "The Original Is Destroyed",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 575"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Could Alice keep a copy for herself?",
+   "steps": [
+    "That would mean two copies of an unknown state",
+    "No-cloning forbids it",
+    "Teleportation moves the state; it never duplicates it"
+   ],
+   "narration": "Pause: could Alice somehow keep a copy for herself? That would leave two copies of an unknown state. No-cloning forbids that. Teleportation moves the state, and never duplicates it.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "The Original Is Destroyed",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "bar_chart",
+   "beat": "intuition",
+   "sources": [
+    "Slide 577",
+    "Slide 578"
+   ],
+   "heading": "Bob's Qubit before the Bits Arrive",
+   "subheading": "Measured alone, whatever |ψ⟩ is",
+   "bars": [
+    {
+     "label": "0",
+     "value": 0.5
+    },
+    {
+     "label": "1",
+     "value": 0.5
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "Completely random: no information about |ψ⟩ yet",
+   "narration": "Before Alice's bits arrive, Bob's qubit gives zero half the time. It gives one the other half. Whatever the state being sent, his qubit alone is completely random.",
+   "id": "seg_04_s1",
+   "section": "No Faster than Light",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 577",
+    "Slide 578"
+   ],
+   "heading": "Why No Signal Is Faster than Light",
+   "subheading": "The classical bits set the pace",
+   "steps": [
+    "Bob needs both bits to apply his correction",
+    "The bits travel no faster than light",
+    "So the transfer is no faster than light"
+   ],
+   "narration": "Bob needs both of Alice's bits to know which correction to apply. Those bits travel through an ordinary channel, no faster than light. So the effective transfer is no faster than light either.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "No Faster than Light",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 577"
+   ],
+   "heading": "Pause and Evaluate",
+   "subheading": "\"Teleportation is instant communication\"",
+   "steps": [
+    "Bob's qubit is useless before the bits",
+    "The bits obey relativity",
+    "So the claim is false"
+   ],
+   "narration": "Pause: a headline calls teleportation instant communication. Is that right? Bob's qubit is useless until the bits arrive. The bits obey relativity. So the claim is false: entanglement is a resource, not a shortcut.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "No Faster than Light",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "circuit",
+   "beat": "define",
+   "sources": [
+    "Slide 581"
+   ],
+   "heading": "The Teleportation Circuit",
+   "subheading": "q0 = |ψ⟩, q1 = Alice's half, q2 = Bob's half",
+   "qubits": 3,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 1,
+     "target": 2,
+     "step": 1
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 2
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 3
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 4
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 4
+    },
+    {
+     "gate": "X",
+     "target": 2,
+     "step": 5
+    },
+    {
+     "gate": "Z",
+     "target": 2,
+     "step": 6
+    }
+   ],
+   "caption": "X runs only if m1 = 1; Z runs only if m0 = 1",
+   "narration": "Three qubits: q zero holds the unknown state, q one is Alice's half, and q two is Bob's half. H and a CNOT create the Bell pair. Then Alice applies a CNOT and an H, and measures. Finally Bob applies X and Z, each only if its bit is one.",
+   "id": "seg_05_s1",
+   "section": "The Circuit at a Glance",
+   "durationInSeconds": 25
+  },
+  {
+   "beat": "formal",
+   "sources": [
+    "Slide 581"
+   ],
+   "narration": "Step one creates the Bell pair on q one and q two. Step two is Alice's CNOT and Hadamard. Step three measures her two qubits into bits m zero and m one. Step four is Bob's correction.",
+   "heading": "Four Steps",
+   "subheading": "Every Beginner skill at once",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "type": "protocol_flow",
+   "lanes": [
+    "Alice",
+    "Bob"
+   ],
+   "events": [
+    {
+     "kind": "link",
+     "label": "Bell pair on q1, q2"
+    },
+    {
+     "kind": "op",
+     "lane": 0,
+     "label": "CNOT q0 → q1, then H on q0"
+    },
+    {
+     "kind": "op",
+     "lane": 0,
+     "label": "measure q0, q1 → m0, m1"
+    },
+    {
+     "kind": "send",
+     "lane": 0,
+     "label": "m0, m1 (classical bits)",
+     "detail": "Bob corrects q2 using m0, m1"
+    }
+   ],
+   "id": "seg_05_s2",
+   "section": "The Circuit at a Glance",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 581"
+   ],
+   "heading": "Pause and Name the Skills",
+   "subheading": "Which earlier topics does this use?",
+   "steps": [
+    "Entanglement and Bell states",
+    "Basis change and partial measurement",
+    "Dynamic circuits with feed-forward"
+   ],
+   "narration": "Pause: which earlier topics does this one circuit combine? Entanglement and Bell states. Basis changes and partial measurement. And dynamic circuits, with classical feed-forward.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "The Circuit at a Glance",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 582",
+    "Slide 583"
+   ],
+   "heading": "Step 1 in Qiskit",
+   "language": "python",
+   "code": "from qiskit import QuantumCircuit\nqc = QuantumCircuit(3, 2)\nqc.ry(1.85, 0)    # example |psi> on q0\nqc.h(1)\nqc.cx(1, 2)       # q1, q2 now (|00> + |11>)/sqrt(2)",
+   "explanation": "Any Bell pair works; the corrections would change",
+   "narration": "We make three qubits and two classical bits. An R y rotation prepares an example state on q zero. Then H on q one, and a CNOT from q one to q two, create the Bell pair.",
+   "id": "seg_06_s1",
+   "section": "Step 1: Create the Bell Pair",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 582",
+    "Slide 583"
+   ],
+   "heading": "The Shared Resource",
+   "subheading": "H on q1, CNOT q1 → q2",
+   "steps": [
+    "H puts q1 into superposition",
+    "CNOT entangles q1 with q2",
+    "Result: (|00⟩ + |11⟩)/√2 on q1, q2"
+   ],
+   "narration": "The Hadamard puts q one into superposition. The CNOT entangles it with q two. The result is the Bell state phi plus, shared between Alice and Bob.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "Step 1: Create the Bell Pair",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 582"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "What if they shared a different Bell state?",
+   "steps": [
+    "Teleportation still works",
+    "Only Bob's correction table changes",
+    "Any Bell pair is a valid resource"
+   ],
+   "narration": "Pause: what if Alice and Bob shared a different Bell state, say psi minus? Teleportation still works. Only Bob's correction table changes. Any Bell pair is a valid resource.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Step 1: Create the Bell Pair",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 584",
+    "Slide 585"
+   ],
+   "heading": "Step 2 in Qiskit",
+   "language": "python",
+   "code": "qc.cx(0, 1)   # link the unknown qubit to Alice's half\nqc.h(0)       # complete the basis change",
+   "explanation": "The reverse of Bell-state creation",
+   "narration": "Alice applies a CNOT from her unknown qubit, q zero, to her half of the pair, q one. Then she applies a Hadamard to q zero, completing the basis change.",
+   "id": "seg_07_s1",
+   "section": "Step 2: Alice's Rotation",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 584",
+    "Slide 585"
+   ],
+   "heading": "Why This Is a Bell Measurement",
+   "subheading": "Running Bell creation backwards",
+   "steps": [
+    "Bell creation: H, then CNOT",
+    "Alice does the reverse: CNOT, then H",
+    "Bell basis → computational basis",
+    "A normal measurement now identifies the Bell state"
+   ],
+   "narration": "Creating a Bell state uses H, then CNOT. Alice does the reverse: CNOT, then H. That maps the Bell basis onto the computational basis. So an ordinary measurement now tells her which Bell state q zero and q one were in.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s2",
+   "section": "Step 2: Alice's Rotation",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 584"
+   ],
+   "heading": "Pause and Locate",
+   "subheading": "Where does the real 'mixing' happen?",
+   "steps": [
+    "In these two gates",
+    "They combine |ψ⟩ with the shared entanglement",
+    "Everything after is measurement and correction"
+   ],
+   "narration": "Pause: where does the unknown state actually get mixed with the entanglement? In these two gates. They combine psi with Alice's half of the pair. Everything after them is just measurement and correction.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Step 2: Alice's Rotation",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 586",
+    "Slide 587"
+   ],
+   "heading": "Alice's Two Bits",
+   "subheading": "Measuring q0 and q1, for any |ψ⟩",
+   "stateLabel": "Alice's q0, q1 after step 2",
+   "outcomes": [
+    {
+     "label": "00",
+     "probability": 0.25
+    },
+    {
+     "label": "01",
+     "probability": 0.25
+    },
+    {
+     "label": "10",
+     "probability": 0.25
+    },
+    {
+     "label": "11",
+     "probability": 0.25
+    }
+   ],
+   "shots": 100,
+   "caption": "Every outcome has probability 1/4, whatever |ψ⟩ is",
+   "narration": "Alice measures her two qubits. Zero zero appears a quarter of the time. So does zero one. So do one zero and one one, whatever state is being teleported.",
+   "id": "seg_08_s1",
+   "section": "Step 3: Measure and Send",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 586",
+    "Slide 587"
+   ],
+   "heading": "What the Bits Tell Bob",
+   "subheading": "Instructions, not information about |ψ⟩",
+   "steps": [
+    "m0 from q0, m1 from q1",
+    "Equally likely for any |ψ⟩",
+    "They say which correction, not what |ψ⟩ is",
+    "Sent over a classical channel"
+   ],
+   "narration": "Bit m zero comes from q zero, and m one from q one. All four pairs are equally likely for any state. So the bits tell Bob which correction to apply, but nothing about psi itself. They travel over an ordinary classical channel.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s2",
+   "section": "Step 3: Measure and Send",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 586"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "An eavesdropper copies the two bits",
+   "steps": [
+    "All four bit pairs are equally likely",
+    "They reveal nothing about |ψ⟩",
+    "Without Bob's qubit, they are useless"
+   ],
+   "narration": "Pause: an eavesdropper copies Alice's two bits. What do they learn about the state? All four bit pairs are equally likely. So the bits reveal nothing about psi. Without Bob's qubit, they are useless.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Step 3: Measure and Send",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 588",
+    "Slide 589"
+   ],
+   "heading": "Bob's Correction Table",
+   "leftTitle": "Bits m0 m1",
+   "leftPoints": [
+    "0 0",
+    "0 1",
+    "1 0",
+    "1 1"
+   ],
+   "rightTitle": "Bob applies to q2",
+   "rightPoints": [
+    "Nothing",
+    "X",
+    "Z",
+    "X, then Z"
+   ],
+   "narration": "If both bits are zero, Bob does nothing. If m one is one, he applies X. If m zero is one, he applies Z. And if both are one, he applies X and then Z.",
+   "id": "seg_09_s1",
+   "section": "Step 4: Bob's Corrections",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 581",
+    "Slide 588"
+   ],
+   "heading": "Steps 3 and 4 in Qiskit",
+   "language": "python",
+   "code": "qc.measure([0, 1], [0, 1])      # c0 = m0, c1 = m1\nc0, c1 = qc.clbits\nwith qc.if_test((c1, 1)):\n    qc.x(2)\nwith qc.if_test((c0, 1)):\n    qc.z(2)",
+   "explanation": "Feed-forward: corrections depend on the measured bits",
+   "narration": "Alice measures q zero and q one into c zero and c one. If c one is one, Bob applies X to q two. If c zero is one, he applies Z. After this, q two holds psi in every case.",
+   "id": "seg_09_s2",
+   "section": "Step 4: Bob's Corrections",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 588",
+    "Slide 589"
+   ],
+   "heading": "Pause and Apply",
+   "subheading": "Alice measures m0 = 1, m1 = 0",
+   "steps": [
+    "m1 = 0: no X",
+    "m0 = 1: apply Z",
+    "Bob's qubit becomes |ψ⟩"
+   ],
+   "narration": "Pause: Alice measures m zero equal to one and m one equal to zero. What does Bob do? Since m one is zero, no X. Since m zero is one, he applies Z. Then his qubit becomes psi.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Step 4: Bob's Corrections",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 588",
+    "Slide 589"
+   ],
+   "heading": "Following One Case",
+   "subheading": "|ψ⟩ = 0.6|0⟩ + 0.8|1⟩, outcome m0 = 1, m1 = 0",
+   "steps": [
+    "Bob holds Z|ψ⟩ = 0.6|0⟩ − 0.8|1⟩",
+    "Correction: Z flips the sign back",
+    "Bob now holds 0.6|0⟩ + 0.8|1⟩ = |ψ⟩"
+   ],
+   "narration": "Take psi equal to zero point six ket zero plus zero point eight ket one, and outcome one zero. Before correcting, Bob holds Z of psi, with a minus sign on ket one. His Z correction flips that sign back. Now he holds exactly psi.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_10_s1",
+   "section": "Checking a Case by Hand",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 588",
+    "Slide 589"
+   ],
+   "heading": "What Bob Holds before Correcting",
+   "leftTitle": "Bits m0 m1",
+   "leftPoints": [
+    "0 0",
+    "0 1",
+    "1 0",
+    "1 1"
+   ],
+   "rightTitle": "Bob's qubit (up to phase)",
+   "rightPoints": [
+    "|ψ⟩",
+    "X|ψ⟩",
+    "Z|ψ⟩",
+    "X Z|ψ⟩"
+   ],
+   "narration": "With bits zero zero, Bob already holds psi. With zero one, he holds X of psi. With one zero, he holds Z of psi. And with one one, he holds X Z of psi, up to a phase.",
+   "id": "seg_10_s2",
+   "section": "Checking a Case by Hand",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 588"
+   ],
+   "heading": "Pause and Test",
+   "subheading": "How do we check teleportation in a lab?",
+   "steps": [
+    "Teleport many random input states",
+    "Compare Bob's state with the input",
+    "Fidelity: 1 on a simulator, lower on hardware"
+   ],
+   "narration": "Pause: how would you check a teleportation circuit in the lab? Teleport many random input states. Compare Bob's final state with each input. The fidelity should be one on a simulator, and somewhat lower on hardware.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Checking a Case by Hand",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 579",
+    "Slide 580"
+   ],
+   "heading": "Real-World Teleportation",
+   "leftTitle": "Setting",
+   "leftPoints": [
+    "Metropolitan fibre",
+    "Ground to satellite",
+    "Between processor modules"
+   ],
+   "rightTitle": "Scale",
+   "rightPoints": [
+    "Tens of kilometres",
+    "Over 1000 km (2017)",
+    "Linking separate quantum chips"
+   ],
+   "narration": "Teleportation has been performed over metropolitan fibre networks, across tens of kilometres. From ground to satellite, it has reached over a thousand kilometres, in twenty seventeen. And it has linked separate quantum processing modules.",
+   "id": "seg_11_s1",
+   "section": "Teleportation in the Real World",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 572",
+    "Slide 579"
+   ],
+   "heading": "Why It Matters",
+   "subheading": "Towards a quantum internet",
+   "steps": [
+    "Core building block of quantum networks",
+    "Links modules into larger computers",
+    "Shows the physics works beyond the lab bench"
+   ],
+   "narration": "Teleportation is a core building block of quantum networks. It can link smaller modules into larger quantum computers. And each long-distance demonstration shows the physics works outside a lab bench.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_11_s2",
+   "section": "Teleportation in the Real World",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 573",
+    "Slide 579"
+   ],
+   "heading": "Pause and Plan",
+   "subheading": "Teleport 100 qubits between two modules",
+   "steps": [
+    "One Bell pair per qubit: 100 pairs",
+    "Two bits per qubit: 200 bits",
+    "Entanglement distribution is the bottleneck"
+   ],
+   "narration": "Pause: two modules must exchange a hundred qubits by teleportation. What do they need? One Bell pair per qubit, so a hundred pairs. Two bits per qubit, so two hundred classical bits. Distributing the entanglement is the bottleneck.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_11_s3",
+   "section": "Teleportation in the Real World",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 574",
+    "Slide 576",
+    "Slide 578",
+    "Slide 587",
+    "Slide 589"
+   ],
+   "heading": "What We Learned",
+   "narration": "Teleporting one qubit costs one Bell pair and two classical bits. The original is destroyed, so no-cloning holds. Nothing travels faster than light. Alice applies CNOT and H, then measures. And Bob applies X if m one is one, and Z if m zero is one.",
+   "variant": "recap",
+   "steps": [
+    "1 Bell pair + 2 bits per qubit",
+    "The original is destroyed",
+    "No faster than light",
+    "Alice: CNOT, H, measure",
+    "Bob: X if m1, Z if m0"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_12_s1",
+   "section": "Recap",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 588",
+    "Slide 589"
+   ],
+   "heading": "Quick Check",
+   "formula": "m0 = 1, m1 = 1:  Bob applies ?",
+   "explanation": "X if m1 = 1, Z if m0 = 1",
+   "points": [
+    "m1 = 1 → X",
+    "m0 = 1 → then Z"
+   ],
+   "narration": "Quick check: Alice measures one and one. What does Bob apply? Since m one is one, he applies X. And since m zero is one, he then applies Z.",
+   "id": "seg_12_s2",
+   "section": "Recap",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Superdense Coding & Entanglement Swapping",
+   "subtext": "More protocols built on Bell pairs",
+   "callToAction": "Practise: teleport |1⟩ in Qiskit and check all four outcomes",
+   "narration": "Next class, we run teleportation's mirror image, superdense coding, and entanglement swapping. Until then, teleport ket one in Qiskit, and check all four outcomes.",
+   "id": "seg_12_s3",
+   "section": "Recap",
+   "durationInSeconds": 13
+  }
+ ]
+}

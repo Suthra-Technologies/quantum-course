@@ -1,0 +1,781 @@
+{
+ "classId": "B2_02",
+ "title": "Bayes' Theorem, Sampling & Shots",
+ "moduleId": "B2",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Bayes' Theorem, Sampling & Shots",
+   "subtitle": "How sure should we be about a result?",
+   "badge": "Beginner · Module B2",
+   "narration": "A quantum device reads a qubit and reports one. Was it really one? Not always, because real readout makes mistakes. Today we learn how to reason honestly about evidence, and how many runs we need.",
+   "id": "seg_01_s1",
+   "section": "Can We Trust a Reading?",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 85",
+    "Slide 94"
+   ],
+   "heading": "Two Questions for Today",
+   "leftTitle": "Bayes' theorem",
+   "leftPoints": [
+    "How should one result change my belief?",
+    "Combine what I knew with what I saw"
+   ],
+   "rightTitle": "Shot statistics",
+   "rightPoints": [
+    "How many repetitions do I need?",
+    "How large is my error bar?"
+   ],
+   "narration": "Bayes' theorem asks how one result should change my belief, while shot statistics asks how many repetitions I need. Bayes combines what I knew before with what I saw, while shot statistics tells me how large my error bar is.",
+   "id": "seg_01_s2",
+   "section": "Can We Trust a Reading?",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 85",
+    "Slide 90",
+    "Slide 94",
+    "Slide 101"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will apply Bayes' theorem. You will correct for imperfect readout. You will estimate probabilities from counts, with error bars. And you will plan how many shots an experiment needs.",
+   "variant": "recap",
+   "steps": [
+    "Apply Bayes' theorem",
+    "Correct for imperfect readout",
+    "Estimate probabilities with error bars",
+    "Plan how many shots to run"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Can We Trust a Reading?",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 85",
+    "Slide 86"
+   ],
+   "heading": "Bayes' Theorem",
+   "formula": "P(A|B) = P(B|A) · P(A) / P(B)",
+   "explanation": "A: what we want to know. B: the evidence we saw.",
+   "points": [
+    "P(A): the prior, our belief before",
+    "P(B|A): the likelihood of the evidence",
+    "P(A|B): the posterior, our belief after"
+   ],
+   "narration": "Bayes' theorem updates a belief when evidence arrives. P of A is the prior, what we believed before. P of B given A is the likelihood: how probable the evidence is if A is true. And P of A given B is the posterior, what we should believe afterwards.",
+   "id": "seg_02_s1",
+   "section": "Bayes' Theorem",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 85",
+    "Slide 86"
+   ],
+   "heading": "In Quantum Terms",
+   "subheading": "A = 'the qubit was really 1', B = 'the device read 1'",
+   "steps": [
+    "Prior: how likely the qubit was 1 to begin with",
+    "Likelihood: how often the device reads 1 when it is 1",
+    "Posterior: how likely it was 1, given we read 1"
+   ],
+   "narration": "In quantum terms, A is the claim that the qubit was really one, and B is the device reading one. The prior is how likely it was one to begin with. The likelihood is how often the device reads one when it truly is one. The posterior is what we really want: how likely it was one, given the reading.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "Bayes' Theorem",
+   "durationInSeconds": 30
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 87"
+   ],
+   "heading": "Weight of Prior versus New Evidence",
+   "subheading": "Strong evidence versus weak evidence",
+   "steps": [
+    "Strong evidence moves the posterior far from the prior",
+    "Weak evidence moves it only a little",
+    "Both prior and data always contribute"
+   ],
+   "narration": "Consider how Bayesian updating behaves: does every measurement outcome change our belief by the same amount? No. Strong evidence moves the posterior far from the prior. Weak evidence moves it only a little. But both the prior and the data always contribute.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Bayes' Theorem",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 88",
+    "Slide 89"
+   ],
+   "heading": "The Evidence P(B)",
+   "subheading": "Law of total probability",
+   "steps": [
+    "List every way the evidence could happen",
+    "Weight each way by its prior",
+    "Add them: P(B) = Σ P(B|Aᵢ)·P(Aᵢ)",
+    "Dividing by P(B) makes posteriors add to 1"
+   ],
+   "narration": "To find the evidence term, list every way the reading could happen. Weight each way by its prior. Add them up: this is the law of total probability. Dividing by this total makes all the posteriors add to one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s1",
+   "section": "Computing the Evidence",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 86",
+    "Slide 88"
+   ],
+   "heading": "Worked Example: Prior 0.5, Device 95% Accurate",
+   "leftTitle": "Qubit was 1",
+   "leftPoints": [
+    "Prior 0.5",
+    "Reads 1 with probability 0.95",
+    "Contribution 0.95 × 0.5 = 0.475"
+   ],
+   "rightTitle": "Qubit was 0",
+   "rightPoints": [
+    "Prior 0.5",
+    "Misreads as 1 with probability 0.05",
+    "Contribution 0.05 × 0.5 = 0.025"
+   ],
+   "narration": "Suppose the qubit was one with prior one half, and it was zero with the other half. When it is one, the device reads one ninety-five percent of the time, while when it is zero it misreads as one five percent of the time. So the two ways to read one contribute zero point four seven five and zero point zero two five, together zero point five.",
+   "id": "seg_03_s2",
+   "section": "Computing the Evidence",
+   "durationInSeconds": 33
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 86",
+    "Slide 88"
+   ],
+   "heading": "Calculating the Posterior Probability",
+   "subheading": "Posterior P(was 1 | read 1)?",
+   "steps": [
+    "Likelihood × prior = 0.95 × 0.5 = 0.475",
+    "Divide by P(read 1) = 0.5",
+    "Posterior = 0.95"
+   ],
+   "narration": "Now, let's compute the posterior: what is the chance the qubit was truly one, given that the readout registered one? Likelihood times prior is zero point four seven five. Divide by the evidence, zero point five. The posterior is zero point nine five.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Computing the Evidence",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 90",
+    "Slide 91"
+   ],
+   "heading": "Same Reading, Rarer State",
+   "subheading": "Prior P(|1⟩) = 0.1, device reads 1",
+   "bars": [
+    {
+     "label": "was 1",
+     "value": 0.68
+    },
+    {
+     "label": "was 0 (misread)",
+     "value": 0.32
+    }
+   ],
+   "yLabel": "Posterior probability",
+   "caption": "0.095 / 0.14 ≈ 0.68, not 0.95",
+   "narration": "Now suppose the qubit was rarely one: a prior of only zero point one. After reading one, the chance it really was one is only about zero point six eight. The chance it was zero and simply misread is about zero point three two.",
+   "id": "seg_04_s1",
+   "section": "The Base-Rate Trap",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 90"
+   ],
+   "heading": "Where 0.68 Comes From",
+   "subheading": "Same 95%-accurate device",
+   "steps": [
+    "Was 1: 0.95 × 0.1 = 0.095",
+    "Was 0, misread: 0.05 × 0.9 = 0.045",
+    "P(read 1) = 0.095 + 0.045 = 0.14",
+    "Posterior = 0.095 / 0.14 ≈ 0.68"
+   ],
+   "narration": "The true-one route contributes zero point nine five times zero point one, zero point zero nine five. The misread route contributes zero point zero five times zero point nine, zero point zero four five. Together the evidence is zero point one four. Dividing gives about zero point six eight.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s2",
+   "section": "The Base-Rate Trap",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 91"
+   ],
+   "heading": "Avoiding the Base-Rate Fallacy",
+   "subheading": "Prior only 0.01?",
+   "steps": [
+    "Was 1: 0.95 × 0.01 = 0.0095",
+    "Misread: 0.05 × 0.99 ≈ 0.0495",
+    "Posterior ≈ 0.0095 / 0.059 ≈ 0.16: probably a misread"
+   ],
+   "narration": "Notice what happens when the prior is tiny: what if the true state prior were only one percent? The true route gives zero point zero zero nine five. The misread route gives about zero point zero four nine five. The posterior is only about zero point one six, so the reading is probably a mistake: ignoring this is called base-rate neglect.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "The Base-Rate Trap",
+   "durationInSeconds": 30
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 86",
+    "Slide 87"
+   ],
+   "heading": "Updating Step by Step",
+   "subheading": "Today's posterior is tomorrow's prior",
+   "steps": [
+    "Start with a prior",
+    "Observe a result and compute the posterior",
+    "Use that posterior as the next prior",
+    "Each new result sharpens the belief"
+   ],
+   "narration": "Start with a prior. Observe a result and compute the posterior. Then use that posterior as the prior for the next result. Each new piece of data usually sharpens the belief.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s1",
+   "section": "Updating Again and Again",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 87",
+    "Slide 92"
+   ],
+   "heading": "Where Bayesian Updating Is Used",
+   "leftTitle": "Task",
+   "leftPoints": [
+    "Estimating an unknown phase",
+    "Tuning expensive settings"
+   ],
+   "rightTitle": "Why Bayes helps",
+   "rightPoints": [
+    "Sharpens after each measurement",
+    "Picks the most informative next test"
+   ],
+   "narration": "Bayesian methods estimate unknown phases, sharpening after each measurement. They also tune expensive settings, such as hardware calibration, by picking the most informative test to run next. Both matter when every experiment costs time or money.",
+   "id": "seg_05_s2",
+   "section": "Updating Again and Again",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 86",
+    "Slide 87"
+   ],
+   "heading": "Sequential Bayesian Belief Updating",
+   "subheading": "Prior 0.68; the device reads 1 again",
+   "steps": [
+    "Was 1: 0.95 × 0.68 ≈ 0.646",
+    "Misread: 0.05 × 0.32 = 0.016",
+    "Posterior ≈ 0.646 / 0.662 ≈ 0.98"
+   ],
+   "narration": "Suppose after our first reading our updated belief is zero point six eight, and the device reads one again. What is our new posterior? The true route gives about zero point six four six. The misread route gives zero point zero one six. The new posterior is about zero point nine eight.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "id": "seg_05_s3",
+   "section": "Updating Again and Again",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "measurement",
+   "beat": "intuition",
+   "sources": [
+    "Slide 94",
+    "Slide 95"
+   ],
+   "heading": "Shots Fill In the Picture",
+   "subheading": "A qubit with true P(0) = 0.5",
+   "stateLabel": "P(0) = 0.5, P(1) = 0.5",
+   "outcomes": [
+    {
+     "label": "0",
+     "probability": 0.5
+    },
+    {
+     "label": "1",
+     "probability": 0.5
+    }
+   ],
+   "shots": 100,
+   "caption": "Each shot gives one result; the counts estimate the probabilities",
+   "narration": "One run of a quantum program, ending in a measurement, is called a shot. Each shot gives just one result. Repeating many shots and counting the results estimates the probabilities.",
+   "id": "seg_06_s1",
+   "section": "Shots and Counts",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 95",
+    "Slide 96"
+   ],
+   "heading": "Estimates from Counts",
+   "subheading": "p̂ = count / N",
+   "steps": [
+    "10 shots: 7 zeros → p̂ = 0.7",
+    "10,000 shots: 5,021 zeros → p̂ = 0.502",
+    "More shots: closer to the true 0.5"
+   ],
+   "narration": "The estimate is the count divided by the number of shots. With ten shots, seven zeros suggest zero point seven. With ten thousand shots, five thousand twenty-one zeros give zero point five oh two. More shots bring the estimate closer to the true value.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "Shots and Counts",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 95"
+   ],
+   "heading": "Evaluating Small-Sample Shot Noise",
+   "subheading": "7 zeros in 10 shots: is P(0) really 0.7?",
+   "steps": [
+    "Ten shots are very few",
+    "Chance alone easily gives 7 of 10",
+    "Run more shots before deciding"
+   ],
+   "narration": "Suppose we observe seven zeros in ten shots. Should we conclude the true underlying probability is zero point seven? Ten shots are very few. Chance alone easily produces seven out of ten. So run more shots before deciding.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Shots and Counts",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 95",
+    "Slide 96"
+   ],
+   "heading": "Two Kinds of Error",
+   "leftTitle": "Statistical (random)",
+   "leftPoints": [
+    "From a finite number of shots",
+    "Shrinks with more shots"
+   ],
+   "rightTitle": "Systematic (bias)",
+   "rightPoints": [
+    "From device noise or bias",
+    "Does not shrink with more shots"
+   ],
+   "narration": "Statistical error comes from taking only a finite number of shots, while systematic error comes from noise or bias in the device. Statistical error shrinks as we take more shots, but systematic error does not.",
+   "id": "seg_07_s1",
+   "section": "Two Kinds of Error",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 96"
+   ],
+   "heading": "Precise but Wrong",
+   "subheading": "A device that misreads 0 as 1 too often",
+   "steps": [
+    "Every estimate is pushed the same way",
+    "More shots make the biased value more precise",
+    "But not more correct"
+   ],
+   "narration": "Suppose a device misreads zero as one too often. Every estimate is pushed the same way. Taking more shots makes that biased value more precise. But it never makes it more correct.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "Two Kinds of Error",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 95",
+    "Slide 96"
+   ],
+   "heading": "Correcting Systematic Readout Bias",
+   "subheading": "Which error does Bayes-style readout correction target?",
+   "steps": [
+    "Readout bias is systematic",
+    "More shots cannot remove it",
+    "So it needs correction using known error rates"
+   ],
+   "narration": "Which specific kind of physical hardware error does Bayes-style readout error mitigation target? Readout bias is systematic. More shots cannot remove it. So it needs a correction using the device's measured error rates, exactly the Bayesian reasoning we just did.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Two Kinds of Error",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 94",
+    "Slide 97",
+    "Slide 98"
+   ],
+   "heading": "The Standard Error",
+   "formula": "SE ≈ √(p(1 − p) / N)",
+   "explanation": "95% interval ≈ p̂ ± 2·SE",
+   "points": [
+    "p: the probability being estimated",
+    "N: the number of shots",
+    "About 95% of the time, the truth lies within 2 SE"
+   ],
+   "narration": "The typical size of the random error is the standard error: the square root of p times one minus p, divided by N. About ninety-five percent of the time, the true value lies within two standard errors. That range is called a ninety-five percent confidence interval.",
+   "id": "seg_08_s1",
+   "section": "Error Bars",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 97"
+   ],
+   "heading": "Worked Example",
+   "subheading": "p̂ = 0.507 from N = 1,000 shots",
+   "steps": [
+    "SE = √(0.507 × 0.493 / 1000) ≈ 0.016",
+    "Interval: 0.507 ± 0.032",
+    "≈ [0.475, 0.539], which contains 0.5"
+   ],
+   "narration": "Say we estimate zero point five oh seven from a thousand shots. The standard error is about zero point zero one six. Two of them make zero point zero three two. So the interval runs from about zero point four seven five to zero point five three nine, and it contains zero point five, agreeing with theory.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "Error Bars",
+   "durationInSeconds": 28
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 97",
+    "Slide 98"
+   ],
+   "heading": "Interpreting Statistical Confidence Intervals",
+   "subheading": "Is the true value 0.55?",
+   "steps": [
+    "The interval is [0.475, 0.539]",
+    "0.55 lies outside it",
+    "So 0.55 is unlikely: report '0.507 ± 0.016'"
+   ],
+   "narration": "Look at the computed confidence interval: could the true underlying physical parameter be zero point five five? The interval runs from zero point four seven five to zero point five three nine. Zero point five five lies outside it, so it is unlikely. That is why we always report results with their error bar.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Error Bars",
+   "durationInSeconds": 27
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 99",
+    "Slide 100"
+   ],
+   "heading": "Shots versus Error (p = 0.5)",
+   "leftTitle": "Shots N",
+   "leftPoints": [
+    "100",
+    "10,000",
+    "1,000,000"
+   ],
+   "rightTitle": "Standard error",
+   "rightPoints": [
+    "0.050",
+    "0.005",
+    "0.0005"
+   ],
+   "narration": "One hundred shots give a standard error of zero point zero five. Ten thousand give zero point zero zero five. One million give zero point zero zero zero five.",
+   "id": "seg_09_s1",
+   "section": "The Square-Root Law",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 99",
+    "Slide 100"
+   ],
+   "heading": "The 1/√N Law",
+   "subheading": "Precision is expensive",
+   "steps": [
+    "Error shrinks as 1 / √N",
+    "100 times more shots: only 10 times less error",
+    "Some quantum methods do better, later in the course"
+   ],
+   "narration": "Error shrinks with one over the square root of the number of shots. So a hundred times more shots buy only ten times less error. Some quantum methods can beat this law, as we see later in the course.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_09_s2",
+   "section": "The Square-Root Law",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 99"
+   ],
+   "heading": "Shot Budgeting for Error Reduction",
+   "subheading": "Halve the error: how many more shots?",
+   "steps": [
+    "Error ∝ 1/√N",
+    "To halve it, √N must double",
+    "So N must grow 4 times"
+   ],
+   "narration": "Now, calculate the shot requirement: how many more shots does it take to cut our error bar in half? Error is proportional to one over root N. To halve it, root N must double. So N must grow four times.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "The Square-Root Law",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 101",
+    "Slide 102"
+   ],
+   "heading": "Planning Shots in Advance",
+   "subheading": "N ≈ p(1 − p) / SE²",
+   "steps": [
+    "Choose the precision you need first",
+    "Compute N from the formula",
+    "Multiply by programs and repetitions",
+    "Compare with your budget before running"
+   ],
+   "narration": "First choose the precision you need. Then compute the shots from the formula, by turning the standard error around. Multiply by the number of different programs and repetitions you will run. And compare the total with your budget before running anything.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s1",
+   "section": "Planning a Shot Budget",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "example",
+   "sources": [
+    "Slide 101"
+   ],
+   "heading": "Worked Example",
+   "formula": "N = 0.25 / 0.01² = 2,500 shots",
+   "explanation": "Target SE = 0.01 at p = 0.5",
+   "points": [
+    "p(1 − p) = 0.5 × 0.5 = 0.25",
+    "SE² = 0.0001",
+    "100 steps × 10 settings × 4,000 shots = 4 million"
+   ],
+   "narration": "To reach a standard error of zero point zero one at p one half, p times one minus p is zero point two five. The error squared is zero point zero zero zero one. So we need two thousand five hundred shots. And an experiment with a hundred steps, ten settings and four thousand shots each already needs four million.",
+   "id": "seg_10_s2",
+   "section": "Planning a Shot Budget",
+   "durationInSeconds": 30
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 102"
+   ],
+   "heading": "Optimizing Hardware Shot Allocation",
+   "subheading": "Why plan shots at all?",
+   "steps": [
+    "Cloud providers charge per shot or per second",
+    "Totals multiply quickly",
+    "Planning saves real money"
+   ],
+   "narration": "Why is it so critical to plan our shot budget carefully before running jobs on real quantum hardware? Cloud providers often charge per shot or per second. Totals multiply very quickly. So planning precision first saves real money.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Planning a Shot Budget",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 87",
+    "Slide 91",
+    "Slide 96",
+    "Slide 98",
+    "Slide 100",
+    "Slide 102"
+   ],
+   "heading": "What We Learned",
+   "narration": "The posterior is the likelihood times the prior, divided by the evidence. The same reading means different things under different priors. A probability estimate is the count divided by the shots. Its standard error is the square root of p times one minus p, over N. And error falls only as one over root N.",
+   "variant": "recap",
+   "steps": [
+    "Posterior = likelihood × prior / evidence",
+    "Priors matter: avoid base-rate neglect",
+    "p̂ = count / shots",
+    "SE ≈ √(p(1 − p)/N)",
+    "Error ∝ 1/√N"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 27
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 97",
+    "Slide 101"
+   ],
+   "heading": "Quick Check",
+   "formula": "p = 0.5, N = 2,500:  SE = ?",
+   "explanation": "SE ≈ √(p(1 − p)/N)",
+   "points": [
+    "0.25 / 2500 = 0.0001",
+    "√0.0001 = 0.01"
+   ],
+   "narration": "Quick check: with p one half and two thousand five hundred shots, what is the standard error? Zero point two five divided by two thousand five hundred is zero point zero zero zero one. Its square root is zero point zero one.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Quantum Physics for Computing",
+   "subtext": "Module B3 begins",
+   "callToAction": "Practise: with prior 0.3, find P(was 1 | read 1) for the 95% device",
+   "narration": "That completes Module B2. Next, Module B3 begins the physics: why classical physics failed, and what replaced it. Until then, redo today's readout example with a prior of zero point three.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 16
+  }
+ ]
+}

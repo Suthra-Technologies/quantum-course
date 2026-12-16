@@ -1,0 +1,766 @@
+{
+ "classId": "B10_02",
+ "title": "Simulators & Real Cloud Hardware",
+ "moduleId": "B10",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Simulators & Real Cloud Hardware",
+   "subtitle": "From your laptop to a real quantum processor",
+   "badge": "Beginner · Module B10",
+   "narration": "Anyone with an internet connection can run a circuit on a real quantum processor today. Today we learn which simulator to use first, and how to run safely on cloud hardware.",
+   "id": "seg_01_s1",
+   "section": "Simulators and Real Devices",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 535",
+    "Slide 544"
+   ],
+   "heading": "Simulator versus Hardware",
+   "leftTitle": "Simulator",
+   "leftPoints": [
+    "Free and fast for small circuits",
+    "Full inspection, no noise unless added"
+   ],
+   "rightTitle": "Cloud hardware",
+   "rightPoints": [
+    "Shared, queued, often metered",
+    "Real results, real noise"
+   ],
+   "narration": "A simulator is free and fast for small circuits, while cloud hardware is shared, queued and often metered. A simulator allows full inspection without noise, while hardware gives real results, with real noise.",
+   "id": "seg_01_s2",
+   "section": "Simulators and Real Devices",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 535",
+    "Slide 540",
+    "Slide 547",
+    "Slide 551"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will choose the right simulator for a circuit. You will build a realistic noise model. You will submit and retrieve a cloud job. And you will compare hardware results with ideal simulation.",
+   "variant": "recap",
+   "steps": [
+    "Choose the right simulator",
+    "Build a noise model",
+    "Submit and retrieve a cloud job",
+    "Compare hardware with simulation"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Simulators and Real Devices",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 536",
+    "Slide 537"
+   ],
+   "heading": "The Statevector Memory Wall",
+   "leftTitle": "Qubits",
+   "leftPoints": [
+    "30 qubits",
+    "40 qubits"
+   ],
+   "rightTitle": "Memory: 2ⁿ × 16 bytes",
+   "rightPoints": [
+    "About 16 GB: a laptop's limit",
+    "About 16 TB: far beyond"
+   ],
+   "narration": "Thirty qubits need two to the thirty amplitudes, about sixteen gigabytes, roughly a laptop's limit. Forty qubits need about sixteen terabytes, far beyond any laptop.",
+   "id": "seg_02_s1",
+   "section": "Statevector Simulation",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 536",
+    "Slide 537"
+   ],
+   "heading": "Statevector Simulators",
+   "subheading": "Exactness over scale",
+   "steps": [
+    "Store every one of the 2ⁿ amplitudes",
+    "Apply each gate exactly",
+    "Memory doubles with each qubit",
+    "The reference for checking small circuits"
+   ],
+   "narration": "A statevector simulator stores every amplitude. It applies each gate exactly. Its memory doubles with every qubit. So it is the reference for checking small circuits, but it hits a hard wall.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s2",
+   "section": "Statevector Simulation",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 536"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "Memory for 35 qubits?",
+   "steps": [
+    "5 more qubits than 30",
+    "2⁵ = 32 times more memory",
+    "16 GB × 32 ≈ 512 GB"
+   ],
+   "narration": "Pause: how much memory do thirty-five qubits need? That is five more qubits than thirty. Two to the five is thirty-two times more memory. Sixteen gigabytes times thirty-two is about five hundred twelve gigabytes.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Statevector Simulation",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 535",
+    "Slide 538"
+   ],
+   "heading": "Sampling with AerSimulator",
+   "language": "python",
+   "code": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\nqc = QuantumCircuit(2)\nqc.h(0); qc.cx(0, 1); qc.measure_all()\nsim = AerSimulator()\nresult = sim.run(qc, shots=1000).result()\nprint(result.get_counts())",
+   "explanation": "Same output format as real hardware: a dictionary of counts",
+   "narration": "We build a Bell circuit with measurements. AerSimulator runs it for a thousand shots. Get counts returns a dictionary, in exactly the format real hardware uses.",
+   "id": "seg_03_s1",
+   "section": "Shot-Based Sampling",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "measurement",
+   "beat": "intuition",
+   "sources": [
+    "Slide 538",
+    "Slide 539"
+   ],
+   "heading": "Simulated Shots",
+   "subheading": "Outcomes drawn by the Born rule",
+   "stateLabel": "(|00⟩ + |11⟩)/√2",
+   "outcomes": [
+    {
+     "label": "00",
+     "probability": 0.5
+    },
+    {
+     "label": "11",
+     "probability": 0.5
+    }
+   ],
+   "shots": 100,
+   "caption": "Shot noise appears, just as on hardware",
+   "narration": "Each simulated shot draws an outcome by the Born rule. About half give zero zero. About half give one one. The tallies wobble with shot noise, just like real hardware.",
+   "id": "seg_03_s2",
+   "section": "Shot-Based Sampling",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 538",
+    "Slide 539"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why test analysis code on a sampler first?",
+   "steps": [
+    "Its output looks exactly like hardware",
+    "Bugs in plotting or statistics show up free",
+    "Cloud time is saved for the real run"
+   ],
+   "narration": "Pause: why test your analysis code on a shot-based simulator first? Its output looks exactly like hardware output. So bugs in plotting or statistics show up for free. And precious cloud time is saved for the real run.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Shot-Based Sampling",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 540",
+    "Slide 541"
+   ],
+   "heading": "A Noise Model from a Real Device",
+   "language": "python",
+   "code": "from qiskit_aer import AerSimulator\nfrom qiskit_aer.noise import NoiseModel\nnm = NoiseModel.from_backend(backend)   # calibration data\nnoisy_sim = AerSimulator(noise_model=nm)\nnoisy_sim.run(qc, shots=1000).result().get_counts()",
+   "explanation": "Real calibration data beats made-up error rates",
+   "narration": "Noise model from backend reads a real device's calibration data. We pass that model to AerSimulator. Running the circuit now gives counts that roughly match what that device would produce.",
+   "id": "seg_04_s1",
+   "section": "Noisy Simulation",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 540",
+    "Slide 541"
+   ],
+   "heading": "What a Noise Model Adds",
+   "subheading": "Error channels on each operation",
+   "steps": [
+    "Gate errors",
+    "Readout errors",
+    "Decoherence over time"
+   ],
+   "narration": "A noise model adds gate errors to each operation. It adds readout errors to measurements. And it adds decoherence, as qubits lose information over time.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "Noisy Simulation",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 540"
+   ],
+   "heading": "Pause and Decide",
+   "subheading": "Noisy simulation predicts 40% success",
+   "steps": [
+    "Hardware will likely do no better",
+    "Simplify the circuit first",
+    "Or plan error mitigation"
+   ],
+   "narration": "Pause: a noisy simulation predicts only forty percent success for your circuit. Should you run it on hardware yet? The hardware will likely do no better. So first simplify the circuit, or plan error mitigation.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Noisy Simulation",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 542",
+    "Slide 543"
+   ],
+   "heading": "Simulation Methods",
+   "leftTitle": "Method",
+   "leftPoints": [
+    "Statevector",
+    "Stabilizer",
+    "Matrix product state (MPS)"
+   ],
+   "rightTitle": "Best for",
+   "rightPoints": [
+    "Any circuit, up to ~30 qubits",
+    "Thousands of qubits, Clifford only",
+    "Many qubits, limited entanglement"
+   ],
+   "narration": "The statevector method handles any circuit, up to about thirty qubits. The stabilizer method handles thousands of qubits, but only Clifford circuits. And matrix product states handle many qubits, as long as entanglement stays limited.",
+   "id": "seg_05_s1",
+   "section": "Stabilizer and MPS Methods",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 542"
+   ],
+   "heading": "Selecting a Method in Aer",
+   "subheading": "One argument changes everything",
+   "steps": [
+    "AerSimulator(method='statevector')",
+    "AerSimulator(method='stabilizer')",
+    "AerSimulator(method='matrix_product_state')"
+   ],
+   "narration": "In Aer, the method argument selects the approach. Statevector is the exact default. Stabilizer handles huge Clifford circuits. And matrix product state suits weakly entangled ones.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "Stabilizer and MPS Methods",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 542",
+    "Slide 543"
+   ],
+   "heading": "Pause and Choose",
+   "subheading": "A 500-qubit GHZ circuit: only H and CX gates",
+   "steps": [
+    "Too many qubits for statevector",
+    "H and CX are Clifford gates",
+    "Use the stabilizer method"
+   ],
+   "narration": "Pause: which method suits a five-hundred-qubit GHZ circuit made of H and C X gates? Statevector is impossible at that size. But H and C X are Clifford gates. So the stabilizer method simulates it easily.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Stabilizer and MPS Methods",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 544"
+   ],
+   "heading": "Running on Real Hardware",
+   "subheading": "Six steps",
+   "steps": [
+    "Create an account and authenticate",
+    "Choose a backend",
+    "Transpile for that device",
+    "Submit as a job",
+    "Wait in the queue",
+    "Retrieve the results"
+   ],
+   "narration": "First, create an account and authenticate. Second, choose a backend, a specific device. Third, transpile the circuit for it. Fourth, submit it as a job. Fifth, wait in the queue. Sixth, retrieve the results.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "id": "seg_06_s1",
+   "section": "The Cloud Workflow",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 544"
+   ],
+   "heading": "What Changes on Hardware",
+   "leftTitle": "On a simulator",
+   "leftPoints": [
+    "Runs immediately",
+    "Ideal unless noise is added"
+   ],
+   "rightTitle": "On hardware",
+   "rightPoints": [
+    "Waits minutes to hours",
+    "Always noisy"
+   ],
+   "narration": "A simulator runs immediately, while a hardware job may wait from minutes to hours. A simulator is ideal unless we add noise, while hardware is always noisy.",
+   "id": "seg_06_s2",
+   "section": "The Cloud Workflow",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 544"
+   ],
+   "heading": "Pause and Order",
+   "subheading": "Which step is easiest to forget?",
+   "steps": [
+    "Transpiling for the chosen device",
+    "Without it, gates may not be native",
+    "The submission is rejected or inefficient"
+   ],
+   "narration": "Pause: which step do beginners most often skip? Transpiling for the chosen device. Without it, the circuit may use gates the device cannot run. So the submission fails, or runs inefficiently.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "The Cloud Workflow",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 545",
+    "Slide 546"
+   ],
+   "heading": "Connecting to a Provider",
+   "language": "python",
+   "code": "from qiskit_ibm_runtime import QiskitRuntimeService\nservice = QiskitRuntimeService()   # uses saved credentials\nbackend = service.least_busy(operational=True, simulator=False)\nprint(backend.name, backend.num_qubits)",
+   "explanation": "least_busy picks a working device with a short queue",
+   "narration": "The runtime service connects using credentials saved on your machine. Least busy picks an operational hardware device with the shortest queue. Then we print its name and qubit count.",
+   "id": "seg_07_s1",
+   "section": "Authentication and Backends",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 545",
+    "Slide 546"
+   ],
+   "heading": "Credentials Safely",
+   "subheading": "Keep API keys private",
+   "steps": [
+    "Never commit keys to Git",
+    "Store them in environment variables",
+    "Or in a local configuration file"
+   ],
+   "narration": "Never commit an API key to Git, especially a public repository. Store it in an environment variable. Or keep it in a local configuration file that is never shared.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "Authentication and Backends",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 545"
+   ],
+   "heading": "Pause and React",
+   "subheading": "You pushed a notebook containing your API key",
+   "steps": [
+    "Assume the key is exposed",
+    "Revoke it and create a new one",
+    "Move keys out of notebooks"
+   ],
+   "narration": "Pause: you just pushed a notebook containing your API key. What should you do? Assume the key is exposed. Revoke it and create a new one. Then move keys out of notebooks for good.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Authentication and Backends",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 547",
+    "Slide 548"
+   ],
+   "heading": "Transpile, Submit, Retrieve",
+   "language": "python",
+   "code": "from qiskit import transpile\nfrom qiskit_ibm_runtime import SamplerV2 as Sampler\nisa = transpile(qc, backend)\njob = Sampler(backend).run([isa], shots=1000)\nprint(job.job_id())          # save this!\nres = job.result()",
+   "explanation": "The job ID lets you fetch results later",
+   "narration": "Transpile rewrites the circuit for this backend. The Sampler primitive submits it as a job. We print the job ID and save it. Later, result fetches the counts.",
+   "id": "seg_08_s1",
+   "section": "Transpile, Submit, Retrieve",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 547",
+    "Slide 548"
+   ],
+   "heading": "Jobs and IDs",
+   "subheading": "Results outlive your notebook",
+   "steps": [
+    "Every submission becomes a job with an ID",
+    "Jobs can run long after you submit",
+    "With the ID, results can be fetched later"
+   ],
+   "narration": "Every submission becomes a job with its own ID. Jobs may run long after you submit them. With the saved ID, you can fetch the results later, even from a new session.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "Transpile, Submit, Retrieve",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 547"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Your notebook closed before the job finished",
+   "steps": [
+    "The job still runs on the provider",
+    "Use the saved job ID to retrieve it",
+    "Without the ID, finding it is much harder"
+   ],
+   "narration": "Pause: your notebook closed before the job finished. Is the result lost? No, the job still runs on the provider's side. Use the saved job ID to retrieve it. Without that ID, finding it is much harder.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Transpile, Submit, Retrieve",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 549",
+    "Slide 550"
+   ],
+   "heading": "Plan before You Run",
+   "subheading": "Treat device time as a metered resource",
+   "steps": [
+    "Shots per circuit",
+    "Number of circuits",
+    "Free-tier minutes left",
+    "Cost per task, shot or second"
+   ],
+   "narration": "Before a hardware run, check the shots per circuit. Check how many circuits you will submit. Check how many free-tier minutes remain. And check the price per task, shot or second.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s1",
+   "section": "Queues, Limits and Costs",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 549",
+    "Slide 550"
+   ],
+   "heading": "Free versus Paid Access",
+   "leftTitle": "Free tier",
+   "leftPoints": [
+    "Limited monthly device time",
+    "Resets periodically"
+   ],
+   "rightTitle": "Paid use",
+   "rightPoints": [
+    "Billed per task, shot or time",
+    "Depends on the provider"
+   ],
+   "narration": "A free tier gives limited device time each month, while paid use is billed per task, shot or second. Free time resets periodically, while paid pricing depends on the provider.",
+   "id": "seg_09_s2",
+   "section": "Queues, Limits and Costs",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 549"
+   ],
+   "heading": "Pause and Estimate",
+   "subheading": "20 circuits × 4000 shots",
+   "steps": [
+    "Total: 80,000 shots",
+    "Batch all 20 circuits into one job",
+    "Develop on a simulator first"
+   ],
+   "narration": "Pause: an experiment needs twenty circuits with four thousand shots each. How do you keep it cheap? The total is eighty thousand shots. Batch all twenty circuits into one job. And develop everything on a simulator first.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Queues, Limits and Costs",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 544",
+    "Slide 551"
+   ],
+   "heading": "A Bell State on Real Hardware",
+   "subheading": "Example results, ideal is 50% 00 and 50% 11",
+   "bars": [
+    {
+     "label": "00",
+     "value": 0.471
+    },
+    {
+     "label": "01",
+     "value": 0.034
+    },
+    {
+     "label": "10",
+     "value": 0.032
+    },
+    {
+     "label": "11",
+     "value": 0.463
+    }
+   ],
+   "yLabel": "Frequency",
+   "caption": "01 and 10 should never appear: they are noise",
+   "narration": "On real hardware, zero zero appears in about forty-seven percent of shots. Zero one appears in three point four percent. One zero in three point two percent. And one one in about forty-six percent.",
+   "id": "seg_10_s1",
+   "section": "Hardware versus Simulation",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 551",
+    "Slide 552"
+   ],
+   "heading": "Reading the Difference",
+   "subheading": "Always compare with ideal simulation",
+   "steps": [
+    "Wrong outcomes: 3.4% + 3.2% = 6.6%",
+    "That difference measures the noise",
+    "It tells us whether mitigation is needed"
+   ],
+   "narration": "The wrong outcomes add up to six point six percent. That difference from the ideal simulation measures the noise. It tells us whether error mitigation is needed. Reporting both results is standard practice.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_10_s2",
+   "section": "Hardware versus Simulation",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 551"
+   ],
+   "heading": "Pause and Explain",
+   "subheading": "Why run the simulator if hardware is the real thing?",
+   "steps": [
+    "The ideal result is the reference",
+    "Without it, noise cannot be measured",
+    "Readers need both to judge the experiment"
+   ],
+   "narration": "Pause: why bother with the simulator if the hardware is the real thing? The ideal result is the reference. Without it, we cannot measure the noise. And readers need both numbers to judge the experiment.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Hardware versus Simulation",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 537",
+    "Slide 541",
+    "Slide 543",
+    "Slide 548",
+    "Slide 552"
+   ],
+   "heading": "What We Learned",
+   "narration": "Statevector simulation is exact, up to about thirty qubits. Noisy simulators predict hardware behaviour. Stabilizer and MPS methods scale further for special circuits. On hardware, transpile, submit and save the job ID. And always compare hardware with the ideal result.",
+   "variant": "recap",
+   "steps": [
+    "Statevector: exact, ~30 qubits",
+    "Noisy simulators predict hardware",
+    "Stabilizer and MPS scale further",
+    "Transpile, submit, save the job ID",
+    "Compare hardware with ideal"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 544",
+    "Slide 551"
+   ],
+   "heading": "Quick Check",
+   "formula": "Bell on hardware: 01 = 2.5%, 10 = 2.0%.  Error?",
+   "explanation": "Ideal Bell states never give 01 or 10",
+   "points": [
+    "2.5% + 2.0% = 4.5%",
+    "4.5% of shots are wrong outcomes"
+   ],
+   "narration": "Quick check: a Bell circuit on hardware gives two point five percent zero one and two percent one zero. What is the error? Ideally those never appear. So four point five percent of the shots are wrong outcomes.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: OpenQASM & Interpreting Results",
+   "subtext": "The assembly language of quantum circuits",
+   "callToAction": "Practise: run a Bell circuit on AerSimulator with and without a noise model",
+   "narration": "Next class, we read OpenQASM, the assembly language of quantum circuits, and learn to interpret results carefully. Until then, run a Bell circuit with and without a noise model.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 15
+  }
+ ]
+}

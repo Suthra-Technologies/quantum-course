@@ -1,0 +1,801 @@
+{
+ "classId": "B9_01",
+ "title": "The Circuit Model & Universal Gate Sets",
+ "moduleId": "B9",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "The Circuit Model & Universal Gate Sets",
+   "subtitle": "Reading circuits, and why a few gates are enough",
+   "badge": "Beginner · Module B9",
+   "narration": "Every algorithm in this course is drawn as a circuit. Today we learn to read circuits fluently, and discover why just a handful of gates can build any quantum computation.",
+   "id": "seg_01_s1",
+   "section": "The Language of Quantum Programs",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 462",
+    "Slide 471"
+   ],
+   "heading": "Two Questions for Today",
+   "leftTitle": "Reading circuits",
+   "leftPoints": [
+    "Wires, boxes, dots, meters",
+    "Diagram ↔ code ↔ matrix"
+   ],
+   "rightTitle": "Universality",
+   "rightPoints": [
+    "Which gates are enough?",
+    "What makes a set powerful?"
+   ],
+   "narration": "First, we read circuits: wires, boxes, dots and meters, while second, we ask which gates are enough. We will translate between diagrams, code and matrices, and find what makes a gate set truly powerful.",
+   "id": "seg_01_s2",
+   "section": "The Language of Quantum Programs",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 463",
+    "Slide 469",
+    "Slide 474",
+    "Slide 478"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will read any circuit diagram. You will write a small circuit as one unitary matrix. You will explain why Clifford plus T is universal. And you will estimate the cost of approximating a gate.",
+   "variant": "recap",
+   "steps": [
+    "Read any circuit diagram",
+    "Write a circuit as one unitary",
+    "Explain Clifford + T",
+    "Estimate synthesis cost"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "The Language of Quantum Programs",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "circuit",
+   "beat": "define",
+   "sources": [
+    "Slide 463",
+    "Slide 464"
+   ],
+   "heading": "Reading a Circuit",
+   "subheading": "Left to right is time; columns run together",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "X",
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 2
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 2
+    }
+   ],
+   "caption": "Every qubit starts in |0⟩",
+   "narration": "Each horizontal wire is one qubit, starting in ket zero. H and X sit in the same column, so they run in parallel. The CNOT comes next, linking the two wires. Finally, both qubits are measured.",
+   "id": "seg_02_s1",
+   "section": "Wires, Gates and Time",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 463",
+    "Slide 464"
+   ],
+   "heading": "Three Reading Rules",
+   "subheading": "Scan across, then down",
+   "steps": [
+    "One wire per qubit",
+    "Left to right gives the order of gates",
+    "Gates in one column run in parallel"
+   ],
+   "narration": "Each qubit has its own wire. Reading left to right gives the order in which gates act. And gates stacked in the same column run at the same time.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "Wires, Gates and Time",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 463"
+   ],
+   "heading": "Pause and Count",
+   "subheading": "What is this circuit's depth?",
+   "steps": [
+    "Column 1: H and X together",
+    "Column 2: CNOT",
+    "Depth 2, before measurement"
+   ],
+   "narration": "Pause: how many time steps does this circuit take before measurement? The first column holds H and X together. The second holds the CNOT. So the depth is two, and parallel gates kept it short, which matters on noisy hardware.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Wires, Gates and Time",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 465",
+    "Slide 466"
+   ],
+   "heading": "Controlled Gates on a Diagram",
+   "subheading": "A CNOT, then a CZ",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "CZ",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    }
+   ],
+   "caption": "Dot = control; ⊕ = X on the target; two dots = CZ",
+   "narration": "In the first column, a dot on qubit zero is joined to a circled plus on qubit one: that is a CNOT. In the second column, two dots joined by a line form a CZ.",
+   "id": "seg_03_s1",
+   "section": "Control Dots and ⊕",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 465",
+    "Slide 466"
+   ],
+   "heading": "Symbol Dictionary",
+   "leftTitle": "Symbol",
+   "leftPoints": [
+    "● filled dot",
+    "⊕ circled plus",
+    "●─● two dots"
+   ],
+   "rightTitle": "Meaning",
+   "rightPoints": [
+    "Control: act only if |1⟩",
+    "X on the target",
+    "CZ, symmetric"
+   ],
+   "narration": "A filled dot marks a control, active only when the qubit is one. A circled plus means X on the target. And two connected dots mean a CZ, which is symmetric.",
+   "id": "seg_03_s2",
+   "section": "Control Dots and ⊕",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 465"
+   ],
+   "heading": "Pause and Read",
+   "subheading": "Two dots on q0 and q1, ⊕ on q2",
+   "steps": [
+    "Two controls joined to one target",
+    "X applied only if both are 1",
+    "A Toffoli gate"
+   ],
+   "narration": "Pause: a diagram shows dots on qubits zero and one, joined to a circled plus on qubit two. What gate is it? Two controls are joined to one target. X is applied only if both controls are one. So it is a Toffoli gate.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Control Dots and ⊕",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "circuit",
+   "beat": "define",
+   "sources": [
+    "Slide 467",
+    "Slide 468"
+   ],
+   "heading": "Measurement on a Diagram",
+   "subheading": "Results go into classical bits",
+   "qubits": 1,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 1
+    }
+   ],
+   "caption": "After the meter, a double line carries the classical bit c0",
+   "narration": "Here a Hadamard is followed by the meter symbol. The meter measures the qubit in the Z basis. Its result is written into classical bit c zero, drawn as a double line.",
+   "id": "seg_04_s1",
+   "section": "Measurement and Classical Bits",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 467",
+    "Slide 468"
+   ],
+   "heading": "Measurement Conventions",
+   "subheading": "Where quantum becomes classical",
+   "steps": [
+    "Meter: a Z-basis measurement",
+    "Double line: a classical bit",
+    "After it, the wire carries only 0 or 1"
+   ],
+   "narration": "The meter always means a Z-basis measurement. A double line carries a classical bit. After the meter, the wire carries only an ordinary zero or one.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "Measurement and Classical Bits",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 467"
+   ],
+   "heading": "Pause and Check",
+   "subheading": "A diagram shows no meters at all",
+   "steps": [
+    "Some diagrams omit measurements",
+    "They assume every qubit is measured at the end",
+    "Always check which qubits are read"
+   ],
+   "narration": "Pause: a paper's diagram shows no meters at all. What should you assume? Some diagrams simply omit measurements. They assume every qubit is measured at the end. When interpreting results, always check which qubits are read.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Measurement and Classical Bits",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 469",
+    "Slide 470"
+   ],
+   "heading": "The Bell Circuit as One Matrix",
+   "formula": "U = CNOT · (H ⊗ I)",
+   "explanation": "Multiply in reverse time order; ⊗ for parallel gates",
+   "points": [
+    "First gate in time: H ⊗ I, on the right",
+    "Last gate in time: CNOT, on the left",
+    "U acts on |00⟩ from the right"
+   ],
+   "narration": "A whole circuit, before measurement, is one big unitary. We multiply gate matrices in reverse time order. So H tensor I, applied first, sits on the right. CNOT, applied last, sits on the left.",
+   "id": "seg_05_s1",
+   "section": "A Circuit Is One Unitary",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 469"
+   ],
+   "heading": "Worked Example: U|00⟩",
+   "subheading": "Apply the factors right to left",
+   "steps": [
+    "(H ⊗ I)|00⟩ = (|00⟩ + |10⟩)/√2",
+    "CNOT flips q1 when q0 = 1",
+    "U|00⟩ = (|00⟩ + |11⟩)/√2"
+   ],
+   "narration": "First, H tensor I turns ket zero zero into zero zero plus one zero, over root two. Then CNOT flips the second qubit where the first is one. The result is the Bell state.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "A Circuit Is One Unitary",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 469",
+    "Slide 470"
+   ],
+   "heading": "Pause and Order",
+   "subheading": "X on q0, then H on q0: which matrix?",
+   "steps": [
+    "Time order: X first, then H",
+    "Matrix order is reversed",
+    "U = H · X"
+   ],
+   "narration": "Pause: a circuit applies X and then H to one qubit. Which matrix product describes it? In time, X comes first and H second. Matrix order is the reverse. So the circuit's matrix is H times X.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "A Circuit Is One Unitary",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 462",
+    "Slide 469"
+   ],
+   "heading": "The Same Circuit as a Matrix, in NumPy",
+   "language": "python",
+   "code": "import numpy as np\nH = np.array([[1, 1], [1, -1]]) / np.sqrt(2)\nCNOT = np.array([[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0]])\nU = CNOT @ np.kron(H, np.eye(2))   # later gate on the left\nprint(np.round(U, 3))              # the 4x4 unitary\nprint(U @ [1, 0, 0, 0])            # first column: the Bell state",
+   "explanation": "Diagram and matrix describe one circuit; Module B10 adds a drawing tool",
+   "narration": "In NumPy, the H gate on qubit zero is H tensor identity. The CNOT comes after it, so it sits on the left in the product. Printing U shows the whole circuit as one four by four unitary. And its first column, U times ket zero zero, is the Bell state.",
+   "id": "seg_06_s1",
+   "section": "From Code to Diagram",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 469",
+    "Slide 470"
+   ],
+   "heading": "How Simulators Really Work",
+   "subheading": "Step by step, not one giant matrix",
+   "steps": [
+    "Full unitary: fine for 2–3 qubits",
+    "Large circuits: apply each gate to the state",
+    "The matrix picture explains reversibility"
+   ],
+   "narration": "Building the full unitary is fine for two or three qubits, and great practice. For large circuits, simulators instead apply each gate to the state vector, one by one. Still, the single-matrix picture explains why circuits are reversible until measurement.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "From Code to Diagram",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 469"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Size of the unitary for 10 qubits?",
+   "steps": [
+    "State has 2¹⁰ = 1024 amplitudes",
+    "Unitary is 1024 × 1024",
+    "About a million entries"
+   ],
+   "narration": "Pause: how large is the full unitary for ten qubits? The state has ten twenty-four amplitudes. So the unitary is ten twenty-four by ten twenty-four. That is about a million entries, already unwieldy by hand.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "From Code to Diagram",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 471",
+    "Slide 472",
+    "Slide 473"
+   ],
+   "heading": "Universality",
+   "formula": "‖C − U‖ < ε  for any ε > 0",
+   "explanation": "Circuits from the set get arbitrarily close to any U",
+   "points": [
+    "U: any target operation",
+    "C: a circuit built from the set",
+    "ε: an error as small as we like"
+   ],
+   "narration": "A gate set is universal if its circuits can approximate any operation. U is the target operation. C is a circuit built only from the set. And epsilon is an error we can make as small as we like.",
+   "id": "seg_07_s1",
+   "section": "What Universality Means",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 472",
+    "Slide 473"
+   ],
+   "heading": "Why Approximation Is Enough",
+   "subheading": "Exact equality is not required",
+   "steps": [
+    "Most targets cannot be built exactly",
+    "Approximation error can be far below hardware noise",
+    "So a universal set behaves like an exact one"
+   ],
+   "narration": "Most target operations cannot be built exactly from a finite gate set anyway. But the approximation error can be made far smaller than hardware noise. So in practice, a universal set behaves like an exact one.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "What Universality Means",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 471",
+    "Slide 473"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why does universality matter for hardware?",
+   "steps": [
+    "Hardware offers only a few native gates",
+    "If they are universal, any algorithm can run",
+    "Compilers translate everything into them"
+   ],
+   "narration": "Pause: why do hardware builders care about universality? A device offers only a few native gates. If those gates are universal, any algorithm can run on it. And compilers can translate every circuit into them.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "What Universality Means",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 474",
+    "Slide 475"
+   ],
+   "heading": "Clifford versus Clifford + T",
+   "leftTitle": "Clifford: H, S, CNOT",
+   "leftPoints": [
+    "Creates entanglement",
+    "Classically simulable",
+    "Not universal"
+   ],
+   "rightTitle": "Clifford + T",
+   "rightPoints": [
+    "Creates entanglement",
+    "Full quantum power",
+    "Universal"
+   ],
+   "narration": "Clifford gates can already create entanglement, and so can Clifford plus T. But Clifford circuits alone are classically simulable, while adding T gives full quantum power. So Clifford alone is not universal, while Clifford plus T is.",
+   "id": "seg_08_s1",
+   "section": "Clifford + T",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 471",
+    "Slide 474"
+   ],
+   "heading": "Common Universal Sets",
+   "subheading": "Two standard choices",
+   "steps": [
+    "{H, T, CNOT}: Clifford + T",
+    "{Rx, Rz, CNOT}: continuous rotations",
+    "Fault tolerance favours Clifford + T"
+   ],
+   "narration": "One standard universal set is H, T and CNOT. Another uses continuous rotations, R x and R z, plus CNOT. Fault-tolerant machines favour Clifford plus T, because Clifford gates are cheap in error-correcting codes and T comes from magic states.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "Clifford + T",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 474",
+    "Slide 475"
+   ],
+   "heading": "Pause and Classify",
+   "subheading": "Is {H, S, CNOT} universal?",
+   "steps": [
+    "All three are Clifford gates",
+    "Clifford circuits can be simulated classically",
+    "No: it needs a non-Clifford gate like T"
+   ],
+   "narration": "Pause: is the set H, S and CNOT universal? All three are Clifford gates. Clifford circuits can be simulated efficiently on a classical computer. So no, the set needs a non-Clifford gate such as T.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Clifford + T",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 476",
+    "Slide 477"
+   ],
+   "heading": "Looks Quantum, Simulates Classically",
+   "leftTitle": "A Clifford circuit",
+   "leftPoints": [
+    "1000 qubits",
+    "Heavily entangled"
+   ],
+   "rightTitle": "A stabilizer simulator",
+   "rightPoints": [
+    "Simulates it in seconds",
+    "On an ordinary computer"
+   ],
+   "narration": "A Clifford circuit may have a thousand qubits, yet a stabilizer simulator such as Stim handles it in seconds. It may be heavily entangled, yet an ordinary computer tracks it perfectly.",
+   "id": "seg_09_s1",
+   "section": "The Gottesman–Knill Theorem",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 476",
+    "Slide 477"
+   ],
+   "heading": "The Gottesman–Knill Theorem",
+   "subheading": "What it covers",
+   "steps": [
+    "Clifford gates only",
+    "Pauli measurements and |0⟩ inputs",
+    "Efficient classical simulation",
+    "So entanglement alone is not enough"
+   ],
+   "narration": "The theorem covers circuits of Clifford gates only. With Pauli measurements and ket zero inputs. Such circuits can be simulated efficiently on a classical computer. So entanglement alone is not enough for quantum advantage.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s2",
+   "section": "The Gottesman–Knill Theorem",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 476"
+   ],
+   "heading": "Pause and Evaluate",
+   "subheading": "A claimed advantage uses only H, S and CNOT",
+   "steps": [
+    "Only Clifford gates",
+    "A classical computer can match it",
+    "The claim must be wrong"
+   ],
+   "narration": "Pause: someone claims quantum advantage with a circuit of only H, S and CNOT gates. What do you conclude? It uses only Clifford gates. So a classical computer can reproduce it just as fast. The claim must be wrong.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "The Gottesman–Knill Theorem",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 478",
+    "Slide 479"
+   ],
+   "heading": "Cost of Approximating a Rotation",
+   "formula": "T gates ≈ 3 · log₂(1/ε)",
+   "explanation": "Modern synthesis; Solovay–Kitaev guarantees slow growth",
+   "points": [
+    "ε: the precision we need",
+    "Cost grows only polylogarithmically",
+    "It still counts in resource estimates"
+   ],
+   "narration": "The Solovay–Kitaev theorem says approximation is efficient. Modern methods need about three times log base two of one over epsilon T gates. As precision tightens, the cost grows only slowly. Even so, it adds up in fault-tolerant resource estimates.",
+   "id": "seg_10_s1",
+   "section": "Solovay–Kitaev: Efficient Approximation",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 478",
+    "Slide 479"
+   ],
+   "heading": "T Gates for One Rz(θ)",
+   "subheading": "3 · log₂(1/ε), rounded",
+   "bars": [
+    {
+     "label": "ε = 10⁻³",
+     "value": 30
+    },
+    {
+     "label": "ε = 10⁻⁶",
+     "value": 60
+    },
+    {
+     "label": "ε = 10⁻¹⁰",
+     "value": 100
+    }
+   ],
+   "yLabel": "T gates",
+   "caption": "A thousand times more precision costs only about 30 more T gates",
+   "narration": "For a precision of one in a thousand, we need about thirty T gates. For one in a million, about sixty. And for ten to the minus ten, only about one hundred.",
+   "id": "seg_10_s2",
+   "section": "Solovay–Kitaev: Efficient Approximation",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 478",
+    "Slide 479"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "An algorithm needs 50 arbitrary rotations at ε = 10⁻¹⁰",
+   "steps": [
+    "About 100 T gates each",
+    "50 × 100 = 5000",
+    "About 5000 T gates just for rotations"
+   ],
+   "narration": "Pause: an algorithm needs fifty arbitrary rotations, each at precision ten to the minus ten. How many T gates is that? About one hundred each. Fifty times one hundred gives five thousand T gates, just for rotations.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Solovay–Kitaev: Efficient Approximation",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 464",
+    "Slide 466",
+    "Slide 470",
+    "Slide 475",
+    "Slide 479"
+   ],
+   "heading": "What We Learned",
+   "narration": "Wires are qubits, and time runs left to right. A dot marks a control and a circled plus means X. A circuit is one unitary, multiplied in reverse time order. Clifford plus T is universal, while Clifford alone is simulable. And synthesis costs about three log two of one over epsilon T gates.",
+   "variant": "recap",
+   "steps": [
+    "Wires = qubits; left to right = time",
+    "Dot = control, ⊕ = X",
+    "Circuit = gates in reverse order",
+    "Clifford + T is universal",
+    "Synthesis: about 3·log₂(1/ε) T"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 469",
+    "Slide 470"
+   ],
+   "heading": "Quick Check",
+   "formula": "H on q0, then CNOT, then Z on q1:  U = ?",
+   "explanation": "Reverse the time order",
+   "points": [
+    "Time: (H ⊗ I), CNOT, (I ⊗ Z)",
+    "U = (I ⊗ Z) · CNOT · (H ⊗ I)"
+   ],
+   "narration": "Quick check: H on qubit zero, then a CNOT, then Z on qubit one. What is the circuit's matrix? In time, the order is H tensor I, CNOT, then I tensor Z. Reversed, U is I tensor Z, times CNOT, times H tensor I.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Circuit Cost & Dynamic Circuits",
+   "subtext": "Depth, gate counts and mid-circuit measurement",
+   "callToAction": "Practise: compute CNOT·(H ⊗ I) in NumPy and check its first column",
+   "narration": "Next class, we measure circuit cost, with depth and gate counts, and meet dynamic circuits. Until then, compute the Bell circuit's unitary in NumPy, and check its first column.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 15
+  }
+ ]
+}

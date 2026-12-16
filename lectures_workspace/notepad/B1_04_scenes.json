@@ -1,0 +1,749 @@
+{
+ "classId": "B1_04",
+ "title": "Eigenvalues, Eigenvectors & Tensor Products",
+ "moduleId": "B1",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Eigenvalues, Eigenvectors & Tensor Products",
+   "subtitle": "Possible results, and joining systems",
+   "badge": "Beginner · Module B1",
+   "narration": "Last class, we met the matrix Z, whose results are only plus one or minus one. Why only those numbers? And how do we describe two systems together? Today's two tools answer both questions.",
+   "id": "seg_01_s1",
+   "section": "Special Directions",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 57"
+   ],
+   "heading": "Two Tools for Today",
+   "leftTitle": "Eigenvectors",
+   "leftPoints": [
+    "Directions a matrix only stretches or flips",
+    "Give the possible measurement results"
+   ],
+   "rightTitle": "Tensor products",
+   "rightPoints": [
+    "Join two systems into one",
+    "Make the state size double per part"
+   ],
+   "narration": "Eigenvectors are special directions that a matrix only stretches or flips, while tensor products join two systems into one. Eigenvectors give the possible measurement results, while tensor products explain why the state size doubles with every added part.",
+   "id": "seg_01_s2",
+   "section": "Special Directions",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 57",
+    "Slide 58",
+    "Slide 60",
+    "Slide 62"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will find the eigenvalues of a two by two matrix. You will find the matching eigenvectors. You will predict which results a measurement can give. And you will join vectors and matrices with the tensor product.",
+   "variant": "recap",
+   "steps": [
+    "Find eigenvalues of a 2×2 matrix",
+    "Find the matching eigenvectors",
+    "Predict measurement results",
+    "Join vectors and matrices with ⊗"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Special Directions",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "matrix_plane",
+   "heading": "The Eigenvalue Equation",
+   "subheading": "Example: Z = [[1, 0], [0, −1]]",
+   "tracks": [
+    {
+     "start": [
+      0.6,
+      0.8
+     ],
+     "label": "v = [0.6, 0.8]",
+     "color": "conj",
+     "steps": [
+      {
+       "matrix": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         -1
+        ]
+       ],
+       "label": "Zv = [0.6, −0.8]: turned",
+       "stage": 0
+      }
+     ]
+    },
+    {
+     "start": [
+      0,
+      1
+     ],
+     "label": "|1⟩",
+     "color": "imag",
+     "showFrom": 1,
+     "steps": [
+      {
+       "matrix": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         -1
+        ]
+       ],
+       "label": "Z|1⟩ = −|1⟩: flipped",
+       "stage": 1
+      }
+     ]
+    },
+    {
+     "start": [
+      1,
+      0
+     ],
+     "label": "Z|0⟩ = +|0⟩: same direction",
+     "color": "real",
+     "showFrom": 1,
+     "steps": []
+    }
+   ],
+   "steps": [
+    "most vectors are turned: Z[0.6, 0.8] = [0.6, −0.8]",
+    "an eigenvector is only stretched or flipped",
+    "A · v = λ · v: λ is the eigenvalue"
+   ],
+   "lineStages": [
+    0,
+    1,
+    2
+   ],
+   "beat": "define",
+   "sources": [
+    "Slide 57"
+   ],
+   "narration": "Most vectors are turned to a new direction when a matrix acts on them. An eigenvector is special: the matrix only stretches it or flips it. The number that does the stretching is called the eigenvalue, written lambda.",
+   "id": "seg_02_s1",
+   "section": "Eigenvectors and Eigenvalues",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 57"
+   ],
+   "heading": "Eigenvectors of Z",
+   "subheading": "Z = [[1, 0], [0, −1]]",
+   "steps": [
+    "Z|0⟩ = [1, 0] = +1 · |0⟩: eigenvalue +1",
+    "Z|1⟩ = [0, −1] = −1 · |1⟩: eigenvalue −1",
+    "These are exactly Z's two possible results"
+   ],
+   "narration": "Apply Z to ket zero: we get ket zero back, times plus one. So ket zero is an eigenvector with eigenvalue plus one. Apply Z to ket one: we get minus ket one, so its eigenvalue is minus one. These are exactly the two results we met last class.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "Eigenvectors and Eigenvalues",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 57"
+   ],
+   "heading": "Eigenstate Verification for Pauli Z",
+   "subheading": "Is |+⟩ an eigenvector of Z?",
+   "steps": [
+    "|+⟩ = [1, 1]/√2",
+    "Z|+⟩ = [1, −1]/√2 = |−⟩",
+    "|−⟩ is not a multiple of |+⟩: no"
+   ],
+   "narration": "Now, let's test our understanding: is the state ket plus an eigenvector of Pauli Z? Ket plus is one, one, over root two. Z flips the sign of the second entry, giving ket minus. Ket minus is not a multiple of ket plus, so no, it is not an eigenvector.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Eigenvectors and Eigenvalues",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 58",
+    "Slide 59"
+   ],
+   "heading": "The Characteristic Equation",
+   "formula": "det(A − λI) = 0",
+   "explanation": "For [[a, b], [c, d]], the determinant is ad − bc",
+   "points": [
+    "Subtract λ from the diagonal of A",
+    "Take the determinant: ad − bc",
+    "Set it to zero and solve for λ"
+   ],
+   "narration": "To find eigenvalues, subtract lambda from each diagonal entry of A. Then take the determinant: for a two by two matrix, that is a d minus b c. Setting it to zero gives an equation, and its solutions are the eigenvalues.",
+   "id": "seg_03_s1",
+   "section": "Finding Eigenvalues",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 58"
+   ],
+   "heading": "Worked Example: X",
+   "subheading": "X = [[0, 1], [1, 0]]",
+   "steps": [
+    "X − λI = [[−λ, 1], [1, −λ]]",
+    "det = (−λ)(−λ) − 1·1 = λ² − 1",
+    "λ² − 1 = 0, so λ = +1 or λ = −1"
+   ],
+   "narration": "For X, subtracting lambda gives minus lambda on both diagonal entries. The determinant is minus lambda times minus lambda, minus one times one, which is lambda squared minus one. Setting that to zero gives lambda equal to plus one or minus one.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_03_s2",
+   "section": "Finding Eigenvalues",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 58",
+    "Slide 59"
+   ],
+   "heading": "Solving the Characteristic Equation",
+   "subheading": "Eigenvalues of Z?",
+   "steps": [
+    "Z − λI = [[1 − λ, 0], [0, −1 − λ]]",
+    "det = (1 − λ)(−1 − λ) − 0",
+    "Zero when λ = 1 or λ = −1"
+   ],
+   "narration": "Can you find the eigenvalues of Pauli Z using the exact same characteristic determinant method? Subtracting lambda gives one minus lambda, and minus one minus lambda, on the diagonal. The determinant is their product. It is zero when lambda is one or minus one, matching what we found directly.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Finding Eigenvalues",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 58",
+    "Slide 59"
+   ],
+   "heading": "Eigenvector of X for λ = +1",
+   "subheading": "Solve (X − I)v = 0 with v = [x, y]",
+   "steps": [
+    "X − I = [[−1, 1], [1, −1]]",
+    "Top row: −x + y = 0, so y = x",
+    "Take v = [1, 1], then normalise: [1, 1]/√2 = |+⟩"
+   ],
+   "narration": "For lambda equal to plus one, subtract one from the diagonal of X. The top row then says minus x plus y equals zero, so y equals x. Choose one, one, and divide by its length, root two. The eigenvector is ket plus.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s1",
+   "section": "Finding Eigenvectors",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "matrix_plane",
+   "heading": "The Two Eigenvectors of X",
+   "subheading": "X = [[0, 1], [1, 0]]",
+   "tracks": [
+    {
+     "start": [
+      0.7071,
+      0.7071
+     ],
+     "label": "|+⟩, λ = +1",
+     "color": "vec",
+     "steps": [
+      {
+       "matrix": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "label": "X|+⟩ = +|+⟩",
+       "stage": 1
+      }
+     ]
+    },
+    {
+     "start": [
+      0.7071,
+      -0.7071
+     ],
+     "label": "|−⟩, λ = −1",
+     "color": "conj",
+     "steps": [
+      {
+       "matrix": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "label": "X|−⟩ = −|−⟩",
+       "stage": 1
+      }
+     ]
+    }
+   ],
+   "steps": [
+    "λ = +1: |+⟩ = [1, 1]/√2",
+    "λ = −1: |−⟩ = [1, −1]/√2",
+    "X|+⟩ = +|+⟩: unchanged",
+    "X|−⟩ = −|−⟩: sign flipped"
+   ],
+   "lineStages": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "beat": "formal",
+   "sources": [
+    "Slide 58"
+   ],
+   "narration": "For eigenvalue plus one, the eigenvector is ket plus, while for minus one it is ket minus. X leaves ket plus unchanged, while it flips the sign of ket minus.",
+   "id": "seg_04_s2",
+   "section": "Finding Eigenvectors",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 59"
+   ],
+   "heading": "The Physical Need for Normalisation",
+   "subheading": "Why normalise eigenvectors?",
+   "steps": [
+    "Any multiple of an eigenvector is also one",
+    "So [1, 1] and [5, 5] both work",
+    "Only length 1 gives a valid state"
+   ],
+   "narration": "Why is it essential that we divide eigenvectors by their total geometric length? Any multiple of an eigenvector is also an eigenvector. So one, one and five, five both work. Only the version with length one is a valid quantum state.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Finding Eigenvectors",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 60",
+    "Slide 61"
+   ],
+   "heading": "What Measuring an Observable Gives",
+   "subheading": "The rule linking algebra to the lab",
+   "steps": [
+    "The result is always one of its eigenvalues",
+    "P(λ) = |⟨v_λ|ψ⟩|², the squared overlap",
+    "Afterwards, the state is the matching eigenvector",
+    "Repeating the measurement gives the same result"
+   ],
+   "narration": "Measuring an observable always returns one of its eigenvalues, never a value in between. The chance of each eigenvalue is the squared overlap of the state with its eigenvector. Afterwards, the system is left in that eigenvector. So repeating the measurement gives the same result.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s1",
+   "section": "Eigenvalues Are Measurement Results",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 60",
+    "Slide 61"
+   ],
+   "heading": "Measuring X on |0⟩",
+   "subheading": "Eigenvectors |+⟩ (+1) and |−⟩ (−1)",
+   "stateLabel": "|0⟩",
+   "outcomes": [
+    {
+     "label": "+1",
+     "probability": 0.5
+    },
+    {
+     "label": "−1",
+     "probability": 0.5
+    }
+   ],
+   "shots": 100,
+   "caption": "|⟨+|0⟩|² = |⟨−|0⟩|² = 1/2",
+   "narration": "Measure X on ket zero, many times. The overlap of ket zero with ket plus is one over root two, so plus one has probability one half. The overlap with ket minus is the same, so minus one also has probability one half.",
+   "id": "seg_05_s2",
+   "section": "Eigenvalues Are Measurement Results",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 60"
+   ],
+   "heading": "Measuring Pauli X on Ket Plus",
+   "subheading": "Measure X on |+⟩",
+   "steps": [
+    "|+⟩ is the eigenvector for +1",
+    "P(+1) = |⟨+|+⟩|² = 1",
+    "Result: +1, every time"
+   ],
+   "narration": "Now, anticipate the experimental result: what happens if we measure observable X on the state ket plus? Ket plus is the eigenvector for plus one. Its overlap with itself is one. So the result is plus one, every single time.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Eigenvalues Are Measurement Results",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 62",
+    "Slide 63"
+   ],
+   "heading": "The Tensor Product of Two Vectors",
+   "subheading": "[a, b] ⊗ [c, d] = [ac, ad, bc, bd]",
+   "steps": [
+    "Multiply a by the whole second vector: ac, ad",
+    "Multiply b by the whole second vector: bc, bd",
+    "Stack them: four entries, in order 00, 01, 10, 11",
+    "|0⟩ ⊗ |1⟩ = [0, 1, 0, 0] = |01⟩"
+   ],
+   "narration": "To join two vectors, first multiply a by the whole second vector, giving a c and a d. Then multiply b by it, giving b c and b d. Stacking them gives four entries, in binary order zero zero, zero one, one zero, one one. For example, ket zero tensor ket one is zero, one, zero, zero, which is ket zero one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s1",
+   "section": "Joining Two Vectors",
+   "durationInSeconds": 31
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 62"
+   ],
+   "heading": "Worked Example: |+⟩ ⊗ |0⟩",
+   "subheading": "[0.707, 0.707] ⊗ [1, 0] = [0.707, 0, 0.707, 0]",
+   "bars": [
+    {
+     "label": "00",
+     "value": 0.5
+    },
+    {
+     "label": "01",
+     "value": 0
+    },
+    {
+     "label": "10",
+     "value": 0.5
+    },
+    {
+     "label": "11",
+     "value": 0
+    }
+   ],
+   "yLabel": "Probability = |amplitude|²",
+   "caption": "The second part is always 0",
+   "narration": "Join ket plus with ket zero. The combination zero zero has probability one half. Zero one never happens. One zero has the other half. And one one never happens, because the second part is always zero.",
+   "id": "seg_06_s2",
+   "section": "Joining Two Vectors",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 62",
+    "Slide 63"
+   ],
+   "heading": "Indexing Multi-Qubit Tensor Products",
+   "subheading": "Which label is the third entry?",
+   "steps": [
+    "Entries count in binary: 00, 01, 10, 11",
+    "The third entry is 10",
+    "Here the first part is written on the left; some software, in Module B10, prints it on the right"
+   ],
+   "narration": "Notice the binary order: which two-qubit state combination does the third vector entry represent? Entries count in binary: zero zero, zero one, one zero, one one. So the third is one zero. Here the first part is written on the left; some software, as we will see in Module B10, prints it on the right instead.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Joining Two Vectors",
+   "durationInSeconds": 28
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 62"
+   ],
+   "heading": "Product or Not?",
+   "leftTitle": "Product state",
+   "leftPoints": [
+    "[a, b] ⊗ [c, d]",
+    "Joint probabilities multiply"
+   ],
+   "rightTitle": "Not a product",
+   "rightPoints": [
+    "Cannot be split this way",
+    "The parts are linked"
+   ],
+   "narration": "A product state can be written as one vector tensor another, while some joint states cannot be split this way. In a product state, the joint probabilities are just products, while in the others the two parts are linked; later in the course this is called entanglement.",
+   "id": "seg_07_s1",
+   "section": "Products and Non-Products",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 62"
+   ],
+   "heading": "Can [0.707, 0, 0, 0.707] Be Split?",
+   "subheading": "It would need [ac, ad, bc, bd]",
+   "steps": [
+    "ad = 0 means a = 0 or d = 0",
+    "But ac = 0.707 needs a ≠ 0, and bd = 0.707 needs d ≠ 0",
+    "Contradiction: it is not a product"
+   ],
+   "narration": "Suppose this vector equals a c, a d, b c, b d. The second entry says a d is zero, so a or d must be zero. But the first entry needs a to be non-zero, and the last needs d to be non-zero. That is a contradiction, so it is not a product.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "Products and Non-Products",
+   "durationInSeconds": 27
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 62"
+   ],
+   "heading": "Factoring a Tensor Product State",
+   "subheading": "Is [0.5, 0.5, 0.5, 0.5] a product?",
+   "steps": [
+    "Try [a, b] = [c, d] = [0.707, 0.707]",
+    "Every entry: 0.707 × 0.707 = 0.5",
+    "Yes: it is |+⟩ ⊗ |+⟩"
+   ],
+   "narration": "Can we factor this state: is the vector with four equal entries of one half a separable product? Try ket plus for both parts. Every entry becomes zero point seven oh seven squared, which is one half. So yes, it is ket plus tensor ket plus.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Products and Non-Products",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 64",
+    "Slide 65"
+   ],
+   "heading": "Matrices on Joined Systems",
+   "formula": "(A ⊗ B)(|a⟩ ⊗ |b⟩) = A|a⟩ ⊗ B|b⟩",
+   "explanation": "Each matrix acts on its own part",
+   "points": [
+    "X ⊗ I: X on the first part, nothing on the second",
+    "X ⊗ I turns |00⟩ into |10⟩",
+    "I ⊗ X turns |00⟩ into |01⟩"
+   ],
+   "narration": "Matrices join the same way: A tensor B acts with A on the first part and B on the second. So X tensor I applies X to the first part and leaves the second alone. It turns ket zero zero into ket one zero. And I tensor X turns ket zero zero into ket zero one.",
+   "id": "seg_08_s1",
+   "section": "Matrices for Joined Systems",
+   "durationInSeconds": 28
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 64",
+    "Slide 65"
+   ],
+   "heading": "Why Big Systems Get Expensive",
+   "subheading": "n parts: a 2ⁿ × 2ⁿ matrix",
+   "steps": [
+    "Joined matrices have 2ⁿ × 2ⁿ = 4ⁿ entries",
+    "Separate matrices on separate parts keep a product a product",
+    "Simulators act on parts directly instead of building huge matrices"
+   ],
+   "narration": "A matrix for n joined parts has two to the n rows and columns, four to the n entries in all. Separate matrices on separate parts keep a product state a product. That is why simulators act on the parts directly, instead of building the huge matrix.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "Matrices for Joined Systems",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 64",
+    "Slide 65"
+   ],
+   "heading": "Exponential Scaling of Joint State Spaces",
+   "subheading": "Entries in a 10-part matrix?",
+   "steps": [
+    "2¹⁰ = 1024 rows and 1024 columns",
+    "1024 × 1024 ≈ 1,000,000 entries",
+    "About a million numbers for just 10 parts"
+   ],
+   "narration": "Consider the scale of Hilbert space: how many matrix entries are needed to describe just ten qubits? It has two to the ten, ten twenty-four, rows and as many columns. Ten twenty-four squared is about a million. That is a million numbers for just ten parts.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Matrices for Joined Systems",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 59",
+    "Slide 61",
+    "Slide 63",
+    "Slide 65"
+   ],
+   "heading": "What We Learned",
+   "narration": "An eigenvector is only stretched or flipped, by its eigenvalue. Eigenvalues come from setting the determinant of A minus lambda I to zero. Measuring an observable gives one of its eigenvalues. The tensor product multiplies every entry by every entry. And matrices for n joined parts are two to the n square.",
+   "variant": "recap",
+   "steps": [
+    "Eigenvector: A·v = λ·v",
+    "Eigenvalues: det(A − λI) = 0",
+    "Measurement gives an eigenvalue",
+    "[a, b] ⊗ [c, d] = [ac, ad, bc, bd]",
+    "Joined matrices: 2ⁿ × 2ⁿ"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_09_s1",
+   "section": "Recap",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 62",
+    "Slide 63"
+   ],
+   "heading": "Quick Check",
+   "formula": "[0.6, 0.8] ⊗ [1, 0] = ?",
+   "explanation": "[a, b] ⊗ [c, d] = [ac, ad, bc, bd]",
+   "points": [
+    "0.6 × [1, 0] = 0.6, 0",
+    "0.8 × [1, 0] = 0.8, 0 → [0.6, 0, 0.8, 0]"
+   ],
+   "narration": "Quick check: what is zero point six, zero point eight, tensor one, zero? Zero point six times the second vector gives zero point six, zero. Zero point eight times it gives zero point eight, zero. So the answer is zero point six, zero, zero point eight, zero.",
+   "id": "seg_09_s2",
+   "section": "Recap",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Probability & Statistics",
+   "subtext": "Module B2 begins",
+   "callToAction": "Practise: find the eigenvalues of [[2, 1], [1, 2]]",
+   "narration": "That completes the linear algebra module. Next, Module B2 covers probability, averages and statistics. Until then, find the eigenvalues of the matrix two, one, one, two.",
+   "id": "seg_09_s3",
+   "section": "Recap",
+   "durationInSeconds": 13
+  }
+ ]
+}

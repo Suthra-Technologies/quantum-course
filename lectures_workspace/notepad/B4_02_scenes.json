@@ -1,0 +1,778 @@
+{
+ "classId": "B4_02",
+ "title": "Dirac Notation, Superposition & Measurement Bases",
+ "moduleId": "B4",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Dirac Notation, Superposition & Measurement Bases",
+   "subtitle": "The language of quantum states",
+   "badge": "Beginner · Module B4",
+   "narration": "Every quantum paper and software kit writes states with strange angle brackets. Today we learn to read them fluently, and see that superposition depends on how we look.",
+   "id": "seg_01_s1",
+   "section": "A Shorthand for Quantum States",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 251"
+   ],
+   "heading": "Same Idea, Two Notations",
+   "leftTitle": "Vector notation",
+   "leftPoints": [
+    "[1, 0]ᵀ",
+    "Row of conjugated entries",
+    "Long matrix products"
+   ],
+   "rightTitle": "Dirac notation",
+   "rightPoints": [
+    "|0⟩, a ket",
+    "⟨ψ|, a bra",
+    "One-line expressions"
+   ],
+   "narration": "A column like one, zero becomes the ket zero. A conjugated row vector becomes a bra. And long vector and matrix calculations shrink to a single line.",
+   "id": "seg_01_s2",
+   "section": "A Shorthand for Quantum States",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 251",
+    "Slide 256",
+    "Slide 260",
+    "Slide 267"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will read kets, bras and their products. You will turn an overlap into a probability. You will name the Z, X and Y bases. And you will explain why superposition depends on the basis.",
+   "variant": "recap",
+   "steps": [
+    "Read kets, bras and their products",
+    "Turn an overlap into a probability",
+    "Name the Z, X and Y bases",
+    "Explain basis-relative superposition"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "A Shorthand for Quantum States",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 252",
+    "Slide 253"
+   ],
+   "heading": "Kets Are Column Vectors",
+   "formula": "|ψ⟩ = 0.6|0⟩ + 0.8|1⟩ = [0.6, 0.8]ᵀ",
+   "explanation": "A ket is a name for a column vector",
+   "points": [
+    "|0⟩ = [1, 0]ᵀ",
+    "|1⟩ = [0, 1]ᵀ",
+    "Kets add and scale like vectors"
+   ],
+   "narration": "A ket is simply a name for a state written as a column. Ket zero is the column one, zero. Ket one is the column zero, one. So zero point six ket zero plus zero point eight ket one is the column zero point six, zero point eight.",
+   "id": "seg_02_s1",
+   "section": "Kets Are Column Vectors",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 252",
+    "Slide 253"
+   ],
+   "heading": "What Can Go Inside a Ket?",
+   "subheading": "Labels are just names",
+   "steps": [
+    "A number: |0⟩, |5⟩",
+    "A symbol: |ψ⟩, |+⟩",
+    "A bit-string: |101⟩, short for |1⟩⊗|0⟩⊗|1⟩"
+   ],
+   "narration": "The label inside a ket can be a number, like zero or five. It can be a symbol, like psi or plus. Or it can be a bit-string like one zero one, shorthand for a tensor product of three single-qubit kets.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "Kets Are Column Vectors",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 252"
+   ],
+   "heading": "Pause and Translate",
+   "subheading": "Write 0.8|0⟩ − 0.6|1⟩ as a column",
+   "steps": [
+    "Top entry: amplitude of |0⟩ = 0.8",
+    "Bottom entry: amplitude of |1⟩ = −0.6",
+    "Column: [0.8, −0.6]ᵀ"
+   ],
+   "narration": "Pause: how do you write zero point eight ket zero, minus zero point six ket one, as a column? The top entry is the amplitude of zero, zero point eight. The bottom entry is minus zero point six. So the column is zero point eight, minus zero point six.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Kets Are Column Vectors",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 254",
+    "Slide 255"
+   ],
+   "heading": "Bras Are Conjugate Rows",
+   "formula": "⟨ψ| = (|ψ⟩)†",
+   "explanation": "Transpose to a row, then conjugate every entry",
+   "points": [
+    "Ket: a column vector",
+    "Bra: a row vector",
+    "Every i becomes −i"
+   ],
+   "narration": "A bra is the conjugate transpose of a ket. The ket is a column. Its bra is a row. And every entry is complex-conjugated, so every i becomes minus i.",
+   "id": "seg_03_s1",
+   "section": "Bras Are Conjugate Rows",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 254"
+   ],
+   "heading": "Why Conjugation Matters: |ψ⟩ = [1, i]ᵀ/√2",
+   "leftTitle": "With conjugation",
+   "leftPoints": [
+    "⟨ψ| = [1, −i]/√2",
+    "(1 − i·i)/2 = (1 + 1)/2",
+    "⟨ψ|ψ⟩ = 1 ✓"
+   ],
+   "rightTitle": "Without conjugation",
+   "rightPoints": [
+    "Row = [1, i]/√2",
+    "(1 + i·i)/2 = (1 − 1)/2",
+    "Result 0 ✗"
+   ],
+   "narration": "With conjugation the bra is one, minus i, over root two, while without it the row keeps plus i. Conjugated, the product is one plus one, over two, but unconjugated it is one minus one, over two. So the correct answer is one, while forgetting conjugation wrongly gives zero.",
+   "id": "seg_03_s2",
+   "section": "Bras Are Conjugate Rows",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 254",
+    "Slide 255"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "|ψ⟩ = [0.6, 0.8i]: compute ⟨ψ|ψ⟩",
+   "steps": [
+    "Bra: conjugate each entry → [0.6, −0.8i]",
+    "Multiply pairwise: 0.6·0.6 + (−0.8i)(0.8i)",
+    "= 0.36 + 0.64 = 1 ✓"
+   ],
+   "narration": "Pause: can you compute the length of zero point six, zero point eight i? First write its bra, conjugating each entry, so zero point eight i becomes minus zero point eight i. Multiply pairwise: zero point six squared, plus minus zero point eight i times zero point eight i. That is zero point three six plus zero point six four, exactly one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Bras Are Conjugate Rows",
+   "durationInSeconds": 31
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 256",
+    "Slide 257"
+   ],
+   "heading": "The Inner Product",
+   "formula": "P = |⟨φ|ψ⟩|²",
+   "explanation": "A bra followed by a ket is one number: the overlap",
+   "points": [
+    "⟨φ|ψ⟩: one complex number",
+    "Its squared size: a probability",
+    "⟨φ|ψ⟩ = 0: orthogonal states"
+   ],
+   "narration": "A bra followed by a ket gives a single complex number, the overlap of two states. Its squared magnitude is the probability of finding phi when we test psi. And a zero overlap means the states are orthogonal, so they can be told apart perfectly.",
+   "id": "seg_04_s1",
+   "section": "Inner Products",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 256"
+   ],
+   "heading": "Worked Example",
+   "subheading": "Measuring |+⟩ = (|0⟩ + |1⟩)/√2",
+   "steps": [
+    "⟨0|+⟩ = 1/√2",
+    "P(0) = |1/√2|² = 0.5",
+    "⟨1|0⟩ = 0: orthogonal"
+   ],
+   "narration": "The overlap of ket zero with ket plus is one over root two. Squaring gives a probability of zero point five for outcome zero. And the overlap of ket one with ket zero is zero, because they are orthogonal.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "Inner Products",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 256",
+    "Slide 257"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "|ψ⟩ = 0.6|0⟩ + 0.8|1⟩: what is P(1)?",
+   "steps": [
+    "⟨1|ψ⟩ = 0.8",
+    "P(1) = 0.8² = 0.64",
+    "Fidelity uses the same overlap"
+   ],
+   "narration": "Pause: for zero point six ket zero plus zero point eight ket one, what is the chance of one? The overlap with ket one is zero point eight. Squared, that is zero point six four. Hardware fidelity scores use exactly this kind of overlap.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Inner Products",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 258",
+    "Slide 259"
+   ],
+   "heading": "Outer Products Make Matrices",
+   "name": "|0⟩⟨0|",
+   "rows": [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   "explanation": "A ket followed by a bra is a matrix",
+   "points": [
+    "|a⟩⟨b| sends |b⟩ to |a⟩",
+    "|a⟩⟨a| is a projector",
+    "It keeps only the |a⟩ part"
+   ],
+   "narration": "A ket followed by a bra is not a number but a matrix. In general, ket a bra b sends ket b to ket a. When both are the same, we get a projector. Ket zero bra zero keeps only the zero part of a state.",
+   "id": "seg_05_s1",
+   "section": "Outer Products and Operators",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 258"
+   ],
+   "heading": "Building X from Outer Products",
+   "subheading": "X = |0⟩⟨1| + |1⟩⟨0|",
+   "steps": [
+    "Apply X to |1⟩",
+    "|0⟩⟨1|1⟩ = |0⟩ × 1 = |0⟩",
+    "|1⟩⟨0|1⟩ = |1⟩ × 0 = 0",
+    "So X|1⟩ = |0⟩"
+   ],
+   "narration": "Let's apply X to ket one. The first term gives ket zero times bra one ket one, which is ket zero. The second term gives ket one times bra zero ket one, which is zero. So X turns ket one into ket zero.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s2",
+   "section": "Outer Products and Operators",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 258",
+    "Slide 259"
+   ],
+   "heading": "Pause and Read",
+   "subheading": "What does Z = |0⟩⟨0| − |1⟩⟨1| do?",
+   "steps": [
+    "|0⟩ stays |0⟩",
+    "|1⟩ becomes −|1⟩",
+    "Summing all projectors gives I"
+   ],
+   "narration": "Pause: what does Z, written as ket zero bra zero minus ket one bra one, do? It keeps ket zero unchanged. It flips the sign of ket one. And summing the projectors without the minus sign gives the identity.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Outer Products and Operators",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 260",
+    "Slide 261",
+    "Slide 262"
+   ],
+   "heading": "The Computational Basis",
+   "leftTitle": "Z basis states",
+   "leftPoints": [
+    "|0⟩ = [1, 0]ᵀ",
+    "|1⟩ = [0, 1]ᵀ"
+   ],
+   "rightTitle": "Role",
+   "rightPoints": [
+    "Default in hardware and SDKs",
+    "Measured directly by hardware"
+   ],
+   "narration": "A basis is a set of reference states used to describe and measure any state. Ket zero and ket one form the computational, or Z, basis, the default everywhere. And it is the only basis that hardware measures directly.",
+   "id": "seg_06_s1",
+   "section": "The Z Basis",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 261",
+    "Slide 262"
+   ],
+   "heading": "What a Hardware Measurement Reports",
+   "subheading": "Always in the Z basis",
+   "steps": [
+    "The device reads each qubit as 0 or 1",
+    "0 means |0⟩ and 1 means |1⟩",
+    "Printed bit-strings refer to the Z basis",
+    "Other bases need a change of basis first"
+   ],
+   "narration": "A real device reads each qubit as zero or one. Zero means ket zero, and one means ket one. So every printed bit-string refers to the Z basis. Measuring in any other basis needs a change of basis first, as we see next.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s2",
+   "section": "The Z Basis",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 261"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "How do we measure in another basis?",
+   "steps": [
+    "Hardware only reads Z",
+    "So rotate the wanted basis onto Z with gates",
+    "Then measure as usual"
+   ],
+   "narration": "Pause: if hardware only reads the Z basis, how can we measure in any other basis? We first rotate the basis we want onto Z, using gates. Then we measure as usual.",
+   "stageCues": [
+    0,
+    1,
+    1,
+    2
+   ],
+   "id": "seg_06_s3",
+   "section": "The Z Basis",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 263",
+    "Slide 264"
+   ],
+   "heading": "The X Basis",
+   "formula": "|±⟩ = (|0⟩ ± |1⟩)/√2",
+   "explanation": "Two states that differ only in one sign",
+   "points": [
+    "|+⟩: plus sign between terms",
+    "|−⟩: minus sign between terms",
+    "⟨+|−⟩ = 0: orthogonal"
+   ],
+   "narration": "The X basis has two states. Ket plus has a plus sign between its terms. Ket minus has a minus sign. That single sign makes them orthogonal, so an X measurement tells them apart perfectly.",
+   "id": "seg_07_s1",
+   "section": "The X Basis",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "measurement",
+   "beat": "intuition",
+   "sources": [
+    "Slide 263"
+   ],
+   "heading": "Measuring |+⟩ in the Z Basis",
+   "subheading": "A Z measurement cannot see the sign",
+   "stateLabel": "(|0⟩ + |1⟩)/√2",
+   "outcomes": [
+    {
+     "label": "0",
+     "probability": 0.5
+    },
+    {
+     "label": "1",
+     "probability": 0.5
+    }
+   ],
+   "shots": 100,
+   "caption": "|−⟩ gives exactly the same 50/50 pattern",
+   "narration": "Measure ket plus in the Z basis, many times. About half the runs give zero. The other half give one. Ket minus would produce exactly the same pattern, so the sign is invisible here.",
+   "id": "seg_07_s2",
+   "section": "The X Basis",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 263",
+    "Slide 264"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "How can we tell |+⟩ from |−⟩?",
+   "steps": [
+    "H|+⟩ = |0⟩",
+    "H|−⟩ = |1⟩",
+    "So H, then measure, reads the X basis"
+   ],
+   "narration": "Pause: how could we tell ket plus from ket minus? A Hadamard gate turns ket plus into ket zero. It turns ket minus into ket one. So applying H and then measuring reads the X basis.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "The X Basis",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 265",
+    "Slide 266"
+   ],
+   "heading": "The Y Basis",
+   "formula": "|±i⟩ = (|0⟩ ± i|1⟩)/√2",
+   "explanation": "Complex amplitudes: a factor i on |1⟩",
+   "points": [
+    "|+i⟩ = [1, i]ᵀ/√2",
+    "|−i⟩ = [1, −i]ᵀ/√2",
+    "A third perpendicular view"
+   ],
+   "narration": "The Y basis uses complex amplitudes. Ket plus i is one, i, over root two. Ket minus i is one, minus i, over root two. Together, the X, Y and Z bases give three perpendicular views of a qubit.",
+   "id": "seg_08_s1",
+   "section": "The Y Basis",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 265",
+    "Slide 266"
+   ],
+   "heading": "Reaching and Reading the Y Basis",
+   "subheading": "Gates link the bases",
+   "steps": [
+    "S|+⟩ = |+i⟩: S adds a factor i to |1⟩",
+    "To measure Y: apply S†",
+    "Then apply H",
+    "Then measure in Z"
+   ],
+   "narration": "The S gate multiplies the ket one part by i, so it turns ket plus into ket plus i. To measure in Y, we first apply S dagger. Next we apply H. Finally, we measure in Z as usual.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s2",
+   "section": "The Y Basis",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 265"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why measure in all three bases?",
+   "steps": [
+    "Each basis gives one view",
+    "X, Y and Z together fix the full state",
+    "This is state tomography"
+   ],
+   "narration": "Pause: why would anyone measure in all three bases? Each basis gives only one view of the qubit. X, Y and Z results together pin down the full one-qubit state. This procedure is called state tomography.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "The Y Basis",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 260"
+   ],
+   "heading": "One State, Two Bases: |+⟩",
+   "leftTitle": "Measured in Z",
+   "leftPoints": [
+    "Outcome 0 or 1",
+    "50/50: uncertain",
+    "A superposition"
+   ],
+   "rightTitle": "Measured in X",
+   "rightPoints": [
+    "Outcome + every time",
+    "100%: certain",
+    "A basis state"
+   ],
+   "narration": "Measured in Z, ket plus gives zero or one, while measured in X it gives plus every time. In Z the result is a fifty-fifty gamble, but in X it is certain. So ket plus is a superposition in Z, yet a definite basis state in X.",
+   "id": "seg_09_s1",
+   "section": "Superposition Depends on the Basis",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 267",
+    "Slide 268"
+   ],
+   "heading": "Now Flip It: |0⟩ Measured in X",
+   "subheading": "|0⟩ = (|+⟩ + |−⟩)/√2",
+   "bars": [
+    {
+     "label": "+",
+     "value": 0.5
+    },
+    {
+     "label": "−",
+     "value": 0.5
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "Certain in Z, a coin flip in X",
+   "narration": "Ket zero is certain in Z, but it equals ket plus plus ket minus, over root two. So in X, outcome plus has probability one half. Outcome minus also has probability one half.",
+   "id": "seg_09_s2",
+   "section": "Superposition Depends on the Basis",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 260",
+    "Slide 267"
+   ],
+   "heading": "Pause and Decide",
+   "subheading": "Is |0⟩ a superposition?",
+   "steps": [
+    "In the Z basis: no, it is definite",
+    "In the X basis: yes, half + and half −",
+    "Superposition is relative to a basis"
+   ],
+   "narration": "Pause: is ket zero a superposition? In the Z basis, no, it is a definite state. In the X basis, yes, it is an equal mix of plus and minus. So superposition is a relationship between a state and a basis.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Superposition Depends on the Basis",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 267",
+    "Slide 268"
+   ],
+   "heading": "Complementary Bases",
+   "leftTitle": "Certain in Z",
+   "leftPoints": [
+    "|0⟩ gives 0 always",
+    "|1⟩ gives 1 always"
+   ],
+   "rightTitle": "Random in X",
+   "rightPoints": [
+    "|0⟩ gives + or −, 50/50",
+    "|1⟩ gives + or −, 50/50"
+   ],
+   "narration": "Ket zero always gives zero in Z, but plus or minus at random in X. Ket one always gives one in Z, yet it is also a coin flip in X. Certainty in one basis means randomness in a complementary basis.",
+   "id": "seg_10_s1",
+   "section": "Why Bases Matter",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 260",
+    "Slide 265",
+    "Slide 267"
+   ],
+   "heading": "Where Basis Choice Is Used",
+   "subheading": "A deliberate design decision",
+   "steps": [
+    "BB84 key distribution",
+    "State tomography",
+    "Measuring energies in VQE"
+   ],
+   "narration": "In the B B eighty-four key distribution protocol, an eavesdropper who guesses the wrong basis gets random results and disturbs the qubit. State tomography combines all three bases. And measuring energies in V Q E needs several bases too.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_10_s2",
+   "section": "Why Bases Matter",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 267"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "An eavesdropper measures |0⟩ in the X basis",
+   "steps": [
+    "They get + or − at random",
+    "They learn nothing about the bit",
+    "Their measurement disturbs the qubit"
+   ],
+   "narration": "Pause: an eavesdropper measures ket zero in the X basis. What happens? They get plus or minus at random. So they learn nothing useful about the bit. And their measurement disturbs the qubit, which can reveal them.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Why Bases Matter",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 251",
+    "Slide 257",
+    "Slide 259",
+    "Slide 264",
+    "Slide 268"
+   ],
+   "heading": "What We Learned",
+   "narration": "Kets are columns, and bras are conjugated rows. The squared size of an overlap is a probability. A ket followed by a bra is an operator. We met the Z, X and Y bases. And superposition is always relative to a basis.",
+   "variant": "recap",
+   "steps": [
+    "Kets are columns, bras conjugated rows",
+    "|⟨φ|ψ⟩|² is a probability",
+    "|a⟩⟨b| is an operator",
+    "Z, X and Y bases",
+    "Superposition is basis-relative"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 256",
+    "Slide 263"
+   ],
+   "heading": "Quick Check",
+   "formula": "⟨1|+⟩ = ?   P(1) = ?",
+   "explanation": "|+⟩ = (|0⟩ + |1⟩)/√2",
+   "points": [
+    "⟨1|+⟩ = 1/√2",
+    "P(1) = (1/√2)² = 0.5"
+   ],
+   "narration": "Quick check: what is the overlap of ket one with ket plus, and the chance of outcome one? The overlap is one over root two. Squared, that gives a probability of one half.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Phase and the Bloch Sphere",
+   "subtext": "Global versus relative phase",
+   "callToAction": "Practise: compute ⟨+|−⟩ and ⟨+i|−i⟩ by hand",
+   "narration": "Next class, we separate global phase from relative phase, and picture every qubit state on the Bloch sphere. Until then, compute the overlap of ket plus with ket minus by hand.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 16
+  }
+ ]
+}

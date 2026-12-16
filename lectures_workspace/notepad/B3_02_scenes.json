@@ -1,0 +1,792 @@
+{
+ "classId": "B3_02",
+ "title": "The Postulates & the Schrödinger Equation",
+ "moduleId": "B3",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "The Postulates & the Schrödinger Equation",
+   "subtitle": "The four rules behind every quantum computer",
+   "badge": "Beginner · Module B3",
+   "narration": "Last class showed what nature does. Today we write down the rules. All of quantum mechanics rests on four of them, and every quantum computer follows them exactly.",
+   "id": "seg_01_s1",
+   "section": "The Operating Manual",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 140"
+   ],
+   "heading": "Every Step Uses a Postulate",
+   "leftTitle": "What a quantum computer does",
+   "leftPoints": [
+    "Prepares qubits",
+    "Changes them",
+    "Reads them",
+    "Uses several together"
+   ],
+   "rightTitle": "The postulate behind it",
+   "rightPoints": [
+    "1: the state",
+    "2: evolution",
+    "3: measurement",
+    "4: composite systems"
+   ],
+   "narration": "Preparing qubits relies on postulate one, the state. Changing them relies on postulate two, evolution. Reading them relies on postulate three, measurement. And using several together relies on postulate four, composite systems.",
+   "id": "seg_01_s2",
+   "section": "The Operating Manual",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 140",
+    "Slide 149",
+    "Slide 154",
+    "Slide 156"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will state all four postulates. You will apply the Born rule to predict results. You will explain what the Schrödinger equation says. And you will explain how real gates are built from energy.",
+   "variant": "recap",
+   "steps": [
+    "State all four postulates",
+    "Apply the Born rule",
+    "Explain the Schrödinger equation",
+    "Explain how gates are built"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "The Operating Manual",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 140",
+    "Slide 141",
+    "Slide 142"
+   ],
+   "heading": "Postulate 1: The State",
+   "formula": "|ψ⟩ = α|0⟩ + β|1⟩,  |α|² + |β|² = 1",
+   "explanation": "A system is fully described by a unit vector",
+   "points": [
+    "The vector lives in a complex vector space",
+    "Its length is exactly 1",
+    "Hardware starts every qubit in |0⟩"
+   ],
+   "narration": "Postulate one says a system is completely described by a vector of length one, in a complex vector space. For a qubit, that is alpha ket zero plus beta ket one, with squared sizes adding to one. Quantum hardware starts every qubit in ket zero, and builds other states from there.",
+   "id": "seg_02_s1",
+   "section": "Postulate 1: The State",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 141",
+    "Slide 142"
+   ],
+   "heading": "One State, Many Vectors",
+   "subheading": "A phase on the whole state",
+   "steps": [
+    "Multiply every amplitude by the same phase e^(iθ)",
+    "Every probability stays the same",
+    "So |ψ⟩ and −|ψ⟩ are the same physical state"
+   ],
+   "narration": "Suppose we multiply every amplitude by the same phase. Every probability stays exactly the same, since phases have size one. So psi and minus psi describe the same physical state.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "Postulate 1: The State",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 141"
+   ],
+   "heading": "Verifying State Normalisation with Complex Amplitudes",
+   "subheading": "Is [0.6, 0.8i] a valid state?",
+   "steps": [
+    "|0.6|² = 0.36",
+    "|0.8i|² = 0.64",
+    "0.36 + 0.64 = 1: yes"
+   ],
+   "narration": "Now, test this state vector: is the column zero point six, zero point eight i a valid quantum state? The first squared size is zero point three six. The second is zero point six four, because the i does not change the size. They add to one, so yes.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Postulate 1: The State",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 143",
+    "Slide 144"
+   ],
+   "heading": "Postulate 2: Evolution",
+   "subheading": "|ψ⟩ → U|ψ⟩, with U unitary",
+   "steps": [
+    "Between measurements, states change by a unitary",
+    "Every gate is such a unitary",
+    "So every gate can be undone",
+    "Example: H then H takes |0⟩ → |+⟩ → |0⟩"
+   ],
+   "narration": "Postulate two says that between measurements, a closed system changes by a unitary matrix. Every gate is such a unitary. Since every unitary has an inverse, every gate can be undone. For example, the matrix H takes ket zero to ket plus, and a second H brings it back.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s1",
+   "section": "Postulate 2: Evolution",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 143",
+    "Slide 144"
+   ],
+   "heading": "Clearing a Variable",
+   "leftTitle": "Classical program",
+   "leftPoints": [
+    "Overwrite x = 0 at any time",
+    "The old value is simply lost"
+   ],
+   "rightTitle": "Quantum program",
+   "rightPoints": [
+    "No unitary can overwrite a qubit",
+    "Use measurement and reset, or reverse the steps"
+   ],
+   "narration": "A classical program can overwrite a variable at any time, but no unitary can simply overwrite a qubit. Classically the old value is just lost, while quantumly we must measure and reset, or reverse the earlier steps to undo them.",
+   "id": "seg_03_s2",
+   "section": "Postulate 2: Evolution",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 144"
+   ],
+   "heading": "Reversibility of Unitary Transformations",
+   "subheading": "Why can't a unitary delete information?",
+   "steps": [
+    "Deleting sends different states to the same one",
+    "Unitaries keep different states different",
+    "So deleting needs a non-unitary step"
+   ],
+   "narration": "Why is it mathematically impossible for any unitary operation to delete or erase information? Deleting would send different states to the same state. But unitaries always keep different states different. So deleting needs a non-unitary step, such as measurement and reset.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Postulate 2: Evolution",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 145",
+    "Slide 146"
+   ],
+   "heading": "Postulate 3: Measuring 0.6|0⟩ + 0.8|1⟩",
+   "subheading": "P(m) = |⟨m|ψ⟩|²",
+   "stateLabel": "0.6|0⟩ + 0.8|1⟩",
+   "outcomes": [
+    {
+     "label": "0",
+     "probability": 0.36
+    },
+    {
+     "label": "1",
+     "probability": 0.64
+    }
+   ],
+   "shots": 100,
+   "caption": "Single results are random; the statistics are exact",
+   "narration": "Postulate three is about measurement. The chance of a result is the squared overlap of the state with that result's basis vector: the Born rule. Here, zero comes up with probability zero point three six, and one with probability zero point six four.",
+   "id": "seg_04_s1",
+   "section": "Postulate 3: Measurement",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 145",
+    "Slide 146"
+   ],
+   "heading": "What Measurement Does",
+   "subheading": "The only non-unitary step",
+   "steps": [
+    "Gives one result, with probability from the Born rule",
+    "Leaves the system in that result's state: collapse",
+    "Cannot be undone",
+    "A single result cannot be predicted, only its probability"
+   ],
+   "narration": "Measurement gives one result, with probability set by the Born rule. Afterwards the system is left in the state matching that result; this is called collapse. It cannot be undone. And no single result can be predicted, even in principle, only its probability.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s2",
+   "section": "Postulate 3: Measurement",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 145",
+    "Slide 146"
+   ],
+   "heading": "Post-Measurement State Collapse",
+   "subheading": "We got 1. Measure again at once?",
+   "steps": [
+    "The state collapsed to |1⟩",
+    "Measuring |1⟩ gives 1 with certainty",
+    "The original 0.6 and 0.8 cannot be recovered"
+   ],
+   "narration": "Suppose we measure a state and obtain outcome one. What happens if we measure the qubit again immediately? The state has collapsed to ket one. So we get one with certainty. The original amplitudes, zero point six and zero point eight, are gone for good.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Postulate 3: Measurement",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 147",
+    "Slide 148"
+   ],
+   "heading": "Postulate 4: Joining Systems",
+   "leftTitle": "Product state",
+   "leftPoints": [
+    "|0⟩ ⊗ |1⟩ = |01⟩",
+    "Each part has its own state"
+   ],
+   "rightTitle": "Entangled state",
+   "rightPoints": [
+    "(|00⟩ + |11⟩)/√2",
+    "Only the whole has a state"
+   ],
+   "narration": "Postulate four says joined systems live in the tensor product space. A product state like ket zero tensor ket one splits into separate states, while a state like zero zero plus one one, over root two, cannot be split. In a product, each part has its own state, while in the other, only the whole does; this is called entanglement.",
+   "id": "seg_05_s1",
+   "section": "Postulate 4: Composite Systems",
+   "durationInSeconds": 30
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 147",
+    "Slide 148"
+   ],
+   "heading": "Why This Rule Matters",
+   "subheading": "Dimensions multiply",
+   "steps": [
+    "Joining systems multiplies their dimensions",
+    "So the joint space grows exponentially",
+    "Most joint states are entangled",
+    "Entanglement is a resource for computing"
+   ],
+   "narration": "Joining systems multiplies their dimensions. So the joint space grows exponentially with every qubit added. Most joint states cannot be split, so they are entangled. And entanglement turns out to be a key resource for quantum computing.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s2",
+   "section": "Postulate 4: Composite Systems",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 148"
+   ],
+   "heading": "Dimension of Composite Hilbert Spaces",
+   "subheading": "Three joined qubits: dimension?",
+   "steps": [
+    "Each has dimension 2",
+    "Dimensions multiply: 2 × 2 × 2",
+    "Joint dimension = 8"
+   ],
+   "narration": "Now, calculate the joint Hilbert space dimension: what is the total dimension of three combined qubits? Each one has dimension two. Joining multiplies them: two times two times two. So the joint space has dimension eight.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Postulate 4: Composite Systems",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 149"
+   ],
+   "heading": "The Schrödinger Equation",
+   "formula": "iħ · d|ψ⟩/dt = H|ψ⟩",
+   "explanation": "How a state changes in time",
+   "points": [
+    "d|ψ⟩/dt: the rate of change of the state",
+    "H: the Hamiltonian, the energy operator",
+    "ħ: the reduced Planck constant"
+   ],
+   "narration": "The Schrödinger equation tells how a quantum state changes in time. On the left is the rate at which the state changes. On the right, the Hamiltonian, the operator for the system's total energy, acts on the state. And h bar is the reduced Planck constant.",
+   "id": "seg_06_s1",
+   "section": "The Schrödinger Equation",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 149"
+   ],
+   "heading": "Reading the Equation",
+   "subheading": "We use it conceptually",
+   "steps": [
+    "Know the Hamiltonian and the starting state",
+    "The equation fixes the state at every later time",
+    "No differential equations to solve by hand in this course"
+   ],
+   "narration": "If we know the Hamiltonian and the starting state, the equation fixes the state at every later time. Energy, in other words, drives change. In this course we use the equation conceptually, with no differential equations to solve by hand.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "The Schrödinger Equation",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 149"
+   ],
+   "heading": "Deterministic Evolution in Closed Systems",
+   "subheading": "What do we need to predict the future state?",
+   "steps": [
+    "The starting state |ψ(0)⟩",
+    "The Hamiltonian H",
+    "Nothing else, for a closed system"
+   ],
+   "narration": "What information is fundamentally required to predict the exact future state of any closed quantum system? The starting state. The Hamiltonian. For a closed system, nothing else is needed.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "The Schrödinger Equation",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "matrix",
+   "beat": "example",
+   "sources": [
+    "Slide 150",
+    "Slide 151"
+   ],
+   "heading": "A Single Qubit's Hamiltonian",
+   "name": "H = (ω/2)·Z =",
+   "rows": [
+    [
+     "ω/2",
+     "0"
+    ],
+    [
+     "0",
+     "−ω/2"
+    ]
+   ],
+   "explanation": "Eigenvalues are the allowed energies: +ω/2 and −ω/2",
+   "points": [
+    "|0⟩: energy +ω/2",
+    "|1⟩: energy −ω/2",
+    "Gap between them: ω"
+   ],
+   "narration": "A single qubit's Hamiltonian can be as simple as omega over two times Z. Its eigenvalues are the allowed energies: plus omega over two for ket zero. And minus omega over two for ket one. So the energy gap between the two levels is omega.",
+   "id": "seg_07_s1",
+   "section": "The Hamiltonian",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 150",
+    "Slide 151"
+   ],
+   "heading": "What a Device Hamiltonian Contains",
+   "subheading": "Engineers design all three parts",
+   "steps": [
+    "Each qubit's own energies",
+    "Couplings between neighbouring qubits",
+    "Control fields that apply gates",
+    "Unwanted terms cause errors such as crosstalk"
+   ],
+   "narration": "A real device's Hamiltonian has three parts. Each qubit's own energies. The couplings between neighbouring qubits. And the control fields used to apply gates. Unwanted extra terms are a common source of errors, such as crosstalk.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s2",
+   "section": "The Hamiltonian",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 151"
+   ],
+   "heading": "Eigenvalues as Measurable Energy Levels",
+   "subheading": "Measuring energy: what results are possible?",
+   "steps": [
+    "Energy is the observable H",
+    "Results are its eigenvalues",
+    "Here only +ω/2 or −ω/2"
+   ],
+   "narration": "If we measure this physical qubit's energy, what discrete numerical results can our detector observe? Energy is the observable H. Measurement results are its eigenvalues. So only plus omega over two, or minus omega over two.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "The Hamiltonian",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 149",
+    "Slide 152",
+    "Slide 153"
+   ],
+   "heading": "Ideal versus Real Evolution",
+   "leftTitle": "Ideal, closed system",
+   "leftPoints": [
+    "U(t) = e^(−iHt/ħ), unitary",
+    "No information ever lost"
+   ],
+   "rightTitle": "Real device",
+   "rightPoints": [
+    "Weak contact with the environment",
+    "Noise and decoherence"
+   ],
+   "narration": "For an ideal closed system, the solution is U of t, e to the minus i H t over h bar. It is always unitary, while a real device touches its environment weakly. So ideally no information is ever lost, but in practice noise and decoherence creep in.",
+   "id": "seg_08_s1",
+   "section": "Time Evolution Is Unitary",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 149",
+    "Slide 152"
+   ],
+   "heading": "Why Gates Are Unitary",
+   "subheading": "The physical reason",
+   "steps": [
+    "H is Hermitian",
+    "So e^(−iHt/ħ) is unitary",
+    "Every gate is some H applied for some time",
+    "That is why every gate is unitary"
+   ],
+   "narration": "The Hamiltonian is Hermitian. That makes e to the minus i H t over h bar unitary. Every gate is made by applying some Hamiltonian for some time. That is the physical reason every gate is unitary.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s2",
+   "section": "Time Evolution Is Unitary",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 152",
+    "Slide 153"
+   ],
+   "heading": "The Core Challenge of Quantum Engineering",
+   "subheading": "What is much of quantum engineering about?",
+   "steps": [
+    "Real qubits interact with their surroundings",
+    "That makes evolution non-unitary",
+    "Engineers keep qubits isolated yet controllable"
+   ],
+   "narration": "What is much of quantum engineering and hardware design really fighting to accomplish? Real qubits interact with their surroundings. That makes their evolution non-unitary, and noisy. So engineers fight to keep qubits isolated, yet still controllable.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Time Evolution Is Unitary",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 154",
+    "Slide 155"
+   ],
+   "heading": "Making a Physical X Gate",
+   "subheading": "Gate = control Hamiltonian × time",
+   "steps": [
+    "Switch on a drive proportional to X",
+    "Keep it on for a precise time",
+    "The state rotates: the right time gives X",
+    "Angle set by pulse strength and duration"
+   ],
+   "narration": "To make a physical X gate, engineers switch on a drive proportional to X, using a microwave or laser pulse. They keep it on for a precisely chosen time. The state rotates, and the right time produces exactly X. The rotation angle depends on how strong the pulse is and how long it lasts.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s1",
+   "section": "Gates from Hamiltonians",
+   "durationInSeconds": 27
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 154",
+    "Slide 155"
+   ],
+   "heading": "Calibrated versus Miscalibrated",
+   "leftTitle": "Calibrated pulse",
+   "leftPoints": [
+    "Exactly the intended rotation",
+    "Clean gate"
+   ],
+   "rightTitle": "Slightly wrong pulse",
+   "rightPoints": [
+    "Over- or under-rotation",
+    "Errors that add up over many gates"
+   ],
+   "narration": "A calibrated pulse gives exactly the intended rotation, while a slightly wrong one rotates too much or too little. A calibrated pulse makes a clean gate, while a miscalibrated one causes errors that add up over many gates.",
+   "id": "seg_09_s2",
+   "section": "Gates from Hamiltonians",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 155"
+   ],
+   "heading": "Pulse Timing and Over-Rotation Errors",
+   "subheading": "The pulse lasts 5% too long",
+   "steps": [
+    "Angle ∝ duration",
+    "So the rotation is about 5% too large",
+    "An over-rotation error, repeated in every use"
+   ],
+   "narration": "Predict the systematic error: what happens to our quantum gate if a microwave control pulse lasts five percent too long? The angle grows with the duration. So the rotation is about five percent too large. That over-rotation repeats every time the gate is used.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Gates from Hamiltonians",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 156",
+    "Slide 157"
+   ],
+   "heading": "Energy Eigenstates versus Superpositions",
+   "leftTitle": "Energy eigenstate |E⟩",
+   "leftPoints": [
+    "Gains only an overall phase e^(−iEt/ħ)",
+    "Probabilities never change"
+   ],
+   "rightTitle": "Superposition of energies",
+   "rightPoints": [
+    "The phase between parts keeps changing",
+    "Control software must track it"
+   ],
+   "narration": "An energy eigenstate gains only an overall phase as time passes, while in a superposition of different energies, the phase between the parts keeps changing. So the eigenstate's probabilities never change, while for superpositions, the control software must track the changing phase.",
+   "id": "seg_10_s1",
+   "section": "Stationary States",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 156",
+    "Slide 157"
+   ],
+   "heading": "Why Qubits Use Stationary States",
+   "subheading": "States that stay put",
+   "steps": [
+    "Energy eigenstates are called stationary states",
+    "They do not change on their own",
+    "So they make good |0⟩ and |1⟩"
+   ],
+   "narration": "Energy eigenstates are called stationary states. They do not change on their own, apart from an unobservable phase. That makes them natural choices for ket zero and ket one.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_10_s2",
+   "section": "Stationary States",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 156"
+   ],
+   "heading": "Stationary States Under Free Evolution",
+   "subheading": "A qubit in |0⟩ sits idle for a while",
+   "steps": [
+    "|0⟩ is an energy eigenstate",
+    "It only gains an overall phase",
+    "Measuring still gives 0 with certainty"
+   ],
+   "narration": "Suppose a qubit in state ket zero sits idle in the processor for an interval. What will we measure afterwards? Ket zero is an energy eigenstate. It only gains an overall phase, which changes nothing. So we still measure zero with certainty.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Stationary States",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 142",
+    "Slide 144",
+    "Slide 146",
+    "Slide 148",
+    "Slide 153",
+    "Slide 157"
+   ],
+   "heading": "What We Learned",
+   "narration": "Postulate one: a state is a unit vector. Postulate two: it evolves by a unitary. Postulate three: measurement follows the Born rule and collapses the state. Postulate four: joined systems use tensor products, and most are entangled. And a gate is a Hamiltonian applied for a set time.",
+   "variant": "recap",
+   "steps": [
+    "1. State: a unit vector",
+    "2. Evolution: a unitary",
+    "3. Measurement: Born rule, collapse",
+    "4. Joined systems: tensor products",
+    "Hamiltonian × time = gate"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 145",
+    "Slide 146"
+   ],
+   "heading": "Quick Check",
+   "formula": "0.8|0⟩ + 0.6|1⟩ gives 1.  Next measurement?",
+   "explanation": "Collapse after measurement",
+   "points": [
+    "The state is now |1⟩",
+    "Result 1, with certainty"
+   ],
+   "narration": "Quick check: a qubit in zero point eight ket zero plus zero point six ket one is measured and gives one. What will the next measurement give? The state has collapsed to ket one. So the next result is one, with certainty.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Measurement, Uncertainty & Two-Level Systems",
+   "subtext": "Spin, and the systems that become qubits",
+   "callToAction": "Practise: for 0.8|0⟩ + 0.6|1⟩, list both results and their probabilities",
+   "narration": "Next class, we look at measurement more closely, the uncertainty principle, and the two-level systems that become qubits. Until then, list both results of measuring zero point eight, zero point six, with their probabilities.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 17
+  }
+ ]
+}

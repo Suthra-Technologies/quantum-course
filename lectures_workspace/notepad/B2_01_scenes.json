@@ -1,0 +1,762 @@
+{
+ "classId": "B2_01",
+ "title": "Probability, Expectation & Variance",
+ "moduleId": "B2",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Probability, Expectation & Variance",
+   "subtitle": "Reasoning about random results",
+   "badge": "Beginner · Module B2",
+   "narration": "Run the same quantum program twice on identical hardware, and you can get two completely different answers. Today, we begin Module B2 to master the mathematics of quantum chance.",
+   "id": "seg_01_s1",
+   "section": "Same State, Different Results",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 67"
+   ],
+   "heading": "Warm-Up: The Mystery from Module B1",
+   "leftTitle": "Module B1 Gave Us",
+   "leftPoints": [
+    "Vectors describe pure states",
+    "Unitary matrices evolve states",
+    "Measurement gives an eigenvalue"
+   ],
+   "rightTitle": "Module B2 Demands",
+   "rightPoints": [
+    "Which eigenvalue appears?",
+    "What are the exact odds?",
+    "What is the long-run average?"
+   ],
+   "narration": "In Module B1, we built the language of quantum states: vectors, unitary gates, and observables. We learned that measurement gives an eigenvalue, but physics cannot predict which one on a single run. Classical computers produce one fixed answer, while quantum computers predict a probability distribution over many runs.",
+   "id": "seg_01_s2",
+   "section": "Same State, Different Results",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 67",
+    "Slide 72",
+    "Slide 76",
+    "Slide 81"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will map outcomes into sample spaces and events. You will test whether two qubits are independent or linked. You will calculate expectation values to find the long-run average. And you will measure quantum uncertainty with the variance.",
+   "variant": "recap",
+   "steps": [
+    "Map outcomes into sample spaces and events",
+    "Test independence and conditional odds",
+    "Calculate expectation values from repeated runs",
+    "Measure quantum uncertainty with variance"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Same State, Different Results",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 67",
+    "Slide 68",
+    "Slide 69"
+   ],
+   "heading": "The Map of All Possibilities",
+   "subheading": "Probability runs from 0 to 1",
+   "steps": [
+    "Why we need it: to map every possible measurement",
+    "Probability: 0 means impossible; 1 means certain",
+    "Sample space: complete set of all outcomes",
+    "Event: any specific group of outcomes"
+   ],
+   "narration": "To reason about quantum chance, we need a complete map of every outcome an experiment can produce. Probability is a number from zero, meaning impossible, to one, meaning certain. The sample space is the complete set of all possible outcomes. An event is any specific group of those outcomes.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s1",
+   "section": "Sample Spaces and Events",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 68",
+    "Slide 69"
+   ],
+   "heading": "Two Familiar Sample Spaces",
+   "leftTitle": "A fair die",
+   "leftPoints": [
+    "Sample space: {1, 2, 3, 4, 5, 6}",
+    "Event 'even': {2, 4, 6}",
+    "Each face has chance 1/6"
+   ],
+   "rightTitle": "Two qubits",
+   "rightPoints": [
+    "Sample space: {00, 01, 10, 11}",
+    "Event 'both equal': {00, 11}",
+    "Outcomes depend on quantum state"
+   ],
+   "narration": "A fair die has six outcomes in its sample space, each with probability one sixth. The event even contains two, four, and six. Two qubits have four outcomes: zero-zero, zero-one, one-zero, and one-one. The event both equal contains zero-zero and one-one.",
+   "id": "seg_02_s2",
+   "section": "Sample Spaces and Events",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 69"
+   ],
+   "heading": "Calculating Event Probabilities",
+   "subheading": "Fair die: P(even)?",
+   "steps": [
+    "Sum the probabilities in the event",
+    "P(even) = P(2) + P(4) + P(6)",
+    "1/6 + 1/6 + 1/6 = 3/6 = 1/2"
+   ],
+   "narration": "Now, let's calculate a foundational check: what is the probability of rolling an even number on a fair die? An event's probability is the sum of its outcomes' probabilities. That gives one sixth, three times, which equals one half. Next, we see how to combine different events.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s3",
+   "section": "Sample Spaces and Events",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 67",
+    "Slide 68"
+   ],
+   "heading": "A Linked Pair of Qubits",
+   "subheading": "State (|00⟩ + |11⟩)/√2",
+   "bars": [
+    {
+     "label": "00",
+     "value": 0.5
+    },
+    {
+     "label": "01",
+     "value": 0
+    },
+    {
+     "label": "10",
+     "value": 0
+    },
+    {
+     "label": "11",
+     "value": 0.5
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "The two bits always agree",
+   "narration": "In quantum algorithms, we often ask compound questions: do two qubits agree, or did an error occur? Consider a linked pair of qubits. The outcome zero-zero has probability one half. The outcomes zero-one and one-zero never occur. And one-one takes the remaining half.",
+   "id": "seg_03_s1",
+   "section": "Combining Events",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 68",
+    "Slide 69"
+   ],
+   "heading": "Two Rules for Events",
+   "subheading": "'Or' and 'not'",
+   "steps": [
+    "Why we need rules: to compute compound questions quickly",
+    "Disjoint events cannot happen together: P(A or B) = P(A) + P(B)",
+    "Complement rule: P(not A) = 1 − P(A)",
+    "'Both equal' for linked pair: 0.5 + 0.5 = 1"
+   ],
+   "narration": "To evaluate composite questions without re-counting from scratch, we use event algebra. If two events cannot happen together, they are disjoint, and their chances simply add. The chance that an event does not happen is one minus the chance that it does. For our linked pair, the event both equal has probability one half plus one half, which equals one.",
+   "id": "seg_03_s2",
+   "section": "Combining Events",
+   "durationInSeconds": 30
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 68"
+   ],
+   "heading": "Complementary Outcomes in Superposition",
+   "subheading": "|+⟩|+⟩: P(at least one 1)?",
+   "steps": [
+    "'At least one 1' is the complement of '00'",
+    "P(00) = 0.25",
+    "P(at least one 1) = 1 − 0.25",
+    "= 0.75"
+   ],
+   "narration": "Notice the key question: for the product state ket plus ket plus, what is the chance of observing at least one one? At least one one is the complement of zero-zero. The outcome zero-zero has probability one quarter. So the answer is one minus a quarter, which is three quarters. Next, notice the universal rule that keeps our odds physically meaningful.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Combining Events",
+   "durationInSeconds": 30
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 70",
+    "Slide 71"
+   ],
+   "heading": "All Probabilities Add to 1",
+   "formula": "Σ P(outcome) = 1",
+   "explanation": "Conservation of total probability",
+   "points": [
+    "Why it holds: some outcome always happens",
+    "Vector normalisation in Module B1 guarantees it",
+    "Fast check on every state calculation"
+   ],
+   "narration": "Every experiment must produce some outcome, so probabilities across the sample space add to one. In Module B1, normalising vectors guaranteed this conservation of probability. That makes it an immediate sanity check on every calculation.",
+   "id": "seg_04_s1",
+   "section": "Probabilities Sum to 1",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 70"
+   ],
+   "heading": "Worked Example",
+   "subheading": "Four amplitudes, each 0.5",
+   "steps": [
+    "State has four equal amplitudes: α = 0.5",
+    "Each probability: |0.5|² = 0.25",
+    "Sum across 4 outcomes: 4 × 0.25 = 1.0",
+    "Valid probability distribution ✓"
+   ],
+   "narration": "Consider a state with four equal amplitudes, each zero point five. Each probability is zero point five squared, which is one quarter. Four quarters add to exactly one, confirming a valid probability distribution.",
+   "id": "seg_04_s2",
+   "section": "Probabilities Sum to 1",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 70",
+    "Slide 71"
+   ],
+   "heading": "Detecting Normalisation Violations",
+   "subheading": "Amplitudes 0.6, 0.6, 0.4, 0.2",
+   "steps": [
+    "Squared amplitudes: 0.36 + 0.36 + 0.16 + 0.04",
+    "Total sum = 0.92, which is not 1",
+    "Invalid state: normalisation failed"
+   ],
+   "narration": "Suppose an experimental run yields amplitudes of zero point six, zero point six, zero point four, and zero point two. Is this a valid state? Squaring them gives zero point three six twice, zero point one six, and zero point zero four. Their sum is zero point nine two, not one, so normalisation failed. Next, we test whether separate measurements influence each other.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s3",
+   "section": "Probabilities Sum to 1",
+   "durationInSeconds": 31
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 72",
+    "Slide 73"
+   ],
+   "heading": "Testing Independence: P(A and B) = P(A)·P(B)",
+   "leftTitle": "|+⟩|+⟩ (Product State)",
+   "leftPoints": [
+    "P(q0=0) · P(q1=0) = 0.5 · 0.5 = 0.25",
+    "Actual P(00) = 0.25",
+    "Product rule holds: independent"
+   ],
+   "rightTitle": "Linked Pair",
+   "rightPoints": [
+    "P(q0=0) · P(q1=0) = 0.5 · 0.5 = 0.25",
+    "Actual P(00) = 0.5",
+    "Product rule fails: correlated"
+   ],
+   "narration": "Two events are independent when the chance of both equals the product of their separate chances. For ket plus ket plus, the product rule predicts one quarter for zero-zero, matching the actual joint chance. For the linked pair, the joint chance is one half, failing the product test.",
+   "id": "seg_05_s1",
+   "section": "Independence",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 72",
+    "Slide 73"
+   ],
+   "heading": "What Independence Means",
+   "subheading": "P(A and B) = P(A) · P(B)",
+   "steps": [
+    "Knowing one outcome tells nothing about the other",
+    "States built from separate parts give independent results",
+    "Linked states break the rule, which the test detects"
+   ],
+   "narration": "Independence means knowing one result tells you nothing about the other. States built as products of separate parts always give independent results. Linked states break this rule, so this product test detects them.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "Independence",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 72"
+   ],
+   "heading": "Distinguishing Classical Correlation from Quantum Links",
+   "subheading": "Correlated hardware readings: proof of a quantum link?",
+   "steps": [
+    "Not necessarily proof of quantum links",
+    "Classical control crosstalk can correlate qubits",
+    "Must test statistical significance rigorously"
+   ],
+   "narration": "Notice this subtle question: do correlated hardware readings by themselves prove a quantum link? Not necessarily. Classical crosstalk between qubits can also correlate them. When qubits are correlated, how do we update odds once one is known? Next, we meet conditional probability.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s3",
+   "section": "Independence",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 74",
+    "Slide 75"
+   ],
+   "heading": "Conditional Probability: Updating Odds",
+   "formula": "P(A | B) = P(A and B) / P(B)",
+   "explanation": "P of A given that B has occurred",
+   "points": [
+    "Event B is confirmed: it shrinks our sample space",
+    "Dividing by P(B) rescales total probability back to 1",
+    "Quantifies what one measurement reveals about another"
+   ],
+   "narration": "When qubits are correlated, observing one outcome changes our knowledge of the remaining system. Conditional probability, written P of A given B, calculates the chance of A once B is confirmed. We divide the chance of both by the probability of B, which rescales to the new reality.",
+   "id": "seg_06_s1",
+   "section": "Conditional Probability",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 74"
+   ],
+   "heading": "The Linked Pair",
+   "subheading": "First qubit reads 0: what about the second?",
+   "steps": [
+    "Joint probability: P(00) = 0.5",
+    "Prior probability: P(first reads 0) = 0.5",
+    "P(second 0 | first 0) = 0.5 / 0.5 = 1 (certain)"
+   ],
+   "narration": "For our linked pair, the joint outcome zero-zero has probability one half. The first qubit reads zero with probability one half. Dividing one half by one half gives one, so the second qubit is certain to read zero once the first did.",
+   "id": "seg_06_s2",
+   "section": "Conditional Probability",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 74",
+    "Slide 75"
+   ],
+   "heading": "Conditional Independence in Product States",
+   "subheading": "Same question for product state |+⟩|+⟩",
+   "steps": [
+    "Joint probability: P(00) = 0.25",
+    "Prior probability: P(first reads 0) = 0.5",
+    "Conditional: 0.25 / 0.5 = 0.5 (unchanged)"
+   ],
+   "narration": "Now, compare that with a separable product state: what is the conditional probability for ket plus ket plus? The outcome zero-zero has probability one quarter, while the first qubit reads zero half the time. Dividing one quarter by one half leaves one half, showing the first measurement taught us nothing. Next, we attach real numbers to outcomes using random variables.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s3",
+   "section": "Conditional Probability",
+   "durationInSeconds": 30
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 77",
+    "Slide 78"
+   ],
+   "heading": "Assigning Numbers: The Random Variable",
+   "leftTitle": "Measurement Outcome",
+   "leftPoints": [
+    "Outcome 0 (state label)",
+    "Outcome 1 (state label)",
+    "Raw outcomes are just labels"
+   ],
+   "rightTitle": "Numeric Value (Z)",
+   "rightPoints": [
+    "+1 (eigenvalue of Z)",
+    "−1 (eigenvalue of Z)",
+    "Numbers allow arithmetic"
+   ],
+   "narration": "Measurement outcomes like zero and one are merely labels. You cannot average letters on a screen. A random variable assigns a real number to each outcome. Measuring Pauli Z gives plus one for zero and minus one for one, matching the eigenvalues from Module B1.",
+   "id": "seg_07_s1",
+   "section": "Random Variables",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 77",
+    "Slide 78"
+   ],
+   "heading": "Multi-Qubit Strings: Parity Measurement",
+   "subheading": "Multiplying outcome values",
+   "steps": [
+    "Multiply assigned values for each qubit",
+    "Bitstring '01': (+1) × (−1) = −1",
+    "Even count of 1s yields +1 (even parity)",
+    "Odd count of 1s yields −1 (odd parity)"
+   ],
+   "narration": "For multiple qubits, multiply their values together. Bitstring zero-one evaluates to plus one times minus one, giving minus one. An even number of ones yields plus one, while an odd number yields minus one, so the product tracks parity.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s2",
+   "section": "Random Variables",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 77"
+   ],
+   "heading": "Parity of the Bitstring 11",
+   "subheading": "Assigned parity value of '11'?",
+   "steps": [
+    "Each bit 1 contributes value −1",
+    "(−1) × (−1) = +1",
+    "Two 1s: even parity confirmed"
+   ],
+   "narration": "Notice the assigned parity value: what value does the bitstring one-one receive? Each one contributes minus one. Minus one times minus one is plus one, confirming even parity. Next, we find the long-run average using the expectation value.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s3",
+   "section": "Random Variables",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "measurement",
+   "beat": "intuition",
+   "sources": [
+    "Slide 76",
+    "Slide 79"
+   ],
+   "heading": "Repeated Runs: The Running Average",
+   "subheading": "P(0) = 0.8, P(1) = 0.2",
+   "stateLabel": "P(0) = 0.8, P(1) = 0.2",
+   "outcomes": [
+    {
+     "label": "0 (+1)",
+     "probability": 0.8
+    },
+    {
+     "label": "1 (−1)",
+     "probability": 0.2
+    }
+   ],
+   "shots": 100,
+   "caption": "Each run yields ±1; the running mean settles near 0.6",
+   "narration": "Suppose we measure a qubit with eighty percent chance of zero and twenty percent chance of one. Every run gives plus one or minus one. Over many runs, the running average steadily stabilizes near zero point six.",
+   "id": "seg_08_s1",
+   "section": "Expectation Value",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 79",
+    "Slide 80"
+   ],
+   "heading": "The Expectation Value: Center of Mass",
+   "formula": "E[X] = Σ x · P(x)",
+   "explanation": "Quantum expectation: ⟨Z⟩ = ⟨ψ|Z|ψ⟩",
+   "points": [
+    "(+1)(0.8) + (−1)(0.2) = 0.6",
+    "The weighted long-run average across many runs",
+    "Notice: no single run ever returns 0.6"
+   ],
+   "narration": "The expectation value multiplies each possible value by its probability and adds them. Here, plus one times zero point eight plus minus one times zero point two equals zero point six. It is the long-run average, though no single run ever returns zero point six.",
+   "id": "seg_08_s2",
+   "section": "Expectation Value",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 79",
+    "Slide 80"
+   ],
+   "heading": "Calculating Expectation Values",
+   "subheading": "Expected value of a fair six-sided die",
+   "steps": [
+    "Values: 1, 2, 3, 4, 5, 6; each probability = 1/6",
+    "Sum: (1 + 2 + 3 + 4 + 5 + 6) / 6 = 21/6",
+    "Expected value = 3.5 (never observed on a single roll)"
+   ],
+   "narration": "Here is a concrete check: what is the true expectation value of rolling a fair six-sided die? Sum one through six to get twenty-one, and divide by six. The answer is three point five, a value no single roll can show. Next, we measure spread with variance.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s3",
+   "section": "Expectation Value",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 81",
+    "Slide 82"
+   ],
+   "heading": "Quantifying Uncertainty: The Variance",
+   "formula": "Var[X] = E[X²] − (E[X])²",
+   "explanation": "Average squared deviation from the mean",
+   "points": [
+    "Why we need it: to measure spread around the mean",
+    "For ±1 observable values: X² = 1 always",
+    "Simplifies directly to: Var = 1 − ⟨Z⟩²"
+   ],
+   "narration": "An average alone is blind to spread. Two states can share an average of zero while one swings wildly and the other never moves. To quantify spread, we use the variance. For plus or minus one values, every square is one, so variance is one minus the expectation squared.",
+   "id": "seg_09_s1",
+   "section": "Variance and Spread",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 81"
+   ],
+   "heading": "Worked Example: Spread and Deviation",
+   "subheading": "Expectation ⟨Z⟩ = 0.6",
+   "steps": [
+    "Variance: Var = 1 − (0.6)² = 1 − 0.36 = 0.64",
+    "Standard deviation: σ = √0.64 = 0.8",
+    "Averaging over N runs: uncertainty = 0.8 / √N"
+   ],
+   "narration": "With an expectation of zero point six, the variance is one minus zero point three six, which is zero point six four. Taking the square root gives the standard deviation, zero point eight. Over N runs, the uncertainty in your average is zero point eight over the root of N.",
+   "id": "seg_09_s2",
+   "section": "Variance and Spread",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 81",
+    "Slide 82"
+   ],
+   "heading": "Statistical Scaling with Sample Size",
+   "subheading": "Four times as many runs?",
+   "steps": [
+    "Uncertainty scales with 1 / √N",
+    "Four times N: √(4N) = 2√N",
+    "Uncertainty is cut exactly in half"
+   ],
+   "narration": "Predict how precision improves: what happens to our statistical uncertainty when we collect four times as many runs? Uncertainty scales as one over the square root of N. The square root of four is two, so quadrupling runs cuts error in half. Next, we see how expectation values add.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_09_s3",
+   "section": "Variance and Spread",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 83",
+    "Slide 84"
+   ],
+   "heading": "The Power of Linearity: Averages of Sums",
+   "subheading": "E[aA + bB] = a·E[A] + b·E[B]",
+   "steps": [
+    "Why we need it: algorithms measure multi-term observables",
+    "Average each component observable separately",
+    "Weight and sum the individual averages directly",
+    "Holds universally, even when terms are correlated"
+   ],
+   "narration": "In quantum algorithms, total energy is often a sum of many terms. Fortunately, expectation values have linearity: the average of a weighted sum is always the weighted sum of individual averages, holding even when terms are correlated.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s1",
+   "section": "Averages of Sums",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 83"
+   ],
+   "heading": "Worked Example: 0.5·Z + 0.2·X",
+   "leftTitle": "Measured Observables",
+   "leftPoints": [
+    "⟨Z⟩ = 0.6 (from Z measurements)",
+    "⟨X⟩ = 0.1 (from X measurements)"
+   ],
+   "rightTitle": "Linear Combination",
+   "rightPoints": [
+    "0.5 × 0.6 = 0.30",
+    "0.2 × 0.1 = 0.02",
+    "Total = 0.30 + 0.02 = 0.32"
+   ],
+   "narration": "Suppose our observable is zero point five Z plus zero point two X. If Z averages zero point six, weighting it gives zero point three zero. If X averages zero point one, weighting it gives zero point zero two. Adding them yields zero point three two.",
+   "id": "seg_10_s2",
+   "section": "Averages of Sums",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 84"
+   ],
+   "heading": "Incompatibility of Non-Commuting Observables",
+   "subheading": "Can Z and X be measured in the exact same run?",
+   "steps": [
+    "No: Z and X do not commute, requiring different bases",
+    "Measure each term in its own dedicated batch of runs",
+    "Linearity safely recombines the sampled averages"
+   ],
+   "narration": "Can observables Z and X ever be measured simultaneously in the exact same physical run? No, because Pauli Z and X do not commute, requiring different detector settings. Each term gets its own batch of runs, and linearity safely combines their averages.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_10_s3",
+   "section": "Averages of Sums",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 69",
+    "Slide 73",
+    "Slide 75",
+    "Slide 80",
+    "Slide 82"
+   ],
+   "heading": "Synthesis: The Probability Toolkit",
+   "narration": "Let's synthesize our probability toolkit. Quantum states predict probability distributions, with total probability summing to one. Independent measurements follow the product rule, while conditional probability updates odds when qubits are correlated. Random variables assign numbers to outcomes, yielding expectation values as long-run averages. And variance measures quantum uncertainty, with linearity combining averages across multi-qubit systems.",
+   "variant": "recap",
+   "steps": [
+    "Sample spaces map all possible measurement realities",
+    "Total probability sums to 1 (from vector normalisation)",
+    "Independent: P(A and B) = P(A)·P(B); Conditional: P(A|B)",
+    "Expectation value E[X] = Σ x·P(x) gives long-run mean",
+    "Variance Var = 1 − ⟨Z⟩² quantifies quantum uncertainty"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 27
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 79",
+    "Slide 81"
+   ],
+   "heading": "Quick Check: Expectation and Variance",
+   "formula": "P(0) = 0.3:  ⟨Z⟩ = ?   Var = ?",
+   "explanation": "Z observable assigns +1 to 0, and −1 to 1",
+   "points": [
+    "P(1) = 1 − 0.3 = 0.7",
+    "⟨Z⟩ = (+1)(0.3) + (−1)(0.7) = −0.4",
+    "Var = 1 − (−0.4)² = 1 − 0.16 = 0.84"
+   ],
+   "narration": "Quick check: a qubit yields zero thirty percent of the time. What are its expectation value and variance? The probability of one is zero point seven, giving an expectation of minus zero point four. The variance is one minus minus zero point four squared, which gives zero point eight four.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Bayes' Theorem & Sampling",
+   "subtext": "How many shots do we need?",
+   "callToAction": "Homework: for our linked pair, calculate P(second = 1 | first = 1)",
+   "narration": "Next class, we study Bayes' theorem and how many runs we need to guarantee confidence. Until then, for the linked pair, compute the chance the second qubit reads one, given the first did.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 17
+  }
+ ]
+}

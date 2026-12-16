@@ -1,0 +1,812 @@
+{
+ "classId": "B8_03",
+ "title": "Toffoli Gates & Phase Kickback",
+ "moduleId": "B8",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Toffoli Gates & Phase Kickback",
+   "subtitle": "Reversible logic, and a gate that changes its own control",
+   "badge": "Beginner · Module B8",
+   "narration": "Can a CNOT change its own control qubit? It can, and that surprise powers the first quantum algorithms. Today we meet the Toffoli gate, and then phase kickback.",
+   "id": "seg_01_s1",
+   "section": "Two Controls and a Surprise",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 443",
+    "Slide 452"
+   ],
+   "heading": "Two Ideas for Today",
+   "leftTitle": "Toffoli gate",
+   "leftPoints": [
+    "Two controls, one target",
+    "Classical logic inside circuits"
+   ],
+   "rightTitle": "Phase kickback",
+   "rightPoints": [
+    "A phase moves to the control",
+    "Turns function evaluations into answers"
+   ],
+   "narration": "The Toffoli gate has two controls and one target, while phase kickback is an effect of any controlled gate. Toffolis bring classical logic into circuits, for steps that compute a function f, called oracles. And kickback turns those function evaluations into measurable answers; Module B12 builds algorithms on both.",
+   "id": "seg_01_s2",
+   "section": "Two Controls and a Surprise",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 443",
+    "Slide 448",
+    "Slide 452",
+    "Slide 459"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will apply the Toffoli gate as a reversible AND. You will count what it costs on hardware. You will explain phase kickback. And you will read a kicked-back phase as a bit.",
+   "variant": "recap",
+   "steps": [
+    "Apply the Toffoli gate",
+    "Count what it costs",
+    "Explain phase kickback",
+    "Read a kicked-back phase"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Two Controls and a Surprise",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 443",
+    "Slide 444"
+   ],
+   "heading": "Toffoli Truth Table",
+   "leftTitle": "Input |a, b, c⟩",
+   "leftPoints": [
+    "|110⟩",
+    "|111⟩",
+    "|100⟩",
+    "|010⟩"
+   ],
+   "rightTitle": "Output",
+   "rightPoints": [
+    "|111⟩: target flipped",
+    "|110⟩: target flipped",
+    "|100⟩: unchanged",
+    "|010⟩: unchanged"
+   ],
+   "narration": "Input one one zero becomes one one one, because both controls are one. Input one one one becomes one one zero. Input one zero zero is unchanged. And input zero one zero is unchanged too.",
+   "id": "seg_02_s1",
+   "section": "The Toffoli Gate",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 444",
+    "Slide 445"
+   ],
+   "heading": "Toffoli Properties",
+   "subheading": "Also called CCNOT",
+   "steps": [
+    "Flips the target only if both controls are 1",
+    "Leaves the controls unchanged",
+    "Self-inverse: twice gives the identity",
+    "Acts on each branch of a superposition"
+   ],
+   "narration": "The Toffoli flips the target only when both controls are one. It never changes the controls. Applying it twice returns the original state. And on superpositions, it acts on each branch separately.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s2",
+   "section": "The Toffoli Gate",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 444",
+    "Slide 445"
+   ],
+   "heading": "Pause and Apply",
+   "subheading": "Toffoli on (|100⟩ + |110⟩)/√2",
+   "steps": [
+    "|100⟩: one control is 0, unchanged",
+    "|110⟩: both controls 1, becomes |111⟩",
+    "Result: (|100⟩ + |111⟩)/√2"
+   ],
+   "narration": "Pause: what does a Toffoli do to one zero zero plus one one zero, over root two? In one zero zero, the second control is zero, so nothing changes. In one one zero, both controls are one, so it becomes one one one. The result is one zero zero plus one one one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "The Toffoli Gate",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 446",
+    "Slide 447"
+   ],
+   "heading": "A Reversible AND",
+   "formula": "|a, b, 0⟩ → |a, b, a·b⟩",
+   "explanation": "With the target at 0, it stores a AND b",
+   "points": [
+    "Inputs a and b are kept",
+    "The target receives a AND b",
+    "Nothing is lost, so it is reversible"
+   ],
+   "narration": "Start the target in zero. The Toffoli keeps the inputs a and b. It writes a AND b into the target. Because nothing is lost, the operation is reversible, unlike an ordinary AND gate.",
+   "id": "seg_03_s1",
+   "section": "A Reversible AND",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 446"
+   ],
+   "heading": "Worked Examples",
+   "subheading": "Target starts at 0",
+   "steps": [
+    "|1, 1, 0⟩ → |1, 1, 1⟩: 1 AND 1 = 1",
+    "|1, 0, 0⟩ → |1, 0, 0⟩: 1 AND 0 = 0",
+    "|0, 1, 0⟩ → |0, 1, 0⟩: 0 AND 1 = 0"
+   ],
+   "narration": "With inputs one and one, the target becomes one. With inputs one and zero, it stays zero. With zero and one, it also stays zero.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_03_s2",
+   "section": "A Reversible AND",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 446",
+    "Slide 447"
+   ],
+   "heading": "Pause and Build",
+   "subheading": "How do we get OR from AND?",
+   "steps": [
+    "a OR b = NOT(NOT a AND NOT b)",
+    "X on both inputs, Toffoli, X on the target",
+    "Then undo the input X gates"
+   ],
+   "narration": "Pause: how could we build OR using a Toffoli? A OR b equals NOT of, NOT a AND NOT b. So apply X to both inputs, apply the Toffoli, then X on the target. Finally undo the input X gates. This is why Toffolis can build any Boolean function.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "A Reversible AND",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "bar_chart",
+   "beat": "formal",
+   "sources": [
+    "Slide 448",
+    "Slide 449"
+   ],
+   "heading": "Inside One Toffoli",
+   "subheading": "Standard decomposition into basic gates",
+   "bars": [
+    {
+     "label": "CNOT",
+     "value": 6
+    },
+    {
+     "label": "T or T†",
+     "value": 7
+    },
+    {
+     "label": "H",
+     "value": 2
+    }
+   ],
+   "yLabel": "Gates per Toffoli",
+   "caption": "T-count 7: expensive on noisy and error-corrected machines",
+   "narration": "Hardware cannot run a Toffoli directly. The standard decomposition uses about six CNOTs. It also uses seven T or T dagger gates. And it needs two Hadamards.",
+   "id": "seg_04_s1",
+   "section": "What a Toffoli Costs",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 448",
+    "Slide 449"
+   ],
+   "heading": "Why That Is Expensive",
+   "subheading": "Costly in both eras",
+   "steps": [
+    "Noisy devices: six noisy CNOTs",
+    "Error-corrected devices: seven costly T gates",
+    "Oracle designers use as few Toffolis as possible"
+   ],
+   "narration": "On today's noisy devices, the six CNOTs add a lot of error. On error-corrected machines, the seven T gates dominate the cost. So oracle designers use as few Toffolis as they can.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "What a Toffoli Costs",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 448"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "An oracle uses 10 Toffolis",
+   "steps": [
+    "CNOTs: 10 × 6 = 60",
+    "T-count: 10 × 7 = 70",
+    "Far more than the circuit diagram suggests"
+   ],
+   "narration": "Pause: an oracle contains ten Toffoli gates. What does it really cost? Ten times six gives sixty CNOTs. Ten times seven gives a T-count of seventy. That is far more than the tidy circuit diagram suggests.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "What a Toffoli Costs",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 443",
+    "Slide 450"
+   ],
+   "heading": "Toffoli and Multi-Controlled X",
+   "subheading": "More controls, same idea",
+   "steps": [
+    "Toffoli: controls q0, q1; target q2",
+    "Multi-controlled X: controls q0, q1, q2; target q3",
+    "Flips the target only if every control is 1",
+    "Module B10 writes each as one line of code"
+   ],
+   "narration": "The Toffoli has controls on qubits zero and one, and its target on qubit two. A multi-controlled X can have any number of controls, here qubits zero, one and two, with target three. It flips the target only when every control is one. In Module B10, each becomes a single line of code.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s1",
+   "section": "Multi-Controlled Gates",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 450",
+    "Slide 451"
+   ],
+   "heading": "Decomposing Multi-Controlled Gates",
+   "leftTitle": "With ancillas",
+   "leftPoints": [
+    "Extra helper qubits",
+    "Fewer gates"
+   ],
+   "rightTitle": "Without ancillas",
+   "rightPoints": [
+    "No extra qubits",
+    "Many more gates"
+   ],
+   "narration": "With ancillas, we spend extra helper qubits, while without them we need none. But with ancillas we need fewer gates, while without them the gate count grows much faster.",
+   "id": "seg_05_s2",
+   "section": "Multi-Controlled Gates",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 450",
+    "Slide 451"
+   ],
+   "heading": "Pause and Advise",
+   "subheading": "An oracle needs a 6-control gate",
+   "steps": [
+    "Cost grows with every control",
+    "Reduce controls if the logic allows",
+    "Reuse ancillas to cut depth"
+   ],
+   "narration": "Pause: your oracle needs a gate with six controls. What would you advise? Remember that cost grows with every control. Reduce the number of controls if the logic allows. And reuse ancilla qubits to cut the depth.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Multi-Controlled Gates",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 452",
+    "Slide 453",
+    "Slide 454"
+   ],
+   "heading": "Eigenstates: Only a Phase Changes",
+   "formula": "U|u⟩ = e^(iφ)|u⟩",
+   "explanation": "The state survives; only a phase appears",
+   "points": [
+    "|u⟩: an eigenstate of U",
+    "e^(iφ): its eigenvalue, size 1",
+    "Kickback needs the target in |u⟩"
+   ],
+   "narration": "Phase kickback starts with an eigenstate. If the target is an eigenstate u of U, then U leaves it unchanged except for a phase. That phase is the eigenvalue, of size one. Kickback needs the target prepared in such a state.",
+   "id": "seg_06_s1",
+   "section": "Eigenstates of the Target Gate",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 453",
+    "Slide 454"
+   ],
+   "heading": "Familiar Eigenstates",
+   "subheading": "Gates that only multiply by a phase",
+   "steps": [
+    "X|+⟩ = +|+⟩",
+    "X|−⟩ = −|−⟩",
+    "T|1⟩ = e^(iπ/4)|1⟩"
+   ],
+   "narration": "X leaves ket plus unchanged, with eigenvalue plus one. X multiplies ket minus by minus one. And T multiplies ket one by e to the i pi over four.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "Eigenstates of the Target Gate",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 453"
+   ],
+   "heading": "Pause and Test",
+   "subheading": "Is |0⟩ an eigenstate of X?",
+   "steps": [
+    "X|0⟩ = |1⟩",
+    "|1⟩ is not a multiple of |0⟩",
+    "No: X changes the state itself"
+   ],
+   "narration": "Pause: is ket zero an eigenstate of X? X turns ket zero into ket one. Ket one is not just ket zero times a phase. So no, X changes the state itself, and no kickback happens.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Eigenstates of the Target Gate",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 455",
+    "Slide 456"
+   ],
+   "heading": "Where the Phase Goes",
+   "formula": "(|0⟩ + |1⟩)|u⟩ → (|0⟩ + e^(iφ)|1⟩)|u⟩",
+   "explanation": "Controlled-U with the control in superposition",
+   "points": [
+    "|0⟩ branch: U not applied",
+    "|1⟩ branch: U gives e^(iφ)|u⟩",
+    "Factor out |u⟩: the phase sits on the control"
+   ],
+   "narration": "Apply controlled-U with the control in superposition. In the zero branch, U is not applied. In the one branch, U multiplies the target by e to the i phi. Factoring out ket u, the phase now sits on the control's one component.",
+   "id": "seg_07_s1",
+   "section": "The Phase Moves to the Control",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 455",
+    "Slide 456"
+   ],
+   "heading": "Why the Phase Can Move",
+   "subheading": "A number belongs to the whole product",
+   "steps": [
+    "The target ends exactly as |u⟩",
+    "The phase is just a number in a product state",
+    "So we can attach it to the control instead"
+   ],
+   "narration": "The target ends exactly where it started, in ket u. The phase is just a number multiplying one branch of a product state. So we are free to attach it to the control, where it becomes a relative phase.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "The Phase Moves to the Control",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 456"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Controlled-T with target |1⟩, control |+⟩",
+   "steps": [
+    "T|1⟩ = e^(iπ/4)|1⟩",
+    "Control becomes (|0⟩ + e^(iπ/4)|1⟩)/√2",
+    "Target stays |1⟩"
+   ],
+   "narration": "Pause: what happens with controlled-T, the target in ket one and the control in ket plus? T multiplies ket one by e to the i pi over four. So the control picks up that relative phase. The target stays ket one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "The Phase Moves to the Control",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 457",
+    "Slide 458"
+   ],
+   "heading": "CNOT with Target |−⟩",
+   "subheading": "Prepare |+⟩|−⟩, apply CNOT, read the control",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "X",
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 2
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 3
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 4
+    }
+   ],
+   "caption": "The control reads 1 every time",
+   "narration": "H makes the control ket plus, while X then H makes the target ket minus. Then the CNOT acts. A final Hadamard on the control reads it out. Surprisingly, the control reads one every time.",
+   "id": "seg_08_s1",
+   "section": "CNOT with Target |−⟩",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 457",
+    "Slide 458"
+   ],
+   "heading": "Why the Control Flips",
+   "subheading": "X|−⟩ = −|−⟩",
+   "steps": [
+    "|0⟩ branch: target untouched",
+    "|1⟩ branch: X|−⟩ = −|−⟩, a minus sign",
+    "Control: (|0⟩ − |1⟩)/√2 = |−⟩",
+    "Final H: |−⟩ → |1⟩"
+   ],
+   "narration": "In the zero branch, the target is untouched. In the one branch, X multiplies ket minus by minus one. That minus sign lands on the control, turning ket plus into ket minus. The final Hadamard turns ket minus into ket one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s2",
+   "section": "CNOT with Target |−⟩",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 458"
+   ],
+   "heading": "Pause and Reflect",
+   "subheading": "Which qubit did the CNOT change?",
+   "steps": [
+    "The target stayed |−⟩",
+    "The control changed from |+⟩ to |−⟩",
+    "In the X basis, control and target swap roles"
+   ],
+   "narration": "Pause: which qubit did the CNOT actually change? The target stayed ket minus. The control changed from ket plus to ket minus. In the X basis, control and target swap their roles.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "CNOT with Target |−⟩",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 459",
+    "Slide 460"
+   ],
+   "heading": "Reading a Phase with H",
+   "leftTitle": "Kicked-back phase",
+   "leftPoints": [
+    "φ = 0: control (|0⟩ + |1⟩)/√2",
+    "φ = π: control (|0⟩ − |1⟩)/√2"
+   ],
+   "rightTitle": "After H on the control",
+   "rightPoints": [
+    "|0⟩: reads 0",
+    "|1⟩: reads 1"
+   ],
+   "narration": "A phase of zero leaves the control in ket plus, so after H it reads zero. A phase of pi leaves it in ket minus, so after H it reads one.",
+   "id": "seg_09_s1",
+   "section": "Reading Out the Phase",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 457",
+    "Slide 459"
+   ],
+   "heading": "Measuring the Control",
+   "subheading": "After CNOT with target |−⟩, then H",
+   "stateLabel": "H|−⟩ = |1⟩",
+   "outcomes": [
+    {
+     "label": "0",
+     "probability": 0
+    },
+    {
+     "label": "1",
+     "probability": 1
+    }
+   ],
+   "shots": 100,
+   "caption": "A phase of π became a certain 1",
+   "narration": "Run the kickback circuit many times and measure the control. Zero never appears. One appears every single time. The hidden phase of pi became a certain outcome.",
+   "id": "seg_09_s2",
+   "section": "Reading Out the Phase",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 459",
+    "Slide 460"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "What if φ is neither 0 nor π?",
+   "steps": [
+    "H alone gives only a biased coin",
+    "Use many controlled-U gates",
+    "Then an inverse QFT: phase estimation"
+   ],
+   "narration": "Pause: what if the phase is neither zero nor pi? A Hadamard alone then gives only a biased coin. Instead we use many controlled-U gates. And then an inverse Q F T, which is phase estimation.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Reading Out the Phase",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 452",
+    "Slide 459"
+   ],
+   "heading": "Algorithms Built on Kickback",
+   "subheading": "One mechanism, many uses",
+   "steps": [
+    "Deutsch–Jozsa",
+    "Bernstein–Vazirani",
+    "Phase estimation",
+    "Shor's algorithm"
+   ],
+   "narration": "Phase kickback is the mechanism behind Deutsch–Jozsa. It drives Bernstein–Vazirani. It is the core of phase estimation. And through phase estimation, it powers Shor's algorithm.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s1",
+   "section": "Why Kickback Matters",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 459",
+    "Slide 460"
+   ],
+   "heading": "Two Ways to Read the Answer",
+   "leftTitle": "Kickback + Hadamards",
+   "leftPoints": [
+    "Single-bit answers",
+    "Deutsch–Jozsa"
+   ],
+   "rightTitle": "Kickback + inverse QFT",
+   "rightPoints": [
+    "Many-bit answers",
+    "Phase estimation and Shor"
+   ],
+   "narration": "Kickback plus Hadamards gives single-bit answers, while kickback plus an inverse Q F T gives many-bit answers. The first appears in Deutsch–Jozsa, and the second in phase estimation and Shor.",
+   "id": "seg_10_s2",
+   "section": "Why Kickback Matters",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 453"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Why do oracles prepare an ancilla in |−⟩?",
+   "steps": [
+    "|−⟩ is an eigenstate of X",
+    "An X-based oracle then gives ±1 phases",
+    "Kickback writes the answer on the input qubits"
+   ],
+   "narration": "Pause: why does Deutsch–Jozsa prepare its helper qubit in ket minus? Ket minus is an eigenstate of X. So an X-based oracle produces plus or minus one phases. Kickback then writes the answer onto the input qubits.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Why Kickback Matters",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 445",
+    "Slide 449",
+    "Slide 451",
+    "Slide 456",
+    "Slide 460"
+   ],
+   "heading": "What We Learned",
+   "narration": "The Toffoli is a reversible AND. It costs about six CNOTs and seven T gates. Multi-controlled gates trade ancilla qubits for fewer gates. Phase kickback puts an eigenvalue's phase on the control. And a Hadamard reads a phase of zero or pi as a bit.",
+   "variant": "recap",
+   "steps": [
+    "Toffoli: a reversible AND",
+    "Cost: about 6 CNOTs, T-count 7",
+    "MCX: ancillas trade qubits for gates",
+    "Kickback puts the phase on the control",
+    "H reads 0 or π as a bit"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 453",
+    "Slide 459"
+   ],
+   "heading": "Quick Check",
+   "formula": "|+⟩|+⟩ → CNOT → H on control → ?",
+   "explanation": "X|+⟩ = +|+⟩",
+   "points": [
+    "Eigenvalue +1: no sign kicked back",
+    "Control stays |+⟩, so H gives 0"
+   ],
+   "narration": "Quick check: now the target is ket plus instead of ket minus. What does the control read? X leaves ket plus unchanged, with eigenvalue plus one. So no sign is kicked back, and the control reads zero.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: The Circuit Model",
+   "subtext": "Module B9: universal gate sets",
+   "callToAction": "Practise: trace the kickback example by hand with target |−⟩ and with target |+⟩",
+   "narration": "That completes Module B8. Next, we step back to the circuit model itself, and the universal gate sets that build every computation. Until then, trace today's kickback example by hand, with both targets.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 17
+  }
+ ]
+}

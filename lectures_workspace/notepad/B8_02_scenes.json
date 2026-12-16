@@ -1,0 +1,870 @@
+{
+ "classId": "B8_02",
+ "title": "Observables, Expectation Values & GHZ/W States",
+ "moduleId": "B8",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Observables, Expectation Values & GHZ/W States",
+   "subtitle": "What algorithms actually measure",
+   "badge": "Beginner · Module B8",
+   "narration": "Most near-term quantum algorithms do not output a single answer. They output an average, an expectation value. Today we learn to compute them, and meet two famous three-qubit states.",
+   "id": "seg_01_s1",
+   "section": "From Single Shots to Averages",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 425"
+   ],
+   "heading": "One Shot versus Many",
+   "leftTitle": "A single shot",
+   "leftPoints": [
+    "Gives +1 or −1",
+    "Random"
+   ],
+   "rightTitle": "Many shots",
+   "rightPoints": [
+    "Give an average, like 0.4",
+    "Predictable: ⟨ψ|O|ψ⟩"
+   ],
+   "narration": "A single shot of a Pauli measurement gives plus one or minus one, while many shots give an average such as zero point four. The single result is random, while the average is predictable.",
+   "id": "seg_01_s2",
+   "section": "From Single Shots to Averages",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 425",
+    "Slide 430",
+    "Slide 432",
+    "Slide 434"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will explain what an observable is. You will compute expectation values from counts. You will estimate the energy of a simple Hamiltonian. And you will build and compare GHZ and W states.",
+   "variant": "recap",
+   "steps": [
+    "Explain what an observable is",
+    "Compute expectations from counts",
+    "Estimate a Hamiltonian's energy",
+    "Build and compare GHZ and W"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "From Single Shots to Averages",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 426",
+    "Slide 427"
+   ],
+   "heading": "Observables and Their Outcomes",
+   "leftTitle": "Observable",
+   "leftPoints": [
+    "Z",
+    "X",
+    "Z ⊗ Z"
+   ],
+   "rightTitle": "Eigenvalue: eigenstate",
+   "rightPoints": [
+    "+1: |0⟩, −1: |1⟩",
+    "+1: |+⟩, −1: |−⟩",
+    "+1: even parity, −1: odd parity"
+   ],
+   "narration": "For Z, the result is plus one for ket zero and minus one for ket one. For X, it is plus one for ket plus and minus one for ket minus. For Z tensor Z, it is plus one for even parity and minus one for odd parity.",
+   "id": "seg_02_s1",
+   "section": "Observables and Their Values",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 426",
+    "Slide 427"
+   ],
+   "heading": "The Rules",
+   "subheading": "Every measurable quantity is an operator",
+   "steps": [
+    "An observable is a Hermitian operator",
+    "Its eigenvalues are the possible results",
+    "Its eigenvectors form the measurement basis",
+    "Paulis always give +1 or −1"
+   ],
+   "narration": "Every measurable quantity is a Hermitian operator. Its eigenvalues are the only results we can get. Its eigenvectors form the basis we measure in. And Pauli operators always give plus one or minus one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s2",
+   "section": "Observables and Their Values",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 426"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "How do we measure X if hardware reads only Z?",
+   "steps": [
+    "X's eigenbasis is |+⟩, |−⟩",
+    "Rotate it onto Z with H",
+    "Then read 0 as +1 and 1 as −1"
+   ],
+   "narration": "Pause: how do we measure the observable X, if hardware only reads Z? X's eigenbasis is ket plus and ket minus. A Hadamard rotates that basis onto Z. Then we read zero as plus one and one as minus one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Observables and Their Values",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 428",
+    "Slide 429"
+   ],
+   "heading": "The Z Expectation Value",
+   "formula": "⟨Z⟩ = P(0) − P(1)",
+   "explanation": "Average of +1 for 0 and −1 for 1",
+   "points": [
+    "Each 0 counts as +1",
+    "Each 1 counts as −1",
+    "Average over all shots"
+   ],
+   "narration": "For Z, each zero counts as plus one. Each one counts as minus one. Averaging over all shots gives P zero minus P one.",
+   "id": "seg_03_s1",
+   "section": "Single-Qubit Expectation Values",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 428"
+   ],
+   "heading": "Worked Example",
+   "subheading": "Counts {'0': 700, '1': 300}",
+   "bars": [
+    {
+     "label": "0 (+1)",
+     "value": 0.7
+    },
+    {
+     "label": "1 (−1)",
+     "value": 0.3
+    }
+   ],
+   "yLabel": "Frequency",
+   "caption": "⟨Z⟩ = 0.7 − 0.3 = 0.4",
+   "narration": "Seven hundred zeros give a frequency of zero point seven. Three hundred ones give zero point three. So the Z expectation is zero point seven minus zero point three, which is zero point four.",
+   "id": "seg_03_s2",
+   "section": "Single-Qubit Expectation Values",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 428",
+    "Slide 429"
+   ],
+   "heading": "Pause and Estimate",
+   "subheading": "How precise is 0.4 from 1000 shots?",
+   "steps": [
+    "Error ≈ √((1 − ⟨Z⟩²)/shots)",
+    "√((1 − 0.16)/1000) ≈ 0.03",
+    "Report ⟨Z⟩ = 0.40 ± 0.03"
+   ],
+   "narration": "Pause: how precise is that zero point four? The error is about the square root of one minus Z squared, over the shots. That gives about zero point zero three. So we report zero point four, plus or minus zero point zero three.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Single-Qubit Expectation Values",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 425",
+    "Slide 429"
+   ],
+   "heading": "Expectation from the State",
+   "formula": "⟨O⟩ = ⟨ψ|O|ψ⟩",
+   "explanation": "The long-run average of measuring O on |ψ⟩",
+   "points": [
+    "Computed exactly from the state",
+    "Estimated in practice from counts",
+    "For X or Y: rotate first"
+   ],
+   "narration": "The expectation value is bra psi, O, ket psi. We can compute it exactly from the state on paper. In practice, we estimate it from counts. And for X or Y, we rotate the basis before measuring.",
+   "id": "seg_04_s1",
+   "section": "Expectation from the State",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 425",
+    "Slide 428"
+   ],
+   "heading": "Worked Example",
+   "subheading": "|ψ⟩ = 0.6|0⟩ + 0.8|1⟩",
+   "steps": [
+    "P(0) = 0.36, P(1) = 0.64",
+    "⟨Z⟩ = 0.36 − 0.64",
+    "⟨Z⟩ = −0.28"
+   ],
+   "narration": "For zero point six ket zero plus zero point eight ket one, P zero is zero point three six and P one is zero point six four. The Z expectation is their difference. That is minus zero point two eight.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "Expectation from the State",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 425"
+   ],
+   "heading": "Pause and Interpret",
+   "subheading": "⟨Z⟩ = −0.28: can one shot give −0.28?",
+   "steps": [
+    "Each shot gives +1 or −1 only",
+    "−0.28 is the long-run average",
+    "Slightly more ones than zeros"
+   ],
+   "narration": "Pause: can a single shot ever give minus zero point two eight? No, each shot gives plus one or minus one only. Minus zero point two eight is the long-run average. It tells us ones are slightly more common than zeros.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Expectation from the State",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 430",
+    "Slide 431"
+   ],
+   "heading": "Counts for a Two-Qubit State",
+   "subheading": "1000 shots",
+   "bars": [
+    {
+     "label": "00 (+1)",
+     "value": 0.45
+    },
+    {
+     "label": "01 (−1)",
+     "value": 0.05
+    },
+    {
+     "label": "10 (−1)",
+     "value": 0.05
+    },
+    {
+     "label": "11 (+1)",
+     "value": 0.45
+    }
+   ],
+   "yLabel": "Frequency",
+   "caption": "Even parity: 900 shots. Odd parity: 100 shots.",
+   "narration": "Zero zero appears four hundred fifty times, with even parity. Zero one appears fifty times, odd. One zero also appears fifty times, odd. And one one appears four hundred fifty times, even.",
+   "id": "seg_05_s1",
+   "section": "Parity Observables",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 430",
+    "Slide 431"
+   ],
+   "heading": "Computing ⟨Z⊗Z⟩",
+   "subheading": "Value per shot = product of the ±1 values",
+   "steps": [
+    "Matching bits: (+1)(+1) or (−1)(−1) = +1",
+    "Differing bits: −1",
+    "⟨Z⊗Z⟩ = (900 − 100)/1000 = 0.8"
+   ],
+   "narration": "Multiply the two plus or minus one values in each shot. Matching bits give plus one. Differing bits give minus one. So Z Z is nine hundred minus one hundred, over a thousand, which is zero point eight.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "Parity Observables",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 430",
+    "Slide 431"
+   ],
+   "heading": "Pause and Interpret",
+   "subheading": "What does ⟨Z⊗Z⟩ = 0.8 tell us?",
+   "steps": [
+    "The bits usually match",
+    "A strong positive correlation",
+    "ZZ terms model pair interactions, as in Max-Cut"
+   ],
+   "narration": "Pause: what does zero point eight tell us? The two bits usually match. That is a strong positive correlation between the qubits. Terms like this describe pair interactions, for example in Max-Cut problems.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Parity Observables",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 425"
+   ],
+   "heading": "Correlations of |Φ⁺⟩ = (|00⟩ + |11⟩)/√2",
+   "leftTitle": "Observable",
+   "leftPoints": [
+    "Z ⊗ Z",
+    "X ⊗ X",
+    "Z ⊗ I"
+   ],
+   "rightTitle": "Expectation",
+   "rightPoints": [
+    "+1: bits always agree in Z",
+    "+1: bits always agree in X",
+    "0: each qubit alone is random"
+   ],
+   "narration": "For phi plus, Z tensor Z is plus one, because the bits always agree in Z. X tensor X is also plus one. But Z on just one qubit is zero, because each qubit alone is random.",
+   "id": "seg_06_s1",
+   "section": "Correlations of a Bell State",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 425",
+    "Slide 430"
+   ],
+   "heading": "Why Correlations Matter",
+   "subheading": "Information beyond single qubits",
+   "steps": [
+    "Single-qubit averages: both zero",
+    "Correlations: both maximal",
+    "The information lives in the pair"
+   ],
+   "narration": "Each single-qubit average is zero, so each qubit looks featureless. Yet the correlations are as large as possible. The information lives in the pair, not in either qubit.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "Correlations of a Bell State",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 425",
+    "Slide 430"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "⟨Z⊗Z⟩ for |Ψ⁺⟩ = (|01⟩ + |10⟩)/√2?",
+   "steps": [
+    "Only 01 and 10 appear",
+    "Every shot has odd parity: −1",
+    "⟨Z⊗Z⟩ = −1"
+   ],
+   "narration": "Pause: what is Z Z for psi plus? Only zero one and one zero appear. Every shot has odd parity, worth minus one. So the expectation is exactly minus one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Correlations of a Bell State",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 432",
+    "Slide 433"
+   ],
+   "heading": "A Hamiltonian as a Pauli Sum",
+   "formula": "⟨H⟩ = 0.5⟨Z⊗Z⟩ + 0.3⟨X⊗I⟩",
+   "explanation": "H = Σ cᵢ Pᵢ, so ⟨H⟩ = Σ cᵢ ⟨Pᵢ⟩",
+   "points": [
+    "Z⊗Z: measure in the Z basis",
+    "X⊗I: H on qubit 0 first",
+    "Combine with the weights"
+   ],
+   "narration": "Energies are written as weighted sums of Pauli strings, so their expectation is the same weighted sum. The Z Z term is measured directly in the Z basis. The X I term needs a Hadamard on qubit zero first. Then we combine the results with their weights.",
+   "id": "seg_07_s1",
+   "section": "Hamiltonians as Pauli Sums",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 432",
+    "Slide 433"
+   ],
+   "heading": "Computing ⟨H⟩ in NumPy",
+   "language": "python",
+   "code": "import numpy as np\nZ = np.diag([1, -1]); X = np.array([[0, 1], [1, 0]]); I = np.eye(2)\nHm = 0.5 * np.kron(Z, Z) + 0.3 * np.kron(X, I)\npsi = np.array([1, 0, 0, 1]) / np.sqrt(2)   # (|00> + |11>)/√2\nprint(psi.conj() @ Hm @ psi)                 # 0.5",
+   "explanation": "⟨ψ|H|ψ⟩; Module B10 automates this for real circuits",
+   "narration": "With NumPy we can compute this exactly. We build the operator as zero point five Z tensor Z, plus zero point three X tensor I. For the state zero zero plus one one, over root two, we compute bra psi, H, ket psi. The Z Z part gives one and the X part gives zero, so the result is zero point five.",
+   "id": "seg_07_s2",
+   "section": "Hamiltonians as Pauli Sums",
+   "durationInSeconds": 31
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 432"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "⟨Z⊗Z⟩ = 0.8 and ⟨X⊗I⟩ = 0.2",
+   "steps": [
+    "0.5 × 0.8 = 0.40",
+    "0.3 × 0.2 = 0.06",
+    "⟨H⟩ = 0.46"
+   ],
+   "narration": "Pause: suppose we measured Z Z equal to zero point eight and X I equal to zero point two. What is the energy? Zero point five times zero point eight is zero point four. Zero point three times zero point two is zero point zero six. So the energy is zero point four six.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Hamiltonians as Pauli Sums",
+   "durationInSeconds": 27
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 434",
+    "Slide 435",
+    "Slide 436"
+   ],
+   "heading": "Measuring a Three-Qubit GHZ State",
+   "subheading": "(|000⟩ + |111⟩)/√2",
+   "stateLabel": "(|000⟩ + |111⟩)/√2",
+   "outcomes": [
+    {
+     "label": "000",
+     "probability": 0.5
+    },
+    {
+     "label": "111",
+     "probability": 0.5
+    }
+   ],
+   "shots": 100,
+   "caption": "All qubits always agree in Z",
+   "narration": "Measure a three-qubit GHZ state many times. Half the runs give zero zero zero. The other half give one one one. Every qubit always agrees with the others.",
+   "id": "seg_08_s1",
+   "section": "The GHZ State",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 435",
+    "Slide 436"
+   ],
+   "heading": "GHZ States",
+   "subheading": "The Bell state, generalised to n qubits",
+   "steps": [
+    "GHZ₃ = (|000⟩ + |111⟩)/√2",
+    "GHZ₅ = (|00000⟩ + |11111⟩)/√2",
+    "Strong correlations in other bases too"
+   ],
+   "narration": "The GHZ state generalises the Bell state. With three qubits it is all zeros plus all ones. With five qubits, the same pattern holds. And it has strong correlations in other bases as well.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "The GHZ State",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 435"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why is GHZ fidelity a benchmark?",
+   "steps": [
+    "Each extra qubit needs another CNOT",
+    "Each CNOT adds error",
+    "Fidelity shows how many qubits a device can entangle"
+   ],
+   "narration": "Pause: why do labs report GHZ fidelity as a benchmark? Each extra qubit needs another CNOT. Each CNOT adds error. So the fidelity shows how many qubits a device can reliably entangle.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "The GHZ State",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 437",
+    "Slide 438"
+   ],
+   "heading": "A Tree-Shaped GHZ Circuit",
+   "subheading": "Four qubits, CNOTs in parallel",
+   "qubits": 4,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 2,
+     "step": 2
+    },
+    {
+     "gate": "CNOT",
+     "control": 1,
+     "target": 3,
+     "step": 2
+    }
+   ],
+   "caption": "n − 1 = 3 CNOTs, but only 2 CNOT layers",
+   "narration": "H puts qubit zero into superposition. The first CNOT spreads it to qubit one. Then two CNOTs run side by side, from qubit zero to two, and from qubit one to three. Three CNOTs in total, but only two layers.",
+   "id": "seg_09_s1",
+   "section": "Building GHZ States Efficiently",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 437",
+    "Slide 438"
+   ],
+   "heading": "Chain versus Tree",
+   "leftTitle": "Chain",
+   "leftPoints": [
+    "n − 1 CNOTs",
+    "Depth about n",
+    "More time for noise"
+   ],
+   "rightTitle": "Tree",
+   "rightPoints": [
+    "n − 1 CNOTs",
+    "Depth about log₂ n",
+    "Better fidelity"
+   ],
+   "narration": "Both layouts use n minus one CNOTs. But a chain has depth about n, while a tree has depth about log base two of n. So the tree gives noise less time to act, and better fidelity.",
+   "id": "seg_09_s2",
+   "section": "Building GHZ States Efficiently",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 437"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "16 qubits: chain or tree depth?",
+   "steps": [
+    "Chain: about 16 layers",
+    "Tree: log₂ 16 = 4 layers",
+    "Same 15 CNOTs, far shallower"
+   ],
+   "narration": "Pause: for sixteen qubits, how deep is each layout? A chain needs about sixteen layers. A tree needs log base two of sixteen, which is four. Both use fifteen CNOTs, but the tree is far shallower.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Building GHZ States Efficiently",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 434",
+    "Slide 439",
+    "Slide 440"
+   ],
+   "heading": "The W State",
+   "formula": "W₃ = (|001⟩ + |010⟩ + |100⟩)/√3",
+   "explanation": "One excitation shared across all qubits",
+   "points": [
+    "Exactly one 1 in every term",
+    "Three equal amplitudes 1/√3",
+    "Prepared with controlled rotations"
+   ],
+   "narration": "The W state shares a single excitation across the qubits. Every term has exactly one qubit equal to one. The three amplitudes are equal, one over root three. Preparing it needs controlled rotations, not just H and CNOT.",
+   "id": "seg_10_s1",
+   "section": "The W State",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 439"
+   ],
+   "heading": "Measuring W₃",
+   "subheading": "Three outcomes, equally likely",
+   "bars": [
+    {
+     "label": "001",
+     "value": 0.333
+    },
+    {
+     "label": "010",
+     "value": 0.333
+    },
+    {
+     "label": "100",
+     "value": 0.334
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "Exactly one qubit reads 1 in every shot",
+   "narration": "Zero zero one appears a third of the time. Zero one zero appears a third of the time. And one zero zero takes the last third.",
+   "id": "seg_10_s2",
+   "section": "The W State",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 439",
+    "Slide 440"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "How many ones appear per shot?",
+   "steps": [
+    "Every term has exactly one 1",
+    "So every shot shows exactly one 1",
+    "Never 000 and never 111"
+   ],
+   "narration": "Pause: how many ones will each shot of the W state show? Every term contains exactly one one. So every shot shows exactly one. You never see all zeros or all ones.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "The W State",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 441",
+    "Slide 442"
+   ],
+   "heading": "Measure Qubit 0 and Get 0",
+   "leftTitle": "GHZ₃",
+   "leftPoints": [
+    "Remaining: |00⟩",
+    "A product state: no entanglement left"
+   ],
+   "rightTitle": "W₃",
+   "rightPoints": [
+    "Remaining: (|01⟩ + |10⟩)/√2",
+    "Still entangled"
+   ],
+   "narration": "Measuring one GHZ qubit as zero leaves the others in ket zero zero, while for W it leaves zero one plus one zero. So GHZ entanglement is destroyed, while the W state's remaining pair stays entangled.",
+   "id": "seg_11_s1",
+   "section": "Fragile versus Robust",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 441",
+    "Slide 442"
+   ],
+   "heading": "Two Different Kinds of Entanglement",
+   "subheading": "Each suits different uses",
+   "steps": [
+    "GHZ: fragile, but great for precise measurement",
+    "W: robust to losing a qubit, good for networks",
+    "No local operations convert one into the other"
+   ],
+   "narration": "GHZ is fragile, yet very useful for highly precise measurements. W is robust when a qubit is lost, which suits networks. And no local operations can turn one into the other: they are genuinely different kinds of entanglement.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_11_s2",
+   "section": "Fragile versus Robust",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 441"
+   ],
+   "heading": "Pause and Choose",
+   "subheading": "A network may lose a photon. GHZ or W?",
+   "steps": [
+    "Losing a GHZ qubit destroys the entanglement",
+    "Losing a W qubit leaves pairs entangled",
+    "Choose W"
+   ],
+   "narration": "Pause: a network expects to lose photons now and then. Should it share GHZ or W states? Losing a GHZ qubit destroys all the entanglement. Losing a W qubit still leaves an entangled pair. So choose W.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_11_s3",
+   "section": "Fragile versus Robust",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 427",
+    "Slide 431",
+    "Slide 433",
+    "Slide 438",
+    "Slide 442"
+   ],
+   "heading": "What We Learned",
+   "narration": "Observables are Hermitian operators, and their eigenvalues are the results. The Z expectation is P zero minus P one. Z Z is P even minus P odd. A Hamiltonian's energy is the weighted sum of Pauli expectations. And GHZ is fragile, while W is robust.",
+   "variant": "recap",
+   "steps": [
+    "Observables: Hermitian, eigenvalues = results",
+    "⟨Z⟩ = P(0) − P(1)",
+    "⟨Z⊗Z⟩ = P(even) − P(odd)",
+    "⟨H⟩ = Σ cᵢ⟨Pᵢ⟩",
+    "GHZ fragile, W robust"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_12_s1",
+   "section": "Recap",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 430",
+    "Slide 431"
+   ],
+   "heading": "Quick Check",
+   "formula": "00: 400, 01: 100, 10: 100, 11: 400.  ⟨Z⊗Z⟩ = ?",
+   "explanation": "Even minus odd, over the total",
+   "points": [
+    "Even: 800, odd: 200",
+    "(800 − 200)/1000 = 0.6"
+   ],
+   "narration": "Quick check: counts of four hundred, one hundred, one hundred and four hundred. What is Z Z? Even parity gives eight hundred, odd gives two hundred. So Z Z is six hundred over a thousand, zero point six.",
+   "id": "seg_12_s2",
+   "section": "Recap",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Toffoli Gates & Phase Kickback",
+   "subtext": "Three-qubit logic and a key algorithm trick",
+   "callToAction": "Practise: compute ⟨X⊗X⟩ for |Φ⁻⟩",
+   "narration": "Next class, we meet the three-qubit Toffoli gate, and phase kickback, a trick at the heart of many algorithms. Until then, compute X X for the Bell state phi minus.",
+   "id": "seg_12_s3",
+   "section": "Recap",
+   "durationInSeconds": 15
+  }
+ ]
+}

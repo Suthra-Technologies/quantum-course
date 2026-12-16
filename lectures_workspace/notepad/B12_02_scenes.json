@@ -1,0 +1,842 @@
+{
+ "classId": "B12_02",
+ "title": "Deutsch–Jozsa & Bernstein–Vazirani",
+ "moduleId": "B12",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Deutsch–Jozsa & Bernstein–Vazirani",
+   "subtitle": "One query, n bits",
+   "badge": "Beginner · Module B12",
+   "narration": "Deutsch's algorithm saved a single query. Now we scale it up. Today one query answers a question about n bits, and then reveals a hidden string of n bits.",
+   "id": "seg_01_s1",
+   "section": "From One Bit to n Bits",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 636",
+    "Slide 645"
+   ],
+   "heading": "Two Algorithms, One Circuit Shape",
+   "leftTitle": "Deutsch–Jozsa",
+   "leftPoints": [
+    "Is f constant or balanced?",
+    "Answer: one yes/no fact"
+   ],
+   "rightTitle": "Bernstein–Vazirani",
+   "rightPoints": [
+    "What is the hidden string s?",
+    "Answer: all n bits of s"
+   ],
+   "narration": "Deutsch–Jozsa asks whether f is constant or balanced, while Bernstein–Vazirani asks for a hidden string s. The first answers with one yes or no fact, while the second reveals all n bits of s.",
+   "id": "seg_01_s2",
+   "section": "From One Bit to n Bits",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 637",
+    "Slide 641",
+    "Slide 643",
+    "Slide 648"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will state the Deutsch–Jozsa promise. You will explain why its amplitudes cancel perfectly. You will compare it honestly with classical methods. And you will build a Bernstein–Vazirani oracle, and read s in one query.",
+   "variant": "recap",
+   "steps": [
+    "State the promise problem",
+    "Explain the perfect cancellation",
+    "Compare with classical honestly",
+    "Build a BV oracle and read s"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "From One Bit to n Bits",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 636",
+    "Slide 637",
+    "Slide 638"
+   ],
+   "heading": "The Promise, for n = 2",
+   "leftTitle": "Constant",
+   "leftPoints": [
+    "Same output for every input",
+    "Example: f(x) = 0"
+   ],
+   "rightTitle": "Balanced",
+   "rightPoints": [
+    "0 for half, 1 for the other half",
+    "Example: f(x) = x₀"
+   ],
+   "narration": "A constant function gives the same output for every input, while a balanced one gives zero for exactly half the inputs and one for the rest. For two bits, f equal to zero is constant, while f equal to the first bit is balanced.",
+   "id": "seg_02_s1",
+   "section": "The Promise Problem",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 637",
+    "Slide 638"
+   ],
+   "heading": "Why a Promise?",
+   "subheading": "Structure makes clean speedups",
+   "steps": [
+    "f is guaranteed to be one of the two kinds",
+    "Without the promise, no guaranteed answer",
+    "Many clean speedups rely on such structure"
+   ],
+   "narration": "We are guaranteed that f is one of the two kinds. Without that promise, the simple algorithm gives no guaranteed answer. Problems like this are artificial, but they show clearly that many speedups rely on special structure.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "The Promise Problem",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 637"
+   ],
+   "heading": "Pause and Test",
+   "subheading": "Two bits: f(x) = x₀ AND x₁",
+   "steps": [
+    "f = 1 only for x = 11",
+    "That is 1 of 4 inputs, not half",
+    "Neither constant nor balanced: breaks the promise"
+   ],
+   "narration": "Pause: does the AND of two bits satisfy the promise? It outputs one only for one one. That is one input out of four, not half. So it is neither constant nor balanced, and breaks the promise.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "The Promise Problem",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 639",
+    "Slide 640"
+   ],
+   "heading": "Deutsch–Jozsa with n = 3",
+   "subheading": "q0–q2 inputs, q3 ancilla; oracle f(x) = x₀ (a CNOT)",
+   "qubits": 4,
+   "gates": [
+    {
+     "gate": "X",
+     "target": 3,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "H",
+     "target": 2,
+     "step": 1
+    },
+    {
+     "gate": "H",
+     "target": 3,
+     "step": 1
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 3,
+     "step": 2
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 3
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 3
+    },
+    {
+     "gate": "H",
+     "target": 2,
+     "step": 3
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 4
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 4
+    },
+    {
+     "gate": "M",
+     "target": 2,
+     "step": 4
+    }
+   ],
+   "caption": "All zeros → constant; anything else → balanced",
+   "narration": "The ancilla starts in ket one, and Hadamards put every qubit into superposition. The oracle is called exactly once, here a CNOT for f equal to the first bit. Hadamards act on the inputs again. Then we measure the inputs.",
+   "id": "seg_03_s1",
+   "section": "The Deutsch–Jozsa Circuit",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 639",
+    "Slide 640"
+   ],
+   "heading": "The Template",
+   "subheading": "H, oracle, H, measure",
+   "steps": [
+    "Inputs |0⟩⊗ⁿ, ancilla |1⟩",
+    "H on everything: inputs spread, ancilla |−⟩",
+    "One oracle call, whatever n is",
+    "H on the inputs, then measure them"
+   ],
+   "narration": "Start with n inputs in zero and the ancilla in one. Hadamards spread the inputs and turn the ancilla into ket minus. Call the oracle once, however large n is. Then apply Hadamards to the inputs and measure them.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s2",
+   "section": "The Deutsch–Jozsa Circuit",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 639",
+    "Slide 641"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Oracle f(x) = x₀: what do we measure?",
+   "steps": [
+    "f = x₀ is balanced",
+    "So 000 cannot appear",
+    "We measure 100 (q0 = 1) every time"
+   ],
+   "narration": "Pause: with the balanced oracle f equal to x zero, what do we measure? Because f is balanced, zero zero zero cannot appear. In fact we measure qubit zero as one and the others as zero, every time.",
+   "stageCues": [
+    0,
+    1,
+    1,
+    2
+   ],
+   "id": "seg_03_s3",
+   "section": "The Deutsch–Jozsa Circuit",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 641",
+    "Slide 642"
+   ],
+   "heading": "The All-Zeros Amplitude",
+   "formula": "amp(0…0) = (1/2ⁿ) Σₓ (−1)^f(x)",
+   "explanation": "The average of the oracle's sign pattern",
+   "points": [
+    "Constant: every sign equal → ±1",
+    "Balanced: half +1, half −1 → 0",
+    "P(0…0) = 1 or exactly 0"
+   ],
+   "narration": "After the final Hadamards, the amplitude of all zeros is the average of the oracle's signs. If f is constant, every sign is equal, so the average is plus or minus one. If f is balanced, half the signs cancel the other half, giving exactly zero.",
+   "id": "seg_04_s1",
+   "section": "Why All Zeros Means Constant",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 641",
+    "Slide 637"
+   ],
+   "heading": "Worked Example, n = 2",
+   "leftTitle": "f(x) = 0 (constant)",
+   "leftPoints": [
+    "Signs: +1, +1, +1, +1",
+    "Sum 4, average 1: P(00) = 1"
+   ],
+   "rightTitle": "f(x) = x₀ (balanced)",
+   "rightPoints": [
+    "Signs: +1, +1, −1, −1",
+    "Sum 0, average 0: P(00) = 0"
+   ],
+   "narration": "For the constant zero function, all four signs are plus one, while for f equal to the first bit, two are plus and two are minus. So the constant sum is four, giving certainty of zero zero, while the balanced sum is zero, so zero zero never appears.",
+   "id": "seg_04_s2",
+   "section": "Why All Zeros Means Constant",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 641",
+    "Slide 642"
+   ],
+   "heading": "Pause and Name It",
+   "subheading": "Which kind of interference makes P(0…0) = 0?",
+   "steps": [
+    "Plus and minus contributions meet",
+    "They cancel exactly",
+    "Perfect destructive interference"
+   ],
+   "narration": "Pause: what kind of interference makes the all-zeros outcome vanish for balanced functions? Plus and minus contributions meet at that outcome. They cancel exactly. This is perfect destructive interference.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Why All Zeros Means Constant",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 643",
+    "Slide 644"
+   ],
+   "heading": "Queries Needed for n = 10",
+   "subheading": "Constant or balanced?",
+   "bars": [
+    {
+     "label": "Deterministic",
+     "value": 513
+    },
+    {
+     "label": "Randomised",
+     "value": 10
+    },
+    {
+     "label": "Quantum",
+     "value": 1
+    }
+   ],
+   "yLabel": "Oracle queries",
+   "caption": "Randomised: about 0.2% error. Quantum: zero error.",
+   "narration": "A deterministic classical check may need five hundred thirteen queries in the worst case. A randomised check uses about ten queries, with roughly zero point two percent error. The quantum algorithm uses one query, with no error.",
+   "id": "seg_05_s1",
+   "section": "An Honest Classical Comparison",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 643",
+    "Slide 644"
+   ],
+   "heading": "Where 513 Comes From",
+   "subheading": "Deterministic worst case: 2ⁿ⁻¹ + 1",
+   "steps": [
+    "Half the inputs could all give the same value",
+    "One more query settles it",
+    "2⁹ + 1 = 513 for n = 10"
+   ],
+   "narration": "In the worst case, the first half of all inputs could give the same value. Even then, f might still be balanced. One more query settles it. For ten bits, that is two to the nine, plus one, which is five hundred thirteen.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "An Honest Classical Comparison",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 643"
+   ],
+   "heading": "Pause and Evaluate",
+   "subheading": "\"Deutsch–Jozsa gives an exponential speedup\"",
+   "steps": [
+    "True against deterministic classical algorithms",
+    "Not against randomised ones: a few queries suffice",
+    "Always name the classical baseline"
+   ],
+   "narration": "Pause: is it fair to say Deutsch–Jozsa gives an exponential speedup? It is true against deterministic classical algorithms. But not against randomised ones, which need only a few queries. So always name the classical baseline you compare against.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "An Honest Classical Comparison",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 645",
+    "Slide 646",
+    "Slide 647"
+   ],
+   "heading": "The Hidden-String Function",
+   "formula": "f(x) = s·x mod 2",
+   "explanation": "The parity of the bits where both s and x have a 1",
+   "points": [
+    "s: an unknown n-bit string",
+    "s·x: count positions where both are 1",
+    "mod 2: keep only the parity"
+   ],
+   "narration": "Bernstein–Vazirani hides an n-bit string s inside the oracle. The oracle counts the positions where both s and the input x have a one. Then it keeps only the parity of that count.",
+   "id": "seg_06_s1",
+   "section": "The Hidden-String Problem",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 646",
+    "Slide 647"
+   ],
+   "heading": "The Classical Way",
+   "subheading": "Hidden s = 101",
+   "steps": [
+    "Query x = 100 → 1: first bit of s is 1",
+    "Query x = 010 → 0: second bit is 0",
+    "Query x = 001 → 1: third bit is 1",
+    "Three queries for three bits"
+   ],
+   "narration": "Classically, we query one position at a time. Input one zero zero returns one, so s starts with one. Input zero one zero returns zero. Input zero zero one returns one. Three queries for three bits.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s2",
+   "section": "The Hidden-String Problem",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 646"
+   ],
+   "heading": "Pause and Bound",
+   "subheading": "Could a cleverer classical query do better?",
+   "steps": [
+    "Each answer is a single bit",
+    "s has n unknown bits",
+    "So at least n classical queries"
+   ],
+   "narration": "Pause: could a cleverer classical query learn more at once? Each query returns a single bit. And s has n unknown bits. So any classical method needs at least n queries.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "The Hidden-String Problem",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 645",
+    "Slide 648",
+    "Slide 649"
+   ],
+   "heading": "The Oracle for s = 1011",
+   "subheading": "q0–q3 inputs, q4 ancilla",
+   "qubits": 5,
+   "gates": [
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 4,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 1,
+     "target": 4,
+     "step": 1
+    },
+    {
+     "gate": "CNOT",
+     "control": 3,
+     "target": 4,
+     "step": 2
+    }
+   ],
+   "caption": "One CNOT for each 1 in s; q2 is left unconnected",
+   "narration": "For s equal to one zero one one, three bits are one. So we add a CNOT from q zero, one from q one, and one from q three, all onto the ancilla. Q two is left unconnected.",
+   "id": "seg_07_s1",
+   "section": "Building the Oracle",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 648",
+    "Slide 649"
+   ],
+   "heading": "Why This Computes s·x",
+   "subheading": "The ancilla accumulates a parity",
+   "steps": [
+    "Each CNOT XORs one input bit into the ancilla",
+    "Only bits where sᵢ = 1 are added",
+    "The ancilla ends with s·x mod 2"
+   ],
+   "narration": "Each CNOT XORs one input bit into the ancilla. Only the bits where s has a one are added. So the ancilla ends up holding s dot x, modulo two.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "Building the Oracle",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 648"
+   ],
+   "heading": "Pause and Build",
+   "subheading": "Oracle for s = 0110 (Qiskit order: q0 rightmost)",
+   "steps": [
+    "Reading right to left: q0 = 0, q1 = 1, q2 = 1, q3 = 0",
+    "CNOTs from q1 and q2",
+    "No CNOT from q0 or q3"
+   ],
+   "narration": "Pause: how would you build the oracle for s equal to zero one one zero, in Qiskit order? Reading from the right, q zero is zero, q one and q two are one, and q three is zero. So add CNOTs from q one and q two only.",
+   "stageCues": [
+    0,
+    1,
+    1,
+    2
+   ],
+   "id": "seg_07_s3",
+   "section": "Building the Oracle",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 650",
+    "Slide 651"
+   ],
+   "heading": "The Phase Pattern after the Oracle",
+   "formula": "Σₓ (−1)^(s·x)|x⟩ / √2ⁿ = H⊗ⁿ|s⟩",
+   "explanation": "Kickback writes a sign on every input",
+   "points": [
+    "Ancilla |−⟩: each |x⟩ gets (−1)^(s·x)",
+    "This exact pattern is H⊗ⁿ|s⟩",
+    "The Hadamard transform: a Fourier transform over bits"
+   ],
+   "narration": "With the ancilla in ket minus, kickback gives every input x the sign minus one to the s dot x. That collection of signs is exactly what Hadamards on every qubit produce from ket s. The Hadamard transform is a simple Fourier transform over bits.",
+   "id": "seg_08_s1",
+   "section": "The Phase Pattern",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 650",
+    "Slide 651"
+   ],
+   "heading": "A One-Bit Sanity Check",
+   "subheading": "n = 1",
+   "steps": [
+    "s = 0: signs +, + → |+⟩ = H|0⟩",
+    "s = 1: signs +, − → |−⟩ = H|1⟩",
+    "The pattern points straight at s"
+   ],
+   "narration": "Check it with one bit. If s is zero, both signs are plus, giving ket plus, which is H of ket zero. If s is one, the signs are plus and minus, giving ket minus, which is H of ket one. The pattern points straight at s.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "The Phase Pattern",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 651"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "What do the final Hadamards do?",
+   "steps": [
+    "The register holds H⊗ⁿ|s⟩",
+    "H⊗ⁿ is its own inverse",
+    "So the register becomes |s⟩"
+   ],
+   "narration": "Pause: what will the final layer of Hadamards do? The register holds the Hadamard transform of ket s. Hadamards are their own inverse. So the register turns back into ket s itself.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "The Phase Pattern",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 645",
+    "Slide 652"
+   ],
+   "heading": "Bernstein–Vazirani in Qiskit",
+   "language": "python",
+   "code": "from qiskit import QuantumCircuit\ns = '1011'; n = len(s)\nqc = QuantumCircuit(n + 1, n)\nqc.x(n); qc.h(range(n + 1))\nfor i, bit in enumerate(reversed(s)):\n    if bit == '1':\n        qc.cx(i, n)          # oracle\nqc.h(range(n))\nqc.measure(range(n), range(n))   # counts -> {'1011': 1024}",
+   "explanation": "One query reveals every bit of s",
+   "narration": "We set s to one zero one one, with an ancilla as the last qubit. X and Hadamards prepare the state. The loop adds a CNOT for every one in s. Final Hadamards and measurement then print s itself.",
+   "id": "seg_09_s1",
+   "section": "Reading s in One Shot",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "bar_chart",
+   "beat": "intuition",
+   "sources": [
+    "Slide 652",
+    "Slide 653"
+   ],
+   "heading": "Ideal Result",
+   "subheading": "1024 shots on a simulator",
+   "bars": [
+    {
+     "label": "1011",
+     "value": 1
+    },
+    {
+     "label": "any other string",
+     "value": 0
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "On hardware, s is the most frequent outcome",
+   "narration": "Ideally, the string one zero one one appears in every shot. Any other string has probability zero. On real hardware, s is simply the most frequent outcome.",
+   "id": "seg_09_s2",
+   "section": "Reading s in One Shot",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 645",
+    "Slide 653"
+   ],
+   "heading": "Pause and Compare",
+   "subheading": "A 20-bit hidden string",
+   "steps": [
+    "Classical: 20 queries",
+    "Quantum: 1 query",
+    "Same circuit, just wider"
+   ],
+   "narration": "Pause: for a twenty-bit hidden string, how do the two compare? Classically, we need twenty queries. Quantumly, just one. The circuit is the same, only wider.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Reading s in One Shot",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 639",
+    "Slide 641",
+    "Slide 652"
+   ],
+   "heading": "Same Template, Different Readout",
+   "leftTitle": "Deutsch–Jozsa",
+   "leftPoints": [
+    "Asks: all zeros or not?",
+    "Learns one global property"
+   ],
+   "rightTitle": "Bernstein–Vazirani",
+   "rightPoints": [
+    "Reads the whole string s",
+    "Learns n bits at once"
+   ],
+   "narration": "Deutsch–Jozsa only asks whether the result is all zeros, while Bernstein–Vazirani reads the whole measured string. So the first learns one global property, while the second learns n bits at once.",
+   "id": "seg_10_s1",
+   "section": "One Template, Two Answers",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 639",
+    "Slide 650"
+   ],
+   "heading": "The Shared Mechanism",
+   "subheading": "Used again in Simon's algorithm",
+   "steps": [
+    "Hadamards create every input",
+    "The oracle writes signs by kickback",
+    "Hadamards turn the sign pattern into bits"
+   ],
+   "narration": "Both algorithms share one mechanism. Hadamards create every input at once. The oracle writes a sign pattern by kickback. And Hadamards turn that pattern into measurable bits. Simon's algorithm reuses this shape.",
+   "stageCues": [
+    0,
+    1,
+    3
+   ],
+   "id": "seg_10_s2",
+   "section": "One Template, Two Answers",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 641",
+    "Slide 646"
+   ],
+   "heading": "Pause and Connect",
+   "subheading": "BV with s = 000…0: what is f?",
+   "steps": [
+    "s·x = 0 for every x",
+    "So f is constant",
+    "Measuring all zeros matches Deutsch–Jozsa"
+   ],
+   "narration": "Pause: in Bernstein–Vazirani, what is f if s is all zeros? Then s dot x is zero for every input. So f is constant. And we measure all zeros, exactly as Deutsch–Jozsa predicts for a constant function.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "One Template, Two Answers",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 638",
+    "Slide 642",
+    "Slide 644",
+    "Slide 649",
+    "Slide 653"
+   ],
+   "heading": "What We Learned",
+   "narration": "Deutsch–Jozsa relies on a promise: constant or balanced. All zeros means constant, by perfect interference. Its exponential advantage is over deterministic methods only. A Bernstein–Vazirani oracle has a CNOT for each one in s. And one query reveals the whole of s.",
+   "variant": "recap",
+   "steps": [
+    "Promise: constant or balanced",
+    "All zeros ⟺ constant",
+    "Exponential only vs deterministic",
+    "BV oracle: CNOT for each 1 in s",
+    "One query reveals s"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 641",
+    "Slide 642"
+   ],
+   "heading": "Quick Check",
+   "formula": "DJ, n = 3: measured 010.  Constant or balanced?",
+   "explanation": "Constant f gives 000 with certainty",
+   "points": [
+    "010 is not all zeros",
+    "So f is balanced"
+   ],
+   "narration": "Quick check: a Deutsch–Jozsa run on three bits measures zero one zero. Is f constant or balanced? A constant function would give all zeros with certainty. So f must be balanced.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Simon's Algorithm",
+   "subtext": "And what these first algorithms teach",
+   "callToAction": "Practise: run Bernstein–Vazirani for s = 110101",
+   "narration": "Next class, we meet Simon's algorithm, and step back to see what these first algorithms teach. Until then, run Bernstein–Vazirani for a six-bit hidden string.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 13
+  }
+ ]
+}

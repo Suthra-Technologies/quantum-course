@@ -1,0 +1,870 @@
+{
+ "classId": "B8_01",
+ "title": "CNOT, CZ, SWAP & Controlled Gates",
+ "moduleId": "B8",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "CNOT, CZ, SWAP & Controlled Gates",
+   "subtitle": "How qubits act on each other",
+   "badge": "Beginner · Module B8",
+   "narration": "Single-qubit gates can never make qubits work together. For that we need two-qubit gates. Today we master CNOT and its family, and learn what each one costs.",
+   "id": "seg_01_s1",
+   "section": "Gates That Make Qubits Interact",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 407",
+    "Slide 414"
+   ],
+   "heading": "One-Qubit versus Two-Qubit Gates",
+   "leftTitle": "Single-qubit gates",
+   "leftPoints": [
+    "Act on one qubit alone",
+    "Cannot create entanglement",
+    "Error around 10⁻⁴"
+   ],
+   "rightTitle": "Two-qubit gates",
+   "rightPoints": [
+    "Make qubits interact",
+    "Create entanglement",
+    "Error around 10⁻³ to 10⁻²"
+   ],
+   "narration": "Single-qubit gates act on one qubit alone, while two-qubit gates make qubits interact. Only two-qubit gates can create entanglement. But they are also much noisier, often ten times or more.",
+   "id": "seg_01_s2",
+   "section": "Gates That Make Qubits Interact",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 407",
+    "Slide 416",
+    "Slide 419",
+    "Slide 423"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will apply CNOT to any input. You will build entangled states with it. You will use CZ, SWAP and controlled-phase gates. And you will count a circuit's two-qubit cost.",
+   "variant": "recap",
+   "steps": [
+    "Apply CNOT to any input",
+    "Build entangled states",
+    "Use CZ, SWAP and CP",
+    "Count two-qubit cost"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Gates That Make Qubits Interact",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 407",
+    "Slide 408"
+   ],
+   "heading": "The CNOT Matrix",
+   "name": "CNOT",
+   "rows": [
+    [
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ]
+   ],
+   "explanation": "Control = first qubit; swaps |10⟩ and |11⟩",
+   "points": [
+    "Control 0: nothing happens",
+    "Control 1: X on the target",
+    "The reversible XOR from Module B5"
+   ],
+   "narration": "CNOT has a control and a target. When the control is zero, nothing happens, so the top-left block is the identity. When the control is one, X flips the target, swapping ket one zero and ket one one. It is the reversible XOR from Module B5, now acting on qubits.",
+   "id": "seg_02_s1",
+   "section": "CNOT on Basis States",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 408",
+    "Slide 409"
+   ],
+   "heading": "The Truth Table",
+   "subheading": "control, target → control, target",
+   "steps": [
+    "00 → 00",
+    "01 → 01",
+    "10 → 11",
+    "11 → 10"
+   ],
+   "narration": "Zero zero stays zero zero. Zero one stays zero one. One zero becomes one one. And one one becomes one zero.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s2",
+   "section": "CNOT on Basis States",
+   "durationInSeconds": 11
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 408",
+    "Slide 409"
+   ],
+   "heading": "Pause and Apply",
+   "subheading": "CNOT on (|00⟩ + |10⟩)/√2",
+   "steps": [
+    "CNOT is linear: act branch by branch",
+    "|00⟩ → |00⟩ and |10⟩ → |11⟩",
+    "Result: (|00⟩ + |11⟩)/√2"
+   ],
+   "narration": "Pause: what does CNOT do to ket zero zero plus ket one zero, over root two? CNOT is linear, so it acts on each branch separately. Zero zero stays, and one zero becomes one one. The result is the Bell state.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "CNOT on Basis States",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 410",
+    "Slide 411"
+   ],
+   "heading": "CNOT as a Reversible XOR",
+   "formula": "|a, b⟩ → |a, a ⊕ b⟩",
+   "explanation": "The target becomes target XOR control",
+   "points": [
+    "a: the control, kept unchanged",
+    "a ⊕ b: XOR into the target",
+    "Keeping a makes it reversible"
+   ],
+   "narration": "In classical terms, CNOT is a reversible XOR. The control a is kept unchanged. The target becomes a XOR b. Because the control is kept, no information is lost, so the gate can be undone.",
+   "id": "seg_03_s1",
+   "section": "A Reversible XOR",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 410"
+   ],
+   "heading": "Applying CNOT Twice",
+   "subheading": "Start from |a, b⟩",
+   "steps": [
+    "First CNOT: |a, a ⊕ b⟩",
+    "Second CNOT: |a, a ⊕ a ⊕ b⟩",
+    "a ⊕ a = 0, so back to |a, b⟩"
+   ],
+   "narration": "The first CNOT gives a, and a XOR b. The second XORs a in again, giving a XOR a XOR b. Since a XOR a is zero, we are back to a, b, so CNOT is its own inverse.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_03_s2",
+   "section": "A Reversible XOR",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 410"
+   ],
+   "heading": "Pause and Design",
+   "subheading": "Store the parity of qubits A and B in a fresh qubit",
+   "steps": [
+    "Start the fresh qubit in |0⟩",
+    "CNOT from A, then CNOT from B",
+    "Fresh qubit holds A ⊕ B"
+   ],
+   "narration": "Pause: how would you store the parity of qubits A and B in a fresh qubit? Start the fresh qubit in ket zero. Apply a CNOT from A, then one from B. The fresh qubit now holds A XOR B, exactly as error-correction syndrome circuits do.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "A Reversible XOR",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 412",
+    "Slide 413"
+   ],
+   "heading": "A Three-Qubit GHZ State",
+   "subheading": "A chain of CNOTs from one superposed qubit",
+   "qubits": 3,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "CNOT",
+     "control": 1,
+     "target": 2,
+     "step": 2
+    }
+   ],
+   "caption": "|000⟩ → (|000⟩ + |111⟩)/√2",
+   "narration": "Start with three qubits in zero. H puts qubit zero into superposition. The first CNOT copies its value into qubit one, branch by branch. The second carries it on to qubit two, giving zero zero zero plus one one one.",
+   "id": "seg_04_s1",
+   "section": "CNOT Creates Entanglement",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 412",
+    "Slide 413"
+   ],
+   "heading": "Why the Branches Become Correlated",
+   "subheading": "Control in superposition",
+   "steps": [
+    "|0⟩ branch: the target stays",
+    "|1⟩ branch: the target flips",
+    "The target now depends on the control: entanglement"
+   ],
+   "narration": "When the control is in superposition, each branch behaves differently. In the zero branch, the target stays. In the one branch, the target flips. Now the target's value depends on the control, and that dependence is entanglement.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "CNOT Creates Entanglement",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 412"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Measure the GHZ state",
+   "steps": [
+    "Only two terms: 000 and 111",
+    "Each with probability 1/2",
+    "All three bits always agree"
+   ],
+   "narration": "Pause: what do we see if we measure this GHZ state? Only two strings appear, zero zero zero and one one one. Each has probability one half. So all three bits always agree.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "CNOT Creates Entanglement",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 414",
+    "Slide 415"
+   ],
+   "heading": "Where the Error Comes From",
+   "leftTitle": "Single-qubit gate",
+   "leftPoints": [
+    "Fast",
+    "Error about 10⁻⁴"
+   ],
+   "rightTitle": "Two-qubit gate",
+   "rightPoints": [
+    "Slower",
+    "Error about 10⁻³ to 10⁻²"
+   ],
+   "narration": "Single-qubit gates are fast, while two-qubit gates are slower. A single-qubit gate errs about once in ten thousand, while a two-qubit gate errs about once in a thousand, or even once in a hundred.",
+   "id": "seg_05_s1",
+   "section": "The Cost of Two-Qubit Gates",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 414",
+    "Slide 415"
+   ],
+   "heading": "CNOT on Real Devices",
+   "subheading": "Built from native gates",
+   "steps": [
+    "Hardware has a native two-qubit gate: ECR or CZ",
+    "CNOT = native gate + single-qubit rotations",
+    "Fewer CNOTs, better results"
+   ],
+   "narration": "Most devices do not run CNOT directly. They have a native two-qubit gate, such as E C R or C Z. CNOT is built from that native gate plus single-qubit rotations. So reducing the CNOT count usually improves results.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "The Cost of Two-Qubit Gates",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 414"
+   ],
+   "heading": "Pause and Estimate",
+   "subheading": "20 CNOTs, each with 1% error",
+   "steps": [
+    "Each succeeds with probability 0.99",
+    "All 20 succeed: 0.99²⁰ ≈ 0.82",
+    "About 18% of runs see an error"
+   ],
+   "narration": "Pause: a circuit has twenty CNOTs, each failing one percent of the time. How often does at least one fail? Each succeeds with probability zero point nine nine. All twenty succeed about eighty-two percent of the time. So about eighteen percent of runs contain an error.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "The Cost of Two-Qubit Gates",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 417",
+    "Slide 418"
+   ],
+   "heading": "Controlled-Z",
+   "name": "CZ",
+   "rows": [
+    [
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "−1"
+    ]
+   ],
+   "explanation": "A minus sign on |11⟩, nothing else",
+   "points": [
+    "Only |11⟩ changes sign",
+    "Symmetric: either qubit is the control",
+    "Native on many devices"
+   ],
+   "narration": "The controlled-Z gate is diagonal. Only ket one one picks up a minus sign. Because the sign involves both qubits equally, either one can be called the control. Many superconducting and neutral-atom devices run CZ natively.",
+   "id": "seg_06_s1",
+   "section": "Controlled-Z",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 417",
+    "Slide 418"
+   ],
+   "heading": "CZ from a CNOT",
+   "subheading": "Hadamards on the target",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 2
+    }
+   ],
+   "caption": "(I ⊗ H) · CNOT · (I ⊗ H) = CZ",
+   "narration": "Put a Hadamard on the target before a CNOT. Then put another Hadamard after it. Since H X H equals Z, the CNOT's flip becomes a phase flip, and the whole block is a CZ.",
+   "id": "seg_06_s2",
+   "section": "Controlled-Z",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 417"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "CZ on (|0⟩ + |1⟩)/√2 ⊗ |1⟩",
+   "steps": [
+    "Terms: |01⟩ and |11⟩",
+    "CZ flips the sign of |11⟩",
+    "Result: (|01⟩ − |11⟩)/√2 = |−⟩|1⟩"
+   ],
+   "narration": "Pause: what does CZ do to ket plus on the first qubit with ket one on the second? The terms are zero one and one one. CZ flips the sign of one one. So the first qubit becomes ket minus, while the second stays one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Controlled-Z",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "circuit",
+   "beat": "formal",
+   "sources": [
+    "Slide 419",
+    "Slide 420"
+   ],
+   "heading": "SWAP from Three CNOTs",
+   "subheading": "Alternating directions",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 1,
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 2
+    }
+   ],
+   "caption": "SWAP = CX(a,b) · CX(b,a) · CX(a,b)",
+   "narration": "SWAP exchanges the states of two qubits. We build it from a CNOT from a to b. Then one from b to a. Then a third from a to b again.",
+   "id": "seg_07_s1",
+   "section": "SWAP",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 419"
+   ],
+   "heading": "Tracing |01⟩ through the Three CNOTs",
+   "subheading": "Bits written as a, b",
+   "steps": [
+    "Start: a = 0, b = 1",
+    "CX(a,b): a = 0, so b stays 1",
+    "CX(b,a): b = 1, so a becomes 1",
+    "CX(a,b): a = 1, so b becomes 0 → |10⟩"
+   ],
+   "narration": "Start with a equal to zero and b equal to one. The first CNOT does nothing, since a is zero. The second flips a, because b is one. The third flips b to zero, leaving one zero: swapped.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s2",
+   "section": "SWAP",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 419",
+    "Slide 420"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why does qubit layout matter so much?",
+   "steps": [
+    "Distant qubits cannot interact directly",
+    "Routing inserts SWAPs to bring them together",
+    "Each SWAP adds three noisy CNOTs"
+   ],
+   "narration": "Pause: why does qubit layout on a chip matter so much? Distant qubits cannot interact directly. Routing inserts SWAPs to bring them together. And each SWAP adds three noisy CNOTs; all-to-all devices avoid this.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "SWAP",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 421",
+    "Slide 422"
+   ],
+   "heading": "Controlled Versions of Familiar Gates",
+   "subheading": "Control first, target second",
+   "steps": [
+    "Controlled-H: H on the target if the control is 1",
+    "Controlled-Ry(0.8): rotate the target by 0.8",
+    "CZ and SWAP: the gates we just met",
+    "Module B10 writes these as one line of code each"
+   ],
+   "narration": "Any gate can be given a control. A controlled-H applies H to the target only when the control is one. A controlled R y of zero point eight rotates the target by zero point eight. CZ and SWAP are the gates we just met, and in Module B10 each becomes one line of code.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s1",
+   "section": "Controlled-U",
+   "durationInSeconds": 27
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 421",
+    "Slide 422"
+   ],
+   "heading": "Controlled-U in General",
+   "leftTitle": "Control is 0",
+   "leftPoints": [
+    "Target left untouched",
+    "As if U were not there"
+   ],
+   "rightTitle": "Control is 1",
+   "rightPoints": [
+    "U applied to the target",
+    "Costs at most 2 CNOTs plus rotations"
+   ],
+   "narration": "When the control is zero, a controlled-U leaves the target untouched, while when the control is one, it applies U to the target. So with control zero it is as if U were not there, and any controlled-U costs at most two CNOTs plus single-qubit rotations.",
+   "id": "seg_08_s2",
+   "section": "Controlled-U",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 421",
+    "Slide 422"
+   ],
+   "heading": "Pause and Connect",
+   "subheading": "Where are controlled-U gates essential?",
+   "steps": [
+    "Steps that compute functions inside algorithms",
+    "Arithmetic subroutines",
+    "Phase estimation, later in the course"
+   ],
+   "narration": "Pause: where do controlled-U gates become essential? They build the steps that compute functions inside algorithms, which we study in Module B12. They build arithmetic subroutines. And they form the core of phase estimation, later in the course.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Controlled-U",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 423",
+    "Slide 424"
+   ],
+   "heading": "Controlled-Phase",
+   "formula": "CP(φ)|11⟩ = e^(iφ)|11⟩",
+   "explanation": "Other basis states unchanged; symmetric like CZ",
+   "points": [
+    "Phase only on |11⟩",
+    "Either qubit can be the control",
+    "CP(π) = CZ"
+   ],
+   "narration": "The controlled-phase gate multiplies only ket one one by e to the i phi. Like CZ, it is symmetric, so either qubit can be the control. With phi equal to pi, it is exactly CZ.",
+   "id": "seg_09_s1",
+   "section": "Controlled-Phase CP(φ)",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 423"
+   ],
+   "heading": "Special Angles",
+   "leftTitle": "Angle φ",
+   "leftPoints": [
+    "π",
+    "π/2",
+    "π/4"
+   ],
+   "rightTitle": "Effect on |11⟩",
+   "rightPoints": [
+    "× −1: exactly CZ",
+    "× i",
+    "× e^(iπ/4)"
+   ],
+   "narration": "With phi equal to pi, the phase is minus one, so CP is exactly CZ. With pi over two, ket one one is multiplied by i. With pi over four, it gets e to the i pi over four.",
+   "id": "seg_09_s2",
+   "section": "Controlled-Phase CP(φ)",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 423",
+    "Slide 424"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "The QFT uses CP(π/2), CP(π/4), CP(π/8), …",
+   "steps": [
+    "The angles halve each time",
+    "Tiny angles barely change the result",
+    "The approximate QFT drops them to save gates"
+   ],
+   "narration": "Pause: the quantum Fourier transform uses a ladder of CP gates with halving angles. What happens to the tiny ones? They barely change the result. So the approximate version simply drops them, saving gates.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Controlled-Phase CP(φ)",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "bar_chart",
+   "beat": "formal",
+   "sources": [
+    "Slide 416",
+    "Slide 419",
+    "Slide 421"
+   ],
+   "heading": "Two-Qubit Cost in CNOTs",
+   "subheading": "Typical counts after compilation",
+   "bars": [
+    {
+     "label": "CNOT",
+     "value": 1
+    },
+    {
+     "label": "CZ",
+     "value": 1
+    },
+    {
+     "label": "Controlled-U",
+     "value": 2
+    },
+    {
+     "label": "SWAP",
+     "value": 3
+    }
+   ],
+   "yLabel": "CNOTs needed",
+   "caption": "Controlled-U: at most 2",
+   "narration": "A CNOT costs one CNOT, of course. A CZ also costs about one, plus cheap Hadamards. A general controlled-U needs at most two. And a SWAP needs three.",
+   "id": "seg_10_s1",
+   "section": "Counting the Cost",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 416",
+    "Slide 419",
+    "Slide 421"
+   ],
+   "heading": "Worked Example",
+   "subheading": "2 SWAPs, 1 controlled-U and 1 CNOT",
+   "steps": [
+    "2 SWAPs: 2 × 3 = 6",
+    "Controlled-U: up to 2",
+    "CNOT: 1",
+    "Total: up to 9 CNOTs"
+   ],
+   "narration": "Suppose routing adds two SWAPs, which cost six CNOTs. The controlled-U adds up to two. The original CNOT adds one. So the total is up to nine CNOTs.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s2",
+   "section": "Counting the Cost",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 419",
+    "Slide 420"
+   ],
+   "heading": "Pause and Improve",
+   "subheading": "How could we cut that count?",
+   "steps": [
+    "Place interacting qubits next to each other",
+    "That removes the 2 SWAPs",
+    "Down to about 3 CNOTs"
+   ],
+   "narration": "Pause: how could we cut that count? Place the interacting qubits next to each other on the chip. That removes both SWAPs. The circuit drops to about three CNOTs.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Counting the Cost",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 411",
+    "Slide 413",
+    "Slide 418",
+    "Slide 420",
+    "Slide 424"
+   ],
+   "heading": "What We Learned",
+   "narration": "CNOT is a reversible XOR. With a superposed control, it creates entanglement. CZ is a CNOT with Hadamards on the target. SWAP costs three CNOTs. And CP puts a phase on ket one one.",
+   "variant": "recap",
+   "steps": [
+    "CNOT: a reversible XOR",
+    "Superposed control → entanglement",
+    "CZ = H · CNOT · H on the target",
+    "SWAP = 3 CNOTs",
+    "CP(φ): phase on |11⟩"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 408",
+    "Slide 412"
+   ],
+   "heading": "Quick Check",
+   "formula": "CNOT · (|0⟩ + |1⟩)/√2 ⊗ |1⟩ = ?",
+   "explanation": "Act branch by branch",
+   "points": [
+    "|01⟩ → |01⟩, |11⟩ → |10⟩",
+    "Result: (|01⟩ + |10⟩)/√2 = |Ψ⁺⟩"
+   ],
+   "narration": "Quick check: what does CNOT do to ket plus on the control, with ket one on the target? Zero one stays zero one, and one one becomes one zero. The result is the Bell state psi plus.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Observables & GHZ/W States",
+   "subtext": "Expectation values on many qubits",
+   "callToAction": "Practise: build SWAP from three CNOTs and test it on |01⟩",
+   "narration": "Next class, we measure observables and expectation values, and meet the GHZ and W states. Until then, build SWAP from three CNOTs and test it on ket zero one.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 15
+  }
+ ]
+}

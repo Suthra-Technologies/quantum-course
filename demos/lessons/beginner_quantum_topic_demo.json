@@ -1,0 +1,58 @@
+{
+  "id": "DEMO_BEGINNER_QUBIT",
+  "outputFile": "beginner_quantum_topic_demo.mp4",
+  "level": "Level 01: Beginner",
+  "moduleId": "B1",
+  "moduleTitle": "Qubits & Superposition",
+  "title": "Classical Bits vs Qubits",
+  "learningObjective": "Explain how a qubit differs from a classical bit: write a qubit state α|0⟩ + β|1⟩, check that |α|² + |β|² = 1, predict the measurement probabilities, and explain why reading a qubit changes it.",
+  "targetDurationSeconds": 420,
+  "requiredPriorKnowledge": [
+    "complex numbers a + bi (P1.1)",
+    "squared magnitude |z|² of a number (P1.1, concept 2)",
+    "probabilities of all outcomes add to 1 (P2.1)"
+  ],
+  "include": [
+    "a classical bit is always exactly 0 or exactly 1",
+    "a qubit's state is α|0⟩ + β|1⟩; α and β are complex numbers called amplitudes (|0⟩ and |1⟩ are simply the labels of the two possible outcomes)",
+    "normalisation: |α|² + |β|² = 1, because they are the probabilities of the only two outcomes",
+    "measurement gives one classical bit: 0 with probability |α|², 1 with probability |β|²; repeating many times shows the probabilities",
+    "reading a qubit changes it: after measuring, the state is the observed outcome and the original amplitudes are lost"
+  ],
+  "excludeTerms": ["bloch", "holevo", "2ⁿ", "2^n", "tensor", "entangl", "gate", "hadamard", "circuit", "interfer", "qiskit", "numpy", "np.", "superposition", "phase", "dirac", "bra ", "inner product", "speedup", "speed-up", "algorithm", "polar", "euler"],
+  "requirements": [
+    "Define every term (bit, qubit, amplitude, normalisation, measurement, probability) before using it",
+    "One relatable analogy that does NOT suggest the qubit secretly holds a definite 0 or 1 or 'both values readable at once' (slide 242 warns against this myth)",
+    "Use the slides' own examples: √0.3|0⟩ + √0.7|1⟩ with about 300 zeros and 700 ones in 1000 runs (slide 242); 1/√2 and i/√2 valid, 0.8 and 0.8 invalid (slide 243); 0.6|0⟩ + 0.8|1⟩ measured as '1' becomes |1⟩ (slide 249)",
+    "Visuals: a bit-vs-qubit comparison, a probability bar chart, a step-by-step normalisation check",
+    "Say 'prepare and measure 1000 times' rather than introducing circuits",
+    "A short recap and two or three check questions with answers"
+  ],
+  "sources": [
+    {
+      "label": "Slide 242",
+      "reference": "PPTX slide 242, B1.1 Classical bit vs. qubit, 'WHAT IT IS', 'WHY IT MATTERS' (first sentence part), 'WORKED EXAMPLE' and 'HOW TO READ IT'. Verbatim except: the sentence about interference is omitted, and 'Running the circuit 1000 times' is shortened to 'Running it 1000 times' because circuits are a later topic (B5).",
+      "text": "A classical bit is the smallest unit of classical information: it is always exactly 0 or exactly 1. A qubit is the quantum version of a bit. Its state is a vector α|0⟩ + β|1⟩, where α and β are complex numbers called amplitudes. The only rule is normalisation: |α|² + |β|² = 1. The key difference appears when we read the qubit. Measurement always produces a single classical bit: 0 with probability |α|² or 1 with probability |β|². So a qubit can be prepared in infinitely many different states, but each measurement reveals just one bit. Understanding that a qubit is 'amplitudes that produce one random bit when measured' prevents the common myth that a qubit stores 0 and 1 simultaneously as readable data. WORKED EXAMPLE: |ψ⟩ = √0.3|0⟩ + √0.7|1⟩; P(0) = 0.3, P(1) = 0.7; 1000 shots ≈ {0: 300, 1: 700}. The amplitudes √0.3 and √0.7 give probabilities 0.3 and 0.7. Running it 1000 times therefore gives roughly 300 zeros and 700 ones — never a value 'in between'."
+    },
+    {
+      "label": "Slide 243",
+      "reference": "PPTX slide 243, B1.1 concept 1 'Normalisation of qubit states' (verbatim; 'Going deeper' code part omitted)",
+      "text": "A qubit state is valid only if |α|² + |β|² = 1, because these two numbers are the probabilities of the only two possible outcomes. Any pair of amplitudes satisfying this rule — real or complex — is a legitimate qubit state. Normalisation guarantees that the probabilities of all outcomes add to 1. When learners write states by hand, a quick normalisation check catches most errors. EXAMPLE: α = 1/√2, β = i/√2: |α|² + |β|² = 0.5 + 0.5 = 1 ✓. α = 0.8, β = 0.8: 0.64 + 0.64 = 1.28 ✗. The first pair of amplitudes is valid; the second pair has probabilities adding to 1.28, so it is not a state."
+    },
+    {
+      "label": "Slide 244",
+      "reference": "PPTX slide 244, B1.1 concept 1 'Points to remember' (verbatim)",
+      "text": "Probabilities |α|² and |β|² must add to 1. The two probabilities are the only outcomes of a one-qubit measurement, so together they must make 1. Amplitudes may be complex. Amplitudes such as 0.6 and 0.8i are fine. Only their squared magnitudes enter the probabilities. Un-normalised vectors are not valid states. A vector that does not satisfy the rule must be rescaled first. Otherwise it describes no physical state."
+    },
+    {
+      "label": "Slide 249",
+      "reference": "PPTX slide 249, B1.1 concept 4 'Reading disturbs the qubit' (verbatim; debugging/'Going deeper' part omitted)",
+      "text": "Unlike a classical bit, a qubit cannot be inspected without changing it. Measurement collapses the state to the observed outcome, so the original amplitudes are lost. EXAMPLE: |ψ⟩ = 0.6|0⟩ + 0.8|1⟩; measure → '1'; new state = |1⟩ (0.6, 0.8 lost). After reading '1' the qubit is simply |1⟩; the earlier amplitudes 0.6 and 0.8 are gone."
+    },
+    {
+      "label": "Slide 250",
+      "reference": "PPTX slide 250, B1.1 concept 4 'Points to remember' (verbatim excerpt)",
+      "text": "Measurement changes the state. Reading a qubit forces it into |0⟩ or |1⟩, changing the state. Original amplitudes cannot be recovered afterwards. After collapse the original amplitudes are gone and cannot be reconstructed from that qubit."
+    }
+  ]
+}

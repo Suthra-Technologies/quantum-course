@@ -1,0 +1,562 @@
+{
+ "classId": "B4_01",
+ "title": "Classical Bits vs Qubits",
+ "moduleId": "B4",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Classical Bits vs Qubits",
+   "subtitle": "Where the foundations come together",
+   "badge": "Beginner · Module B4",
+   "narration": "In Modules B1 to B3 you met complex numbers, vectors, probabilities and two-level systems. Today they come together in one idea: the qubit, the heart of the whole course.",
+   "id": "seg_01_s1",
+   "section": "From Prerequisites to Qubits",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 242"
+   ],
+   "heading": "What You Already Know, and What Comes Next",
+   "leftTitle": "From Modules B1 to B3",
+   "leftPoints": [
+    "Unit vectors and amplitudes",
+    "Born rule and collapse",
+    "Two-level systems"
+   ],
+   "rightTitle": "From here on",
+   "rightPoints": [
+    "The qubit, defined precisely",
+    "Gates, entanglement, protocols",
+    "First quantum algorithms"
+   ],
+   "narration": "From Modules B one to B three, you know unit vectors and amplitudes, and from here on they define the qubit precisely. You know the Born rule and collapse, which lead to gates, entanglement and protocols. And you know two-level systems, which lead, by the end of the level, to the first quantum algorithms.",
+   "id": "seg_01_s2",
+   "section": "From Prerequisites to Qubits",
+   "durationInSeconds": 27
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 242",
+    "Slide 243",
+    "Slide 245",
+    "Slide 249"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will write a valid qubit state and check it. You will explain why a qubit gives back only one bit. You will explain why n qubits need two to the n numbers. And you will explain why reading a qubit changes it.",
+   "variant": "recap",
+   "steps": [
+    "Write and check a qubit state",
+    "Explain why one qubit gives one bit",
+    "Explain the 2ⁿ description size",
+    "Explain why reading changes a qubit"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "From Prerequisites to Qubits",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 242"
+   ],
+   "heading": "Two Kinds of Bit",
+   "leftTitle": "Classical bit",
+   "leftPoints": [
+    "Exactly 0 or exactly 1",
+    "Reading shows the stored value",
+    "Reading changes nothing"
+   ],
+   "rightTitle": "Qubit",
+   "rightPoints": [
+    "α|0⟩ + β|1⟩, complex amplitudes",
+    "Reading gives 0 or 1 by chance",
+    "Reading changes the state"
+   ],
+   "narration": "A classical bit is exactly zero or exactly one, while a qubit is a two-level system in a state alpha ket zero plus beta ket one. Reading a bit shows its value, but reading a qubit gives zero or one by chance. And reading a bit changes nothing, while reading a qubit changes its state.",
+   "id": "seg_02_s1",
+   "section": "Bit versus Qubit",
+   "durationInSeconds": 27
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 242"
+   ],
+   "heading": "Reading 0.6|0⟩ + 0.8|1⟩ Many Times",
+   "subheading": "Each reading gives one classical bit",
+   "stateLabel": "0.6|0⟩ + 0.8|1⟩",
+   "outcomes": [
+    {
+     "label": "0",
+     "probability": 0.36
+    },
+    {
+     "label": "1",
+     "probability": 0.64
+    }
+   ],
+   "shots": 100,
+   "caption": "0 with probability |α|² = 0.36; 1 with probability |β|² = 0.64",
+   "narration": "Prepare the qubit zero point six ket zero plus zero point eight ket one, and read it again and again. Each reading gives a single classical bit. Zero appears with probability zero point three six, the square of alpha. One appears with probability zero point six four, the square of beta.",
+   "id": "seg_02_s2",
+   "section": "Bit versus Qubit",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 242"
+   ],
+   "heading": "Pause and Classify",
+   "subheading": "Bit or qubit?",
+   "steps": [
+    "'Always reads 1; reading changes nothing': a bit",
+    "'Reads 1 about 64% of the time': a qubit",
+    "'Reading leaves it in |1⟩': a qubit"
+   ],
+   "narration": "Pause: bit or qubit? Something that always reads one, unchanged by reading, is a classical bit. Something that reads one about sixty-four percent of the time is a qubit. And something that is left in ket one after reading is also a qubit.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Bit versus Qubit",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 243",
+    "Slide 244"
+   ],
+   "heading": "The Normalisation Rule",
+   "formula": "|α|² + |β|² = 1",
+   "explanation": "The two probabilities must add to one",
+   "points": [
+    "Only two outcomes: 0 and 1",
+    "Their probabilities total 1",
+    "True for real or complex amplitudes"
+   ],
+   "narration": "There are only two possible outcomes, zero and one. So their probabilities must add to exactly one. This holds whether the amplitudes are real or complex, because only their squared sizes count.",
+   "id": "seg_03_s1",
+   "section": "The Normalisation Rule",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 243"
+   ],
+   "heading": "Valid or Not?",
+   "leftTitle": "α = 1/√2, β = i/√2",
+   "leftPoints": [
+    "|α|² = 0.5",
+    "|β|² = 0.5",
+    "Sum = 1: a valid state"
+   ],
+   "rightTitle": "α = 0.8, β = 0.8",
+   "rightPoints": [
+    "|α|² = 0.64",
+    "|β|² = 0.64",
+    "Sum = 1.28: not a state"
+   ],
+   "narration": "On the left, one over root two squares to one half, while on the right, zero point eight squares to zero point six four. The complex amplitude i over root two also squares to one half, but zero point eight again gives zero point six four. So the left pair sums to one and is valid, while the right pair sums to one point two eight.",
+   "id": "seg_03_s2",
+   "section": "The Normalisation Rule",
+   "durationInSeconds": 33
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 243"
+   ],
+   "heading": "Pause and Fix",
+   "subheading": "Make [3, 4] a valid state",
+   "steps": [
+    "Length: √(3² + 4²) = 5",
+    "Divide each entry by 5",
+    "Result: [0.6, 0.8]",
+    "Check: 0.36 + 0.64 = 1"
+   ],
+   "narration": "Pause: how would you repair the vector three, four? First find its length, the square root of nine plus sixteen, which is five. Divide each entry by five. That gives zero point six and zero point eight. Their squares add to one, so it is now valid.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_03_s3",
+   "section": "The Normalisation Rule",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 245",
+    "Slide 246"
+   ],
+   "heading": "A Continuum of States",
+   "subheading": "Not just 0, 1 and 50/50",
+   "steps": [
+    "Any normalised pair (α, β) is a valid state",
+    "So there are infinitely many qubit states",
+    "Yet one measurement reports only 0 or 1"
+   ],
+   "narration": "Any normalised pair of amplitudes is a valid qubit state. So a single qubit has infinitely many possible states, not just zero, one and fifty-fifty. Yet a single measurement reports only zero or one.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s1",
+   "section": "Infinitely Many States, One Bit Out",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 245",
+    "Slide 246"
+   ],
+   "heading": "Description versus Output",
+   "leftTitle": "To describe a qubit",
+   "leftPoints": [
+    "Two complex numbers",
+    "Infinitely many possibilities"
+   ],
+   "rightTitle": "To read a qubit",
+   "rightPoints": [
+    "One classical bit",
+    "Just 0 or 1"
+   ],
+   "narration": "To describe a qubit we need two complex numbers, but reading it gives one classical bit. Its possible states are infinite, while its readable output is just zero or one. Holevo's theorem makes this precise: one qubit delivers at most one bit.",
+   "id": "seg_04_s2",
+   "section": "Infinitely Many States, One Bit Out",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 245"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Store a long number in the amplitudes of one qubit?",
+   "steps": [
+    "The amplitudes could encode it in principle",
+    "But each reading returns just one bit",
+    "So the number can never be read back"
+   ],
+   "narration": "Pause: could we store a very long number inside one qubit's amplitudes, and read it later? The amplitudes could encode it in principle. But each reading returns just one bit, and changes the state. So the number can never be read back.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Infinitely Many States, One Bit Out",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 247",
+    "Slide 248"
+   ],
+   "heading": "Three Bits versus Three Qubits",
+   "leftTitle": "3 bits",
+   "leftPoints": [
+    "Hold one value, e.g. 101",
+    "One of 8 patterns at a time"
+   ],
+   "rightTitle": "3 qubits",
+   "rightPoints": [
+    "Need 8 amplitudes, |000⟩ … |111⟩",
+    "But still give 3 bits per run"
+   ],
+   "narration": "Three classical bits hold one value at a time, such as one zero one, while three qubits need eight amplitudes, one for each pattern. Three bits are always one of eight patterns, while three qubits are described by all eight at once, yet still give just three bits per run.",
+   "id": "seg_05_s1",
+   "section": "Exponential Description Size",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 247",
+    "Slide 248"
+   ],
+   "heading": "Why the Doubling Matters",
+   "subheading": "n qubits → 2ⁿ amplitudes",
+   "steps": [
+    "Each extra qubit doubles the amplitudes",
+    "Exact classical simulation fails near 50 qubits",
+    "Algorithms must steer the n output bits to a useful answer"
+   ],
+   "narration": "Each extra qubit doubles the number of amplitudes. That is why exact classical simulation becomes impossible at around fifty qubits. And it is why algorithms must steer probability, so the few output bits are a useful answer.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "Exponential Description Size",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 248"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "10 qubits: amplitudes, and bits per run?",
+   "steps": [
+    "Amplitudes: 2¹⁰ = 1024",
+    "Bits per run: 10",
+    "A huge description, a small output"
+   ],
+   "narration": "Pause: ten qubits need how many amplitudes, and give how many bits per run? They need two to the ten, ten twenty-four amplitudes. But each run gives only ten bits. A huge description, with a small output.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Exponential Description Size",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 249",
+    "Slide 250"
+   ],
+   "heading": "Reading Changes the Qubit",
+   "subheading": "|ψ⟩ = 0.6|0⟩ + 0.8|1⟩",
+   "steps": [
+    "Measure and get 1",
+    "The state is now |1⟩",
+    "The amplitudes 0.6 and 0.8 are lost",
+    "Reading again gives 1 every time"
+   ],
+   "narration": "Take zero point six ket zero plus zero point eight ket one, and measure it. Suppose we get one. The state collapses to ket one. The original amplitudes are lost, and every further reading gives one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s1",
+   "section": "Reading Disturbs the Qubit",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 249",
+    "Slide 250"
+   ],
+   "heading": "Inspecting a Quantum State",
+   "leftTitle": "On a simulator",
+   "leftPoints": [
+    "The full state can be shown",
+    "Amplitudes printed directly"
+   ],
+   "rightTitle": "On real hardware",
+   "rightPoints": [
+    "Only measurement results",
+    "Statistics from many runs"
+   ],
+   "narration": "On a simulator, the full state can be shown, while real hardware gives only measurement results. A simulator prints the amplitudes directly, but on hardware we learn them only from the statistics of many runs. That is why development starts on simulators.",
+   "id": "seg_06_s2",
+   "section": "Reading Disturbs the Qubit",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 249"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why is debugging on hardware hard?",
+   "steps": [
+    "You cannot print amplitudes mid-computation",
+    "Looking would collapse the state",
+    "So you rely on counts from repeated runs"
+   ],
+   "narration": "Pause: why is debugging on real quantum hardware so hard? You cannot print the amplitudes in the middle of a computation. Looking would collapse the state. So you rely on counts from many repeated runs.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Reading Disturbs the Qubit",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 242",
+    "Slide 245"
+   ],
+   "heading": "Where Quantum Power Comes From",
+   "leftTitle": "Not this",
+   "leftPoints": [
+    "A giant memory",
+    "Reading out many values"
+   ],
+   "rightTitle": "But this",
+   "rightPoints": [
+    "Amplitudes combining",
+    "Interference before measuring"
+   ],
+   "narration": "A quantum computer is not a giant memory, but a machine where amplitudes combine. It cannot read out many values, but it can make amplitudes interfere before measuring, so the right answer becomes likely.",
+   "id": "seg_07_s1",
+   "section": "Where the Power Comes From",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 242",
+    "Slide 245"
+   ],
+   "heading": "The Pattern of Every Algorithm",
+   "subheading": "Recall interference from Module B3",
+   "steps": [
+    "Start with simple states",
+    "Let amplitudes of many qubits combine",
+    "Arrange cancellation of wrong answers",
+    "Measure: the right answer is likely"
+   ],
+   "narration": "Every quantum algorithm follows a pattern. Start with simple states. Let the amplitudes of many qubits combine. Arrange for wrong answers to cancel, by interference, as in Module B3. Then measure, when the right answer is likely.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s2",
+   "section": "Where the Power Comes From",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 245"
+   ],
+   "heading": "Pause and Evaluate",
+   "subheading": "\"A 50-qubit computer stores 2⁵⁰ answers we can read\"",
+   "steps": [
+    "50 qubits are described by 2⁵⁰ amplitudes",
+    "But a run gives only 50 bits",
+    "So the claim is wrong: we cannot read them all"
+   ],
+   "narration": "Pause: a headline says a fifty-qubit computer stores two to the fifty answers we can read. Is it right? Fifty qubits are described by two to the fifty amplitudes. But each run gives only fifty bits. So the claim is wrong.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Where the Power Comes From",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 244",
+    "Slide 246",
+    "Slide 248",
+    "Slide 250"
+   ],
+   "heading": "What We Learned",
+   "narration": "A qubit is alpha ket zero plus beta ket one. Its squared amplitudes must add to one. It has infinitely many possible states, but gives one bit when read. n qubits need two to the n amplitudes, but give n bits per run. And reading a qubit changes it.",
+   "variant": "recap",
+   "steps": [
+    "Qubit: α|0⟩ + β|1⟩",
+    "Rule: |α|² + |β|² = 1",
+    "Infinite states, one bit out",
+    "n qubits: 2ⁿ amplitudes, n bits out",
+    "Reading changes the state"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_08_s1",
+   "section": "Recap",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 243",
+    "Slide 244"
+   ],
+   "heading": "Quick Check",
+   "formula": "α = 0.6:  |β| = ?",
+   "explanation": "|α|² + |β|² = 1",
+   "points": [
+    "|β|² = 1 − 0.36 = 0.64",
+    "|β| = 0.8"
+   ],
+   "narration": "Quick check: if alpha is zero point six, how large must beta be? Its square must be one minus zero point three six, which is zero point six four. So the size of beta is zero point eight.",
+   "id": "seg_08_s2",
+   "section": "Recap",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Dirac Notation & Measurement Bases",
+   "subtext": "The language of quantum states",
+   "callToAction": "Practise: is 0.5|0⟩ + 0.5|1⟩ a valid state? Fix it if not",
+   "narration": "Next class, we develop Dirac notation fully, and see that superposition depends on the basis we measure in. Until then, check whether zero point five ket zero plus zero point five ket one is valid, and fix it if not.",
+   "id": "seg_08_s3",
+   "section": "Recap",
+   "durationInSeconds": 20
+  }
+ ]
+}

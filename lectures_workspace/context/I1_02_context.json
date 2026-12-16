@@ -1,0 +1,345 @@
+{
+  "classId": "I1_02",
+  "classTitle": "Quantum Phase Estimation (QPE) Architecture",
+  "moduleId": "I1",
+  "searchTermsUsed": [
+    "quantum",
+    "phase",
+    "estimation",
+    "qpe",
+    "architecture"
+  ],
+  "relevantSlidesCount": 46,
+  "topRelevantSlides": [
+    {
+      "slideNumber": 687,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  MODULE I1 OVERVIEW  ·  ~6 HRS",
+        "Quantum Fourier Transform & Phase Estimation",
+        "The engine behind many exponential speedups  —  each topic is explained in depth on the following slides",
+        "1",
+        "Discrete Fourier Transform refresher",
+        "The DFT converts a sequence into its frequency components. Classically the Fast Fourier Transform needs O(N log N) operations for N values.",
+        "2",
+        "Quantum Fourier Transform (QFT)",
+        "Applies the Fourier transform to the amplitudes of an n-qubit state using about n²/2 gates — far fewer than an FFT over 2ⁿ values — although the amplitudes cannot simply be read out.",
+        "3",
+        "Building the QFT circuit",
+        "Constructed from H gates, controlled phase rotations and final SWAPs. Learners build it for 3–5 qubits, verify it against NumPy's FFT, and study the approximate QFT that drops tiny rotations.",
+        "4",
+        "Quantum Phase Estimation (QPE)",
+        "Given a unitary U and one of its eigenstates, QPE estimates the eigenphase using controlled-U^(2^k) gates and an inverse QFT. Precision grows with the number of counting qubits.",
+        "5",
+        "Why QPE matters",
+        "QPE is a subroutine in Shor's algorithm, HHL and fault-tolerant chemistry. It needs deep, low-error circuits, so it is mainly a tool for future error-corrected machines.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "687",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 696,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 1 OF 5  ·  KEY CONCEPT 4 OF 4  ·  POINTS TO REMEMBER",
+        "I1.1  Discrete Fourier Transform refresher",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "4",
+        "Inverse DFT",
+        "Inverse uses conjugate phases.",
+        "The inverse transform uses the same formula with the sign of the exponent flipped.",
+        "Normalised DFT is unitary.",
+        "Applying the forward then the inverse transform returns the original data exactly.",
+        "Inverse QFT used in Shor and QPE.",
+        "The inverse QFT is used the same way, to turn frequency information back into readable form.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "696",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 715,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 4 OF 5  ·  INTRODUCTION",
+        "I1.4  Quantum Phase Estimation (QPE)",
+        "Module I1: Quantum Fourier Transform & Phase Estimation  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "Quantum Phase Estimation (QPE) solves the following problem: given a unitary U and one of its eigenstates |u⟩, with U|u⟩ = e^(2πiθ)|u⟩, estimate the phase θ. Eigenvalues of unitaries encode important quantities — energies of molecules, periods of functions — so estimating them is extremely valuable.\nQPE uses two registers: a counting register of t qubits and a target register holding |u⟩. Hadamards put the counting qubits in superposition; then counting qubit k controls U^(2^k) on the target. By phase kickback, the phases 2πθ·2^k accumulate on the counting qubits, forming exactly the pattern produced by a QFT of the binary value of θ. An inverse QFT converts this pattern back into the binary digits of θ, which are then measured.",
+        "WHY IT MATTERS",
+        "QPE is the core subroutine of Shor's algorithm, HHL and fault-tolerant chemistry calculations. It shows how phase kickback and the QFT combine into a powerful general tool.",
+        "WORKED EXAMPLE",
+        "U = T gate, |u⟩ = |1⟩\nT|1⟩ = e^(iπ/4)|1⟩ → θ = 1/8\n3 counting qubits → measure 001\n→ θ = 1/8 ✓",
+        "HOW TO READ IT",
+        "For U = T and |u⟩ = |1⟩, the phase is θ = 1/8. With 3 counting qubits, QPE measures 001, which in binary fraction form is 0.001 = 1/8.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "715",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 716,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 4 OF 5  ·  KEY CONCEPT 1 OF 4  ·  EXPLAINED",
+        "I1.4  Quantum Phase Estimation (QPE)",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "1",
+        "The problem",
+        "WHAT IT SAYS",
+        "U has eigenstate |u⟩ with eigenvalue e^(2πiθ), where 0 ≤ θ < 1. The goal is an n-bit approximation of θ.\nEvery unitary has eigenvalues on the unit circle, so they can always be written as e^(2πiθ) with θ between 0 and 1.\nGoing deeper: Stating the problem this precisely, 'find θ in e^(2πiθ) given one eigenstate', is what lets phase estimation be reused unchanged inside very different algorithms, since any problem that can be rephrased this way can borrow the same circuit.",
+        "EXAMPLE",
+        "T|1⟩ = e^(iπ/4)|1⟩\n= e^(2πi·(1/8))|1⟩\n→ θ = 1/8 = 0.001 (binary)",
+        "WHAT THE EXAMPLE SHOWS",
+        "The T gate has eigenvalue e^(iπ/4) on |1⟩, so θ = 1/8.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "716",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 717,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 4 OF 5  ·  KEY CONCEPT 1 OF 4  ·  POINTS TO REMEMBER",
+        "I1.4  Quantum Phase Estimation (QPE)",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "1",
+        "The problem",
+        "Eigenvalue = e^(2πiθ).",
+        "Every unitary's eigenvalues sit on the unit circle, so they can be written as e^(2πiθ).",
+        "Goal: estimate θ.",
+        "The target register must be prepared in, or close to, an eigenstate of U.",
+        "Requires the eigenstate |u⟩.",
+        "The output of the whole procedure is an estimate of θ, not of the eigenstate itself.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "717",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 718,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 4 OF 5  ·  KEY CONCEPT 2 OF 4  ·  EXPLAINED",
+        "I1.4  Quantum Phase Estimation (QPE)",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "2",
+        "Controlled powers of U",
+        "WHAT IT SAYS",
+        "Counting qubit k controls U^(2^k). Kickback puts the phase e^(2πi·2^kθ) on that qubit. Together, the counting register holds Σⱼ e^(2πi·jθ)|j⟩ — a Fourier-type state.\nImplementing high powers of U efficiently is often the hardest part; for modular multiplication in Shor, repeated squaring makes it feasible.\nGoing deeper: This doubling pattern is the clever part of the whole algorithm: by using increasing powers of U on different counting qubits, each qubit ends up carrying one binary digit of θ instead of needing a separate, inefficient measurement for each digit.",
+        "EXAMPLE",
+        "q0 controls U¹\nq1 controls U²\nq2 controls U⁴\n→ phases 2πθ, 4πθ, 8πθ",
+        "WHAT THE EXAMPLE SHOWS",
+        "Each counting qubit controls a doubled power of U, collecting a doubled phase.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "718",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 719,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 4 OF 5  ·  KEY CONCEPT 2 OF 4  ·  POINTS TO REMEMBER",
+        "I1.4  Quantum Phase Estimation (QPE)",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "2",
+        "Controlled powers of U",
+        "Qubit k controls U^(2^k).",
+        "Counting qubit k is used to control an application of U raised to the power 2^k.",
+        "Phases accumulate by kickback.",
+        "Each application kicks back a phase proportional to 2^k times θ.",
+        "Creates a QFT-like state.",
+        "Collecting all t qubits this way encodes θ in binary across the counting register.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "719",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 720,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 4 OF 5  ·  KEY CONCEPT 3 OF 4  ·  EXPLAINED",
+        "I1.4  Quantum Phase Estimation (QPE)",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "3",
+        "Inverse QFT reads the phase",
+        "WHAT IT SAYS",
+        "Applying the inverse QFT to the counting register turns the phase pattern into the basis state |θ·2ᵗ⟩ (exactly, if θ has t binary digits), which measurement reveals.\nThe inverse QFT is what converts phase information into readable bits — the same step used in Shor's period finding.\nGoing deeper: This is exactly the same inverse QFT used earlier in the module, now applied for the specific purpose of decoding a phase that has been encoded across several qubits as a pattern of relative phases.",
+        "EXAMPLE",
+        "θ = 1/8, t = 3\nθ·2³ = 1 → measure |001⟩\n→ θ = 1/8",
+        "WHAT THE EXAMPLE SHOWS",
+        "With θ = 1/8 and three counting qubits, the register ends in |001⟩.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "720",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 721,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 4 OF 5  ·  KEY CONCEPT 3 OF 4  ·  POINTS TO REMEMBER",
+        "I1.4  Quantum Phase Estimation (QPE)",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "3",
+        "Inverse QFT reads the phase",
+        "Inverse QFT on counting register.",
+        "Before this step, the counting register holds a QFT-encoded version of θ.",
+        "Output = binary digits of θ.",
+        "The inverse QFT undoes that encoding.",
+        "Exact if θ has t bits.",
+        "Measurement afterward gives the binary digits of θ directly.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "721",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 722,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 4 OF 5  ·  KEY CONCEPT 4 OF 4  ·  EXPLAINED",
+        "I1.4  Quantum Phase Estimation (QPE)",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "4",
+        "Precision and success probability",
+        "WHAT IT SAYS",
+        "t counting qubits give θ to about t bits. If θ is not exactly representable, the result is the nearest t-bit value with probability at least 4/π² ≈ 0.81; extra qubits increase confidence.\nIf |u⟩ is replaced by a superposition of eigenstates, QPE outputs one eigenphase at random with probability given by the overlap — used in chemistry to find ground-state energies.\nGoing deeper: Choosing t, the number of counting qubits, is a direct, practical trade-off between precision and circuit cost, since each additional qubit both sharpens the answer and adds another, often expensive, controlled power of U.",
+        "EXAMPLE",
+        "θ = 0.3, t = 4\nclosest: 5/16 = 0.3125\nmeasured with high probability",
+        "WHAT THE EXAMPLE SHOWS",
+        "For θ = 0.3, four counting qubits most likely return 5/16, the nearest 4-bit value.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "722",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 723,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 4 OF 5  ·  KEY CONCEPT 4 OF 4  ·  POINTS TO REMEMBER",
+        "I1.4  Quantum Phase Estimation (QPE)",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "4",
+        "Precision and success probability",
+        "t qubits → t bits of precision.",
+        "More counting qubits give more binary digits of precision.",
+        "Success ≥ 81% for nearest value.",
+        "If θ is not an exact t-bit fraction, the result lands near the true value with high probability.",
+        "Superposition input → random eigenphase.",
+        "A few extra qubits beyond the minimum needed can noticeably boost that success probability.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "723",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 724,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 5 OF 5  ·  INTRODUCTION",
+        "I1.5  Why QPE matters",
+        "Module I1: Quantum Fourier Transform & Phase Estimation  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "QPE is theoretically powerful but practically demanding. It requires many controlled operations, especially controlled-U^(2^k) for large k, which leads to deep circuits. These circuits must run with low error for a long time — something today's noisy devices cannot yet do reliably.\nFor this reason QPE is mainly a tool for the fault-tolerant future, while variational algorithms such as VQE are used on current hardware. Researchers have developed variants that reduce requirements: iterative QPE reuses a single counting qubit many times with mid-circuit measurement, and Bayesian QPE uses statistical inference to reach high precision with fewer resources. Understanding why QPE is not yet practical explains where research effort is focused.",
+        "WHY IT MATTERS",
+        "Knowing QPE's resource demands helps learners understand the gap between near-term and fault-tolerant algorithms and why today's experiments look the way they do.",
+        "WORKED EXAMPLE",
+        "Applications using QPE:\n• Shor's factoring (period)\n• HHL linear systems\n• Molecular ground-state energy\n• Amplitude estimation",
+        "HOW TO READ IT",
+        "QPE appears inside Shor's factoring (period finding), HHL for linear systems, molecular ground-state energy estimation and amplitude estimation.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "724",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 725,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 5 OF 5  ·  KEY CONCEPT 1 OF 4  ·  EXPLAINED",
+        "I1.5  Why QPE matters",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "1",
+        "Circuit depth grows with precision",
+        "WHAT IT SAYS",
+        "Each extra bit of precision doubles the power of U needed (U^(2^k)). For many unitaries, implementing high powers means repeating U many times, so depth grows quickly.\nFor some unitaries (such as modular multiplication), U^(2^k) can be computed directly without repeating U, which keeps depth manageable.\nGoing deeper: This exponential growth in required operations is the single biggest practical obstacle facing phase estimation today, and it is the main reason the algorithm is associated with future, not current, hardware.",
+        "EXAMPLE",
+        "t = 10 bits → up to U^512\nif U^(2^k) = repeated U:\n~1023 applications of U",
+        "WHAT THE EXAMPLE SHOWS",
+        "Ten bits of precision may need hundreds of applications of U unless powers are computed directly.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "725",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 726,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 5 OF 5  ·  KEY CONCEPT 1 OF 4  ·  POINTS TO REMEMBER",
+        "I1.5  Why QPE matters",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "1",
+        "Circuit depth grows with precision",
+        "Precision t → powers up to U^(2^(t−1)).",
+        "Reaching t bits of precision generally needs up to 2^t applications of the controlled unitary.",
+        "Depth can grow exponentially in t.",
+        "Even modest precision targets can demand hundreds or thousands of such applications.",
+        "Efficient powers are essential.",
+        "Some special unitaries allow efficient shortcuts that avoid this blow-up.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "726",
+        "↑ Back to index"
+      ],
+      "images": []
+    }
+  ],
+  "diagramAssets": [
+    "d:\\qnova genai\\assets\\extracted\\I1\\pdf_assets\\I1_02_fig_p45_0_Im1.png"
+  ],
+  "textbookExcerpts": [
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 45,
+      "relevanceScore": 3,
+      "snippet": "And forn= 3 we have the 3-qubit product state These examples suggest what the circuit should be. To prepare the first qubit of the desired state F8|k1k2k3⟩, we can just apply a Hadamard to|k 3⟩, giving state 1√ 2(|0⟩+(−1) k3|1⟩) and observe that (−1)k3 =e 2πi0.k3. To prepare the second qubit of the desired state, apply a Hadamard to|k2⟩, giving 2(|0⟩+e 2πi0.k2|1⟩), and then conditioned onk 3 (beforewe apply the Hadamard to|k 3⟩) applyR 2. This multiplies|1⟩with a phasee 2πi0.0k3, producing the correct qubit 1√ 2(|0⟩+e 2πi0.k2k3|1⟩). Finally, to prepare the third qubit of the desired state, we apply a Hadamard to|k 1⟩, applyR 2 conditioned onk 2, andR 3 conditioned onk 3. This produces the correct qubit 1√ 2(|0⟩+e 2πi0.k1k2k3|1⟩). We have now produced all three qubits of the desired stateF 8|k1k2k3⟩,but in the wrong order: the first qubit should be the third and vice versa. So the final step is just to swap qubits 1 and 3. Figure 4.1 illustrates the circuit in the casen= 3. Here the black circles indicate the control-qubits for each"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 72,
+      "relevanceScore": 3,
+      "snippet": "Show how you can implement the following (n+ 1)-qubit unitary using one query tox(of the usual formO x :|i, b⟩ 7→ |i, b⊕x i⟩) and a few elementary (d) Letγ∈[0,2π) and letU γ = be the corresponding rotation matrix. LetA=H ⊗n ⊗U γ be an (n+ 1)-qubit unitary. What is the probability (as a function ofγ) that measuring the stateA|0 n+1⟩in the computational basis gives a solution j∈ {0,1} n+1 fory(i.e., such thaty j = 1)? (e) (H) Give a quantum algorithm that finds the unique solution in stringxwith probabil- 6. Given query access tox∈ {0,1} N, with unknown Hamming weightt=|x|, we want to find a solution, i.e., an indexi∈ {0, . . . , N−1}such thatx i = 1. Ifx= 0 N then our search algorithm should output “no solution.” (a) (H) Suppose we know an integerssuch thatt∈ {1, . . . , s}. Give a quantum algorithm that finds a solution with probability 1, usingO( (b) Suppose we know thatt∈ {s+ 1, . . . , N}. Give a quantum algorithm that finds a"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 78,
+      "relevanceScore": 3,
+      "snippet": "(b) Reflect through|U⟩.This is where the quantum walk comes in. LetAbe the subspace span{|x⟩|px⟩}andBbe span{|p y⟩|y⟩}. Let ref(A) and ref(B) denote reflections throughAandB, respectively. DefineW(P) = ref(B)ref(A) to be the product of these two reflections. This may be viewed as an indirect unitary analogue of the classical random-walk operatorP. Suppose we are able to implement the following two operations (in a controlled manner): Since (1) and (2) prepare a uniform superposition over the neighbors ofxandy, respectively, one can think of them as taking one classical walk step “in superposition.” Note that ref(A) can be implemented by applying the inverse of (1), putting a minus if the second register is not|0⟩, and applying (1). We can similarly implement ref(B) using (2) and its inverse. Hence we can think of W(P) = ref(B)ref(A) as corresponding tofoursteps of the classical walk in superposition. Let us sketch the main idea for how to implement the reflection through|U⟩up to small error. Consider the eigenvalues and eigenvectors ofW(P). The eigenvalues ofW(P) can be related to the eigenvaluesλ 1, λ2, . . .ofPas follows. Letθ j ∈[0, π/2] be such that|λ j|= cos(θ j). We won’t prove it here, but it turns out that the eigenvalues ofW(P) are of the forme ±2iθj. The state|U⟩"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 96,
+      "relevanceScore": 3,
+      "snippet": "We will assume without loss of generality thatAis Hermitian (see Exercise 1). Let us state the more restrictive assumptions that will make the linear system “well-behaved” and suitable for the 1. We have a unitary that can prepare the vectorbas ann-qubit quantum state|b⟩= 1 using a circuit ofB2-qubit gates. We also assume for simplicity that∥b∥= 1. 2. The matrixAiss-sparseand we have sparse access to it, like in Section 9.4. Such sparsity is not essential to the algorithm, and could be replaced by other properties that enable an efficient block-encoding ofA. 3. The matrixAiswell-conditioned: the ratio between its largest and smallest singular value is at most someκ. 1 For simplicity, assume the smallest singular value is≥1/κwhile the largest is≤1. In other words, all eigenvalues ofAlie in the interval [−1,−1/κ]∪[1/κ,1]. The smaller the “condition number”κis, the better it will be for the algorithm. Let’s assume our algorithm knowsκ, or at least knows a reasonable upper bound onκ. 10.2 The basic HHL algorithm for linear systems Let us start with some intuition. The solution vectorxthat we are looking for isA −1b, so we"
+    }
+  ]
+}

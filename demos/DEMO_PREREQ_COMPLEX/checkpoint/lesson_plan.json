@@ -1,0 +1,119 @@
+{
+  "learningObjectives": [
+    "Read any complex number written as z = a + bi and name its real part a and imaginary part b.",
+    "State that the symbol i is the imaginary unit defined by i² = −1.",
+    "Place the complex number on the complex plane by locating a on the horizontal axis and b on the vertical axis."
+  ],
+  "prerequisites": [
+    "Understanding of ordinary real numbers and their placement on a number line.",
+    "Ability to plot a point (x, y) on a two‑dimensional grid."
+  ],
+  "misconceptions": [
+    "Thinking that i is a variable rather than a defined constant with i² = −1.",
+    "Assuming that a complex number cannot be drawn on a plane because it is not a \"real\" quantity."
+  ],
+  "segments": [
+    {
+      "id": "seg_01",
+      "title": "Hook and Learning Objectives",
+      "objective": "Identify what the class will cover and why we need complex numbers in quantum computing.",
+      "keyPoints": [
+        "A complex number has two parts: a real part and an imaginary part (Slide 12).",
+        "It is written z = a + bi, where a and b are ordinary real numbers (Slide 12).",
+        "i is the imaginary unit defined by i² = −1 (Slide 12).",
+        "A complex number a + bi has real and imaginary parts (Slide 11).",
+        "This class is for anyone starting the program with class‑12 level mathematics (Slide 5)."
+      ],
+      "newTerms": [
+        {
+          "term": "real part",
+          "definition": "the ordinary number a that sits on the horizontal axis"
+        },
+        {
+          "term": "imaginary part",
+          "definition": "the ordinary number b that sits on the vertical axis"
+        },
+        {
+          "term": "imaginary unit",
+          "definition": "the symbol i that satisfies i squared equals minus one"
+        }
+      ],
+      "workedExample": null,
+      "visualPlan": [
+        "steps: introduce each symbol in z = a + bi, explain its meaning",
+        "comparison: real‑only number vs. complex number"
+      ],
+      "targetSeconds": 70
+    },
+    {
+      "id": "seg_02",
+      "title": "First Worked Example – Positive Real and Imaginary Parts",
+      "objective": "Read a complex number, extract a and b, and plot the point on the complex plane.",
+      "keyPoints": [
+        "For z = 3 + 2i, a = 3 and b = 2 (Slide 12).",
+        "The point (3, 2) lies three units right on the horizontal axis and two units up on the vertical axis (Slide 12)."
+      ],
+      "newTerms": [
+        {
+          "term": "complex plane",
+          "definition": "a flat grid with a horizontal real axis and a vertical imaginary axis"
+        }
+      ],
+      "workedExample": "Take z = 3 + 2i. Read a = 3, b = 2. Plot the point at (3, 2) on the complex plane: move three steps right, then two steps up.",
+      "visualPlan": [
+        "complex_plane: axes labelled Real and Imaginary, point plotted at (3, 2)",
+        "steps: 1) read a, 2) read b, 3) locate point"
+      ],
+      "targetSeconds": 80
+    },
+    {
+      "id": "seg_03",
+      "title": "Second Worked Example – Zero and Negative Parts",
+      "objective": "Handle cases where a or b is zero or negative and place the points correctly.",
+      "keyPoints": [
+        "For z = -1 + 0i, a = -1 and b = 0, so the point lies one unit left on the real axis (Slide 12).",
+        "For z = 0 - 4i, a = 0 and b = -4, so the point lies four units down on the imaginary axis (Slide 12)."
+      ],
+      "newTerms": [],
+      "workedExample": "Example 1: z = -1 + 0i → a = -1, b = 0 → plot at (-1, 0). Example 2: z = 0 - 4i → a = 0, b = -4 → plot at (0, -4).",
+      "visualPlan": [
+        "complex_plane: two points, one left on the horizontal axis, one down on the vertical axis",
+        "comparison: show how zero in one component leaves the point on the other axis"
+      ],
+      "targetSeconds": 80
+    },
+    {
+      "id": "seg_04",
+      "title": "Recap, Check Questions, and Next Class Teaser",
+      "objective": "Summarize the key ideas, answer quick checks, and preview what follows.",
+      "keyPoints": [
+        "Every complex number can be written z = a + bi with a real part a and an imaginary part b (Slide 12).",
+        "The imaginary unit i satisfies i² = −1 (Slide 12).",
+        "Plotting uses a as the horizontal coordinate and b as the vertical coordinate on the complex plane (Slide 12)."
+      ],
+      "newTerms": [],
+      "workedExample": null,
+      "visualPlan": [
+        "steps: recap each bullet, then show two check questions",
+        "slide: brief text summarising the three bullet points"
+      ],
+      "targetSeconds": 70
+    }
+  ],
+  "recap": [
+    "A complex number z = a + bi has a real part a and an imaginary part b.",
+    "i is the imaginary unit with the property i squared equals minus one.",
+    "On the complex plane, a determines the horizontal position and b determines the vertical position."
+  ],
+  "checkQuestions": [
+    {
+      "q": "What are the real and imaginary parts of the complex number 5 – 3i?",
+      "a": "Real part a = 5, imaginary part b = -3."
+    },
+    {
+      "q": "If a complex number is plotted at (-2, 4), what is its algebraic form?",
+      "a": "z = -2 + 4i."
+    }
+  ],
+  "nextClassHook": "Next we will see how to add and subtract complex numbers, preparing us for the algebra used in quantum‑state calculations."
+}

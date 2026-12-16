@@ -1,0 +1,917 @@
+{
+ "classId": "B1_03",
+ "title": "Matrices, Unitary & Hermitian Operators",
+ "moduleId": "B1",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Matrices, Unitary & Hermitian Operators",
+   "subtitle": "How states change, and what we can measure",
+   "badge": "Beginner · Module B1",
+   "narration": "Last class, a vector held a qubit's state. But a computer must also change states. Today we learn the tool that does it, the matrix, and the two special kinds quantum mechanics relies on.",
+   "id": "seg_01_s1",
+   "section": "Changing a State",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 39",
+    "Slide 48"
+   ],
+   "heading": "Two Roles for a Matrix",
+   "leftTitle": "Unitary matrices",
+   "leftPoints": [
+    "Describe what we do to a state",
+    "Never change its length"
+   ],
+   "rightTitle": "Hermitian matrices",
+   "rightPoints": [
+    "Describe what we measure",
+    "Equal to their own conjugate transpose"
+   ],
+   "narration": "Unitary matrices describe what we do to a state, while Hermitian matrices describe what we measure. A unitary matrix never changes a state's length, while a Hermitian matrix equals its own conjugate transpose.",
+   "id": "seg_01_s2",
+   "section": "Changing a State",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 39",
+    "Slide 42",
+    "Slide 49",
+    "Slide 53"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will multiply a matrix by a vector. You will combine several operations in the right order. You will test whether a matrix is unitary. And you will recognise Hermitian matrices, the ones that describe measurements.",
+   "variant": "recap",
+   "steps": [
+    "Multiply a matrix by a vector",
+    "Combine operations in the right order",
+    "Test whether a matrix is unitary",
+    "Recognise Hermitian matrices"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Changing a State",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 39",
+    "Slide 40",
+    "Slide 41"
+   ],
+   "heading": "Matrix Times Vector",
+   "name": "M · v",
+   "rows": [
+    [
+     "ax + by"
+    ],
+    [
+     "cx + dy"
+    ]
+   ],
+   "explanation": "M = [[a, b], [c, d]], v = [x, y]ᵀ: each entry is a row times v",
+   "points": [
+    "Top row with the vector: ax + by",
+    "Bottom row with the vector: cx + dy",
+    "A 2×2 matrix turns 2 entries into 2 entries"
+   ],
+   "narration": "A matrix is a rectangular table of numbers. To multiply it by a vector, take the top row and multiply it entry by entry with the vector, then add: a x plus b y. Do the same with the bottom row: c x plus d y. So a two by two matrix turns a two-entry vector into another two-entry vector.",
+   "id": "seg_02_s1",
+   "section": "Matrix Times Vector",
+   "durationInSeconds": 30
+  },
+  {
+   "type": "matrix_plane",
+   "heading": "Worked Example: X|0⟩",
+   "subheading": "X = [[0, 1], [1, 0]],  |0⟩ = [1, 0]ᵀ",
+   "tracks": [
+    {
+     "start": [
+      1,
+      0
+     ],
+     "label": "|0⟩",
+     "color": "real",
+     "steps": [
+      {
+       "matrix": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "label": "X|0⟩ = |1⟩",
+       "stage": 3
+      }
+     ]
+    }
+   ],
+   "steps": [
+    "X = [[0, 1], [1, 0]],  |0⟩ = [1, 0]ᵀ",
+    "top row: 0·1 + 1·0 = 0",
+    "bottom row: 1·1 + 0·0 = 1",
+    "X|0⟩ = [0, 1]ᵀ = |1⟩: a quantum NOT"
+   ],
+   "lineStages": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "beat": "example",
+   "sources": [
+    "Slide 39"
+   ],
+   "narration": "Take the matrix X, with zeros on the diagonal and ones elsewhere, and apply it to ket zero. The top row gives zero times one plus one times zero, which is zero. The bottom row gives one times one plus zero times zero, which is one. So X turns ket zero into ket one, like a NOT.",
+   "id": "seg_02_s2",
+   "section": "Matrix Times Vector",
+   "durationInSeconds": 28
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 39"
+   ],
+   "heading": "Matrix Dimensions and Pauli X Action",
+   "subheading": "What is X|1⟩? And how big is a 3-qubit matrix?",
+   "steps": [
+    "X|1⟩: top 0·0 + 1·1 = 1, bottom 1·0 + 0·1 = 0 → |0⟩",
+    "In quantum computing such matrices are called gates",
+    "3 qubits: 2³ = 8 entries, so an 8 × 8 matrix"
+   ],
+   "narration": "Now, check what happens when Pauli X acts on ket one, and how large is a matrix acting on three qubits? X on ket one gives one on top and zero below, which is ket zero. In quantum computing, a matrix that acts on a state is called a gate. Three qubits have eight entries, so their gates are eight by eight.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Matrix Times Vector",
+   "durationInSeconds": 31
+  },
+  {
+   "type": "matrix_plane",
+   "heading": "Columns Show What a Matrix Does",
+   "subheading": "H = (1/√2) · [[1, 1], [1, −1]]",
+   "tracks": [
+    {
+     "start": [
+      1,
+      0
+     ],
+     "label": "|0⟩",
+     "color": "real",
+     "steps": [
+      {
+       "matrix": [
+        [
+         0.7071,
+         0.7071
+        ],
+        [
+         0.7071,
+         -0.7071
+        ]
+       ],
+       "label": "H|0⟩ = first column",
+       "stage": 0
+      }
+     ]
+    },
+    {
+     "start": [
+      0,
+      1
+     ],
+     "label": "|1⟩",
+     "color": "imag",
+     "showFrom": 1,
+     "steps": [
+      {
+       "matrix": [
+        [
+         0.7071,
+         0.7071
+        ],
+        [
+         0.7071,
+         -0.7071
+        ]
+       ],
+       "label": "H|1⟩ = second column",
+       "stage": 1
+      }
+     ]
+    }
+   ],
+   "steps": [
+    "M|0⟩ = the first column",
+    "M|1⟩ = the second column",
+    "H|0⟩ = [1, 1]/√2 = |+⟩"
+   ],
+   "lineStages": [
+    0,
+    1,
+    2
+   ],
+   "beat": "define",
+   "sources": [
+    "Slide 40",
+    "Slide 41"
+   ],
+   "narration": "A useful shortcut: a matrix times ket zero simply returns its first column. A matrix times ket one returns its second column. So the matrix called H sends ket zero to one, one, over root two, which is ket plus.",
+   "id": "seg_03_s1",
+   "section": "Columns Tell the Story",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 41"
+   ],
+   "heading": "Matrices Act Linearly",
+   "subheading": "Acting on α|0⟩ + β|1⟩",
+   "steps": [
+    "Act on |0⟩ and on |1⟩ separately",
+    "Scale the results by α and β",
+    "Add them together"
+   ],
+   "narration": "For a combination like alpha ket zero plus beta ket one, a matrix acts on each part separately. First act on ket zero and on ket one. Then scale those results by alpha and beta. Finally add them together.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_03_s2",
+   "section": "Columns Tell the Story",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 40",
+    "Slide 41"
+   ],
+   "heading": "Action of the Hadamard Gate",
+   "subheading": "What is H|1⟩?",
+   "steps": [
+    "Read the second column of H",
+    "[1, −1]/√2",
+    "That is |−⟩"
+   ],
+   "narration": "Look closely at the matrix: what does the Hadamard gate H do when applied to ket one? Just read its second column. That is one, minus one, over root two. So H sends ket one to ket minus.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Columns Tell the Story",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 42",
+    "Slide 43"
+   ],
+   "heading": "Does the Order Matter? XZ versus ZX",
+   "leftTitle": "XZ",
+   "leftPoints": [
+    "Row 1: [0, −1]",
+    "Row 2: [1, 0]"
+   ],
+   "rightTitle": "ZX",
+   "rightPoints": [
+    "Row 1: [0, 1]",
+    "Row 2: [−1, 0]"
+   ],
+   "narration": "Multiplying X by Z gives a first row of zero, minus one, while Z times X gives zero, one. The second row of X Z is one, zero, while for Z X it is minus one, zero. So X Z is minus Z X: the order matters.",
+   "id": "seg_04_s1",
+   "section": "Order Matters",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "matrix_plane",
+   "heading": "Operations in Time Order",
+   "subheading": "First A, then B, then C: total C·B·A",
+   "tracks": [
+    {
+     "start": [
+      1,
+      0
+     ],
+     "label": "|0⟩",
+     "color": "real",
+     "steps": [
+      {
+       "matrix": [
+        [
+         0.7071,
+         0.7071
+        ],
+        [
+         0.7071,
+         -0.7071
+        ]
+       ],
+       "label": "H|0⟩ = |+⟩",
+       "stage": 1
+      },
+      {
+       "matrix": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "label": "X|+⟩ = |+⟩",
+       "stage": 1,
+       "delay": 60
+      }
+     ]
+    },
+    {
+     "start": [
+      1,
+      0
+     ],
+     "label": "|0⟩",
+     "color": "conj",
+     "showFrom": 2,
+     "steps": [
+      {
+       "matrix": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "label": "X|0⟩ = |1⟩",
+       "stage": 2
+      },
+      {
+       "matrix": [
+        [
+         0.7071,
+         0.7071
+        ],
+        [
+         0.7071,
+         -0.7071
+        ]
+       ],
+       "label": "H|1⟩ = |−⟩",
+       "stage": 2,
+       "delay": 60
+      }
+     ]
+    }
+   ],
+   "steps": [
+    "the first operation sits on the right, next to the state",
+    "H then X: X·H|0⟩ = X|+⟩ = |+⟩",
+    "X then H: H·X|0⟩ = H|1⟩ = |−⟩",
+    "write the state after every step"
+   ],
+   "lineStages": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "beat": "example",
+   "sources": [
+    "Slide 42",
+    "Slide 46",
+    "Slide 47"
+   ],
+   "narration": "When operations happen one after another, the first one sits on the right, next to the state. So H then X on ket zero is X times H: H makes ket plus, and X leaves it unchanged. But X then H gives ket minus. Writing the state after every step avoids order mistakes.",
+   "id": "seg_04_s2",
+   "section": "Order Matters",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 43"
+   ],
+   "heading": "Commutation of Diagonal Gates",
+   "subheading": "Does the order of Z and S matter?",
+   "steps": [
+    "Z and S are diagonal: they only scale |0⟩ and |1⟩",
+    "Scaling in either order gives the same result",
+    "No: diagonal matrices commute"
+   ],
+   "narration": "Consider the sequence of operations: does it matter whether we apply Z before S, or after? Both are diagonal, so each only scales ket zero and ket one. Scaling in either order gives the same result. So no, diagonal matrices commute.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Order Matters",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 44",
+    "Slide 45"
+   ],
+   "heading": "The Conjugate Transpose: S†",
+   "name": "S†",
+   "rows": [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "−i"
+    ]
+   ],
+   "explanation": "From S = [[1, 0], [0, i]]: swap rows and columns, then conjugate",
+   "points": [
+    "Transpose: rows become columns",
+    "Conjugate: i becomes −i",
+    "S · S† = I, the identity"
+   ],
+   "narration": "The conjugate transpose, written A dagger, has two steps. First swap rows and columns. Then conjugate every entry, so i becomes minus i. For S, that gives one and minus i on the diagonal, and S times S dagger is the identity, the matrix that changes nothing.",
+   "id": "seg_05_s1",
+   "section": "The Conjugate Transpose",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 44",
+    "Slide 45"
+   ],
+   "heading": "Undoing a Sequence",
+   "subheading": "(ABC)† = C†B†A†",
+   "steps": [
+    "For quantum gates, A† is the inverse: it undoes A",
+    "To undo several steps, undo the last one first",
+    "So the order reverses"
+   ],
+   "narration": "For quantum gates, the dagger is the inverse: applying A and then A dagger restores the original state. To undo several steps, undo the last one first. That is why the order reverses when we take the dagger of a product.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "The Conjugate Transpose",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 44"
+   ],
+   "heading": "Reversing a Sequence of Gates",
+   "subheading": "Undo 'X, then S'",
+   "steps": [
+    "The combined operation is S·X",
+    "Its inverse is (S·X)† = X†·S†",
+    "So apply S† first, then X"
+   ],
+   "narration": "Now, how would you undo the combined sequence of applying X followed by S? The combined operation is S times X. Its dagger is X dagger times S dagger. So apply S dagger first, and then X.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "The Conjugate Transpose",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 48",
+    "Slide 49",
+    "Slide 50"
+   ],
+   "heading": "The Unitary Test",
+   "formula": "U†U = I",
+   "explanation": "If this holds, U can act on quantum states",
+   "points": [
+    "Its inverse is simply U†",
+    "Its columns are orthonormal",
+    "Physical evolution is always unitary"
+   ],
+   "narration": "A matrix is unitary if its conjugate transpose times itself gives the identity. Then its inverse is simply its dagger. Equivalently, its columns are orthonormal: length one and mutually orthogonal. Every physical change of a quantum state is unitary.",
+   "id": "seg_06_s1",
+   "section": "Unitary Matrices",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 49"
+   ],
+   "heading": "Pass or Fail?",
+   "leftTitle": "X",
+   "leftPoints": [
+    "X† = X",
+    "X·X = I: unitary ✓"
+   ],
+   "rightTitle": "M = [[1, 1], [0, 1]]",
+   "rightPoints": [
+    "M†M = [[1, 1], [1, 2]]",
+    "Not I: not a valid gate ✗"
+   ],
+   "narration": "X equals its own dagger, while M's dagger is different. X times X gives the identity, so X is unitary, but M dagger times M is one, one, one, two, which is not the identity. So M cannot act as a gate.",
+   "id": "seg_06_s2",
+   "section": "Unitary Matrices",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 49",
+    "Slide 50"
+   ],
+   "heading": "Verifying Unitary Columns",
+   "subheading": "Is H unitary?",
+   "steps": [
+    "Columns: [1, 1]/√2 and [1, −1]/√2",
+    "Each has length 1; their overlap is (1 − 1)/2 = 0",
+    "Orthonormal columns, so H is unitary"
+   ],
+   "narration": "Let's verify this together by eye: is the Hadamard matrix H truly unitary? Look at its columns, one, one and one, minus one, each over root two. Each has length one, and their overlap is one minus one, over two, which is zero. Orthonormal columns, so yes, H is unitary.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Unitary Matrices",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "matrix_plane",
+   "heading": "H Applied to [0.6, 0.8]",
+   "subheading": "The result stays on the unit circle",
+   "unitCircle": true,
+   "tracks": [
+    {
+     "start": [
+      0.6,
+      0.8
+     ],
+     "label": "v = [0.6, 0.8]",
+     "color": "vec",
+     "steps": [
+      {
+       "matrix": [
+        [
+         0.7071,
+         0.7071
+        ],
+        [
+         0.7071,
+         -0.7071
+        ]
+       ],
+       "label": "Hv ≈ [0.99, −0.14]",
+       "stage": 0
+      }
+     ]
+    }
+   ],
+   "steps": [
+    "H · [0.6, 0.8] ≈ [0.99, −0.14]",
+    "0.99² ≈ 0.98",
+    "(−0.14)² ≈ 0.02",
+    "0.98 + 0.02 = 1: the length is preserved"
+   ],
+   "lineStages": [
+    0,
+    1,
+    2,
+    2
+   ],
+   "beat": "example",
+   "sources": [
+    "Slide 51"
+   ],
+   "narration": "Apply H to zero point six, zero point eight. The new first entry is about zero point nine nine, whose square is zero point nine eight. The new second entry is about minus zero point one four, whose square is zero point zero two, so the total is still one.",
+   "id": "seg_07_s1",
+   "section": "Unitaries Keep Length",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 51",
+    "Slide 52"
+   ],
+   "heading": "Why Unitaries Are Safe",
+   "subheading": "Lengths and overlaps never change",
+   "steps": [
+    "Unitaries keep every length, so probabilities still add to 1",
+    "They keep every overlap, so different states stay different",
+    "No information is lost",
+    "Only measurement and noise break this"
+   ],
+   "narration": "Unitaries keep every length, so probabilities still add to one after any gate. They also keep every overlap, so two different states stay just as different. That means no information is ever lost. Only measurement and noise break this rule.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s2",
+   "section": "Unitaries Keep Length",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 52"
+   ],
+   "heading": "Information Preservation in Unitary Evolution",
+   "subheading": "Can a unitary erase a bit of information?",
+   "steps": [
+    "Erasing would map two states to one",
+    "That would change their overlap",
+    "So no: unitaries are always reversible"
+   ],
+   "narration": "Think about this fundamental principle: could a unitary operation ever erase a bit of quantum information? Erasing would send two different states to the same state. That would change their overlap, which unitaries never do. So no: unitary operations are always reversible.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Unitaries Keep Length",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 53",
+    "Slide 54"
+   ],
+   "heading": "A Hermitian Matrix: Z",
+   "name": "Z = Z†",
+   "rows": [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "−1"
+    ]
+   ],
+   "explanation": "Hermitian: equal to its own conjugate transpose",
+   "points": [
+    "Represents a measurable quantity: an observable",
+    "Possible results: +1 and −1",
+    "+1 is certain for |0⟩, −1 for |1⟩"
+   ],
+   "narration": "A Hermitian matrix equals its own conjugate transpose, and Z is an example. Hermitian matrices represent measurable quantities, called observables. Measuring Z can only give plus one or minus one. Plus one is certain for ket zero, and minus one for ket one; next class shows how to find such results.",
+   "id": "seg_08_s1",
+   "section": "Hermitian Matrices",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 53",
+    "Slide 54"
+   ],
+   "heading": "What Hermitian Matrices Guarantee",
+   "subheading": "Why they suit measurement",
+   "steps": [
+    "Their possible results are real numbers",
+    "Their special states are orthogonal",
+    "So they define a measurement basis"
+   ],
+   "narration": "Hermitian matrices always give real numbers as possible results, which is what a measurement must produce. The special states for those results are orthogonal to each other. So every Hermitian matrix defines a measurement basis.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "Hermitian Matrices",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 44",
+    "Slide 53"
+   ],
+   "heading": "Testing for Hermitian Symmetry",
+   "subheading": "Is S Hermitian?",
+   "steps": [
+    "S = [[1, 0], [0, i]]",
+    "S† = [[1, 0], [0, −i]]",
+    "S† ≠ S: unitary, but not Hermitian"
+   ],
+   "narration": "Now, let's test another matrix: is the phase gate S Hermitian? S has one and i on its diagonal. Its dagger has one and minus i. They differ, so S is unitary, but not Hermitian.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Hermitian Matrices",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "matrix",
+   "beat": "example",
+   "sources": [
+    "Slide 55",
+    "Slide 56"
+   ],
+   "heading": "The Pauli Matrix Y",
+   "name": "Y",
+   "rows": [
+    [
+     "0",
+     "−i"
+    ],
+    [
+     "i",
+     "0"
+    ]
+   ],
+   "explanation": "Y† = Y and Y·Y = I",
+   "points": [
+    "Hermitian: Y† = Y",
+    "Unitary: Y·Y = I",
+    "X and Z share both properties"
+   ],
+   "narration": "Here Y has minus i and i off the diagonal. Its dagger is Y itself, so it is Hermitian. And Y times Y is the identity, so it is also unitary. X and Z share both properties.",
+   "id": "seg_09_s1",
+   "section": "The Pauli Matrices Do Both",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 55",
+    "Slide 56"
+   ],
+   "heading": "Two Jobs for the Pauli Matrices",
+   "leftTitle": "As an action (unitary)",
+   "leftPoints": [
+    "Changes the state",
+    "Applying it twice changes nothing"
+   ],
+   "rightTitle": "As a measurement (Hermitian)",
+   "rightPoints": [
+    "Defines what is measured",
+    "Results +1 or −1"
+   ],
+   "narration": "Used as an action, a Pauli matrix changes the state, while used as a measurement it defines what is measured. As an action, applying it twice changes nothing, and as a measurement its results are plus one or minus one.",
+   "id": "seg_09_s2",
+   "section": "The Pauli Matrices Do Both",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 56"
+   ],
+   "heading": "The Pauli Basis for One-Qubit Observables",
+   "subheading": "Why learn just four matrices?",
+   "steps": [
+    "Every 2×2 Hermitian matrix = aI + bX + cY + dZ",
+    "a, b, c, d are real numbers",
+    "So I, X, Y, Z describe every one-qubit observable"
+   ],
+   "narration": "Why are these specific four matrices so foundational across all of quantum computing? Every two by two Hermitian matrix is a times I, plus b X, plus c Y, plus d Z. Here a, b, c and d are real numbers. So the identity and the three Paulis describe every one-qubit observable.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "The Pauli Matrices Do Both",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 41",
+    "Slide 43",
+    "Slide 45",
+    "Slide 50",
+    "Slide 54",
+    "Slide 56"
+   ],
+   "heading": "What We Learned",
+   "narration": "Each output entry is a row times the vector, and columns show the action on ket zero and ket one. A then B is written B times A. The dagger swaps rows and columns and conjugates. Unitary matrices satisfy U dagger U equals I and keep lengths. And Hermitian matrices equal their own dagger, and describe measurements.",
+   "variant": "recap",
+   "steps": [
+    "Row × vector; columns show the action",
+    "A then B is the product B·A",
+    "A†: swap and conjugate",
+    "Unitary: U†U = I, keeps length",
+    "Hermitian: H = H†, for measurement"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_10_s1",
+   "section": "Recap",
+   "durationInSeconds": 28
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 46",
+    "Slide 47"
+   ],
+   "heading": "Quick Check",
+   "formula": "Z then X on |0⟩:  product?  result?",
+   "explanation": "First operation on the right",
+   "points": [
+    "Product: X·Z",
+    "Z|0⟩ = |0⟩, then X|0⟩ = |1⟩"
+   ],
+   "narration": "Quick check: we apply Z and then X to ket zero. Which product is it, and what is the result? The product is X times Z. Z leaves ket zero unchanged, and then X turns it into ket one.",
+   "id": "seg_10_s2",
+   "section": "Recap",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Eigenvalues & Tensor Products",
+   "subtext": "Measurement results, and joining systems",
+   "callToAction": "Practise: check that Z·Z = I and that H·H = I",
+   "narration": "Next class, we find the special results a Hermitian matrix allows, its eigenvalues, and combine systems with tensor products. Until then, check by hand that Z times Z and H times H both give the identity.",
+   "id": "seg_10_s3",
+   "section": "Recap",
+   "durationInSeconds": 18
+  }
+ ]
+}

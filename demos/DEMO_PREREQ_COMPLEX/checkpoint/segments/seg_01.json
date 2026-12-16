@@ -1,0 +1,146 @@
+{
+  "segmentId": "seg_01",
+  "accepted": true,
+  "qualityScore": 85.9,
+  "confidence": 0.81,
+  "agreement": 0.66,
+  "iterations": 1,
+  "stopReason": "accepted at iteration 1",
+  "repairPlan": [
+    "[SchemaValidator/major] Scene durations total 83s vs target 70s.",
+    "[PedagogyJudge/major] seg_01_s5: The narration omits the required key point from Slide 5: 'This class is for anyone starting the program with class‑12 level mathematics.' This missing statement reduces coverage of the mandated content.",
+    "[VisualJudge/major] seg_01_s2: The narration does not state that a and b are ordinary real numbers, which is a required concept per the brief and lesson spec. This omits core content about the nature of the coefficients.",
+    "[SchemaValidator] Scene seg_01_s4: give the visual real content (see VISUAL QUALITY RULES).",
+    "[SchemaValidator] Scene time follows narration: write about 124 spoken words in total for this segment (≈70s).",
+    "[AccuracyJudge] In scene seg_01_s2, edit the second step to read: 'a is the real part, an ordinary real number, representing the horizontal distance.'",
+    "[AccuracyJudge] In scene seg_01_s5, revise the first point to read: 'z = a + b i, where a and b are ordinary real numbers, combines two parts.'",
+    "[PedagogyJudge] Add a sentence to the narration of seg_01_s5 after the recap, e.g.: 'This class is designed for anyone beginning the program with class‑12 level mathematics.'",
+    "[VisualJudge] In seg_01_s2, update the narration and steps to explicitly note that a and b are ordinary real numbers, e.g.: narration: 'First, the symbol z represents the whole complex number. Next, a is the real part—an ordinary real number giving the horizontal distance along the real axis. Then, b is the imaginary part—an ordinary real number giving the vertical distance along the imaginary axis, and i satisfies i squared equals minus one.' Steps: revise step 2 to 'a is the real part (an ordinary real number) representing horizontal distance on the real axis.' and step 3 to 'b is the imaginary part (an ordinary real number) representing vertical distance on the imaginary axis; i satisfies i² = −1.'",
+    "[VisualJudge] In seg_01_s3, replace the textual comparison with a simple diagram of the complex plane: show a horizontal Real axis and vertical Imag axis, label them, and plot a generic point (a, b) to illustrate how the real part a locates horizontally and the imaginary part b locates vertically."
+  ],
+  "judges": [
+    {
+      "judge": "SchemaValidator",
+      "score": 87,
+      "confidence": 1
+    },
+    {
+      "judge": "AccuracyJudge",
+      "score": 96,
+      "confidence": 0.95
+    },
+    {
+      "judge": "PedagogyJudge",
+      "score": 78,
+      "confidence": 0.9
+    },
+    {
+      "judge": "VisualJudge",
+      "score": 74,
+      "confidence": 0.9
+    }
+  ],
+  "data": {
+    "classId": "DEMO_PREREQ_COMPLEX",
+    "classTitle": "Complex Numbers: Real and Imaginary Parts",
+    "moduleId": "P1",
+    "level": "Level 00: Prerequisites",
+    "targetDurationSeconds": 70,
+    "theme": "tech-dark",
+    "teacherVoice": "en-US-ChristopherNeural",
+    "narrationScript": "Welcome. We will learn to read z equals a plus b i. First, the symbol z represents the whole complex number. Next, a stands for the real part, the horizontal distance. Then, b is the imaginary part, the vertical distance, and i satisfies i squared equals minus one. Left shows a plain real number on a line. Right adds a vertical component, forming point a plus b i on the complex plane. Pause and think: what is i squared? The answer is minus one because i squared equals minus one. Remember, squaring i always gives a negative one. Complex number z equals a plus b i has two parts. a is the horizontal real part, b is the vertical imaginary part, and i squared equals minus one. These ideas let us plot numbers on a two‑dimensional plane.",
+    "provenance": "llm",
+    "scenes": [
+      {
+        "id": "seg_01_s1",
+        "type": "title",
+        "beat": "hook",
+        "durationInSeconds": 8,
+        "title": "Complex Numbers: Real and Imaginary Parts",
+        "subtitle": "Understanding z = a + b i",
+        "badge": "P1.1",
+        "narration": "Welcome. We will learn to read z equals a plus b i.",
+        "section": "Hook and Learning Objectives"
+      },
+      {
+        "id": "seg_01_s2",
+        "type": "steps",
+        "beat": "define",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 21,
+        "heading": "Symbol Breakdown",
+        "subheading": "z = a + b i",
+        "steps": [
+          "z denotes the whole complex number.",
+          "a is the real part, horizontal distance.",
+          "b is the imaginary part, vertical distance; i satisfies i² = −1."
+        ],
+        "narration": "First, the symbol z represents the whole complex number. Next, a stands for the real part, the horizontal distance. Then, b is the imaginary part, the vertical distance, and i satisfies i squared equals minus one.",
+        "section": "Hook and Learning Objectives"
+      },
+      {
+        "id": "seg_01_s3",
+        "type": "comparison",
+        "beat": "intuition",
+        "sources": [
+          "Slide 12",
+          "Slide 11"
+        ],
+        "durationInSeconds": 15,
+        "heading": "Real‑only vs Complex",
+        "leftTitle": "Real‑only number",
+        "leftPoints": [
+          "has only a value on the number line",
+          "no imaginary component"
+        ],
+        "rightTitle": "Complex number",
+        "rightPoints": [
+          "has a real part a",
+          "has an imaginary part b i"
+        ],
+        "narration": "Left shows a plain real number on a line. Right adds a vertical component, forming point a plus b i on the complex plane.",
+        "section": "Hook and Learning Objectives"
+      },
+      {
+        "id": "seg_01_s4",
+        "type": "steps",
+        "beat": "check",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 16,
+        "heading": "Quick Check",
+        "subheading": "What is i squared?",
+        "steps": [
+          "Question: what is i squared?",
+          "Answer: minus one because i² = −1."
+        ],
+        "narration": "Pause and think: what is i squared? The answer is minus one because i squared equals minus one. Remember, squaring i always gives a negative one.",
+        "section": "Hook and Learning Objectives"
+      },
+      {
+        "id": "seg_01_s5",
+        "type": "slide",
+        "beat": "recap",
+        "sources": [
+          "Slide 12",
+          "Slide 11",
+          "Slide 5"
+        ],
+        "durationInSeconds": 23,
+        "heading": "Key Takeaways",
+        "subheading": "Summary",
+        "points": [
+          "z = a + b i combines two parts",
+          "a is the real part on horizontal axis",
+          "b is the imaginary part on vertical axis",
+          "i satisfies i squared equals minus one"
+        ],
+        "narration": "Complex number z equals a plus b i has two parts. a is the horizontal real part, b is the vertical imaginary part, and i squared equals minus one. These ideas let us plot numbers on a two‑dimensional plane.",
+        "section": "Hook and Learning Objectives"
+      }
+    ]
+  }
+}

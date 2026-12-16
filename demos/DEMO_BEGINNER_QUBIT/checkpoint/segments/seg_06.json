@@ -1,0 +1,133 @@
+{
+  "segmentId": "seg_06",
+  "accepted": true,
+  "qualityScore": 88.3,
+  "confidence": 0.84,
+  "agreement": 0.71,
+  "iterations": 4,
+  "stopReason": "accepted at iteration 4",
+  "repairPlan": [
+    "[SchemaValidator/major] Scene durations total 48s vs target 40s.",
+    "[PedagogyJudge/major] seg_06_s2: The segment does not state the general rule that measurement yields 0 with probability |α|² and 1 with probability |β|², omitting a key learning objective.",
+    "[PedagogyJudge/major] seg_06_s3: This is a statement, not a question to the learner; the segment lacks the required two check questions with answers.",
+    "[SchemaValidator] Scene time follows narration: write about 71 spoken words in total for this segment (≈40s).",
+    "[AccuracyJudge] For scene seg_06_s1, add Slide 249 and Slide 250 to the 'sources' list so that the measurement-collapse claim is properly grounded.",
+    "[AccuracyJudge] For scene seg_06_s1, revise the narration to: 'After measurement, the qubit’s state becomes |0⟩ or |1⟩, corresponding to the observed outcome.' This clarifies the collapse without oversimplification.",
+    "[PedagogyJudge] In scene seg_06_s2, change the step 'Measurement collapses to the observed outcome' to 'Measurement gives 0 with probability |α|² and 1 with probability |β|² (collapses to the observed outcome)'.",
+    "[PedagogyJudge] In scene seg_06_s3, replace the narration with: 'Pause: what are the probabilities of measuring 0 and 1 for the state √0.3|0⟩ + √0.7|1⟩? Answer: 0.3 for zero and 0.7 for one.' Then add a second check question: 'Pause: a qubit is in state 0.6|0⟩ + 0.8|1⟩. After measuring and obtaining 0, what is the qubit’s state? Answer: |0⟩.' Update the bar chart caption if needed to reflect both questions.",
+    "[VisualJudge] Change the narration of seg_06_s1 to remove the collapse reference, e.g.: 'How does a qubit differ from a bit?'"
+  ],
+  "judges": [
+    {
+      "judge": "SchemaValidator",
+      "score": 90,
+      "confidence": 1
+    },
+    {
+      "judge": "AccuracyJudge",
+      "score": 94,
+      "confidence": 0.95
+    },
+    {
+      "judge": "PedagogyJudge",
+      "score": 75,
+      "confidence": 0.9
+    },
+    {
+      "judge": "VisualJudge",
+      "score": 91,
+      "confidence": 0.95
+    }
+  ],
+  "data": {
+    "classId": "DEMO_BEGINNER_QUBIT",
+    "classTitle": "Classical Bits vs Qubits",
+    "moduleId": "B1",
+    "level": "Level 01: Beginner",
+    "targetDurationSeconds": 40,
+    "theme": "tech-dark",
+    "teacherVoice": "en-US-ChristopherNeural",
+    "narrationScript": "Measuring a qubit replaces its amplitudes with the observed outcome, leaving |0⟩ or |1⟩. How does this differ from a bit? A bit is only 0 or 1. A qubit is α|0⟩ + β|1⟩. Normalisation: |α|² + |β|² = 1. Measurement collapses to the observed outcome. Pause: for √0.3|0⟩ + √0.7|1⟩, probabilities are 0.3 for zero and 0.7 for one. Next we will learn how to prepare qubit states deliberately, and why choosing amplitudes matters for experiments.",
+    "provenance": "llm",
+    "scenes": [
+      {
+        "id": "seg_06_s1",
+        "type": "slide",
+        "beat": "hook",
+        "sources": [
+          "Slide 242"
+        ],
+        "durationInSeconds": 13,
+        "heading": "Bit vs Qubit",
+        "subheading": "",
+        "points": [
+          "Classical bit: always exactly 0 or exactly 1",
+          "Qubit: α|0⟩ + β|1⟩ with amplitudes"
+        ],
+        "narration": "Measuring a qubit replaces its amplitudes with the observed outcome, leaving |0⟩ or |1⟩. How does this differ from a bit?",
+        "section": "Recap and check your understanding"
+      },
+      {
+        "id": "seg_06_s2",
+        "type": "steps",
+        "beat": "recap",
+        "sources": [
+          "Slide 242",
+          "Slide 243",
+          "Slide 244",
+          "Slide 249",
+          "Slide 250"
+        ],
+        "durationInSeconds": 15,
+        "heading": "Key facts",
+        "subheading": "",
+        "steps": [
+          "A bit is only 0 or 1",
+          "A qubit is α|0⟩ + β|1⟩",
+          "Normalisation: |α|² + |β|² = 1",
+          "Measurement collapses to the observed outcome"
+        ],
+        "narration": "A bit is only 0 or 1. A qubit is α|0⟩ + β|1⟩. Normalisation: |α|² + |β|² = 1. Measurement collapses to the observed outcome.",
+        "section": "Recap and check your understanding"
+      },
+      {
+        "id": "seg_06_s3",
+        "type": "bar_chart",
+        "beat": "check",
+        "sources": [
+          "Slide 242",
+          "Slide 249"
+        ],
+        "durationInSeconds": 9,
+        "heading": "Check your understanding",
+        "subheading": "",
+        "bars": [
+          {
+            "label": "|0⟩",
+            "value": 0.3
+          },
+          {
+            "label": "|1⟩",
+            "value": 0.7
+          }
+        ],
+        "yLabel": "Probability",
+        "caption": "Probabilities from amplitudes √0.3 and √0.7",
+        "narration": "Pause: for √0.3|0⟩ + √0.7|1⟩, probabilities are 0.3 for zero and 0.7 for one.",
+        "section": "Recap and check your understanding"
+      },
+      {
+        "id": "seg_06_s4",
+        "type": "outro",
+        "beat": "outro",
+        "sources": [],
+        "durationInSeconds": 11,
+        "headline": "Next steps",
+        "subtext": "",
+        "callToAction": "Next we will learn how to prepare qubit states deliberately.",
+        "narration": "Next we will learn how to prepare qubit states deliberately, and why choosing amplitudes matters for experiments.",
+        "section": "Recap and check your understanding"
+      }
+    ]
+  }
+}

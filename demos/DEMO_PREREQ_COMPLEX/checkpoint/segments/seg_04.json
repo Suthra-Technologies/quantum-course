@@ -1,0 +1,141 @@
+{
+  "segmentId": "seg_04",
+  "accepted": true,
+  "qualityScore": 90.2,
+  "confidence": 0.79,
+  "agreement": 0.82,
+  "iterations": 1,
+  "stopReason": "accepted at iteration 1",
+  "repairPlan": [
+    "[SchemaValidator/major] Scenes with little or no narration: seg_04_s5.",
+    "[SchemaValidator/major] 2 plain slide scenes; at most one per segment.",
+    "[SchemaValidator] Give every scene 20-70 words of narration that explains what is on screen.",
+    "[SchemaValidator] Replace one of the back-to-back slides with a drawn visual (circuit, bloch, bar_chart, matrix, steps, comparison).",
+    "[SchemaValidator] Turn extra bullet slides into steps, comparison, matrix or bar_chart visuals.",
+    "[SchemaValidator] Shorten these bullets to 3-6 words: \"Read z = a + b i and name a real, b imaginary\".",
+    "[AccuracyJudge] For seg_04_s5, revise the CallToAction to a generic preview without asserting it comes from the slide, e.g., \"Next topic: operations on complex numbers\" or remove the specific claim about addition/subtraction.",
+    "[AccuracyJudge] For seg_04_s4, simplify the answer to \"Answer: point (-2,0)\" to avoid adding ungrounded detail.",
+    "[PedagogyJudge] For scene seg_04_s4, edit the narration to: 'Question: What are the real and imaginary parts of z equals five minus three i? Answer: a equals five, b equals minus three.'",
+    "[PedagogyJudge] For scene seg_04_s1, edit the bullet point to: 'Read z = a + b i and name a as the real part and b as the imaginary part.'",
+    "[VisualJudge] For seg_04_s1, shorten the first bullet to: \"z = a + b i: a real, b imaginary\" (10 words).",
+    "[VisualJudge] For seg_04_s2, replace the bullet slide with a steps slide containing the short question: \"Which part gives left‑right position?\" (5 words) and optionally a visual hint (e.g., axis labels)."
+  ],
+  "judges": [
+    {
+      "judge": "SchemaValidator",
+      "score": 85,
+      "confidence": 1
+    },
+    {
+      "judge": "AccuracyJudge",
+      "score": 93,
+      "confidence": 0.5
+    },
+    {
+      "judge": "PedagogyJudge",
+      "score": 96,
+      "confidence": 0.95
+    },
+    {
+      "judge": "VisualJudge",
+      "score": 87,
+      "confidence": 0.95
+    }
+  ],
+  "data": {
+    "classId": "DEMO_PREREQ_COMPLEX",
+    "classTitle": "Complex Numbers: Real and Imaginary Parts",
+    "moduleId": "P1",
+    "level": "Level 00: Prerequisites",
+    "targetDurationSeconds": 70,
+    "theme": "tech-dark",
+    "teacherVoice": "en-US-ChristopherNeural",
+    "narrationScript": "Goals: read z equals a plus b i and name a real and b imaginary; remember i squared equals minus one; plot (a, b) on plane. Pause: if z equals minus three plus four i, which coordinate tells you the horizontal position on the plane? Imagine the complex plane as a map. East‑west street is the real axis; north‑south avenue is the imaginary axis. Moving east follows a, north follows b. Question: parts of z equals five minus three i? Answer: a equals five, b equals minus three. Question: plot z equals minus two plus zero i? Answer: point minus two, zero left of origin on real axis. ",
+    "provenance": "llm",
+    "scenes": [
+      {
+        "id": "seg_04_s1",
+        "type": "slide",
+        "beat": "recap",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 16,
+        "heading": "Class Goals Recap",
+        "points": [
+          "Read z = a + b i and name a real, b imaginary",
+          "Remember i² = –1",
+          "Plot (a, b) on the complex plane"
+        ],
+        "narration": "Goals: read z equals a plus b i and name a real and b imaginary; remember i squared equals minus one; plot (a, b) on plane.",
+        "section": "Recap, check your understanding, and what comes next"
+      },
+      {
+        "id": "seg_04_s2",
+        "type": "slide",
+        "beat": "hook",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 12,
+        "heading": "Quick Question",
+        "subheading": "Think about the horizontal coordinate",
+        "points": [
+          "If z = –3 + 4 i, which part gives left‑right position?"
+        ],
+        "narration": "Pause: if z equals minus three plus four i, which coordinate tells you the horizontal position on the plane?",
+        "section": "Recap, check your understanding, and what comes next"
+      },
+      {
+        "id": "seg_04_s3",
+        "type": "steps",
+        "beat": "intuition",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 16,
+        "heading": "Complex Plane Intuition",
+        "narration": "Imagine the complex plane as a map. East‑west street is the real axis; north‑south avenue is the imaginary axis. Moving east follows a, north follows b.",
+        "steps": [
+          "East‑west street is the real axis",
+          "North‑south avenue is the imaginary axis",
+          "Moving east follows a, north follows b"
+        ],
+        "section": "Recap, check your understanding, and what comes next"
+      },
+      {
+        "id": "seg_04_s4",
+        "type": "steps",
+        "beat": "check",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 22,
+        "heading": "Check Your Understanding",
+        "subheading": "",
+        "steps": [
+          "Question: parts of z equals 5 minus 3 i?",
+          "Answer: a equals 5, b equals -3.",
+          "Question: plot z equals -2 plus 0 i?",
+          "Answer: point (-2,0) left of origin on real axis."
+        ],
+        "narration": "Question: parts of z equals five minus three i? Answer: a equals five, b equals minus three. Question: plot z equals minus two plus zero i? Answer: point minus two, zero left of origin on real axis.",
+        "section": "Recap, check your understanding, and what comes next"
+      },
+      {
+        "id": "seg_04_s5",
+        "type": "outro",
+        "beat": "recap",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 3,
+        "headline": "What Comes Next",
+        "subtext": "Adding and subtracting complex numbers",
+        "callToAction": "Next we will learn how to add and subtract complex numbers, giving us arithmetic tools for later quantum‑state work.",
+        "narration": "",
+        "section": "Recap, check your understanding, and what comes next"
+      }
+    ]
+  }
+}

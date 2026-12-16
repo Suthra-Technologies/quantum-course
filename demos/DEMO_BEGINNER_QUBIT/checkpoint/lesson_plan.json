@@ -1,0 +1,174 @@
+{
+  "learningObjectives": [
+    "Write the state of a qubit as α|0⟩ + β|1⟩ with amplitudes α and β",
+    "Check that the amplitudes satisfy the normalisation condition |α|² + |β|² = 1",
+    "Predict the measurement probabilities |α|² for outcome 0 and |β|² for outcome 1",
+    "Explain why measuring a qubit changes its state to the observed outcome"
+  ],
+  "prerequisites": [
+    "Complex numbers of the form a + bi",
+    "Squared magnitude |z|² of a complex number",
+    "Probabilities of all possible outcomes add to 1"
+  ],
+  "misconceptions": [
+    "A qubit stores a definite 0 and a definite 1 at the same time that can be read out",
+    "Measurement reveals the original amplitudes rather than producing a single classical bit",
+    "Amplitudes must be real numbers; complex amplitudes are not allowed"
+  ],
+  "segments": [
+    {
+      "id": "seg_01",
+      "title": "Hook and Objectives",
+      "objective": "Identify what we will be able to do by the end of the class",
+      "keyPoints": [
+        "A classical bit is always exactly 0 or exactly 1 (Slide 242)",
+        "A qubit is described by a vector α|0⟩ + β|1⟩ where α and β are complex amplitudes (Slide 242)",
+        "Measurement of a qubit always yields a single classical bit, 0 with probability |α|² or 1 with probability |β|² (Slide 242)"
+      ],
+      "newTerms": [
+        {
+          "term": "classical bit",
+          "definition": "the smallest unit of classical information, taking the value 0 or 1"
+        },
+        {
+          "term": "qubit",
+          "definition": "the quantum analogue of a bit, represented by a linear combination of |0⟩ and |1⟩"
+        },
+        {
+          "term": "amplitude",
+          "definition": "a complex number (α or β) that determines the likelihood of each outcome"
+        },
+        {
+          "term": "measurement",
+          "definition": "the act of reading a qubit, which produces a classical bit"
+        },
+        {
+          "term": "probability",
+          "definition": "a number between 0 and 1 that describes how likely an outcome is"
+        }
+      ],
+      "workedExample": null,
+      "visualPlan": [
+        "slide: title with bullet list of the three key points"
+      ],
+      "targetSeconds": 60
+    },
+    {
+      "id": "seg_02",
+      "title": "Classical bit vs qubit intuition",
+      "objective": "Distinguish a classical bit from a qubit using a concrete analogy",
+      "keyPoints": [
+        "A classical bit can only be prepared as 0 or as 1, never anything else (Slide 242)",
+        "A qubit can be prepared in infinitely many different states because the amplitudes α and β can take many values (Slide 242)",
+        "When we read a classical bit we simply see the value that was set, while reading a qubit yields a random bit according to the amplitudes (Slide 242)"
+      ],
+      "newTerms": [
+        {
+          "term": "state",
+          "definition": "the description α|0⟩ + β|1⟩ that tells how a qubit is prepared"
+        }
+      ],
+      "workedExample": null,
+      "visualPlan": [
+        "comparison: side‑by‑side picture of a classical switch (0/1) and a dial representing many possible qubit amplitudes"
+      ],
+      "targetSeconds": 70
+    },
+    {
+      "id": "seg_03",
+      "title": "Worked example: probabilities from amplitudes",
+      "objective": "Compute the measurement probabilities for a given qubit state",
+      "keyPoints": [
+        "The example state is |ψ⟩ = √0.3|0⟩ + √0.7|1⟩ (Slide 242)",
+        "Probability of outcome 0 is |√0.3|² = 0.3 and of outcome 1 is |√0.7|² = 0.7 (Slide 242)",
+        "Preparing and measuring the qubit 1000 times yields roughly 300 zeros and 700 ones (Slide 242)"
+      ],
+      "newTerms": [
+        {
+          "term": "shot",
+          "definition": "one preparation of the qubit followed by one measurement"
+        }
+      ],
+      "workedExample": "State: |ψ⟩ = √0.3|0⟩ + √0.7|1⟩. Compute |√0.3|² = 0.3, |√0.7|² = 0.7. For 1000 shots expect about 0.3·1000 ≈ 300 outcomes 0 and 0.7·1000 ≈ 700 outcomes 1.",
+      "visualPlan": [
+        "bar_chart: P(0)=0.3, P(1)=0.7 with 1000‑shot illustration"
+      ],
+      "targetSeconds": 70
+    },
+    {
+      "id": "seg_04",
+      "title": "Normalisation check",
+      "objective": "Verify whether a pair of amplitudes defines a valid qubit state",
+      "keyPoints": [
+        "A qubit state is valid only if |α|² + |β|² = 1 (Slide 243)",
+        "Example 1: α = 1/√2, β = i/√2 gives |α|² = 0.5, |β|² = 0.5, sum = 1 → valid (Slide 243)",
+        "Example 2: α = 0.8, β = 0.8 gives |α|² = 0.64, |β|² = 0.64, sum = 1.28 → not valid (Slide 243)",
+        "Amplitudes may be complex; only their squared magnitudes matter for probabilities (Slide 244)"
+      ],
+      "newTerms": [
+        {
+          "term": "normalisation",
+          "definition": "the requirement that the sum of the squared magnitudes of the amplitudes equals 1"
+        }
+      ],
+      "workedExample": "Check α = 1/√2, β = i/√2: |α|² = (1/√2)² = 0.5, |β|² = |i/√2|² = (1/√2)² = 0.5, total 1 → OK. Check α = 0.8, β = 0.8: |α|² = 0.64, |β|² = 0.64, total 1.28 → not OK.",
+      "visualPlan": [
+        "steps: compute |α|² + |β|² for each pair and compare to 1"
+      ],
+      "targetSeconds": 70
+    },
+    {
+      "id": "seg_05",
+      "title": "Measurement collapses the state",
+      "objective": "Explain how measurement changes the qubit and why the original amplitudes are lost",
+      "keyPoints": [
+        "Measurement forces the qubit into the observed basis state |0⟩ or |1⟩ (Slide 249)",
+        "Example: |ψ⟩ = 0.6|0⟩ + 0.8|1⟩ measured as '1' collapses to |1⟩; the amplitudes 0.6 and 0.8 are gone (Slide 249)",
+        "After collapse the original amplitudes cannot be reconstructed from that qubit (Slide 250)"
+      ],
+      "newTerms": [
+        {
+          "term": "collapse",
+          "definition": "the change of a qubit’s state to the observed outcome after measurement"
+        }
+      ],
+      "workedExample": "Start with |ψ⟩ = 0.6|0⟩ + 0.8|1⟩. Measure once and obtain '1'. The state becomes |1⟩ = [0; 1]; the previous amplitudes 0.6 and 0.8 are no longer present.",
+      "visualPlan": [
+        "matrix: initial column vector [0.6; 0.8] → after measurement '1' → final column vector [0; 1]"
+      ],
+      "targetSeconds": 70
+    },
+    {
+      "id": "seg_06",
+      "title": "Recap and check",
+      "objective": "Summarise the key ideas and answer quick understanding questions",
+      "keyPoints": [
+        "A classical bit is always 0 or 1, while a qubit is described by amplitudes α and β (Slide 242)",
+        "Valid qubit amplitudes must satisfy |α|² + |β|² = 1 (Slides 243, 244)",
+        "Measurement yields a single classical bit with probabilities |α|² and |β|² and collapses the state (Slides 249, 250)"
+      ],
+      "newTerms": [],
+      "workedExample": null,
+      "visualPlan": [
+        "slide: bullet recap of the three points and two check‑question prompts"
+      ],
+      "targetSeconds": 80
+    }
+  ],
+  "recap": [
+    "Classical bits are fixed 0 or 1; qubits are described by complex amplitudes α|0⟩ + β|1⟩.",
+    "A qubit state is valid only when the amplitudes are normalised: |α|² + |β|² = 1.",
+    "Measuring a qubit gives a random classical bit according to those probabilities and leaves the qubit in the measured basis state."
+  ],
+  "checkQuestions": [
+    {
+      "q": "If a qubit is prepared as |ψ⟩ = √0.4|0⟩ + √0.6|1⟩, what is the probability of reading a 0?",
+      "a": "P(0) = |√0.4|² = 0.4"
+    },
+    {
+      "q": "Are the amplitudes α = 0.5 and β = 0.5 a valid qubit state? Explain.",
+      "a": "No. |0.5|² + |0.5|² = 0.25 + 0.25 = 0.5, which is not 1, so the state is not normalised."
+    }
+  ],
+  "nextClassHook": "Next we will see how to prepare specific qubit states and why the ability to choose many amplitudes matters for quantum information."
+}

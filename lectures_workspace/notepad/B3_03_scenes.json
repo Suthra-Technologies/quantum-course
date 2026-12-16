@@ -1,0 +1,710 @@
+{
+ "classId": "B3_03",
+ "title": "Measurement, Uncertainty & Two-Level Systems",
+ "moduleId": "B3",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Measurement, Uncertainty & Two-Level Systems",
+   "subtitle": "Why looking changes things, and what a qubit is made of",
+   "badge": "Beginner · Module B3",
+   "narration": "You can look at a ball without moving it. You cannot look at a quantum system without changing it. Today we see why, how it protects secrets, and which real objects become qubits.",
+   "id": "seg_01_s1",
+   "section": "Measuring Changes Things",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 158"
+   ],
+   "heading": "Two Kinds of Measurement",
+   "leftTitle": "Classical measurement",
+   "leftPoints": [
+    "Need not disturb the object",
+    "All properties known at once"
+   ],
+   "rightTitle": "Quantum measurement",
+   "rightPoints": [
+    "Changes the state to match the result",
+    "Some pairs can't both be sharp"
+   ],
+   "narration": "A classical measurement need not disturb the object, while a quantum measurement changes the state to match its result. Classically, every property can be known at once, but in quantum mechanics some pairs of properties cannot both be sharply defined.",
+   "id": "seg_01_s2",
+   "section": "Measuring Changes Things",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 158",
+    "Slide 161",
+    "Slide 165",
+    "Slide 167"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will explain why measurement disturbs a state. You will state the uncertainty relation for qubits. You will explain how an eavesdropper gets caught. And you will describe the real two-level systems that become qubits.",
+   "variant": "recap",
+   "steps": [
+    "Explain measurement disturbance",
+    "State the uncertainty relation",
+    "Explain how eavesdroppers are caught",
+    "Describe real two-level systems"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Measuring Changes Things",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 159",
+    "Slide 160"
+   ],
+   "heading": "Measuring |+⟩ in the Basis {|0⟩, |1⟩}",
+   "subheading": "Each run collapses the state",
+   "stateLabel": "|+⟩ = (|0⟩ + |1⟩)/√2",
+   "outcomes": [
+    {
+     "label": "0",
+     "probability": 0.5
+    },
+    {
+     "label": "1",
+     "probability": 0.5
+    }
+   ],
+   "shots": 100,
+   "caption": "Whatever appears, the state becomes |0⟩ or |1⟩ to match",
+   "narration": "Measure ket plus in the basis ket zero and ket one, many times. About half the runs give zero, and half give one. Each time, the state collapses to match the result, so the superposition is gone.",
+   "id": "seg_02_s1",
+   "section": "Collapse, Revisited",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 159",
+    "Slide 160"
+   ],
+   "heading": "Collapse Is Usually Saved for the End",
+   "subheading": "But it can be used on purpose",
+   "steps": [
+    "After result m, the state is |m⟩",
+    "Repeating the same measurement gives m again",
+    "So programs usually measure at the end",
+    "Measuring part-way is done only by design"
+   ],
+   "narration": "After result m, the state is the basis state for m. Repeating the same measurement immediately gives m again. That is why quantum programs usually measure only at the end. Measuring part-way through is done only by deliberate design, as some protocols do later in the course.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s2",
+   "section": "Collapse, Revisited",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 159"
+   ],
+   "heading": "Consecutive Measurements in the Same Basis",
+   "subheading": "|+⟩ gave 1. Measure again in the same basis?",
+   "steps": [
+    "The state collapsed to |1⟩",
+    "Same basis, same result",
+    "1 with certainty"
+   ],
+   "narration": "Suppose ket plus was measured and yielded outcome one. What does an immediate second measurement in the same basis produce? The state collapsed to ket one. The same basis gives the same result. So one, with certainty.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Collapse, Revisited",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 161",
+    "Slide 162"
+   ],
+   "heading": "Compatible versus Incompatible",
+   "leftTitle": "Compatible observables",
+   "leftPoints": [
+    "Their matrices commute",
+    "Can be measured together"
+   ],
+   "rightTitle": "Incompatible observables",
+   "rightPoints": [
+    "Their matrices do not commute",
+    "Need separate runs"
+   ],
+   "narration": "Compatible observables have matrices that commute, while incompatible ones have matrices whose order matters. Compatible observables can be measured together in one run, but incompatible ones must be measured in separate runs.",
+   "id": "seg_03_s1",
+   "section": "Incompatible Observables",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 161",
+    "Slide 162"
+   ],
+   "heading": "X and Z Are Incompatible",
+   "subheading": "Recall from Module B1: XZ = −ZX",
+   "steps": [
+    "XZ = [[0, −1], [1, 0]]",
+    "ZX = [[0, 1], [−1, 0]]",
+    "They differ, so X and Z do not commute",
+    "The same holds for every pair among X, Y, Z"
+   ],
+   "narration": "Recall from Module B1 that X times Z has first row zero, minus one. Z times X has first row zero, one. They differ, so X and Z do not commute. The same is true for every pair among X, Y and Z.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s2",
+   "section": "Incompatible Observables",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 162"
+   ],
+   "heading": "The Uncertainty Principle and Incompatible Observables",
+   "subheading": "Can a qubit have a definite X and a definite Z?",
+   "steps": [
+    "X and Z are incompatible",
+    "Incompatible observables can't both be definite",
+    "So no: only one at a time"
+   ],
+   "narration": "Can a qubit ever possess simultaneously definite values for both Pauli X and Pauli Z observables? X and Z are incompatible. Incompatible observables cannot both be definite in one state. So no, only one at a time.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Incompatible Observables",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 163",
+    "Slide 164"
+   ],
+   "heading": "The Uncertainty Relation for a Qubit",
+   "formula": "⟨X⟩² + ⟨Y⟩² + ⟨Z⟩² ≤ 1",
+   "explanation": "The three averages cannot all be large",
+   "points": [
+    "⟨Z⟩ = ±1 forces ⟨X⟩ = ⟨Y⟩ = 0",
+    "Certainty in one means randomness in the others",
+    "A property of nature, not of instruments"
+   ],
+   "narration": "For a qubit, the squares of the three averages, X, Y and Z, add to at most one. So if the Z average is plus or minus one, the X and Y averages must be zero. Certainty along one direction forces complete randomness along the others. This holds even with perfect instruments.",
+   "id": "seg_04_s1",
+   "section": "The Uncertainty Relation",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 158",
+    "Slide 163"
+   ],
+   "heading": "A Measurement Sequence on |0⟩",
+   "subheading": "Each measurement disturbs the other",
+   "steps": [
+    "Measure Z: 0, certain, since ⟨Z⟩ = 1",
+    "Measure X: + or −, 50/50, since ⟨X⟩ = 0",
+    "Measure Z again: now 0 or 1, 50/50"
+   ],
+   "narration": "Start in ket zero and measure Z: the result is zero, with certainty. Now measure X: plus or minus, each half the time, because the X average is zero. Then measure Z again: it is now random too, because the X measurement disturbed it.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "The Uncertainty Relation",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 163",
+    "Slide 164"
+   ],
+   "heading": "State Vector Length and Observable Bounds",
+   "subheading": "⟨Z⟩ = 0.6 and ⟨Y⟩ = 0: largest possible ⟨X⟩?",
+   "steps": [
+    "⟨X⟩² ≤ 1 − 0.6² − 0",
+    "⟨X⟩² ≤ 0.64",
+    "⟨X⟩ at most 0.8"
+   ],
+   "narration": "If the Z expectation value is zero point six and the Y expectation value is zero, how large can the X expectation value be? Its square is at most one minus zero point three six, which is zero point six four. So the X average is at most zero point eight.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "The Uncertainty Relation",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 165",
+    "Slide 166"
+   ],
+   "heading": "Catching an Eavesdropper",
+   "subheading": "Alice sends |+⟩ to Bob; Eve intercepts",
+   "steps": [
+    "Eve doesn't know the basis and measures in {|0⟩, |1⟩}",
+    "She gets, say, 0, and sends |0⟩ on",
+    "Bob measures in the X basis: random, 50% wrong",
+    "Errors reveal that someone listened"
+   ],
+   "narration": "Alice sends ket plus to Bob, and an eavesdropper, Eve, intercepts it. Eve does not know the basis, so she measures in ket zero and ket one. Say she gets zero, and sends ket zero onward. Bob measures in the X basis and gets a random result, wrong half the time. Those errors reveal the eavesdropper.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s1",
+   "section": "Disturbance Reveals Eavesdroppers",
+   "durationInSeconds": 28
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 165",
+    "Slide 166"
+   ],
+   "heading": "With and Without an Eavesdropper",
+   "leftTitle": "No eavesdropper",
+   "leftPoints": [
+    "Bob's checked bits agree",
+    "Error rate near 0"
+   ],
+   "rightTitle": "Eve intercepts every photon",
+   "rightPoints": [
+    "She guesses the wrong basis half the time",
+    "About 25% of checked bits disagree"
+   ],
+   "narration": "With no eavesdropper, the bits Alice and Bob check agree, while if Eve intercepts every photon, she picks the wrong basis half the time. So without her, the error rate is near zero. With her, about a quarter of the checked bits disagree. This is the idea behind BB84, a method of quantum key distribution: sharing secret keys protected by physics.",
+   "id": "seg_05_s2",
+   "section": "Disturbance Reveals Eavesdroppers",
+   "durationInSeconds": 30
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 166"
+   ],
+   "heading": "Error Detection Rates in Quantum Key Distribution",
+   "subheading": "Why about 25%, not 50%?",
+   "steps": [
+    "Eve picks the wrong basis half the time",
+    "Then Bob's result is wrong half the time",
+    "½ × ½ = ¼ of the checked bits"
+   ],
+   "narration": "Why is the eavesdropping error rate in BB84 about twenty-five percent, rather than fifty percent? Eve picks the wrong basis only half the time. When she does, Bob's result is wrong half the time. A half times a half is a quarter.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Disturbance Reveals Eavesdroppers",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 167"
+   ],
+   "heading": "Two Natural Two-Level Systems",
+   "leftTitle": "Electron spin",
+   "leftPoints": [
+    "Up ↔ |0⟩",
+    "Down ↔ |1⟩"
+   ],
+   "rightTitle": "Photon polarisation",
+   "rightPoints": [
+    "Horizontal ↔ |0⟩",
+    "Vertical ↔ |1⟩"
+   ],
+   "narration": "A qubit needs a physical system with two clearly distinguishable states, a two-level system. In electron spin, up stands for ket zero, while in photon polarisation, horizontal does. And spin down stands for ket one, while vertical polarisation does.",
+   "id": "seg_06_s1",
+   "section": "What Makes a Qubit",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 167"
+   ],
+   "heading": "Superpositions in Real Objects",
+   "subheading": "The mathematics maps exactly",
+   "steps": [
+    "Spin pointing in another direction = a superposition",
+    "Light polarised at another angle = a superposition",
+    "The same vectors and matrices describe both"
+   ],
+   "narration": "A spin pointing in some other direction is a superposition of up and down. Light polarised at some other angle is a superposition of horizontal and vertical. The same vectors and matrices from Module B1 describe both exactly.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "What Makes a Qubit",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 167"
+   ],
+   "heading": "The DiVincenzo Criteria for Physical Qubits",
+   "subheading": "What does a good qubit need?",
+   "steps": [
+    "Two states that are clearly distinguishable",
+    "Ways to control it",
+    "Ways to read it out"
+   ],
+   "narration": "What fundamental physical capabilities does a system require to function as a viable quantum processor qubit? Two states that can be clearly told apart. A way to control and change it. And a way to read it out.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "What Makes a Qubit",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 168",
+    "Slide 169"
+   ],
+   "heading": "Spin Along Two Axes",
+   "leftTitle": "Measured along z",
+   "leftPoints": [
+    "Up: |0⟩",
+    "Down: |1⟩"
+   ],
+   "rightTitle": "Measured along x",
+   "rightPoints": [
+    "Up: |+⟩",
+    "Down: |−⟩"
+   ],
+   "narration": "Measured along the z axis, spin up and spin down are ket zero and ket one, while along the x axis they are ket plus and ket minus. Either way, there are only two results: up or down.",
+   "id": "seg_07_s1",
+   "section": "Electron Spin",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 168",
+    "Slide 169"
+   ],
+   "heading": "The Stern–Gerlach Experiment (1922)",
+   "subheading": "Spin is discrete",
+   "steps": [
+    "Spin gives only two results along any axis",
+    "Choosing the axis = choosing a measurement basis",
+    "A magnetic field gives up and down different energies"
+   ],
+   "narration": "In nineteen twenty-two, the Stern–Gerlach experiment showed spin gives only two results along any axis. Choosing the axis is exactly choosing a measurement basis. And a magnetic field gives up and down slightly different energies, which lets us control them.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "Electron Spin",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 168"
+   ],
+   "heading": "Sequential Stern-Gerlach State Preparation",
+   "subheading": "Measure spin along z, then x, then z",
+   "steps": [
+    "First z: some definite result",
+    "Then x: random, 50/50",
+    "Then z again: random, the first result is lost"
+   ],
+   "narration": "Predict the sequence: if we measure spin along z, then along x, and then along z again, what happens to the state? The first z measurement gives a definite result. The x measurement is a fifty-fifty gamble. And the final z result is random again, exactly like a qubit.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Electron Spin",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 170",
+    "Slide 171"
+   ],
+   "heading": "Two Polarisation Bases",
+   "leftTitle": "Rectilinear basis",
+   "leftPoints": [
+    "Horizontal",
+    "Vertical"
+   ],
+   "rightTitle": "Diagonal basis",
+   "rightPoints": [
+    "Diagonal (+45°)",
+    "Anti-diagonal (−45°)"
+   ],
+   "narration": "Horizontal and vertical polarisation form one basis, while diagonal and anti-diagonal form another. Polarising filters and beam splitters measure in either one, just like qubit measurements.",
+   "id": "seg_08_s1",
+   "section": "Photon Polarisation",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 170",
+    "Slide 171"
+   ],
+   "heading": "Strengths and Weaknesses of Photons",
+   "subheading": "Weak interaction cuts both ways",
+   "steps": [
+    "Photons travel fast and barely interact",
+    "Ideal for sending qubits over distance",
+    "But two photons hardly affect each other",
+    "So two-photon gates are hard"
+   ],
+   "narration": "Photons travel fast and barely interact with their surroundings. That makes them ideal for sending qubits over long distances. But two photons hardly affect each other either. So gates that need two photons to interact are hard to build.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s2",
+   "section": "Photon Polarisation",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 171"
+   ],
+   "heading": "Qubit Selection for Quantum Networking",
+   "subheading": "Best qubit for sending between cities?",
+   "steps": [
+    "Needs to travel far",
+    "With little disturbance",
+    "Photons are the natural choice"
+   ],
+   "narration": "Which physical qubit implementation would you select to transmit quantum information across cities? It must travel far. And it must suffer little disturbance on the way. So photons are the natural choice.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Photon Polarisation",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 172",
+    "Slide 173"
+   ],
+   "heading": "Engineered Two-Level Systems",
+   "subheading": "Each platform chooses its two levels",
+   "steps": [
+    "Superconducting devices: two lowest energy levels",
+    "Trapped ions and neutral atoms: two internal levels",
+    "Quantum dots: electron spins in silicon",
+    "Photons: polarisation and other properties"
+   ],
+   "narration": "Most quantum computers use engineered two-level systems. Superconducting devices use their two lowest energy levels. Trapped ions and neutral atoms use two internal levels. Quantum dots use electron spins in silicon. And photonic machines use properties of light.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s1",
+   "section": "Engineered Qubits and Leakage",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 172",
+    "Slide 174",
+    "Slide 175"
+   ],
+   "heading": "Design Goals versus a Hidden Risk",
+   "leftTitle": "What designers balance",
+   "leftPoints": [
+    "Long coherence, fast control",
+    "Easy readout, room to scale"
+   ],
+   "rightTitle": "Leakage",
+   "rightPoints": [
+    "Most systems have a third level, |2⟩",
+    "Error codes assume only |0⟩ and |1⟩"
+   ],
+   "narration": "Designers balance long coherence against fast control, while also watching for leakage. They want easy readout and room to grow, yet most real systems have extra levels, like a ket two. Leakage into that level is dangerous, because error-correcting codes assume only ket zero and ket one exist.",
+   "id": "seg_09_s2",
+   "section": "Engineered Qubits and Leakage",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 174",
+    "Slide 175"
+   ],
+   "heading": "Leakage Errors Beyond the Computational Subspace",
+   "subheading": "Why does leakage worry hardware teams?",
+   "steps": [
+    "A leaked qubit sits outside |0⟩ and |1⟩",
+    "Simple error models and codes ignore that",
+    "So special operations return leaked qubits"
+   ],
+   "narration": "Why does qubit leakage beyond the computational subspace cause such severe concern for hardware error correction teams? A leaked qubit sits outside ket zero and ket one. Simple error models and most codes ignore that possibility. So teams use special operations to bring leaked qubits back.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Engineered Qubits and Leakage",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 160",
+    "Slide 162",
+    "Slide 164",
+    "Slide 166",
+    "Slide 169",
+    "Slide 173"
+   ],
+   "heading": "What We Learned",
+   "narration": "Measurement collapses the state, and a repeat gives the same result. X, Y and Z are incompatible: only one can be definite. Their averages obey the uncertainty relation. Measurement disturbance exposes eavesdroppers. And qubits are two-level systems: spins, polarisations and engineered devices.",
+   "variant": "recap",
+   "steps": [
+    "Measurement collapses the state",
+    "X, Y, Z are incompatible",
+    "⟨X⟩² + ⟨Y⟩² + ⟨Z⟩² ≤ 1",
+    "Disturbance exposes eavesdroppers",
+    "Qubits are two-level systems"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_10_s1",
+   "section": "Recap",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 163",
+    "Slide 164"
+   ],
+   "heading": "Quick Check",
+   "formula": "⟨Z⟩ = 0.8, ⟨Y⟩ = 0:  largest ⟨X⟩?",
+   "explanation": "⟨X⟩² + ⟨Y⟩² + ⟨Z⟩² ≤ 1",
+   "points": [
+    "⟨X⟩² ≤ 1 − 0.64 = 0.36",
+    "⟨X⟩ ≤ 0.6"
+   ],
+   "narration": "Quick check: the Z average is zero point eight and the Y average is zero. How large can the X average be? Its square is at most one minus zero point six four, zero point three six. So it is at most zero point six.",
+   "id": "seg_10_s2",
+   "section": "Recap",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Classical Bits vs Qubits",
+   "subtext": "Module B4: the qubit itself",
+   "callToAction": "Practise: explain to a friend why a superposition is not 'secretly 0 or 1'",
+   "narration": "That completes the physics module. Next, Module B4 brings everything together in one idea: the qubit. Until then, try explaining to a friend why a superposition is not secretly zero or one.",
+   "id": "seg_10_s3",
+   "section": "Recap",
+   "durationInSeconds": 16
+  }
+ ]
+}

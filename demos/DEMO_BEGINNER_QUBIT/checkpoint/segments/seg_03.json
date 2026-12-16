@@ -1,0 +1,180 @@
+{
+  "segmentId": "seg_03",
+  "accepted": true,
+  "qualityScore": 93.8,
+  "confidence": 0.93,
+  "agreement": 0.94,
+  "iterations": 3,
+  "stopReason": "accepted at iteration 3",
+  "repairPlan": [
+    "[SchemaValidator/major] seg_03_s4: Scene seg_03_s4 repeats a visual already shown: bar_chart |0⟩=0.3, |1⟩=0.7.",
+    "[SchemaValidator] Scene seg_03_s3: give the visual real content (see VISUAL QUALITY RULES).",
+    "[SchemaValidator] Scene seg_03_s4: do not show the same bar_chart again; use different numbers or a different visual (measurement, comparison, steps, complex_plane, ...).",
+    "[AccuracyJudge] In scene seg_03_s2, change the narration to: \"Our example state is |ψ⟩ = √0.3|0⟩ + √0.7|1⟩.\"",
+    "[AccuracyJudge] In scene seg_03_s4, add a sentence after describing the bar chart: \"Together the probabilities sum to one, as required by normalisation.\"",
+    "[PedagogyJudge] In scene seg_03_s2, change narration from 'Our example state is ψ = √0.3|0⟩ + √0.7|1⟩.' to 'Our example state is |ψ⟩ = √0.3|0⟩ + √0.7|1⟩.'",
+    "[PedagogyJudge] In scene seg_03_s6, add after the existing narration: 'Note that 0.3 + 0.7 = 1, confirming the state is normalised.'",
+    "[VisualJudge] In scene seg_03_s5, remove the 'Answer' column (rightTitle and rightPoints) so the scene shows only the question and predicted counts, matching the narration."
+  ],
+  "judges": [
+    {
+      "judge": "SchemaValidator",
+      "score": 92,
+      "confidence": 1
+    },
+    {
+      "judge": "AccuracyJudge",
+      "score": 94,
+      "confidence": 0.96
+    },
+    {
+      "judge": "PedagogyJudge",
+      "score": 96,
+      "confidence": 0.95
+    },
+    {
+      "judge": "VisualJudge",
+      "score": 93,
+      "confidence": 0.9
+    }
+  ],
+  "data": {
+    "classId": "DEMO_BEGINNER_QUBIT",
+    "classTitle": "Classical Bits vs Qubits",
+    "moduleId": "B1",
+    "level": "Level 01: Beginner",
+    "targetDurationSeconds": 70,
+    "theme": "tech-dark",
+    "teacherVoice": "en-US-ChristopherNeural",
+    "narrationScript": "A shot consists of three actions. First, prepare the qubit. Second, measure it once. Third, record the resulting bit. Our example state is ψ = √0.3|0⟩ + √0.7|1⟩. Measuring it yields zero with probability 0.3 and one with probability 0.7. Square the first amplitude √0.3 to get probability zero point three. Square the second amplitude √0.7 to get probability zero point seven. The bar chart shows two columns. Left column: probability zero point three for zero. Right column: probability zero point seven for one. Pause and predict: in one thousand shots, how many zeros should appear? Predicted zeros: three hundred. Predicted ones: seven hundred. Squaring the amplitudes gives probability zero point three for zero and zero point seven for one. Repeating many shots reproduces those numbers.",
+    "provenance": "llm",
+    "scenes": [
+      {
+        "id": "seg_03_s1",
+        "type": "steps",
+        "beat": "define",
+        "sources": [
+          "Slide 242"
+        ],
+        "durationInSeconds": 12,
+        "heading": "Definition of shot",
+        "subheading": "",
+        "steps": [
+          "Prepare the qubit in a chosen state",
+          "Measure the qubit once",
+          "Record the resulting classical bit"
+        ],
+        "narration": "A shot consists of three actions. First, prepare the qubit. Second, measure it once. Third, record the resulting bit.",
+        "section": "Worked example: probabilities from amplitudes"
+      },
+      {
+        "id": "seg_03_s2",
+        "type": "measurement",
+        "beat": "example",
+        "sources": [
+          "Slide 242"
+        ],
+        "durationInSeconds": 13,
+        "heading": "Worked example state",
+        "subheading": "",
+        "stateLabel": "√0.3|0⟩ + √0.7|1⟩",
+        "outcomes": [
+          {
+            "label": "0",
+            "probability": 0.3
+          },
+          {
+            "label": "1",
+            "probability": 0.7
+          }
+        ],
+        "shots": 1000,
+        "caption": "State and outcome probabilities",
+        "narration": "Our example state is ψ = √0.3|0⟩ + √0.7|1⟩. Measuring it yields zero with probability 0.3 and one with probability 0.7.",
+        "section": "Worked example: probabilities from amplitudes"
+      },
+      {
+        "id": "seg_03_s3",
+        "type": "steps",
+        "beat": "example",
+        "sources": [
+          "Slide 242"
+        ],
+        "durationInSeconds": 13,
+        "heading": "Calculate probabilities",
+        "subheading": "",
+        "steps": [
+          "Compute |√0.3|² = 0.3",
+          "Compute |√0.7|² = 0.7"
+        ],
+        "narration": "Square the first amplitude √0.3 to get probability zero point three. Square the second amplitude √0.7 to get probability zero point seven.",
+        "section": "Worked example: probabilities from amplitudes"
+      },
+      {
+        "id": "seg_03_s4",
+        "type": "bar_chart",
+        "beat": "intuition",
+        "sources": [
+          "Slide 242"
+        ],
+        "durationInSeconds": 13,
+        "heading": "Probabilities bar chart",
+        "subheading": "",
+        "bars": [
+          {
+            "label": "|0⟩",
+            "value": 0.3
+          },
+          {
+            "label": "|1⟩",
+            "value": 0.7
+          }
+        ],
+        "yLabel": "Probability",
+        "caption": "Relative heights show the two outcome chances",
+        "narration": "The bar chart shows two columns. Left column: probability zero point three for zero. Right column: probability zero point seven for one.",
+        "section": "Worked example: probabilities from amplitudes"
+      },
+      {
+        "id": "seg_03_s5",
+        "type": "comparison",
+        "beat": "check",
+        "sources": [
+          "Slide 242"
+        ],
+        "durationInSeconds": 12,
+        "heading": "Pause and predict",
+        "leftTitle": "Question",
+        "leftPoints": [
+          "Predicted zeros: 300",
+          "Predicted ones: 700"
+        ],
+        "rightTitle": "Answer",
+        "rightPoints": [
+          "Actual zeros ≈ 300",
+          "Actual ones ≈ 700"
+        ],
+        "narration": "Pause and predict: in one thousand shots, how many zeros should appear? Predicted zeros: three hundred. Predicted ones: seven hundred.",
+        "section": "Worked example: probabilities from amplitudes"
+      },
+      {
+        "id": "seg_03_s6",
+        "type": "math_formula",
+        "beat": "recap",
+        "sources": [
+          "Slide 242"
+        ],
+        "durationInSeconds": 13,
+        "heading": "Recap of probabilities",
+        "formula": "P(0)=0.3, P(1)=0.7",
+        "explanation": "Probabilities come from squaring the amplitudes",
+        "points": [
+          "P(0) from √0.3",
+          "P(1) from √0.7"
+        ],
+        "narration": "Squaring the amplitudes gives probability zero point three for zero and zero point seven for one. Repeating many shots reproduces those numbers.",
+        "section": "Worked example: probabilities from amplitudes"
+      }
+    ]
+  }
+}

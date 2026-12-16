@@ -1,0 +1,796 @@
+{
+ "classId": "B6_03",
+ "title": "The General Single-Qubit Gate & Measuring in Other Bases",
+ "moduleId": "B6",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "The General Single-Qubit Gate & Measuring in Other Bases",
+   "subtitle": "Three angles, any gate, any axis",
+   "badge": "Beginner · Module B6",
+   "narration": "You write H, S and T, but the chip never runs them as written. Today we see how every one-qubit gate reduces to three angles, and how to measure along any axis.",
+   "id": "seg_01_s1",
+   "section": "From Your Circuit to the Chip",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 333"
+   ],
+   "heading": "What You Write versus What Runs",
+   "leftTitle": "Your circuit",
+   "leftPoints": [
+    "H, S, T, Ry, …",
+    "Any gate you like"
+   ],
+   "rightTitle": "On the device",
+   "rightPoints": [
+    "√X, X, Rz, ECR or CZ",
+    "Only a few native gates"
+   ],
+   "narration": "Your circuit may use H, S, T or R y, but a typical superconducting device runs root X, X, R z and one two-qubit gate. You can write any gate you like, while the hardware supports only a few native ones.",
+   "id": "seg_01_s2",
+   "section": "From Your Circuit to the Chip",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 333",
+    "Slide 338",
+    "Slide 342",
+    "Slide 349"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will write any gate with three angles. You will read what the transpiler produces. You will measure in the X and Y bases. And you will rebuild a qubit's state from its counts.",
+   "variant": "recap",
+   "steps": [
+    "Write any gate with three angles",
+    "Read transpiler output",
+    "Measure in the X and Y bases",
+    "Rebuild a state from counts"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "From Your Circuit to the Chip",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 334",
+    "Slide 335"
+   ],
+   "heading": "The U(θ, φ, λ) Gate",
+   "name": "U(θ, φ, λ)",
+   "rows": [
+    [
+     "cos(θ/2)",
+     "−e^(iλ) sin(θ/2)"
+    ],
+    [
+     "e^(iφ) sin(θ/2)",
+     "e^(i(φ+λ)) cos(θ/2)"
+    ]
+   ],
+   "explanation": "Three angles describe any single-qubit gate",
+   "points": [
+    "θ: how far to tilt",
+    "φ and λ: phases",
+    "Universal for one qubit"
+   ],
+   "narration": "The U gate packs every single-qubit gate into three numbers. Theta sets how far the state tilts. Phi and lambda set the phases. With the right angles, U becomes any one-qubit gate at all.",
+   "id": "seg_02_s1",
+   "section": "The U Gate",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 334",
+    "Slide 335"
+   ],
+   "heading": "Familiar Gates as U Gates",
+   "subheading": "Special angle choices",
+   "steps": [
+    "X = U(π, 0, π)",
+    "H = U(π/2, 0, π)",
+    "S ≈ U(0, 0, π/2)"
+   ],
+   "narration": "X is U with angles pi, zero, pi. H is U with pi over two, zero, pi. And S is, up to a phase, U with zero, zero, pi over two.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "The U Gate",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 334"
+   ],
+   "heading": "Pause and Check",
+   "subheading": "Is U(π, 0, π) really X?",
+   "steps": [
+    "cos(π/2) = 0 on the diagonal",
+    "sin(π/2) = 1 off the diagonal",
+    "Phases: −e^(iπ) = 1 and e^(0) = 1, giving [[0,1],[1,0]]"
+   ],
+   "narration": "Pause: does U of pi, zero, pi really give X? The diagonal entries contain cos of pi over two, which is zero. The off-diagonal entries contain sin of pi over two, which is one. And both phases come out as one, giving the X matrix exactly.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "The U Gate",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 336",
+    "Slide 337"
+   ],
+   "heading": "ZYZ Euler Decomposition",
+   "formula": "U = e^(iα) Rz(β) Ry(γ) Rz(δ)",
+   "explanation": "Three rotations describe any one-qubit gate",
+   "points": [
+    "Like three angles orienting an object",
+    "Z, then Y, then Z rotations",
+    "The global phase e^(iα) can be ignored"
+   ],
+   "narration": "Just as three angles describe any orientation of an object in space, three rotations describe any qubit gate. We rotate about Z, then Y, then Z again. The leading global phase is unobservable, so we can ignore it.",
+   "id": "seg_03_s1",
+   "section": "ZYZ Euler Decomposition",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 336"
+   ],
+   "heading": "Worked Example: H as Rotations",
+   "subheading": "H = e^(iπ/2) Rz(0) Ry(π/2) Rz(π)",
+   "steps": [
+    "Rz(π): half turn about z",
+    "Ry(π/2): quarter tilt about y",
+    "Rz(0): nothing",
+    "Result: H, up to a global phase"
+   ],
+   "narration": "Reading right to left, first apply R z of pi, a half turn about z. Then R y of pi over two, a quarter tilt. The last R z has angle zero, so it does nothing. The result is the Hadamard, up to a global phase.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s2",
+   "section": "ZYZ Euler Decomposition",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 337"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Ten single-qubit gates in a row?",
+   "steps": [
+    "Their product is one 2×2 unitary",
+    "ZYZ writes it as three rotations",
+    "Ten gates shrink to three: less depth, less error"
+   ],
+   "narration": "Pause: a circuit has ten single-qubit gates in a row on one qubit. What can a compiler do? Their product is just one two by two unitary. The ZYZ form writes it as three rotations. So ten gates shrink to three, reducing depth and error.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "ZYZ Euler Decomposition",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 338",
+    "Slide 339"
+   ],
+   "heading": "Native Gates by Platform",
+   "leftTitle": "Platform",
+   "leftPoints": [
+    "Superconducting (IBM-style)",
+    "Trapped ions, neutral atoms"
+   ],
+   "rightTitle": "Native operations",
+   "rightPoints": [
+    "√X, X, Rz, ECR or CZ",
+    "Their own, different sets"
+   ],
+   "narration": "Superconducting devices typically run root X, X, R z, and E C R or C Z. Trapped-ion and neutral-atom devices have their own, different native sets. That is why one circuit compiles to different gate counts on different machines.",
+   "id": "seg_04_s1",
+   "section": "Native Gate Sets",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 338"
+   ],
+   "heading": "What Transpiling Does",
+   "subheading": "From any gates to native gates",
+   "steps": [
+    "A device publishes its native operations",
+    "For example: ecr, id, rz, sx (√X), x",
+    "The transpiler rewrites every other gate in those terms",
+    "You run this yourself in Module B10"
+   ],
+   "narration": "Each device publishes the list of operations it can run natively. A typical list is E C R, identity, R z, S X, which is root X, and X. The transpiler rewrites every other gate in terms of those. You will run it yourself in Module B10.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s2",
+   "section": "Native Gate Sets",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 338",
+    "Slide 339"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Your circuit has 5 H gates. After transpiling?",
+   "steps": [
+    "H is not native",
+    "Each H becomes native gates",
+    "Gate count and depth change"
+   ],
+   "narration": "Pause: your circuit has five Hadamards. What will the transpiled circuit contain? H is not a native gate. Each H is rewritten in native gates. So the gate count, and the depth, change after compilation.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Native Gate Sets",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 340",
+    "Slide 341"
+   ],
+   "heading": "Virtual Rz",
+   "subheading": "A phase-frame change, not a pulse",
+   "steps": [
+    "Rz shifts the phase reference of later pulses",
+    "Zero duration",
+    "Essentially zero error"
+   ],
+   "narration": "On many platforms, R z is not a physical pulse at all. It shifts the phase reference of the pulses that follow. So it takes zero time. And it adds essentially no error.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s1",
+   "section": "Virtual Rz Gates",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 340"
+   ],
+   "heading": "A Hadamard on IBM-Style Hardware",
+   "leftTitle": "Compiled gates",
+   "leftPoints": [
+    "Rz(π/2)",
+    "√X",
+    "Rz(π/2)"
+   ],
+   "rightTitle": "Physical cost",
+   "rightPoints": [
+    "Virtual: free",
+    "One real pulse",
+    "Virtual: free"
+   ],
+   "narration": "The Hadamard compiles to R z of pi over two, which is virtual and free. Then comes root X, the only real pulse. Then another R z of pi over two, again free.",
+   "id": "seg_05_s2",
+   "section": "Virtual Rz Gates",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 341"
+   ],
+   "heading": "Pause and Judge",
+   "subheading": "A compiled circuit is full of Rz gates. Slow?",
+   "steps": [
+    "Rz gates take no time",
+    "Only √X and two-qubit gates cost time",
+    "Count those to judge speed and error"
+   ],
+   "narration": "Pause: a compiled circuit is full of R z gates. Will it be slow? No, R z gates take no time. Only root X pulses and two-qubit gates cost time and add error. So count those to judge a circuit.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Virtual Rz Gates",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 342"
+   ],
+   "heading": "What Hardware Can and Cannot Do",
+   "leftTitle": "Hardware can",
+   "leftPoints": [
+    "Measure in Z",
+    "Apply gates"
+   ],
+   "rightTitle": "So to measure axis n",
+   "rightPoints": [
+    "Rotate n onto Z",
+    "Then measure normally"
+   ],
+   "narration": "Hardware can only measure in Z, so to measure along another axis we rotate that axis onto Z. Hardware can apply gates, so a short gate before the measurement does the rotation.",
+   "id": "seg_06_s1",
+   "section": "Measuring Along Any Axis",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 342"
+   ],
+   "heading": "Where Basis Changes Are Used",
+   "subheading": "A small tool in every workflow",
+   "steps": [
+    "Estimating energies in VQE",
+    "Running QKD protocols",
+    "Verifying hardware with tomography"
+   ],
+   "narration": "Basis changes appear everywhere. V Q E uses them to estimate energies. Q K D protocols switch bases to share keys. And tomography uses them to check whether a device prepared the intended state.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "Measuring Along Any Axis",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 342"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Measure |+⟩ in Z, and in X",
+   "steps": [
+    "In Z: 50/50, so ⟨Z⟩ = 0",
+    "In X: always +, so ⟨X⟩ = 1",
+    "Only the X measurement reveals the state"
+   ],
+   "narration": "Pause: what do Z and X measurements of ket plus show? In Z it is fifty-fifty, so the Z average is zero. In X it is always plus, so the X average is one. Only the X measurement reveals the state clearly.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Measuring Along Any Axis",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "circuit",
+   "beat": "define",
+   "sources": [
+    "Slide 343",
+    "Slide 344"
+   ],
+   "heading": "X-Basis Measurement",
+   "subheading": "H turns an X question into a Z question",
+   "qubits": 1,
+   "gates": [
+    {
+     "gate": "RY(π/3)",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 2
+    }
+   ],
+   "caption": "Outcome 0 means '+', outcome 1 means '−'",
+   "narration": "First we prepare a state, here with R y of pi over three. Then H rotates the X axis onto Z. Finally we measure, reading zero as plus and one as minus.",
+   "id": "seg_07_s1",
+   "section": "X-Basis Measurement",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 344",
+    "Slide 347"
+   ],
+   "heading": "Computing ⟨X⟩",
+   "subheading": "1000 shots after H: 933 zeros, 67 ones",
+   "steps": [
+    "P(0) = 0.933, P(1) = 0.067",
+    "⟨X⟩ = P(0) − P(1)",
+    "⟨X⟩ = 0.933 − 0.067 ≈ 0.87"
+   ],
+   "narration": "Suppose a thousand shots give nine thirty-three zeros and sixty-seven ones. Count zero as plus one and one as minus one. So the X expectation value is P zero minus P one. That is about zero point eight seven.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "X-Basis Measurement",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 343"
+   ],
+   "heading": "Pause and Extend",
+   "subheading": "Measuring X on several qubits?",
+   "steps": [
+    "Put an H on every qubit measured in X",
+    "Then measure all of them",
+    "VQE measures terms like X⊗X this way"
+   ],
+   "narration": "Pause: how would you measure several qubits in the X basis? Put a Hadamard on each one you want in X. Then measure them all. V Q E measures terms like X X on two qubits exactly this way.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "X-Basis Measurement",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "circuit",
+   "beat": "define",
+   "sources": [
+    "Slide 345",
+    "Slide 346"
+   ],
+   "heading": "Y-Basis Measurement",
+   "subheading": "S† first, then H, then measure",
+   "qubits": 1,
+   "gates": [
+    {
+     "gate": "S†",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 2
+    }
+   ],
+   "caption": "Read 0 as |+i⟩ and 1 as |−i⟩",
+   "narration": "To measure in Y, we first apply S dagger, turning the y axis onto x. Then H turns x onto z. Then we measure, reading zero as plus i and one as minus i.",
+   "id": "seg_08_s1",
+   "section": "Y-Basis Measurement",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 345",
+    "Slide 346"
+   ],
+   "heading": "Why the Order Matters",
+   "subheading": "Each gate moves one axis",
+   "steps": [
+    "S† first: y moves onto x",
+    "H second: x moves onto z",
+    "Swapped order: a different axis is measured"
+   ],
+   "narration": "Each gate moves one axis. S dagger first carries y onto x. H second carries x onto z. Swap the order, and you end up measuring a different axis: a classic mistake.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "Y-Basis Measurement",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 345"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "|+i⟩ through S†, H, measure",
+   "steps": [
+    "S†|+i⟩ = |+⟩",
+    "H|+⟩ = |0⟩",
+    "Outcome 0 every time: '+i'"
+   ],
+   "narration": "Pause: what does ket plus i give through S dagger, H and a measurement? S dagger turns it into ket plus. H turns ket plus into ket zero. So every shot gives zero, meaning plus i.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Y-Basis Measurement",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 342",
+    "Slide 347",
+    "Slide 348"
+   ],
+   "heading": "Three Settings, Three Coordinates",
+   "subheading": "Ry(π/3)|0⟩, 1000 shots each",
+   "steps": [
+    "Z: 750 / 250 → ⟨Z⟩ = 0.5",
+    "X: 933 / 67 → ⟨X⟩ ≈ 0.87",
+    "Y: 500 / 500 → ⟨Y⟩ = 0",
+    "Bloch vector ≈ (0.87, 0, 0.5)"
+   ],
+   "narration": "Measuring in Z gives seven fifty and two fifty, so the Z average is zero point five. In X we found about zero point eight seven. In Y, five hundred each way gives zero. So the Bloch vector is about zero point eight seven, zero, zero point five.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s1",
+   "section": "Counts to Bloch Coordinates",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "bloch",
+   "beat": "intuition",
+   "sources": [
+    "Slide 347",
+    "Slide 348"
+   ],
+   "heading": "Plotting the Reconstructed State",
+   "subheading": "Matches Ry(π/3)|0⟩",
+   "fromThetaDeg": 0,
+   "thetaDeg": 60,
+   "phiDeg": 0,
+   "stateLabel": "(0.87, 0, 0.5)",
+   "points": [
+    "Height = ⟨Z⟩ = 0.5",
+    "Along x = ⟨X⟩ ≈ 0.87",
+    "Length ≈ 1: a pure state"
+   ],
+   "narration": "The height of the arrow is the Z average, zero point five. Its reach along x is zero point eight seven. Its length is about one, so the state is pure, exactly what R y of pi over three should make.",
+   "id": "seg_09_s2",
+   "section": "Counts to Bloch Coordinates",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 347",
+    "Slide 348"
+   ],
+   "heading": "Pause and Diagnose",
+   "subheading": "You measure (0.7, 0, 0.4)",
+   "steps": [
+    "Length = √(0.49 + 0.16) ≈ 0.81",
+    "Shorter than 1",
+    "The state is mixed: noise is present"
+   ],
+   "narration": "Pause: suppose you reconstruct the vector zero point seven, zero, zero point four. What does it tell you? Its length is about zero point eight one. That is shorter than one. So the state is mixed, and the device is noisy.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Counts to Bloch Coordinates",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 349",
+    "Slide 350"
+   ],
+   "heading": "From Coordinates to a State",
+   "formula": "ρ = (I + xX + yY + zZ)/2",
+   "explanation": "Fidelity with the target |ψ⟩ is ⟨ψ|ρ|ψ⟩",
+   "points": [
+    "x, y, z: the measured coordinates",
+    "ρ: the reconstructed density matrix",
+    "Fidelity: one number for quality"
+   ],
+   "narration": "Tomography turns the three coordinates into a density matrix, written rho. Here x, y and z are the measured averages. Rho is the reconstructed state. Comparing it with the target gives the fidelity, a single quality score.",
+   "id": "seg_10_s1",
+   "section": "Tomography and Fidelity",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 349",
+    "Slide 350"
+   ],
+   "heading": "Tomography Gets Expensive Fast",
+   "leftTitle": "Qubits",
+   "leftPoints": [
+    "1 qubit",
+    "5 qubits",
+    "10 qubits"
+   ],
+   "rightTitle": "Settings: about 3ⁿ",
+   "rightPoints": [
+    "3",
+    "243",
+    "59,049"
+   ],
+   "narration": "One qubit needs three measurement settings. Five qubits need about two hundred forty-three. Ten qubits need about fifty-nine thousand, so full tomography only suits small systems.",
+   "id": "seg_10_s2",
+   "section": "Tomography and Fidelity",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 349"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "How do we check a 50-qubit device?",
+   "steps": [
+    "3⁵⁰ settings is impossible",
+    "Use scalable methods instead",
+    "Such as randomized benchmarking"
+   ],
+   "narration": "Pause: how could anyone check a fifty-qubit device, then? Three to the fifty settings is impossible. So we use scalable methods instead. Randomized benchmarking is one, covered later in the course.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Tomography and Fidelity",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 335",
+    "Slide 337",
+    "Slide 341",
+    "Slide 344",
+    "Slide 350"
+   ],
+   "heading": "What We Learned",
+   "narration": "Any single-qubit gate is a U gate with three angles. Equivalently, it is R z, R y, R z. Transpilers rewrite circuits into native gates, where R z is often free. To measure X, apply H; for Y, apply S dagger then H. And full tomography costs about three to the n settings.",
+   "variant": "recap",
+   "steps": [
+    "Any gate = U(θ, φ, λ)",
+    "Or Rz · Ry · Rz",
+    "Transpilers use native gates; Rz is free",
+    "X: H; Y: S†, H; then measure",
+    "Tomography costs about 3ⁿ"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 343",
+    "Slide 344"
+   ],
+   "heading": "Quick Check",
+   "formula": "After H: 600 zeros, 400 ones.  ⟨X⟩ = ?",
+   "explanation": "⟨X⟩ = P(0) − P(1)",
+   "points": [
+    "P(0) = 0.6, P(1) = 0.4",
+    "⟨X⟩ = 0.2"
+   ],
+   "narration": "Quick check: after a Hadamard, a thousand shots give six hundred zeros and four hundred ones. What is the X average? The probabilities are zero point six and zero point four. So the X average is zero point two.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Multi-Qubit States",
+   "subtext": "Module B7: product versus entangled",
+   "callToAction": "Practise: transpile a circuit with H and T, and count the √X pulses",
+   "narration": "That completes Module B6. Next, we move to several qubits, and the difference between product and entangled states. Until then, transpile a small circuit and count its root X pulses.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 15
+  }
+ ]
+}

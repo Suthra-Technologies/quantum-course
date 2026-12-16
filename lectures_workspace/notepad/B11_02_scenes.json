@@ -1,0 +1,916 @@
+{
+ "classId": "B11_02",
+ "title": "Superdense Coding & Entanglement Swapping",
+ "moduleId": "B11",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Superdense Coding & Entanglement Swapping",
+   "subtitle": "Two bits in one qubit, and entanglement at a distance",
+   "badge": "Beginner · Module B11",
+   "narration": "Can one qubit carry two bits of information? And can two qubits that never met become entangled? Both answers are yes, thanks to shared entanglement. Today we see how.",
+   "id": "seg_01_s1",
+   "section": "Teleportation's Mirror Image",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 590"
+   ],
+   "heading": "Two Opposite Trade-Offs",
+   "leftTitle": "Teleportation",
+   "leftPoints": [
+    "One Bell pair + two classical bits",
+    "Sends one qubit state"
+   ],
+   "rightTitle": "Superdense coding",
+   "rightPoints": [
+    "One Bell pair + one sent qubit",
+    "Sends two classical bits"
+   ],
+   "narration": "Teleportation spends a Bell pair and two classical bits, while superdense coding spends a Bell pair and one transmitted qubit. Teleportation delivers one qubit state, while superdense coding delivers two classical bits.",
+   "id": "seg_01_s2",
+   "section": "Teleportation's Mirror Image",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 590",
+    "Slide 597",
+    "Slide 599",
+    "Slide 606"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will encode two bits in one qubit. You will decode them with a Bell measurement. You will explain why entanglement is essential. And you will describe entanglement swapping and quantum repeaters.",
+   "variant": "recap",
+   "steps": [
+    "Encode two bits in one qubit",
+    "Decode with a Bell measurement",
+    "Explain the Holevo bound",
+    "Describe swapping and repeaters"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Teleportation's Mirror Image",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 591",
+    "Slide 592"
+   ],
+   "heading": "Before Any Message Exists",
+   "subheading": "The shared resource",
+   "steps": [
+    "Prepare |Φ⁺⟩ = (|00⟩ + |11⟩)/√2",
+    "Alice keeps qubit A",
+    "Bob keeps qubit B",
+    "No message has been chosen yet"
+   ],
+   "narration": "First, someone prepares the Bell state phi plus. Alice keeps qubit A. Bob keeps qubit B. At this point, no message has even been chosen.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s1",
+   "section": "Shared Entanglement First",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 591",
+    "Slide 592"
+   ],
+   "heading": "Same Trick as Teleportation",
+   "leftTitle": "Distributed early",
+   "leftPoints": [
+    "Possibly by a third party",
+    "Stored until needed"
+   ],
+   "rightTitle": "Used later",
+   "rightPoints": [
+    "When Alice has a message",
+    "Consumed by the protocol"
+   ],
+   "narration": "The pair may be distributed early, possibly by a third party, and used later when Alice has a message. It is stored until needed, and the protocol then consumes it.",
+   "id": "seg_02_s2",
+   "section": "Shared Entanglement First",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 592"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Has any information about the message moved yet?",
+   "steps": [
+    "The pair was shared before the message",
+    "No classical communication has happened",
+    "So no: the message is still only with Alice"
+   ],
+   "narration": "Pause: once the pair is shared, has any information about the message moved? The pair was shared before the message existed. No classical communication has happened. So no, the message is still only with Alice.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Shared Entanglement First",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 593",
+    "Slide 594"
+   ],
+   "heading": "Alice's Encoding Table",
+   "leftTitle": "Message and gate on A",
+   "leftPoints": [
+    "00: I",
+    "01: X",
+    "10: Z",
+    "11: ZX"
+   ],
+   "rightTitle": "Resulting Bell state",
+   "rightPoints": [
+    "(|00⟩ + |11⟩)/√2",
+    "(|10⟩ + |01⟩)/√2",
+    "(|00⟩ − |11⟩)/√2",
+    "(|01⟩ − |10⟩)/√2"
+   ],
+   "narration": "To send zero zero, Alice does nothing, leaving phi plus. To send zero one, she applies X, giving psi plus. To send one zero, she applies Z, giving phi minus. To send one one, she applies Z X, giving psi minus.",
+   "id": "seg_03_s1",
+   "section": "Encoding Two Bits",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 591",
+    "Slide 593"
+   ],
+   "heading": "Encoding the Message 11",
+   "subheading": "Prepare the pair, then X and Z on Alice's qubit only",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "X",
+     "target": 0,
+     "step": 2
+    },
+    {
+     "gate": "Z",
+     "target": 0,
+     "step": 3
+    }
+   ],
+   "caption": "q0 = Alice's A, q1 = Bob's B; Bob's qubit is never touched",
+   "narration": "H and CNOT prepare the shared pair. To send one one, Alice applies X to her qubit. Then she applies Z, also to her qubit. Bob's qubit is never touched.",
+   "id": "seg_03_s2",
+   "section": "Encoding Two Bits",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 593",
+    "Slide 594"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "How can a local gate change a global state?",
+   "steps": [
+    "The pair is described only as a whole",
+    "A gate on one half changes that joint state",
+    "Four gates reach four orthogonal Bell states"
+   ],
+   "narration": "Pause: how can a gate on Alice's qubit alone change the state of the pair? The pair is described only as a whole. A gate on one half changes that joint state. So four local gates reach four orthogonal Bell states.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Encoding Two Bits",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "circuit",
+   "beat": "define",
+   "sources": [
+    "Slide 595",
+    "Slide 596"
+   ],
+   "heading": "Bob's Decoding Circuit",
+   "subheading": "After Alice sends him qubit A",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 2
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 2
+    }
+   ],
+   "caption": "CNOT A → B, H on A, measure both",
+   "narration": "Alice sends her qubit to Bob, who now holds both. He applies a CNOT from A to B. Then a Hadamard on A. Then he measures both qubits.",
+   "id": "seg_04_s1",
+   "section": "Bob's Bell Measurement",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 595",
+    "Slide 593"
+   ],
+   "heading": "Decoding the Message 10",
+   "subheading": "Pair in (|00⟩ − |11⟩)/√2",
+   "steps": [
+    "CNOT A → B: (|00⟩ − |10⟩)/√2",
+    "That is (|0⟩ − |1⟩)/√2 ⊗ |0⟩",
+    "H on A: |1⟩ ⊗ |0⟩",
+    "Bob reads A = 1, B = 0: message 10"
+   ],
+   "narration": "The CNOT turns phi minus into zero zero minus one zero, over root two. That factors as ket minus on A, times ket zero on B. The Hadamard turns ket minus into ket one. So Bob reads one, zero: the message one zero.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s2",
+   "section": "Bob's Bell Measurement",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 595",
+    "Slide 596"
+   ],
+   "heading": "Pause and Recognise",
+   "subheading": "Where have we seen this circuit?",
+   "steps": [
+    "It is the Bell measurement",
+    "The reverse of Bell-state creation",
+    "Also Alice's step in teleportation"
+   ],
+   "narration": "Pause: where have we seen Bob's circuit before? It is the Bell measurement. The reverse of Bell-state creation. And it is exactly the measurement Alice makes in teleportation.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Bob's Bell Measurement",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 590",
+    "Slide 595"
+   ],
+   "heading": "Superdense Coding in Qiskit",
+   "language": "python",
+   "code": "from qiskit import QuantumCircuit\nqc = QuantumCircuit(2)\nqc.h(0); qc.cx(0, 1)      # shared Bell pair\nqc.x(0); qc.z(0)          # Alice encodes '11'\nqc.cx(0, 1); qc.h(0)      # Bob decodes\nqc.measure_all()          # counts -> {'11': 1024}",
+   "explanation": "Qiskit prints qubit 0 on the right",
+   "narration": "We create the shared Bell pair. Alice encodes one one by applying X and Z to qubit zero. Bob decodes with a CNOT and a Hadamard. Measuring gives one one, every time.",
+   "id": "seg_05_s1",
+   "section": "Running It in Qiskit",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "bar_chart",
+   "beat": "intuition",
+   "sources": [
+    "Slide 595"
+   ],
+   "heading": "Ideal Decoding of Message 11",
+   "subheading": "1024 shots on a simulator",
+   "bars": [
+    {
+     "label": "00",
+     "value": 0
+    },
+    {
+     "label": "01",
+     "value": 0
+    },
+    {
+     "label": "10",
+     "value": 0
+    },
+    {
+     "label": "11",
+     "value": 1
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "On hardware, noise adds occasional decoding errors",
+   "narration": "Ideally, zero zero never appears. Zero one never appears. One zero never appears either. Every shot decodes to one one.",
+   "id": "seg_05_s2",
+   "section": "Running It in Qiskit",
+   "durationInSeconds": 11
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 595"
+   ],
+   "heading": "Pause and Decode",
+   "subheading": "Alice sends 01 (A = 0, B = 1). What does Qiskit print?",
+   "steps": [
+    "A is qubit 0, B is qubit 1",
+    "Qiskit prints qubit 0 on the right",
+    "Printed string: '10'"
+   ],
+   "narration": "Pause: Alice sends zero one, meaning A reads zero and B reads one. What does Qiskit print? A is qubit zero and B is qubit one. Qiskit prints qubit zero on the right. So the printed string is one zero, so read carefully.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Running It in Qiskit",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 597",
+    "Slide 598"
+   ],
+   "heading": "What One Qubit Can Carry",
+   "leftTitle": "Without entanglement",
+   "leftPoints": [
+    "1 sent qubit",
+    "At most 1 bit"
+   ],
+   "rightTitle": "With a pre-shared Bell pair",
+   "rightPoints": [
+    "1 sent qubit",
+    "2 bits"
+   ],
+   "narration": "Without entanglement, Alice sends one qubit, and with a shared Bell pair she also sends one qubit. But without entanglement it carries at most one bit, the Holevo bound, while with the pair it carries two.",
+   "id": "seg_06_s1",
+   "section": "Why Entanglement Is Essential",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 597",
+    "Slide 598"
+   ],
+   "heading": "No Free Lunch",
+   "subheading": "The books still balance",
+   "steps": [
+    "Two qubits are involved in total",
+    "Two bits are delivered",
+    "The extra capacity came from the entanglement invested earlier"
+   ],
+   "narration": "Two qubits are involved in total: the one sent, and Bob's half. Two bits are delivered. The extra capacity comes from the entanglement invested earlier, not from nothing.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "Why Entanglement Is Essential",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 597"
+   ],
+   "heading": "Pause and Evaluate",
+   "subheading": "\"Superdense coding doubles any channel for free\"",
+   "steps": [
+    "Each message consumes one Bell pair",
+    "Pairs must be distributed beforehand",
+    "Entanglement is a resource that is spent"
+   ],
+   "narration": "Pause: someone claims superdense coding doubles any channel for free. What is wrong? Each message consumes one Bell pair. Those pairs must be distributed beforehand. Entanglement is a resource, and it is spent.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Why Entanglement Is Essential",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 599"
+   ],
+   "heading": "Entanglement Swapping",
+   "leftTitle": "Before",
+   "leftPoints": [
+    "Pair A ═ B1",
+    "Pair B2 ═ C"
+   ],
+   "rightTitle": "After a Bell measurement on B1, B2",
+   "rightPoints": [
+    "A ═══ C entangled",
+    "A and C never interacted"
+   ],
+   "narration": "Before, we have two separate pairs, A with B one, and B two with C. After a Bell measurement on B one and B two, A and C are entangled. Yet A and C never interacted.",
+   "id": "seg_07_s1",
+   "section": "Entanglement Swapping",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 599"
+   ],
+   "heading": "Teleporting Entanglement",
+   "subheading": "The idea in one line",
+   "steps": [
+    "Bell-measure the two middle qubits",
+    "Send the two bits to one end",
+    "Apply a Pauli correction",
+    "A and C now share a Bell pair"
+   ],
+   "narration": "Bell-measure the two middle qubits. Send the two result bits to one end. Apply a simple Pauli correction there. Now A and C share a Bell pair: this is teleportation applied to entanglement itself.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s2",
+   "section": "Entanglement Swapping",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 599"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why not just send a photon from A to C?",
+   "steps": [
+    "Photons are lost in long fibres",
+    "Quantum signals cannot be amplified",
+    "Swapping builds long links from short ones"
+   ],
+   "narration": "Pause: why not simply send a photon all the way from A to C? Photons are lost in long fibres. And quantum signals cannot be amplified like classical ones. Swapping builds a long link from short ones instead.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Entanglement Swapping",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 600",
+    "Slide 601"
+   ],
+   "heading": "Two Independent Bell Pairs",
+   "subheading": "q0 = A, q1 = B1, q2 = B2, q3 = C",
+   "qubits": 4,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 2,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "CNOT",
+     "control": 2,
+     "target": 3,
+     "step": 1
+    }
+   ],
+   "caption": "A ═ B1 from source 1, B2 ═ C from source 2",
+   "narration": "Source one entangles A with B one, using H and a CNOT. At the same time, source two entangles B two with C. No gate ever connects the two pairs.",
+   "id": "seg_08_s1",
+   "section": "The Starting Resources",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 600",
+    "Slide 601"
+   ],
+   "heading": "Who Holds What",
+   "subheading": "Before the swap",
+   "steps": [
+    "A stays at one end",
+    "C stays at the other end",
+    "B1 and B2 travel to a middle station"
+   ],
+   "narration": "Qubit A stays at one end. Qubit C stays at the other end. And B one and B two are sent to a station in the middle.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "The Starting Resources",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 600"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Links succeed at different times. Then what?",
+   "steps": [
+    "One pair may be ready before the other",
+    "Its qubits must wait without decohering",
+    "That is why quantum memories are needed"
+   ],
+   "narration": "Pause: what if one short link succeeds long before the other? Its qubits must wait without decohering. That requires storing entanglement. That is why quantum memories are needed.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "The Starting Resources",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "circuit",
+   "beat": "formal",
+   "sources": [
+    "Slide 602",
+    "Slide 603"
+   ],
+   "heading": "The Bell Measurement in the Middle",
+   "subheading": "Only on B1 and B2",
+   "qubits": 4,
+   "gates": [
+    {
+     "gate": "CNOT",
+     "control": 1,
+     "target": 2,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 2
+    },
+    {
+     "gate": "M",
+     "target": 2,
+     "step": 2
+    }
+   ],
+   "caption": "Two classical bits come out",
+   "narration": "The middle station applies a CNOT from B one to B two. Then a Hadamard on B one. Then it measures both, producing two classical bits.",
+   "id": "seg_09_s1",
+   "section": "The Middle Station",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 602",
+    "Slide 603"
+   ],
+   "heading": "The Same Circuit Again",
+   "subheading": "Teleportation's Bell measurement",
+   "steps": [
+    "Teleportation: applied to |ψ⟩ and Alice's half",
+    "Swapping: applied to halves of two pairs",
+    "Same gates, new purpose"
+   ],
+   "narration": "In teleportation, this circuit acts on the unknown state and Alice's half. In swapping, it acts on halves of two different pairs. Same gates, new purpose.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_09_s2",
+   "section": "The Middle Station",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 602"
+   ],
+   "heading": "Pause and Ask",
+   "subheading": "Did the measurement touch A or C?",
+   "steps": [
+    "No: only B1 and B2",
+    "A and C stay far apart",
+    "Yet they end up entangled"
+   ],
+   "narration": "Pause: did the middle station touch A or C? No, only B one and B two. A and C stay far apart. Yet they end up entangled.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "The Middle Station",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 604",
+    "Slide 605"
+   ],
+   "heading": "After the Swap",
+   "leftTitle": "Before correction",
+   "leftPoints": [
+    "A and C in one of four Bell states",
+    "Which one depends on the two bits"
+   ],
+   "rightTitle": "After correction",
+   "rightPoints": [
+    "Bits sent to C, Pauli fix applied",
+    "A and C share |Φ⁺⟩"
+   ],
+   "narration": "Before correction, A and C share one of the four Bell states, while afterwards they share a chosen one, such as phi plus. Which state they start in depends on the two bits, which are sent to C to choose the Pauli fix.",
+   "id": "seg_10_s1",
+   "section": "A and C Entangled",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 604",
+    "Slide 605"
+   ],
+   "heading": "The Outcome Bits Are Instructions",
+   "subheading": "Not wasted information",
+   "steps": [
+    "The bits say which Bell state A and C hold",
+    "C applies the matching Pauli correction",
+    "Result: the standard pair the parties want"
+   ],
+   "narration": "The two bits tell exactly which Bell state A and C hold. C applies the matching Pauli correction. The result is the standard pair the parties wanted. Swapping has been demonstrated in experiments and network testbeds.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_10_s2",
+   "section": "A and C Entangled",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 604"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "What if C ignores the bits?",
+   "steps": [
+    "A and C are still entangled",
+    "But in an unknown one of four Bell states",
+    "Protocols needing Φ⁺ would fail"
+   ],
+   "narration": "Pause: what if C ignores the bits? A and C are still entangled. But they hold an unknown one of the four Bell states. So any protocol expecting phi plus would fail.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "A and C Entangled",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 606",
+    "Slide 607"
+   ],
+   "heading": "How a Quantum Repeater Works",
+   "subheading": "A═B  C═D  E═F → A ══════ F",
+   "steps": [
+    "Divide the long link into short segments",
+    "Create entanglement on each segment",
+    "Store it in quantum memories",
+    "Swap at every node to join the segments"
+   ],
+   "narration": "Divide a long link into short segments. Create entanglement on each segment separately. Store it in quantum memories while neighbours catch up. Then swap at every node, joining the segments into one end-to-end pair.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_11_s1",
+   "section": "Chaining for Long Distances",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 606",
+    "Slide 607"
+   ],
+   "heading": "What Repeaters Need",
+   "leftTitle": "Problem",
+   "leftPoints": [
+    "Links finish at different times",
+    "Each swap adds errors"
+   ],
+   "rightTitle": "Solution",
+   "rightPoints": [
+    "Quantum memories",
+    "Entanglement purification"
+   ],
+   "narration": "Links finish at different times, so repeaters need quantum memories. And each swap adds some error, so practical repeaters also need entanglement purification to restore fidelity.",
+   "id": "seg_11_s2",
+   "section": "Chaining for Long Distances",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 606"
+   ],
+   "heading": "Pause and Count",
+   "subheading": "A link split into 4 segments",
+   "steps": [
+    "4 segments have 3 internal nodes",
+    "One swap at each internal node",
+    "3 swaps join the end-to-end pair"
+   ],
+   "narration": "Pause: a long link is split into four segments. How many swaps are needed? Four segments meet at three internal nodes. Each node performs one swap. So three swaps produce the end-to-end pair.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_11_s3",
+   "section": "Chaining for Long Distances",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 594",
+    "Slide 596",
+    "Slide 598",
+    "Slide 605",
+    "Slide 607"
+   ],
+   "heading": "What We Learned",
+   "narration": "Alice encodes two bits with I, X, Z or Z X. Bob decodes with CNOT, H and a measurement. Alone, one qubit carries at most one bit. Entanglement swapping entangles qubits that never met. And repeaters chain segments, memories and swaps.",
+   "variant": "recap",
+   "steps": [
+    "Encode with I, X, Z or ZX",
+    "Decode: CNOT, H, measure",
+    "Holevo: 1 bit per qubit alone",
+    "Swapping entangles distant qubits",
+    "Repeaters: segments, memories, swaps"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_12_s1",
+   "section": "Recap",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 593"
+   ],
+   "heading": "Quick Check",
+   "formula": "Message 10:  Alice applies ?  Bell state ?",
+   "explanation": "Use the encoding table",
+   "points": [
+    "Gate: Z",
+    "(|00⟩ − |11⟩)/√2 = |Φ⁻⟩"
+   ],
+   "narration": "Quick check: Alice wants to send one zero. Which gate does she apply, and which Bell state results? She applies Z. That gives phi minus, zero zero minus one one, over root two.",
+   "id": "seg_12_s2",
+   "section": "Recap",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Protocol Simulation Lab",
+   "subtext": "Teleportation and superdense coding on real hardware",
+   "callToAction": "Practise: send all four messages with superdense coding in Qiskit",
+   "narration": "Next class is a lab: we run teleportation and superdense coding on simulators and real hardware. Until then, send all four messages with superdense coding in Qiskit.",
+   "id": "seg_12_s3",
+   "section": "Recap",
+   "durationInSeconds": 14
+  }
+ ]
+}

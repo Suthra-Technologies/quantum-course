@@ -1,0 +1,824 @@
+{
+ "classId": "B7_01",
+ "title": "Multi-Qubit States: Product vs Entangled",
+ "moduleId": "B7",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Multi-Qubit States: Product vs Entangled",
+   "subtitle": "When qubits stop having states of their own",
+   "badge": "Beginner · Module B7",
+   "narration": "Put two qubits together, and something new appears: states where neither qubit has a state of its own. Today we learn to describe many qubits, and to spot entanglement.",
+   "id": "seg_01_s1",
+   "section": "From One Qubit to Many",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 352"
+   ],
+   "heading": "How Much Information Does a State Hold?",
+   "leftTitle": "One qubit",
+   "leftPoints": [
+    "2 basis states",
+    "2 amplitudes"
+   ],
+   "rightTitle": "n qubits",
+   "rightPoints": [
+    "2ⁿ basis states",
+    "2ⁿ complex amplitudes"
+   ],
+   "narration": "One qubit has two basis states, while n qubits have two to the n. So one qubit needs two amplitudes, but n qubits need two to the n complex amplitudes, doubling with every qubit added.",
+   "id": "seg_01_s2",
+   "section": "From One Qubit to Many",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 352",
+    "Slide 359",
+    "Slide 366",
+    "Slide 368"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will write and check two-qubit states. You will apply a gate to one qubit inside a register. You will read both conventions for bit order. And you will test whether a state is entangled.",
+   "variant": "recap",
+   "steps": [
+    "Write and check two-qubit states",
+    "Apply gates inside a register",
+    "Read both bit-order conventions",
+    "Test for entanglement"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "From One Qubit to Many",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 353",
+    "Slide 354"
+   ],
+   "heading": "Two-Qubit Basis States as Vectors",
+   "name": "Basis",
+   "rows": [
+    [
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ]
+   ],
+   "explanation": "Columns: |00⟩, |01⟩, |10⟩, |11⟩, each with a single 1",
+   "points": [
+    "|00⟩ = |0⟩⊗|0⟩",
+    "General state: a|00⟩ + b|01⟩ + c|10⟩ + d|11⟩",
+    "Four complex amplitudes a, b, c, d"
+   ],
+   "narration": "Two qubits have four basis states, built from tensor products like ket zero with ket zero. Each is a four-entry vector with a single one. A general state mixes all four, with amplitudes a, b, c and d.",
+   "id": "seg_02_s1",
+   "section": "Four Basis States",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 353",
+    "Slide 354"
+   ],
+   "heading": "Labels Are Binary Numbers",
+   "subheading": "Three qubits, basis state number 5",
+   "steps": [
+    "5 in binary is 101",
+    "So |5⟩ = |101⟩",
+    "Three qubits: 2³ = 8 basis states, |0⟩ to |7⟩"
+   ],
+   "narration": "Basis states can be named by numbers. Five in binary is one zero one. So ket five on three qubits is ket one zero one. Three qubits give eight basis states, from ket zero to ket seven.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "Four Basis States",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 354"
+   ],
+   "heading": "Pause and Translate",
+   "subheading": "Which bit-string is |6⟩ on three qubits?",
+   "steps": [
+    "6 = 4 + 2",
+    "Binary: 110",
+    "|6⟩ = |110⟩"
+   ],
+   "narration": "Pause: which bit-string is ket six on three qubits? Six is four plus two. In binary that is one one zero. So ket six is ket one one zero.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Four Basis States",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 352"
+   ],
+   "heading": "Memory to Store Every Amplitude",
+   "leftTitle": "Qubits and amplitudes",
+   "leftPoints": [
+    "10 qubits: 1,024",
+    "30 qubits: about 10⁹",
+    "50 qubits: about 10¹⁵"
+   ],
+   "rightTitle": "Memory needed",
+   "rightPoints": [
+    "About 16 KB",
+    "About 16 GB",
+    "About 16 PB"
+   ],
+   "narration": "Ten qubits have ten twenty-four amplitudes, about sixteen kilobytes. Thirty qubits have about a billion, needing sixteen gigabytes. Fifty qubits have about ten to the fifteen, needing sixteen petabytes.",
+   "id": "seg_03_s1",
+   "section": "Exponential Growth",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 352"
+   ],
+   "heading": "Why This Matters",
+   "subheading": "Each qubit doubles the memory",
+   "steps": [
+    "Around 50 qubits exceeds the largest supercomputers",
+    "Exact classical simulation becomes impossible",
+    "One reason quantum computers could be more powerful"
+   ],
+   "narration": "Exactly simulating around fifty qubits already exceeds the memory of the largest supercomputers. Beyond that, exact classical simulation is simply impossible. That is one reason quantum computers could be genuinely more powerful.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_03_s2",
+   "section": "Exponential Growth",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 352"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "30 qubits need 16 GB. What about 31?",
+   "steps": [
+    "One more qubit doubles the amplitudes",
+    "So memory doubles too",
+    "31 qubits: about 32 GB"
+   ],
+   "narration": "Pause: thirty qubits need about sixteen gigabytes. How much do thirty-one need? One more qubit doubles the number of amplitudes. So the memory doubles too. Thirty-one qubits need about thirty-two gigabytes.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Exponential Growth",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 355",
+    "Slide 356"
+   ],
+   "heading": "Normalisation over All Bit-Strings",
+   "formula": "|a|² + |b|² + |c|² + |d|² = 1",
+   "explanation": "All squared amplitudes add to one",
+   "points": [
+    "P(string) = |its amplitude|²",
+    "Same rule for any number of qubits",
+    "A quick check on every calculation"
+   ],
+   "narration": "The probabilities of all bit-strings must add to one. Each string's probability is the squared size of its amplitude. The same rule holds for any number of qubits. So it is a quick check on every hand calculation.",
+   "id": "seg_04_s1",
+   "section": "Normalisation over Bit-Strings",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 355",
+    "Slide 356"
+   ],
+   "heading": "Worked Example: Uniform Superposition",
+   "subheading": "(|00⟩ + |01⟩ + |10⟩ + |11⟩)/2",
+   "bars": [
+    {
+     "label": "00",
+     "value": 0.25
+    },
+    {
+     "label": "01",
+     "value": 0.25
+    },
+    {
+     "label": "10",
+     "value": 0.25
+    },
+    {
+     "label": "11",
+     "value": 0.25
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "Four amplitudes of 1/2, four probabilities of 1/4",
+   "narration": "Here every amplitude is one half. So zero zero has probability one quarter. The other three strings also get one quarter each. And four quarters add to exactly one.",
+   "id": "seg_04_s2",
+   "section": "Normalisation over Bit-Strings",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 356"
+   ],
+   "heading": "Pause and Generalise",
+   "subheading": "Uniform superposition of n qubits",
+   "steps": [
+    "2ⁿ equal amplitudes",
+    "Each probability: 1/2ⁿ",
+    "n = 3: each string 1/8"
+   ],
+   "narration": "Pause: in a uniform superposition of n qubits, what is each string's probability? There are two to the n equal amplitudes. So each string has probability one over two to the n. For three qubits, that is one eighth.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Normalisation over Bit-Strings",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 357",
+    "Slide 358"
+   ],
+   "heading": "A Gate on One Qubit of Two",
+   "formula": "(X ⊗ I)|00⟩ = |10⟩",
+   "explanation": "U on the chosen qubit, identity on the rest",
+   "points": [
+    "X ⊗ I: X on the first qubit",
+    "I ⊗ X: X on the second",
+    "Only that qubit's bit changes"
+   ],
+   "narration": "A gate on one qubit of a register is that gate tensored with identities. X tensor I flips the first qubit, so ket zero zero becomes ket one zero. I tensor X flips the second instead. Only the targeted qubit's bit changes.",
+   "id": "seg_05_s1",
+   "section": "One-Qubit Gates in a Register",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 357",
+    "Slide 358"
+   ],
+   "heading": "Flipping the Second Qubit",
+   "subheading": "(I ⊗ X)|00⟩ = |01⟩ in textbook order",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "X",
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 1
+    }
+   ],
+   "caption": "Result: |01⟩ with the first qubit written on the left",
+   "narration": "Here X acts only on the second wire. The first qubit stays zero. So the register goes from ket zero zero to ket zero one, in textbook order.",
+   "id": "seg_05_s2",
+   "section": "One-Qubit Gates in a Register",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 357",
+    "Slide 358"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Does a simulator build X ⊗ I ⊗ … ⊗ I?",
+   "steps": [
+    "That matrix is 2ⁿ × 2ⁿ: enormous",
+    "Simulators update only the affected amplitudes",
+    "Far cheaper, same result"
+   ],
+   "narration": "Pause: does a simulator really build the huge matrix X tensor many identities? That matrix would be two to the n by two to the n. Instead, simulators update only the amplitudes that change. It is far cheaper, with the same result.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "One-Qubit Gates in a Register",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 359",
+    "Slide 360"
+   ],
+   "heading": "Two Ways to Write the Same State",
+   "leftTitle": "Textbooks",
+   "leftPoints": [
+    "Qubit 0 on the left",
+    "X on qubit 0: |10⟩"
+   ],
+   "rightTitle": "Some software (little-endian)",
+   "rightPoints": [
+    "Qubit 0 on the right",
+    "X on qubit 0: '01'"
+   ],
+   "narration": "Textbooks usually write qubit zero on the left, while some software writes it on the right; Qiskit, which we set up in Module B10, does this. So flipping qubit zero gives one zero in a textbook, but zero one in that software.",
+   "id": "seg_06_s1",
+   "section": "Bit-Ordering Conventions",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 359",
+    "Slide 360"
+   ],
+   "heading": "One Experiment, Two Printouts",
+   "subheading": "Flip qubit 0 of two qubits, then read both",
+   "steps": [
+    "The physics: qubit 0 is 1, qubit 1 is 0",
+    "Textbook order (q0 first): |10⟩",
+    "Little-endian order (q0 last): '01'",
+    "Same result, reversed printing"
+   ],
+   "narration": "Flip qubit zero of a pair, and read both qubits. Physically, qubit zero is one and qubit one is zero. Written in textbook order, with qubit zero first, that is ket one zero. Printed little-endian, with qubit zero last, it appears as zero one: the same result, printed in reverse.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s2",
+   "section": "Bit-Ordering Conventions",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 359",
+    "Slide 360"
+   ],
+   "heading": "Pause and Debug",
+   "subheading": "Textbook says |10⟩, software prints '01'",
+   "steps": [
+    "Check each tool's convention",
+    "Reverse the string",
+    "They agree: no bug"
+   ],
+   "narration": "Pause: your textbook predicts ket one zero, but the software prints zero one. Is something broken? First check each tool's convention. Then reverse the string. They agree, so there is no bug at all.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Bit-Ordering Conventions",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 362",
+    "Slide 363"
+   ],
+   "heading": "Product States",
+   "formula": "|0⟩ ⊗ |+⟩ = (|00⟩ + |01⟩)/√2",
+   "explanation": "The joint state factorises into one state per qubit",
+   "points": [
+    "Qubit A: |0⟩",
+    "Qubit B: |+⟩",
+    "Measuring one tells nothing about the other"
+   ],
+   "narration": "A product state factorises into one state per qubit. Here the first qubit is ket zero. The second is ket plus. Because each qubit has its own state, measuring one tells you nothing about the other.",
+   "id": "seg_07_s1",
+   "section": "Product States",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 362"
+   ],
+   "heading": "Product States Are Cheap",
+   "subheading": "Describing n independent qubits",
+   "steps": [
+    "Each qubit: 2 amplitudes",
+    "n qubits: about 2n numbers",
+    "Instead of 2ⁿ: easy to simulate"
+   ],
+   "narration": "Each qubit in a product state needs just two amplitudes. So n qubits need only about two n numbers. Compared with two to the n, that is tiny, so circuits without entanglement are easy to simulate.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "Product States",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 362"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Start in |00⟩ and use only one-qubit gates",
+   "steps": [
+    "Each gate acts on one qubit alone",
+    "The state stays |a⟩ ⊗ |b⟩",
+    "Always a product state"
+   ],
+   "narration": "Pause: starting from ket zero zero, can one-qubit gates alone make anything but a product state? Each gate acts on one qubit by itself. So the state stays a product of two single-qubit states. The answer is no.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Product States",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 364",
+    "Slide 365"
+   ],
+   "heading": "Product versus Entangled",
+   "leftTitle": "Product",
+   "leftPoints": [
+    "Factorises: |a⟩ ⊗ |b⟩",
+    "Each qubit has its own state",
+    "Outcomes independent"
+   ],
+   "rightTitle": "Entangled",
+   "rightPoints": [
+    "Cannot be factorised",
+    "Only the pair has a state",
+    "Outcomes correlated"
+   ],
+   "narration": "A product state factorises, while an entangled state cannot be factorised at all. In a product state each qubit has its own state, but in an entangled state only the pair does. So product outcomes are independent, while entangled outcomes are correlated.",
+   "id": "seg_08_s1",
+   "section": "Entangled States",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 361",
+    "Slide 365"
+   ],
+   "heading": "Measuring (|00⟩ + |11⟩)/√2",
+   "subheading": "Each qubit alone looks random",
+   "stateLabel": "(|00⟩ + |11⟩)/√2",
+   "outcomes": [
+    {
+     "label": "00",
+     "probability": 0.5
+    },
+    {
+     "label": "11",
+     "probability": 0.5
+    }
+   ],
+   "shots": 100,
+   "caption": "The two bits always agree: 01 and 10 never appear",
+   "narration": "Measure this state many times. Half the runs give zero zero. The other half give one one. Each qubit alone looks like a coin flip, yet the two bits always agree.",
+   "id": "seg_08_s2",
+   "section": "Entangled States",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 364"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Can entanglement send a message?",
+   "steps": [
+    "Each side alone sees random bits",
+    "The correlation shows only when results are compared",
+    "So no faster-than-light messages"
+   ],
+   "narration": "Pause: if the bits always agree, could one side send a message instantly? Each side alone sees only random bits. The correlation appears only when results are compared. So entanglement cannot send messages faster than light.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Entangled States",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 366",
+    "Slide 367"
+   ],
+   "heading": "A Test for Two Qubits",
+   "formula": "product state ⟺ ad = bc",
+   "explanation": "For a|00⟩ + b|01⟩ + c|10⟩ + d|11⟩",
+   "points": [
+    "ad = bc: product state",
+    "ad ≠ bc: entangled",
+    "Larger systems need advanced tools"
+   ],
+   "narration": "For two qubits there is a simple test. Multiply a by d, and b by c. If they are equal, the state is a product state. If not, it is entangled. For three or more qubits, more advanced tools are needed.",
+   "id": "seg_09_s1",
+   "section": "The ad = bc Test",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 366"
+   ],
+   "heading": "Applying the Test",
+   "leftTitle": "(|00⟩+|01⟩+|10⟩+|11⟩)/2",
+   "leftPoints": [
+    "ad = 1/2 × 1/2 = 1/4",
+    "bc = 1/2 × 1/2 = 1/4",
+    "Equal: product state"
+   ],
+   "rightTitle": "(|00⟩ + |11⟩)/√2",
+   "rightPoints": [
+    "ad = 1/√2 × 1/√2 = 1/2",
+    "bc = 0 × 0 = 0",
+    "Different: entangled"
+   ],
+   "narration": "For the uniform state, a d is one quarter, while for the Bell state it is one half. In the uniform state b c is also one quarter, but in the Bell state it is zero. So the uniform state is a product, while the Bell state is entangled.",
+   "id": "seg_09_s2",
+   "section": "The ad = bc Test",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 366",
+    "Slide 367"
+   ],
+   "heading": "Pause and Test",
+   "subheading": "(|00⟩ + |01⟩ + |10⟩ − |11⟩)/2",
+   "steps": [
+    "ad = 1/2 × (−1/2) = −1/4",
+    "bc = 1/2 × 1/2 = 1/4",
+    "−1/4 ≠ 1/4: entangled"
+   ],
+   "narration": "Pause: is this state, with a minus sign on one one, a product or entangled? Here a d is minus one quarter. And b c is plus one quarter. They differ, so one sign change made it entangled.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "The ad = bc Test",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 368",
+    "Slide 369"
+   ],
+   "heading": "The Bell-State Recipe",
+   "subheading": "H, then CNOT",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 2
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 2
+    }
+   ],
+   "caption": "|00⟩ → (|00⟩ + |10⟩)/√2 → (|00⟩ + |11⟩)/√2",
+   "narration": "Start in ket zero zero. A Hadamard on qubit zero gives ket zero zero plus ket one zero, over root two. Then CNOT flips qubit one whenever qubit zero is one. That produces the entangled Bell state.",
+   "id": "seg_10_s1",
+   "section": "Creating Entanglement",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 368",
+    "Slide 369"
+   ],
+   "heading": "Where Entanglement Comes From",
+   "subheading": "Only multi-qubit gates",
+   "steps": [
+    "H alone: superposition, still a product",
+    "CNOT or CZ: correlates the qubits",
+    "Two-qubit gate quality limits entanglement"
+   ],
+   "narration": "The Hadamard alone makes a superposition, but still a product state. A two-qubit gate like CNOT or CZ is what correlates the qubits. So on hardware, the quality of two-qubit gates limits the entanglement we can create.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_10_s2",
+   "section": "Creating Entanglement",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 361",
+    "Slide 369"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why does entanglement matter for speedups?",
+   "steps": [
+    "Little entanglement: about 2n numbers",
+    "Easy to simulate classically",
+    "Entanglement is a necessary ingredient"
+   ],
+   "narration": "Pause: why is entanglement needed for a quantum speedup? With little entanglement, the state needs few numbers to describe. Then a classical computer can simulate it efficiently. So entanglement is a necessary ingredient for any speedup.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Creating Entanglement",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 354",
+    "Slide 358",
+    "Slide 360",
+    "Slide 367",
+    "Slide 369"
+   ],
+   "heading": "What We Learned",
+   "narration": "n qubits need two to the n amplitudes. A one-qubit gate acts as U tensored with identities. Always check whether qubit zero is printed on the left or the right. Two qubits form a product state exactly when a d equals b c. And entanglement needs two-qubit gates.",
+   "variant": "recap",
+   "steps": [
+    "n qubits: 2ⁿ amplitudes",
+    "One-qubit gate: U ⊗ I",
+    "Check the bit order: q0 left or right",
+    "Product ⟺ ad = bc",
+    "Entanglement needs two-qubit gates"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 366",
+    "Slide 367"
+   ],
+   "heading": "Quick Check",
+   "formula": "(|01⟩ − |10⟩)/√2:  product or entangled?",
+   "explanation": "a = 0, b = 1/√2, c = −1/√2, d = 0",
+   "points": [
+    "ad = 0, bc = −1/2",
+    "ad ≠ bc: entangled"
+   ],
+   "narration": "Quick check: is ket zero one minus ket one zero, over root two, a product or entangled? Here a d is zero, while b c is minus one half. They differ, so the state is entangled.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Bell States & the CHSH Test",
+   "subtext": "Four maximally entangled states",
+   "callToAction": "Practise: build the Bell state in NumPy, as in Module B5, and print its probabilities",
+   "narration": "Next class, we meet all four Bell states, and the CHSH test that proves entanglement is real. Until then, build the Bell state in NumPy and print its probabilities.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 15
+  }
+ ]
+}

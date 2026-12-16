@@ -1,0 +1,180 @@
+{
+  "segmentId": "seg_02",
+  "accepted": true,
+  "qualityScore": 93.9,
+  "confidence": 0.84,
+  "agreement": 0.66,
+  "iterations": 2,
+  "stopReason": "accepted at iteration 2",
+  "repairPlan": [
+    "[SchemaValidator/major] seg_02_s2: Comparison seg_02_s2 has 1 vs 1 points; each side needs 2-4 matching points.",
+    "[SchemaValidator/major] seg_02_s6: Comparison seg_02_s6 has 1 vs 2 points; each side needs 2-4 matching points.",
+    "[SchemaValidator/major] Scene durations total 97s vs target 80s.",
+    "[SchemaValidator] Scene seg_02_s2: give each side 2-4 short points where left point k contrasts with right point k.",
+    "[SchemaValidator] Scene seg_02_s6: give each side 2-4 short points where left point k contrasts with right point k.",
+    "[SchemaValidator] Scene time follows narration: write about 141 spoken words in total for this segment (≈80s).",
+    "[SchemaValidator] Shorten these bullets to 3-6 words: \"Complex plane – a flat grid with a horizontal real axis and a vertical imaginary axis\".",
+    "[AccuracyJudge] For seg_02_s1, consider revising the narration to: 'Here is the complex plane, a flat grid with real axis left‑right and imaginary axis up‑down.' (remove the 'Recall' clause).",
+    "[AccuracyJudge] For seg_02_s5, revise the answer narration to: 'Answer: (−1, 4), one unit left on the real axis and four units up on the imaginary axis.'",
+    "[PedagogyJudge] For scene seg_02_s5, replace the check question with one that uses only non‑negative parts, e.g., ‘Where is 1 + 3i on the plane?’ Answer: (1, 3), one right and three up.",
+    "[PedagogyJudge] For scene seg_02_s1, insert a one‑sentence restatement before describing the plane: ‘Here a is the real part (horizontal) and b is the imaginary part (vertical), and i² = −1.’ Then continue with the complex plane description.",
+    "[VisualJudge] seg_02_s1: Replace the long bullet with two shorter bullets: 'Complex plane: flat grid' and 'Horizontal real axis, vertical imaginary axis' (each ≤10 words)."
+  ],
+  "judges": [
+    {
+      "judge": "SchemaValidator",
+      "score": 79,
+      "confidence": 1
+    },
+    {
+      "judge": "AccuracyJudge",
+      "score": 100,
+      "confidence": 0.99
+    },
+    {
+      "judge": "PedagogyJudge",
+      "score": 99,
+      "confidence": 0.95
+    },
+    {
+      "judge": "VisualJudge",
+      "score": 95,
+      "confidence": 0.95
+    }
+  ],
+  "data": {
+    "classId": "DEMO_PREREQ_COMPLEX",
+    "classTitle": "Complex Numbers: Real and Imaginary Parts",
+    "moduleId": "P1",
+    "level": "Level 00: Prerequisites",
+    "targetDurationSeconds": 80,
+    "theme": "tech-dark",
+    "teacherVoice": "en-US-ChristopherNeural",
+    "narrationScript": "Recall a is horizontal, b is vertical, and i squared equals minus one. Here is the complex plane, a flat grid with real axis left‑right and imaginary axis up‑down. Imagine the ordinary number line as a single road. The complex plane adds a second, perpendicular road, creating a grid of points. Read a equals three and b equals two from z equals three plus two i. Move three units right, then two units up. Mark the point (3, 2). The blue dot on the complex plane sits at (3, 2), three right and two up. Notice how the coordinates match the steps we took earlier. Pause: where is –1 + 4i on the plane? Answer: (−1, 4), one left and four up. This confirms the rule that a determines horizontal, b determines vertical. We read a complex number as z equals a plus b i. The real part a gives the horizontal coordinate, and the imaginary part b gives the vertical coordinate.",
+    "provenance": "llm",
+    "scenes": [
+      {
+        "id": "seg_02_s1",
+        "type": "slide",
+        "beat": "define",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 17,
+        "heading": "Complex Plane",
+        "subheading": "Flat grid with axes",
+        "points": [
+          "Complex plane – a flat grid with a horizontal real axis and a vertical imaginary axis",
+          "Real axis – runs left to right",
+          "Imaginary axis – runs bottom to top"
+        ],
+        "narration": "Recall a is horizontal, b is vertical, and i squared equals minus one. Here is the complex plane, a flat grid with real axis left‑right and imaginary axis up‑down.",
+        "section": "First Worked Example – Positive Real and Imaginary Parts"
+      },
+      {
+        "id": "seg_02_s2",
+        "type": "comparison",
+        "beat": "intuition",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 13,
+        "heading": "From Line to Plane",
+        "leftTitle": "Number line",
+        "leftPoints": [
+          "single horizontal road"
+        ],
+        "rightTitle": "Complex plane",
+        "rightPoints": [
+          "adds perpendicular road forming a grid"
+        ],
+        "narration": "Imagine the ordinary number line as a single road. The complex plane adds a second, perpendicular road, creating a grid of points.",
+        "section": "First Worked Example – Positive Real and Imaginary Parts"
+      },
+      {
+        "id": "seg_02_s3",
+        "type": "steps",
+        "beat": "example",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 17,
+        "heading": "Worked Example",
+        "subheading": "z = 3 + 2i",
+        "steps": [
+          "Read a equals three and b equals two from z equals three plus two i.",
+          "Move three units right, then two units up.",
+          "Mark the point (3, 2)."
+        ],
+        "narration": "Read a equals three and b equals two from z equals three plus two i. Move three units right, then two units up. Mark the point (3, 2).",
+        "section": "First Worked Example – Positive Real and Imaginary Parts"
+      },
+      {
+        "id": "seg_02_s4",
+        "type": "complex_plane",
+        "beat": "intuition",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 16,
+        "heading": "Plotting the Point",
+        "subheading": "Location of 3 + 2i",
+        "fromThetaDeg": 0,
+        "thetaDeg": 0,
+        "phiDeg": 0,
+        "stateLabel": "z = 3 + 2i",
+        "plotPoints": [
+          {
+            "label": "(3,2)",
+            "x": 3,
+            "y": 2
+          }
+        ],
+        "points": [
+          "Blue dot at (3,2)"
+        ],
+        "narration": "The blue dot on the complex plane sits at (3, 2), three right and two up. Notice how the coordinates match the steps we took earlier.",
+        "section": "First Worked Example – Positive Real and Imaginary Parts"
+      },
+      {
+        "id": "seg_02_s5",
+        "type": "steps",
+        "beat": "check",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 17,
+        "heading": "Pause and Predict",
+        "subheading": "z = -1 + 4i",
+        "steps": [
+          "Question: where is –1 + 4i on the plane?",
+          "Answer: (−1, 4), one left and four up.",
+          "This confirms the rule that a determines horizontal, b determines vertical."
+        ],
+        "narration": "Pause: where is –1 + 4i on the plane? Answer: (−1, 4), one left and four up. This confirms the rule that a determines horizontal, b determines vertical.",
+        "section": "First Worked Example – Positive Real and Imaginary Parts"
+      },
+      {
+        "id": "seg_02_s6",
+        "type": "comparison",
+        "beat": "recap",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 17,
+        "heading": "Recap",
+        "leftTitle": "Number Form",
+        "leftPoints": [
+          "z = a + b i"
+        ],
+        "rightTitle": "Plane Position",
+        "rightPoints": [
+          "a → horizontal coordinate",
+          "b → vertical coordinate"
+        ],
+        "narration": "We read a complex number as z equals a plus b i. The real part a gives the horizontal coordinate, and the imaginary part b gives the vertical coordinate.",
+        "section": "First Worked Example – Positive Real and Imaginary Parts"
+      }
+    ]
+  }
+}

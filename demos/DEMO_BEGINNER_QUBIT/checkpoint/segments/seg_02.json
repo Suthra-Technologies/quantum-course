@@ -1,0 +1,152 @@
+{
+  "segmentId": "seg_02",
+  "accepted": true,
+  "qualityScore": 86.9,
+  "confidence": 0.82,
+  "agreement": 0.66,
+  "iterations": 1,
+  "stopReason": "accepted at iteration 1",
+  "repairPlan": [
+    "[SchemaValidator/major] seg_02_s2: Comparison seg_02_s2 has 1 vs 3 points; each side needs 2-4 matching points.",
+    "[VisualJudge/major] seg_02_s1: The term 'measurement' is used before being defined, violating the requirement to define every term before use.",
+    "[VisualJudge/major] seg_02_s1: The term 'bit' is used before being defined, violating the requirement to define every term before use.",
+    "[SchemaValidator] Scene seg_02_s3: give the visual real content (see VISUAL QUALITY RULES).",
+    "[SchemaValidator] Scene seg_02_s5: give the visual real content (see VISUAL QUALITY RULES).",
+    "[SchemaValidator] Scene seg_02_s2: give each side 2-4 short points where left point k contrasts with right point k.",
+    "[AccuracyJudge] For seg_02_s2, add after the qubit definition: 'Because α and β can be any complex numbers satisfying |α|²+|β|²=1, there are infinitelyinely many possible qubit states.'",
+    "[AccuracyJudge] For seg_02_s5, extend the recap: 'In summary, a classical bit is always exactly 0 or exactly 1; when we read it we simply see the value that was set. A qubit’s state α|0⟩ + β|1⟩ yields a random bit when measured, with probabilities |α|² and |β|².'",
+    "[PedagogyJudge] For scene seg_02_s3, revise narration to: \"Think of a switch that is either up (1) or down (0). A qubit is a dial that can point anywhere, encoding the two amplitudes. This means a qubit can be prepared in infinitely many different states because the dial can point to any angle, corresponding to many possible amplitude pairs.\"",
+    "[PedagogyJudge] For scene seg_02_s2, revise narration to: \"A classical bit can be 0 or 1, never anything else. When we read a classical bit we simply see the value that was set. A qubit’s state is α|0⟩ + β|1⟩, where α and β are amplitudes. We call this the state.\"",
+    "[VisualJudge] In scene seg_02_s1, prepend a definition: 'A measurement is an act that returns a single classical bit (0 or 1). A classical bit is a physical system that can be set to either 0 or 1.' Then continue with the existing narration: 'Qubit amplitudes squared give outcome chances. A measurement fixes the qubit to a single bit and erases amplitudes. How does a classical bit differ?'"
+  ],
+  "judges": [
+    {
+      "judge": "SchemaValidator",
+      "score": 90,
+      "confidence": 1
+    },
+    {
+      "judge": "AccuracyJudge",
+      "score": 84,
+      "confidence": 0.95
+    },
+    {
+      "judge": "PedagogyJudge",
+      "score": 77,
+      "confidence": 0.9
+    },
+    {
+      "judge": "VisualJudge",
+      "score": 100,
+      "confidence": 0.95
+    }
+  ],
+  "data": {
+    "classId": "DEMO_BEGINNER_QUBIT",
+    "classTitle": "Classical Bits vs Qubits",
+    "moduleId": "B1",
+    "level": "Level 01: Beginner",
+    "targetDurationSeconds": 70,
+    "theme": "tech-dark",
+    "teacherVoice": "en-US-ChristopherNeural",
+    "narrationScript": "Qubit amplitudes squared give outcome chances. Measuring fixes the qubit to a single bit and erases amplitudes. How does a classical bit differ? A classical bit can be 0 or 1, never anything else. A qubit’s state is α|0⟩ + β|1⟩, where α and β are amplitudes. We call this the state. Think of a switch that is either up (1) or down (0). A qubit is a dial that can point anywhere, encoding the two amplitudes. Pause: with the state √0.3|0⟩ + √0.7|1⟩, what is the probability of 0? The chart shows 0.3 for zero and 0.7 for one, so 0.3. In summary, a classical bit is always exactly 0 or exactly 1. A qubit’s state α|0⟩ + β|1⟩ yields a random bit when measured, with probabilities |α|² and |β|².",
+    "provenance": "llm",
+    "scenes": [
+      {
+        "id": "seg_02_s1",
+        "type": "slide",
+        "beat": "hook",
+        "sources": [
+          "Slide 242"
+        ],
+        "durationInSeconds": 14,
+        "heading": "What distinguishes a bit from a qubit?",
+        "points": [
+          "Qubit amplitudes give outcome chances",
+          "Measurement fixes a single bit and erases amplitudes"
+        ],
+        "narration": "Qubit amplitudes squared give outcome chances. Measuring fixes the qubit to a single bit and erases amplitudes. How does a classical bit differ?",
+        "section": "Classical bit vs qubit intuition"
+      },
+      {
+        "id": "seg_02_s2",
+        "type": "comparison",
+        "beat": "define",
+        "sources": [
+          "Slide 242"
+        ],
+        "durationInSeconds": 17,
+        "heading": "Classical Bit vs Qubit",
+        "leftTitle": "Classical Bit",
+        "leftPoints": [
+          "bit – always 0 or 1"
+        ],
+        "rightTitle": "Qubit",
+        "rightPoints": [
+          "state – α|0⟩+β|1⟩",
+          "α, β – amplitudes",
+          "state – description of preparation"
+        ],
+        "narration": "A classical bit can be 0 or 1, never anything else. A qubit’s state is α|0⟩ + β|1⟩, where α and β are amplitudes. We call this the state.",
+        "section": "Classical bit vs qubit intuition"
+      },
+      {
+        "id": "seg_02_s3",
+        "type": "steps",
+        "beat": "intuition",
+        "sources": [
+          "Slide 242"
+        ],
+        "durationInSeconds": 15,
+        "heading": "Analogy",
+        "narration": "Think of a switch that is either up (1) or down (0). A qubit is a dial that can point anywhere, encoding the two amplitudes.",
+        "steps": [
+          "Switch – up for 1, down for 0",
+          "Dial – points anywhere, encodes two amplitudes"
+        ],
+        "section": "Classical bit vs qubit intuition"
+      },
+      {
+        "id": "seg_02_s4",
+        "type": "bar_chart",
+        "beat": "check",
+        "sources": [
+          "Slide 242"
+        ],
+        "durationInSeconds": 15,
+        "heading": "Pause and Predict",
+        "subheading": "State √0.3|0⟩ + √0.7|1⟩",
+        "bars": [
+          {
+            "label": "|0⟩",
+            "value": 0.3
+          },
+          {
+            "label": "|1⟩",
+            "value": 0.7
+          }
+        ],
+        "yLabel": "Probability",
+        "caption": "0.3 for zero, 0.7 for one",
+        "narration": "Pause: with the state √0.3|0⟩ + √0.7|1⟩, what is the probability of 0? The chart shows 0.3 for zero and 0.7 for one, so 0.3.",
+        "section": "Classical bit vs qubit intuition"
+      },
+      {
+        "id": "seg_02_s5",
+        "type": "steps",
+        "beat": "recap",
+        "sources": [
+          "Slide 242"
+        ],
+        "durationInSeconds": 17,
+        "heading": "Key Takeaways",
+        "narration": "In summary, a classical bit is always exactly 0 or exactly 1. A qubit’s state α|0⟩ + β|1⟩ yields a random bit when measured, with probabilities |α|² and |β|².",
+        "steps": [
+          "Classical bit is always exactly 0 or exactly 1",
+          "Qubit state α|0⟩ + β|1⟩ yields random bit with probabilities |α|² and |β|²"
+        ],
+        "section": "Classical bit vs qubit intuition"
+      }
+    ]
+  }
+}

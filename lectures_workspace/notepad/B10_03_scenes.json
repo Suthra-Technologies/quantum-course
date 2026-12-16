@@ -1,0 +1,746 @@
+{
+ "classId": "B10_03",
+ "title": "OpenQASM & Interpreting Results",
+ "moduleId": "B10",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "OpenQASM & Interpreting Results",
+   "subtitle": "Portable circuits, honest histograms",
+   "badge": "Beginner · Module B10",
+   "narration": "What exactly gets sent to a quantum computer? And how do you show results that others can trust? Today we read OpenQASM, and learn to present results honestly.",
+   "id": "seg_01_s1",
+   "section": "The Assembly Language of Quantum",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 553",
+    "Slide 562"
+   ],
+   "heading": "Two Skills for Today",
+   "leftTitle": "OpenQASM",
+   "leftPoints": [
+    "Plain-text circuits",
+    "Works across many tools"
+   ],
+   "rightTitle": "Interpreting results",
+   "rightPoints": [
+    "Histograms and plots",
+    "Shots, error bars, context"
+   ],
+   "narration": "OpenQASM describes circuits as plain text, while interpreting results starts with histograms and plots. OpenQASM moves circuits between many tools, while good interpretation adds shots, error bars and context.",
+   "id": "seg_01_s2",
+   "section": "The Assembly Language of Quantum",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 554",
+    "Slide 558",
+    "Slide 563",
+    "Slide 569"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will read an OpenQASM program line by line. You will export and import circuits. You will plot results and read bit-strings correctly. And you will report results honestly.",
+   "variant": "recap",
+   "steps": [
+    "Read an OpenQASM program",
+    "Export and import circuits",
+    "Plot and read results correctly",
+    "Report results honestly"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "The Assembly Language of Quantum",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "code_snippet",
+   "beat": "define",
+   "sources": [
+    "Slide 553",
+    "Slide 554",
+    "Slide 555"
+   ],
+   "heading": "The Top of Every Program",
+   "language": "qasm",
+   "code": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[2] q;\nbit[2] c;",
+   "explanation": "Version, standard gates, then declarations",
+   "narration": "The first line states the OpenQASM version, here three. The include line loads the standard gate definitions. Then we declare a register of two qubits called q. And a register of two classical bits called c.",
+   "id": "seg_02_s1",
+   "section": "Structure of a Program",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 554",
+    "Slide 555"
+   ],
+   "heading": "Program Structure",
+   "subheading": "Always in this order",
+   "steps": [
+    "Version header",
+    "Include standard gates",
+    "Declare qubits and bits",
+    "List the operations"
+   ],
+   "narration": "Every program follows the same order. A version header. An include for standard gates. Declarations of fixed-size qubit and bit arrays. And then the list of operations.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s2",
+   "section": "Structure of a Program",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 554"
+   ],
+   "heading": "Pause and Read",
+   "subheading": "Where is the interesting part?",
+   "steps": [
+    "The header lines are boilerplate",
+    "Declarations give the sizes",
+    "The gate list holds the real content"
+   ],
+   "narration": "Pause: in a long OpenQASM file, where should your eyes go first? The header lines are boilerplate that rarely changes. The declarations tell you the sizes. The gate list that follows holds the real content.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Structure of a Program",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 556",
+    "Slide 557"
+   ],
+   "heading": "Gates and Measurement",
+   "language": "qasm",
+   "code": "h q[0];\ncx q[0], q[1];\nrz(0.5) q[1];\nc = measure q;",
+   "explanation": "One gate per line; angles in parentheses",
+   "narration": "Each line applies one gate. H acts on q zero. C x applies a CNOT from q zero to q one. R z takes its angle in parentheses, zero point five, on q one. Finally, measure assigns every qubit into c.",
+   "id": "seg_03_s1",
+   "section": "Gates and Measurement",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "circuit",
+   "beat": "intuition",
+   "sources": [
+    "Slide 556"
+   ],
+   "heading": "The Same Program as a Diagram",
+   "subheading": "Top to bottom in text = left to right in the diagram",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "RZ(0.5)",
+     "target": 1,
+     "step": 2
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 3
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 3
+    }
+   ],
+   "caption": "Reading OpenQASM top to bottom = reading a circuit left to right",
+   "narration": "Drawn as a diagram, the same program starts with H on qubit zero. Then comes the CNOT. Then R z on qubit one. And both measurements close the circuit.",
+   "id": "seg_03_s2",
+   "section": "Gates and Measurement",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 554",
+    "Slide 556"
+   ],
+   "heading": "Pause and Translate",
+   "subheading": "Write X on q[1], then measure only q[1] into c[1]",
+   "steps": [
+    "x q[1];",
+    "c[1] = measure q[1];",
+    "One operation per line, ending in ;"
+   ],
+   "narration": "Pause: how would you write X on qubit one, then measure only qubit one? The first line is x q one. The second is c one equals measure q one. Each operation sits on its own line, ending in a semicolon.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Gates and Measurement",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 558",
+    "Slide 559"
+   ],
+   "heading": "Feed-Forward in OpenQASM 3",
+   "language": "qasm",
+   "code": "c[0] = measure q[0];\nif (c[0]) {\n  x q[1];\n}",
+   "explanation": "Later gates depend on earlier results",
+   "narration": "We measure q zero into c zero. The if statement checks that bit. If it is one, X is applied to q one. This is feed-forward, written directly in text.",
+   "id": "seg_04_s1",
+   "section": "Classical Control in OpenQASM 3",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 553",
+    "Slide 559"
+   ],
+   "heading": "OpenQASM 2 versus 3",
+   "leftTitle": "OpenQASM 2",
+   "leftPoints": [
+    "Gates and measurements",
+    "Static circuits only"
+   ],
+   "rightTitle": "OpenQASM 3",
+   "rightPoints": [
+    "Adds if, loops, subroutines, timing",
+    "Describes dynamic circuits"
+   ],
+   "narration": "OpenQASM two describes gates and measurements, while version three adds if statements, loops, subroutines and timing. So version two handles only static circuits, while version three can describe dynamic ones.",
+   "id": "seg_04_s2",
+   "section": "Classical Control in OpenQASM 3",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 558"
+   ],
+   "heading": "Pause and Connect",
+   "subheading": "Which applications need OpenQASM 3?",
+   "steps": [
+    "Corrections depend on measured syndromes",
+    "That is feed-forward",
+    "Error-correction circuits need version 3"
+   ],
+   "narration": "Pause: which applications genuinely need OpenQASM three? In error correction, the corrections depend on measured syndromes. That is feed-forward. So error-correction circuits need version three's classical control.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Classical Control in OpenQASM 3",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 560",
+    "Slide 561"
+   ],
+   "heading": "Exporting and Importing",
+   "language": "python",
+   "code": "from qiskit import qasm3\ntext = qasm3.dumps(qc)     # circuit -> OpenQASM text\nprint(text)\nqc2 = qasm3.loads(text)    # text -> circuit\n# older tools: from qiskit import qasm2",
+   "explanation": "A round trip checks the circuit means what you think",
+   "narration": "Q A S M three dot dumps turns a Qiskit circuit into OpenQASM text. We can print it, share it, or save it. Q A S M three dot loads turns text back into a circuit. Older tools use the q a s m two module instead.",
+   "id": "seg_05_s1",
+   "section": "Import and Export",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 553",
+    "Slide 560"
+   ],
+   "heading": "Why Portability Matters",
+   "subheading": "One circuit, many platforms",
+   "steps": [
+    "Supported by many SDKs and providers",
+    "Avoids lock-in to one vendor",
+    "Shows exactly what is sent to hardware"
+   ],
+   "narration": "OpenQASM is supported by many software kits and hardware providers. That avoids lock-in to a single vendor. And it shows exactly which gates are sent to the hardware.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "Import and Export",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 554",
+    "Slide 560"
+   ],
+   "heading": "Pause and Inspect",
+   "subheading": "What does a transpiled circuit really contain?",
+   "steps": [
+    "Export it with qasm3.dumps",
+    "Read the gate list",
+    "See the native gates, line by line"
+   ],
+   "narration": "Pause: how could you see exactly which gates a transpiled circuit contains? Export it with dumps. Read the gate list. Every native gate appears there, line by line.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Import and Export",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 562",
+    "Slide 563"
+   ],
+   "heading": "Plotting Ideal and Measured Together",
+   "language": "python",
+   "code": "from qiskit.visualization import plot_histogram\nplot_histogram([ideal, measured],\n               legend=['ideal', 'hardware'])",
+   "explanation": "Side-by-side bars show the effect of noise",
+   "narration": "Plot histogram draws one bar per bit-string. Passing two count dictionaries plots them side by side. The legend labels them ideal and hardware.",
+   "id": "seg_06_s1",
+   "section": "Histograms of Counts",
+   "durationInSeconds": 12
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 563",
+    "Slide 564"
+   ],
+   "heading": "A Good Histogram",
+   "leftTitle": "Weak plot",
+   "leftPoints": [
+    "Hardware counts alone",
+    "No axis labels"
+   ],
+   "rightTitle": "Strong plot",
+   "rightPoints": [
+    "Ideal and measured side by side",
+    "Labelled axes and legend"
+   ],
+   "narration": "A weak plot shows hardware counts alone, while a strong plot shows ideal and measured side by side. A weak plot leaves axes unlabelled, while a strong one labels axes and adds a legend.",
+   "id": "seg_06_s2",
+   "section": "Histograms of Counts",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 563"
+   ],
+   "heading": "Pause and Read",
+   "subheading": "Bars for 01 and 10 appear only in the hardware series",
+   "steps": [
+    "Ideal Bell counts have no 01 or 10",
+    "Those bars are errors",
+    "The side-by-side view shows the gap at a glance"
+   ],
+   "narration": "Pause: in a Bell experiment, small bars for zero one and one zero appear only in the hardware series. What are they? The ideal counts contain no such outcomes. So those bars are errors, and the side-by-side view shows the gap at a glance.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Histograms of Counts",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 565",
+    "Slide 566"
+   ],
+   "heading": "Visualising a Simulated State",
+   "language": "python",
+   "code": "from qiskit.quantum_info import Statevector\nfrom qiskit.visualization import plot_bloch_multivector, plot_state_city\nsv = Statevector(qc_no_measure)\nplot_bloch_multivector(sv)   # one Bloch sphere per qubit\nplot_state_city(sv)          # real and imaginary bars",
+   "explanation": "Needs the full state: simulation only",
+   "narration": "We compute the statevector of a circuit without measurements. Plot bloch multivector draws one Bloch sphere per qubit. Plot state city draws the real and imaginary parts as three-dimensional bars.",
+   "id": "seg_07_s1",
+   "section": "State Visualisations",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "bloch",
+   "beat": "intuition",
+   "sources": [
+    "Slide 565",
+    "Slide 566"
+   ],
+   "heading": "One Qubit after H",
+   "subheading": "What plot_bloch_multivector shows",
+   "fromThetaDeg": 0,
+   "thetaDeg": 90,
+   "phiDeg": 0,
+   "stateLabel": "|+⟩",
+   "points": [
+    "Arrow on the +x axis",
+    "Exact state, from simulation",
+    "Hardware counts cannot draw this"
+   ],
+   "narration": "For one qubit after a Hadamard, the arrow points along plus x. This picture uses the exact simulated state. Hardware counts alone could never draw it.",
+   "id": "seg_07_s2",
+   "section": "State Visualisations",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 565",
+    "Slide 566"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why not plot a Bloch sphere from a hardware run?",
+   "steps": [
+    "Counts give only Z-basis statistics",
+    "The full state needs tomography",
+    "So these plots are design-stage tools"
+   ],
+   "narration": "Pause: why can't we draw a Bloch sphere straight from a hardware run? Counts give only Z-basis statistics. The full state would need tomography. So these plots are debugging tools for the design stage.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "State Visualisations",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 567",
+    "Slide 568"
+   ],
+   "heading": "Little-Endian Bit-Strings",
+   "language": "python",
+   "code": "qc = QuantumCircuit(3)\nqc.x(0)\nqc.measure_all()\n# counts -> {'001': 1024}\n#   qubit 0 is the RIGHTMOST character",
+   "explanation": "A very common source of 'wrong' results",
+   "narration": "We flip qubit zero of three and measure. Qiskit reports zero zero one, every time. The one is on the right, because qubit zero is the rightmost character.",
+   "id": "seg_08_s1",
+   "section": "Bit Ordering, Again",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 567",
+    "Slide 568"
+   ],
+   "heading": "Reading the Same Result Two Ways",
+   "leftTitle": "Qiskit string",
+   "leftPoints": [
+    "'001'",
+    "'110'"
+   ],
+   "rightTitle": "Textbook ket (q0 first)",
+   "rightPoints": [
+    "|100⟩",
+    "|011⟩"
+   ],
+   "narration": "Qiskit's zero zero one is the textbook ket one zero zero, with qubit zero written first. And Qiskit's one one zero is the textbook ket zero one one.",
+   "id": "seg_08_s2",
+   "section": "Bit Ordering, Again",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 567",
+    "Slide 568"
+   ],
+   "heading": "Pause and Decode",
+   "subheading": "Qiskit prints '011' for 3 qubits",
+   "steps": [
+    "Read right to left: q0 = 1, q1 = 1, q2 = 0",
+    "Textbook order: q0 q1 q2",
+    "So the textbook ket is |110⟩"
+   ],
+   "narration": "Pause: Qiskit prints zero one one for three qubits. What are the qubit values? Reading from the right, qubit zero is one, qubit one is one, and qubit two is zero. So in textbook order, it is ket one one zero.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Bit Ordering, Again",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 569",
+    "Slide 570"
+   ],
+   "heading": "Two Ways to Report",
+   "leftTitle": "Unhelpful",
+   "leftPoints": [
+    "'It worked'",
+    "No context"
+   ],
+   "rightTitle": "Useful",
+   "rightPoints": [
+    "P(00) = 0.47 ± 0.02",
+    "4000 shots, named device, date"
+   ],
+   "narration": "Saying it worked is unhelpful, while P of zero zero equals zero point four seven, plus or minus zero point zero two, is useful. And a bare claim has no context, while a useful report names the shots, the device and the date.",
+   "id": "seg_09_s1",
+   "section": "Honest Reporting",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 569",
+    "Slide 570"
+   ],
+   "heading": "Honest Reporting Checklist",
+   "subheading": "Expected in every lab and project",
+   "steps": [
+    "State the number of shots",
+    "Name the backend and the date",
+    "Give uncertainties",
+    "Compare with ideal and classical baselines"
+   ],
+   "narration": "State the number of shots. Name the backend, and roughly when you ran it. Give uncertainties, as error bars. And compare every result with the ideal expectation and a classical baseline.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s2",
+   "section": "Honest Reporting",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 569"
+   ],
+   "heading": "Pause and Critique",
+   "subheading": "\"Our circuit achieved 92% fidelity\"",
+   "steps": [
+    "How many shots?",
+    "Which device, and when?",
+    "What are the error bars and the baseline?"
+   ],
+   "narration": "Pause: a report says, our circuit achieved ninety-two percent fidelity. What is missing? How many shots were used? Which device, and when? And what are the error bars, and the baseline for comparison?",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Honest Reporting",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 562",
+    "Slide 569"
+   ],
+   "heading": "A Results Section That Earns Trust",
+   "subheading": "Turning a notebook into a portfolio piece",
+   "steps": [
+    "The circuit, drawn or in OpenQASM",
+    "Backend, shots and date",
+    "Histogram: ideal versus measured",
+    "What the data does and does not show"
+   ],
+   "narration": "A trustworthy results section shows the circuit, drawn or in OpenQASM. It states the backend, the shots and the date. It plots ideal against measured. And it says plainly what the data does, and does not, show.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s1",
+   "section": "From Notebook to Portfolio",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 562"
+   ],
+   "heading": "Credible versus Misleading Work",
+   "leftTitle": "Credible",
+   "leftPoints": [
+    "Claims match the data",
+    "Others can rerun it"
+   ],
+   "rightTitle": "Misleading",
+   "rightPoints": [
+    "Claims go beyond the data",
+    "Missing details block checking"
+   ],
+   "narration": "Credible work makes claims that match the data, while misleading work claims more than the data supports. Credible work lets others rerun it, while missing details make misleading work impossible to check.",
+   "id": "seg_10_s2",
+   "section": "From Notebook to Portfolio",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 562",
+    "Slide 569"
+   ],
+   "heading": "Pause and Plan",
+   "subheading": "What goes in your Bell-state lab README?",
+   "steps": [
+    "Requirements file and how to run",
+    "Circuit, backend, shots, date",
+    "Histogram with error bars and the wrong outcomes"
+   ],
+   "narration": "Pause: what would you put in the README of your Bell-state lab? The requirements file and how to run it. The circuit, backend, shots and date. And the histogram with error bars, noting the share of wrong outcomes.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "From Notebook to Portfolio",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 555",
+    "Slide 559",
+    "Slide 561",
+    "Slide 568",
+    "Slide 570"
+   ],
+   "heading": "What We Learned",
+   "narration": "An OpenQASM program has a header, declarations, gates and measurements. Version three adds if statements, loops and subroutines. Qiskit exports and imports with dumps and loads. Qubit zero is the rightmost character. And every report needs shots, backend, date and error bars.",
+   "variant": "recap",
+   "steps": [
+    "OpenQASM: header, declare, gates, measure",
+    "Version 3: if, loops, subroutines",
+    "qasm3.dumps and loads",
+    "Qubit 0 is rightmost",
+    "Shots, backend, date, error bars"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 567",
+    "Slide 568"
+   ],
+   "heading": "Quick Check",
+   "formula": "Qiskit '110' (3 qubits) = textbook |?⟩",
+   "explanation": "Qubit 0 is the rightmost character",
+   "points": [
+    "q0 = 0, q1 = 1, q2 = 1",
+    "Textbook ket: |011⟩"
+   ],
+   "narration": "Quick check: Qiskit prints one one zero for three qubits. What is the textbook ket? Reading from the right, qubit zero is zero, and qubits one and two are one. So the textbook ket is zero one one.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Quantum Teleportation",
+   "subtext": "Module B11 begins: protocols",
+   "callToAction": "Practise: export your Bell circuit with qasm3.dumps and read every line",
+   "narration": "That completes Module B10. Next, we start quantum protocols, with teleportation, step by step. Until then, export your Bell circuit to OpenQASM, and read every line.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 13
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+{
+  "classId": "P3_02",
+  "classTitle": "State Vectors & Hilbert Spaces",
+  "moduleId": "P3",
+  "searchTermsUsed": [
+    "state",
+    "vectors",
+    "hilbert",
+    "spaces"
+  ],
+  "relevantSlidesCount": 31,
+  "topRelevantSlides": [
+    {
+      "slideNumber": 140,
+      "score": 2,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 3 OF 6  ·  INTRODUCTION",
+        "P3.3  The postulates of quantum mechanics",
+        "Module P3: Basics of Quantum Mechanics  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "Quantum mechanics is built on a few basic rules called postulates. They are not derived from anything deeper; they are the starting assumptions that have been confirmed by more than a century of experiments. Every part of a quantum computer — preparing qubits, applying gates, measuring and combining qubits — corresponds to one of these rules.\nThe four postulates are: (1) the state of an isolated system is a unit vector in a complex vector space; (2) isolated systems evolve over time through unitary transformations; (3) measurements give outcomes with probabilities from the Born rule, and the state collapses to match the outcome; (4) the state space of a combined system is the tensor product of the individual state spaces.",
+        "WHY IT MATTERS",
+        "These four rules are the complete 'operating manual' of quantum computing. Understanding them means understanding what any SDK function actually does, and makes advanced topics such as noise, error correction and entanglement much easier to learn.",
+        "WORKED EXAMPLE",
+        "Circuit ↔ postulate\n|0⟩ start     → state\nH, CNOT gates → evolution\nmeter symbol  → measurement\n2 wires       → composition",
+        "HOW TO READ IT",
+        "In the Bell circuit, starting in |0⟩ uses postulate 1, the H and CNOT gates use postulate 2, the meters use postulate 3, and treating the two wires as one four-dimensional system uses postulate 4.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "140",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 141,
+      "score": 2,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 3 OF 6  ·  KEY CONCEPT 1 OF 4  ·  EXPLAINED",
+        "P3.3  The postulates of quantum mechanics",
+        "Module P3: Basics of Quantum Mechanics",
+        "1",
+        "Postulate 1 — State",
+        "WHAT IT SAYS",
+        "A quantum system is fully described by a normalised vector |ψ⟩. For a qubit, |ψ⟩ = α|0⟩ + β|1⟩ with |α|² + |β|² = 1. Global phase does not change the physical state.\nDifferent vectors can describe the same physical state if they differ only by a global phase. The state space for a single qubit is therefore effectively the Bloch sphere. Preparing a specific state on hardware means applying gates to |0⟩ until the desired vector is reached.\nGoing deeper: Two vectors differing only by a global phase, such as |ψ⟩ and −|ψ⟩, describe the same physical state. This is why the state of a single qubit can be represented as a point on the Bloch sphere using just two angles. In hardware, every computation starts from the reliable state |0⟩, and gates build the desired state from there.",
+        "EXAMPLE",
+        "Qubit initialised in Qiskit:\n|0⟩ = [1, 0]ᵀ\nqc.initialize([0.6, 0.8], 0)",
+        "WHAT THE EXAMPLE SHOWS",
+        "Qiskit starts every qubit in |0⟩, and initialize can prepare a chosen normalised vector.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "141",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 142,
+      "score": 2,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 3 OF 6  ·  KEY CONCEPT 1 OF 4  ·  POINTS TO REMEMBER",
+        "P3.3  The postulates of quantum mechanics",
+        "Module P3: Basics of Quantum Mechanics",
+        "1",
+        "Postulate 1 — State",
+        "States are unit vectors.",
+        "A quantum state is represented by a vector of length 1 in a complex vector space.",
+        "Global phase has no physical effect.",
+        "Multiplying the whole state by a phase changes no measurement result, so such states are physically identical.",
+        "Hardware starts in |0⟩ and uses gates to prepare states.",
+        "Quantum computers initialise all qubits in |0⟩ and apply gates to create the states an algorithm needs.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "142",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 148,
+      "score": 2,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 3 OF 6  ·  KEY CONCEPT 4 OF 4  ·  POINTS TO REMEMBER",
+        "P3.3  The postulates of quantum mechanics",
+        "Module P3: Basics of Quantum Mechanics",
+        "4",
+        "Postulate 4 — Composite systems",
+        "Combined system space = tensor product.",
+        "The state space of several systems together is the tensor product of their individual spaces.",
+        "Product states can be split; entangled states cannot.",
+        "Some joint states can be split into separate states for each system; entangled states cannot.",
+        "Composite rule drives exponential growth.",
+        "Because dimensions multiply, the joint state space grows exponentially with the number of qubits.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "148",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 121,
+      "score": 1,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  MODULE P3 OVERVIEW  ·  ~5 HRS",
+        "Basics of Quantum Mechanics",
+        "Only the physics a quantum programmer actually needs  —  each topic is explained in depth on the following slides",
+        "1",
+        "Why classical physics fails",
+        "Experiments such as the double-slit, the photoelectric effect and discrete atomic spectra showed that nature at small scales is quantised and wave-like, which demanded a new mathematical description.",
+        "2",
+        "Wave–particle duality & superposition",
+        "Quantum objects behave like waves that can be in a combination of possibilities. Superposition is not 'secretly one or the other' — it is a definite state with an amplitude for each possible outcome.",
+        "3",
+        "The postulates of quantum mechanics",
+        "(1) A state is a unit vector; (2) closed systems evolve by unitary operations; (3) measurement gives an eigenvalue with probability |amplitude|² and collapses the state; (4) combined systems use tensor products.",
+        "4",
+        "Schrödinger equation (conceptual)",
+        "Describes how a state changes in time under a Hamiltonian (energy operator). Its solution is a unitary operator — the physical reason quantum gates are unitary. Taught conceptually, no differential equations to solve.",
+        "5",
+        "Measurement & uncertainty",
+        "Measurement disturbs a system, and some quantities cannot both be known precisely. This is why reading a qubit destroys its superposition and why eavesdropping on quantum keys can be detected.",
+        "6",
+        "Spin & two-level systems",
+        "Electron spin and photon polarisation are natural two-level systems — the physical models of a qubit. Learners map 'spin up / spin down' and 'horizontal / vertical polarisation' onto |0⟩ and |1⟩.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "121",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 122,
+      "score": 1,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 1 OF 6  ·  INTRODUCTION",
+        "P3.1  Why classical physics fails",
+        "Module P3: Basics of Quantum Mechanics  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "Around 1900 physicists discovered several experiments that classical physics — Newton's mechanics and Maxwell's electromagnetism — could not explain. Heated objects emitted light with a colour distribution that classical theory predicted wrongly (the 'ultraviolet catastrophe'). Light shining on metal ejected electrons only if its frequency was high enough, regardless of brightness. Atoms emitted light only at very specific colours.\nExplaining these results required two new ideas: energy comes in discrete packets (quanta), and particles such as electrons and photons behave like waves whose intensity gives the probability of finding them. The double-slit experiment, performed one particle at a time, shows both ideas together: each particle lands as a single dot, but thousands of dots build up an interference pattern.",
+        "WHY IT MATTERS",
+        "Quantum computers use exactly these two effects: discrete, well-defined states (qubits) and wave-like interference of probability amplitudes. Understanding where quantum mechanics came from makes its strange rules feel grounded in real experiments.",
+        "WORKED EXAMPLE",
+        "Double slit, one electron at a time:\n• each hit is a single dot\n• thousands of dots build up\n  interference stripes\n→ wave-like probability,\n  particle-like detection",
+        "HOW TO READ IT",
+        "Each electron is detected at one point, like a particle. But the pattern formed by many electrons has bright and dark stripes, like interfering waves. The stripes vanish if we detect which slit each electron went through.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "122",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 123,
+      "score": 1,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 1 OF 4  ·  EXPLAINED",
+        "P3.1  Why classical physics fails",
+        "Module P3: Basics of Quantum Mechanics",
+        "1",
+        "Black-body radiation and quantisation",
+        "WHAT IT SAYS",
+        "Planck explained the light emitted by hot objects by assuming energy is exchanged in packets E = hf, where h is Planck's constant and f is frequency. This was the birth of the quantum idea.\nPlanck's constant is tiny, which is why quantisation is invisible in everyday life but dominant for atoms and photons. Quantisation means energy can only be exchanged in steps, not continuously — the same discreteness that gives qubits their well-defined |0⟩ and |1⟩ states.\nGoing deeper: Planck originally introduced energy quanta as a mathematical trick, but it turned out to describe nature accurately. Quantisation explains why atoms are stable, why materials have specific colours and why quantum computers can have well-defined |0⟩ and |1⟩ states. The same principle underlies lasers, LEDs, transistors and every technology based on semiconductors.",
+        "EXAMPLE",
+        "h ≈ 6.626 × 10⁻³⁴ J·s\nGreen light f ≈ 5.6 × 10¹⁴ Hz\nE = hf ≈ 3.7 × 10⁻¹⁹ J per photon",
+        "WHAT THE EXAMPLE SHOWS",
+        "One photon of green light carries about 3.7 × 10⁻¹⁹ joules — a tiny but fixed packet.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "123",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 131,
+      "score": 1,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 2 OF 6  ·  INTRODUCTION",
+        "P3.2  Wave–particle duality & superposition",
+        "Module P3: Basics of Quantum Mechanics  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "Quantum objects behave in two complementary ways. When they travel they behave like waves: they spread out, pass through multiple paths and interfere. When they are detected they behave like particles: they appear at a single point. This is called wave–particle duality.\nSuperposition is the mathematical description of the wave side. A quantum system can be in a state that combines several possible outcomes at once, each with a complex amplitude. It is not that the system secretly has one value we do not know; the superposition is a definite state with its own behaviour. Because amplitudes can be negative or complex, they can add up or cancel out — which is interference, the key resource of quantum algorithms.",
+        "WHY IT MATTERS",
+        "This topic removes the most common misunderstanding of quantum computing — that a qubit is 'both 0 and 1 at once' in a way that can be read out. Quantum speedups come from controlling interference, not from reading out many answers.",
+        "WORKED EXAMPLE",
+        "|ψ⟩ = (|0⟩ + |1⟩)/√2  → 50/50\nApply H: H|ψ⟩ = |0⟩  → 100% 0\n|φ⟩ = (|0⟩ − |1⟩)/√2  → 50/50\nApply H: H|φ⟩ = |1⟩  → 100% 1",
+        "HOW TO READ IT",
+        "The states (|0⟩+|1⟩)/√2 and (|0⟩−|1⟩)/√2 both give 50/50 results when measured directly. But after a Hadamard gate one always gives 0 and the other always gives 1 — the sign of the amplitude really matters.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "131",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 132,
+      "score": 1,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 2 OF 6  ·  KEY CONCEPT 1 OF 4  ·  EXPLAINED",
+        "P3.2  Wave–particle duality & superposition",
+        "Module P3: Basics of Quantum Mechanics",
+        "1",
+        "Superposition is a definite state",
+        "WHAT IT SAYS",
+        "A state such as |+⟩ is not 'either 0 or 1 but unknown'. It is a specific state that gives a certain result (+) when measured in the X basis. Ignorance (a coin under a cup) cannot reproduce this behaviour.\nThe difference between a superposition and a random mixture can be tested experimentally: measure in a different basis. A superposition gives a definite result in the right basis, while a mixture stays random in every basis. Density matrices (Advanced level) describe both precisely.\nGoing deeper: A random mixture and a superposition can give identical results in one basis but different results in another. This difference is captured mathematically by density matrices: a pure superposition has off-diagonal 'coherence' terms, while a classical mixture does not. Losing these coherence terms is exactly what decoherence does to qubits in real hardware.",
+        "EXAMPLE",
+        "|+⟩ in X basis → '+' 100%\n50/50 random mixture in X basis\n→ '+' or '−' 50/50\n→ different states",
+        "WHAT THE EXAMPLE SHOWS",
+        "|+⟩ always gives '+' in the X basis, while a random mix of 0 and 1 gives '+' only half the time.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "132",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 133,
+      "score": 1,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 2 OF 6  ·  KEY CONCEPT 1 OF 4  ·  POINTS TO REMEMBER",
+        "P3.2  Wave–particle duality & superposition",
+        "Module P3: Basics of Quantum Mechanics",
+        "1",
+        "Superposition is a definite state",
+        "Superposition ≠ hidden classical value.",
+        "A superposition is not a hidden 0 or 1 waiting to be revealed. It is a definite state with its own measurable properties.",
+        "Tested by measuring in another basis.",
+        "Measuring in a different basis distinguishes a superposition from a random mixture: only the superposition can give a certain result.",
+        "Mixtures stay random in every basis.",
+        "A classical 50/50 mixture of 0 and 1 gives random results in every basis, unlike the state |+⟩.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "133",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 138,
+      "score": 1,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 2 OF 6  ·  KEY CONCEPT 4 OF 4  ·  EXPLAINED",
+        "P3.2  Wave–particle duality & superposition",
+        "Module P3: Basics of Quantum Mechanics",
+        "4",
+        "Measurement gives one outcome",
+        "WHAT IT SAYS",
+        "Measurement always returns one definite result with probability |amplitude|². After measurement the superposition is gone, so algorithms must arrange interference before measuring.\nBecause measurement gives only one outcome per run, a quantum algorithm is useful only if the correct answer has high probability at the end. Running the circuit several times and taking the most frequent result is a common strategy.\nGoing deeper: Because each run returns one outcome, algorithms are judged by the probability of producing the right answer. If that probability is high (say above 2/3), repeating the algorithm a few times and taking the majority gives the right answer with near certainty. If the probability is low, no amount of clever post-processing helps.",
+        "EXAMPLE",
+        "(|0⟩+|1⟩)/√2 measured:\n→ '0' (then state |0⟩) or\n→ '1' (then state |1⟩)",
+        "WHAT THE EXAMPLE SHOWS",
+        "Measuring |+⟩ gives 0 or 1 at random, and the state becomes whichever result was seen.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "138",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 144,
+      "score": 1,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 3 OF 6  ·  KEY CONCEPT 2 OF 4  ·  POINTS TO REMEMBER",
+        "P3.3  The postulates of quantum mechanics",
+        "Module P3: Basics of Quantum Mechanics",
+        "2",
+        "Postulate 2 — Evolution",
+        "Evolution: |ψ⟩ → U|ψ⟩ with U unitary.",
+        "Between measurements, the state of a closed system changes by multiplication with a unitary matrix.",
+        "Every gate is reversible.",
+        "Since every unitary has an inverse, every gate can in principle be undone exactly.",
+        "Deleting information requires non-unitary operations.",
+        "Deleting or overwriting information needs measurement and reset, which are not unitary operations.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "144",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 145,
+      "score": 1,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 3 OF 6  ·  KEY CONCEPT 3 OF 4  ·  EXPLAINED",
+        "P3.3  The postulates of quantum mechanics",
+        "Module P3: Basics of Quantum Mechanics",
+        "3",
+        "Postulate 3 — Measurement",
+        "WHAT IT SAYS",
+        "Measuring in a basis {|m⟩} gives outcome m with probability |⟨m|ψ⟩|² and leaves the system in |m⟩. Measurement is the only non-unitary step and cannot be undone.\nMeasurement is where randomness enters quantum mechanics. The outcome of a single measurement cannot be predicted even in principle — only its probability. Because measurement collapses the state, the same qubit cannot be measured again to learn its original amplitudes.\nGoing deeper: The measurement postulate introduces the only fundamental randomness in quantum mechanics. Individual outcomes cannot be predicted, but their statistics are predicted exactly. Repeating a circuit many times and counting outcomes reveals these probabilities, which is the basis of every quantum experiment and of how results from quantum computers are read.",
+        "EXAMPLE",
+        "|ψ⟩ = 0.6|0⟩ + 0.8|1⟩\nP(0) = 0.36, P(1) = 0.64\nafter '1': state = |1⟩",
+        "WHAT THE EXAMPLE SHOWS",
+        "Probabilities 0.36 and 0.64 come from squaring the amplitudes 0.6 and 0.8.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "145",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 146,
+      "score": 1,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P3  ·  TOPIC 3 OF 6  ·  KEY CONCEPT 3 OF 4  ·  POINTS TO REMEMBER",
+        "P3.3  The postulates of quantum mechanics",
+        "Module P3: Basics of Quantum Mechanics",
+        "3",
+        "Postulate 3 — Measurement",
+        "Born rule: P(m) = |⟨m|ψ⟩|².",
+        "The probability of outcome m equals the squared magnitude of the overlap between the state and the basis vector for m.",
+        "State collapses to the observed outcome.",
+        "After measurement the system is left in the state that corresponds to the observed outcome.",
+        "Measurement is irreversible.",
+        "Measurement cannot be undone. The original superposition is lost once the measurement has happened.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "146",
+        "↑ Back to index"
+      ],
+      "images": []
+    }
+  ],
+  "diagramAssets": [],
+  "textbookExcerpts": [
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 10,
+      "relevanceScore": 3,
+      "snippet": "18 Quantum Cryptography 155 18.1 Saving cryptography from Shor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 155 18.2 Quantum key distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 155 18.3 Reduced density matrices and the Schmidt decomposition . . . . . . . . . . . . . . . 158 18.4 The impossibility of perfect bit commitment . . . . . . . . . . . . . . . . . . . . . . . 159 18.5 More quantum cryptography . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 160 19 Quantum Machine Learning 163 19.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 163 19.2 Supervised learning from quantum data . . . . . . . . . . . . . . . . . . . . . . . . . 164 19.2.1 The PAC model of learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . 164 19.2.2 Learning from quantum examples under the uniform distribution . . . . . . . 165 19.2.3 Learning from quantum examples under all distributions . . . . . . . . . . . . 166 19.2.4 Learning quantum states from classical data . . . . . . . . . . . . . . . . . . . 167 19.3 Unsupervised learning from quantum data . . . . . . . . . . . . . . . . . . . . . . . . 167"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 15,
+      "relevanceScore": 3,
+      "snippet": "computation generalizes and enriches classical complexity theory and may help resolve some of its problems (see Section 15.3 for an example). Here we give a brief and abstract introduction to quantum mechanics. In short: a quantum state is asuperpositionof classical states, written as a vector of amplitudes, to which we can apply either ameasurementor aunitary operation. For the required linear algebra we refer to Appendix A. Consider some physical system that can be inNdifferent, mutually exclusive classical states. Because we will typically start counting from 0 in these notes, we call these states|0⟩,|1⟩, . . . ,|N−1⟩. Roughly, by a “classical” state we mean a state in which the system can be found if we observe it. Apure quantum state(usually just calledstate)|ϕ⟩is asuperpositionof classical states, written |ϕ⟩=α 0|0⟩+α 1|1⟩+· · ·+α N−1 |N−1⟩. Hereα i is a complex number that is called theamplitudeof|i⟩in|ϕ⟩. Intuitively, a system in quantum state|ϕ⟩is “inallclassical statesat the same time,” each state having a certain amplitude. It is in state|0⟩with amplitudeα 0, in state|1⟩with amplitudeα 1, and so on. Mathematically, the states|0⟩, . . . ,|N−1⟩form an orthonormal basis of anN-dimensionalHilbert space(i.e., an"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 16,
+      "relevanceScore": 3,
+      "snippet": "Measurement in the computational basis Suppose we measure state|ϕ⟩. We cannot “see” a superposition itself, but only classical states. Accordingly, if we measure state|ϕ⟩we will see one and only one classical state|j⟩. Which specific |j⟩will we see? This is not determined in advance; the only thing we can say is that we will see state|j⟩with probability|α j|2, which is the squared norm of the corresponding amplitudeα j. This is known as “Born’s rule.” Accordingly, observing a quantum state induces a probability distribution on the classical states, given by the squared norms of the amplitudes. This impliesPN−1 j=0 |αj|2 = 1, so the vector of amplitudes has (Euclidean) norm 1. If we measure|ϕ⟩and get outcomejas a result 1, then|ϕ⟩itself has “disappeared,” and all that is left is|j⟩. In other words, observing|ϕ⟩“collapses” the quantum superposition|ϕ⟩to the classical state|j⟩that we saw, and all “information” that might have been contained in the amplitudesα i is gone. Note that the probabilities of the various measurement outcomes are exactly the same when we measure the state |ϕ⟩or when we measure the statee iθ|ϕ⟩; because of this we sometimes say that the “global phase” eiθ has no physical significance."
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 17,
+      "relevanceScore": 3,
+      "snippet": "basis state|j⟩and the corresponding subspaceV j ⊆Vis the 1-dimensional subspace spanned by |j⟩. Consider the state|ϕ⟩= PN−1 j=0 αj|j⟩. Note thatP j|ϕ⟩=α j|j⟩, so applying our measurement to|ϕ⟩will give outcomejwith probability∥α j|j⟩∥2 =|α j|2, and in that case the state collapses |αj | |j⟩. The norm-1 factor αj |αj | may be disregarded because it has no physical significance, so we end up with the state|j⟩as we saw before. Instead of the standard orthonormal basis, with basis states|0⟩, . . . ,|N−1⟩, we may consider any other orthonormal basisBof states|ψ 0⟩, . . . ,|ψN−1 ⟩, and consider the projective measurement defined by the projectorsP j =|ψ j⟩⟨ψj|. This is called “measuring in basisB.” Applying this measurement to state|ϕ⟩gives outcomejwith probability⟨ϕ|P j|ϕ⟩=|⟨ϕ|ψ j⟩|2. Note that if|ϕ⟩ equals one of the basis vectors|ψ j⟩, then the measurement gives that outcomejwith probability 1. In the previous two examples the projectors had rank 1 (i.e., project on 1-dimensional sub- spaces), but this is not necessary. For example, a measurement that distinguishes between|j⟩"
+    }
+  ]
+}

@@ -1,0 +1,864 @@
+{
+ "classId": "B6_01",
+ "title": "Pauli Gates & the Hadamard Gate",
+ "moduleId": "B6",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Pauli Gates & the Hadamard Gate",
+   "subtitle": "The four gates you will use most",
+   "badge": "Beginner · Module B6",
+   "narration": "Almost every quantum circuit you will ever read uses four gates: X, Y, Z and H. Today we master all four, by matrix and by picture.",
+   "id": "seg_01_s1",
+   "section": "The Most-Used Gates",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 297",
+    "Slide 306"
+   ],
+   "heading": "Two Families of Gates",
+   "leftTitle": "Pauli gates X, Y, Z",
+   "leftPoints": [
+    "180° turns about x, y, z",
+    "Also observables and error types"
+   ],
+   "rightTitle": "Hadamard H",
+   "rightPoints": [
+    "180° turn about the x–z diagonal",
+    "Creates and undoes superposition"
+   ],
+   "narration": "The Pauli gates are half turns about the x, y and z axes, while H is a half turn about the diagonal between x and z. Paulis also serve as observables and as the basic error types, while H creates and undoes superposition.",
+   "id": "seg_01_s2",
+   "section": "The Most-Used Gates",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 297",
+    "Slide 304",
+    "Slide 311",
+    "Slide 313"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will apply X, Y and Z to any state. You will multiply Paulis in your head. You will use H to change basis. And you will build uniform superpositions over many qubits.",
+   "variant": "recap",
+   "steps": [
+    "Apply X, Y and Z",
+    "Multiply Paulis quickly",
+    "Use H to change basis",
+    "Build uniform superpositions"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "The Most-Used Gates",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 298",
+    "Slide 299"
+   ],
+   "heading": "X: The Quantum NOT",
+   "name": "X",
+   "rows": [
+    [
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "0"
+    ]
+   ],
+   "explanation": "Swaps the amplitudes of |0⟩ and |1⟩",
+   "points": [
+    "X|0⟩ = |1⟩",
+    "X|1⟩ = |0⟩",
+    "180° turn about the x axis"
+   ],
+   "narration": "The X gate is the quantum NOT. It sends ket zero to ket one. It sends ket one to ket zero. On the Bloch sphere, it is a half turn about the x axis.",
+   "id": "seg_02_s1",
+   "section": "X: The Bit Flip",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 298"
+   ],
+   "heading": "Worked Example: X on a Superposition",
+   "subheading": "X(0.6|0⟩ + 0.8|1⟩) = 0.8|0⟩ + 0.6|1⟩",
+   "bars": [
+    {
+     "label": "|0⟩",
+     "value": 0.64
+    },
+    {
+     "label": "|1⟩",
+     "value": 0.36
+    }
+   ],
+   "yLabel": "Probability after X",
+   "caption": "Before X: 0.36 and 0.64. After X: swapped.",
+   "narration": "Apply X to zero point six ket zero plus zero point eight ket one. The amplitudes swap places. Now zero has probability zero point six four. And one has probability zero point three six.",
+   "id": "seg_02_s2",
+   "section": "X: The Bit Flip",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 299"
+   ],
+   "heading": "Pause and Name It",
+   "subheading": "Noise applies an unwanted X",
+   "steps": [
+    "It swaps 0 and 1, like a flipped bit",
+    "This is a bit-flip error",
+    "Codes catch it by comparing parities"
+   ],
+   "narration": "Pause: what do we call it when noise applies an X we did not ask for? It swaps zero and one, like a flipped classical bit. So it is called a bit-flip error. Repetition codes detect it by comparing qubit parities.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "X: The Bit Flip",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 300",
+    "Slide 301"
+   ],
+   "heading": "Z: The Phase Flip",
+   "name": "Z",
+   "rows": [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "−1"
+    ]
+   ],
+   "explanation": "Leaves |0⟩ alone, puts a minus sign on |1⟩",
+   "points": [
+    "Z|0⟩ = |0⟩",
+    "Z|1⟩ = −|1⟩",
+    "180° turn about the z axis"
+   ],
+   "narration": "The Z gate is the phase flip. It leaves ket zero unchanged. It multiplies ket one by minus one. On the Bloch sphere, it is a half turn about the vertical z axis.",
+   "id": "seg_03_s1",
+   "section": "Z: The Phase Flip",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "bloch",
+   "beat": "example",
+   "sources": [
+    "Slide 300"
+   ],
+   "heading": "Z Turns |+⟩ into |−⟩",
+   "subheading": "A half turn around the equator",
+   "fromThetaDeg": 90,
+   "thetaDeg": 90,
+   "phiDeg": 180,
+   "stateLabel": "|−⟩",
+   "points": [
+    "Start: |+⟩ on +x",
+    "Z: half turn about z",
+    "End: |−⟩ on −x"
+   ],
+   "narration": "Start at ket plus, on the plus x axis. Z spins the sphere half a turn about the vertical axis. The arrow ends on minus x, which is ket minus.",
+   "id": "seg_03_s2",
+   "section": "Z: The Phase Flip",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 300",
+    "Slide 301"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Can Z-basis counts detect a phase flip?",
+   "steps": [
+    "Z does not change any magnitude",
+    "So Z counts look identical",
+    "Only an X-basis measurement reveals it"
+   ],
+   "narration": "Pause: could Z-basis counts detect a phase-flip error? Z changes no magnitudes. So the Z counts look identical. Only a measurement in the X basis reveals it, which is why quantum codes must also guard against Z errors.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Z: The Phase Flip",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 302",
+    "Slide 303"
+   ],
+   "heading": "Y: Bit Flip and Phase Flip",
+   "name": "Y = iXZ",
+   "rows": [
+    [
+     "0",
+     "−i"
+    ],
+    [
+     "i",
+     "0"
+    ]
+   ],
+   "explanation": "A 180° turn about the y axis",
+   "points": [
+    "Y|0⟩ = i|1⟩",
+    "Y|1⟩ = −i|0⟩",
+    "Equals Z then X, up to a global phase"
+   ],
+   "narration": "The Y gate combines both flips. It sends ket zero to i ket one. It sends ket one to minus i ket zero. Up to a global phase, it equals applying Z and then X.",
+   "id": "seg_04_s1",
+   "section": "Y: Both Flips at Once",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 302"
+   ],
+   "heading": "Worked Example: Y|0⟩",
+   "subheading": "Read the first column of Y",
+   "steps": [
+    "First column of Y: [0, i]",
+    "So Y|0⟩ = 0|0⟩ + i|1⟩ = i|1⟩",
+    "P(1) = |i|² = 1: a bit flip with a phase"
+   ],
+   "narration": "To find Y on ket zero, read the first column of Y: zero, i. So the result is i times ket one. The probability of one is the size of i squared, which is one. It is a bit flip with an extra phase.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "Y: Both Flips at Once",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 303"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why do codes ignore Y errors?",
+   "steps": [
+    "Y = iXZ: a product of X and Z",
+    "Fixing X errors and Z errors covers it",
+    "So codes are built around X and Z only"
+   ],
+   "narration": "Pause: why are error-correcting codes designed around X and Z only? Y is just i times X times Z. So a code that fixes both X and Z errors fixes Y too. Two error types are enough.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Y: Both Flips at Once",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 304",
+    "Slide 305"
+   ],
+   "heading": "Pauli Algebra",
+   "formula": "X² = Y² = Z² = I,   XZ = −ZX",
+   "explanation": "Three rules make Pauli calculations fast",
+   "points": [
+    "Any Pauli twice: identity",
+    "Different Paulis anticommute",
+    "Two Paulis multiply to the third"
+   ],
+   "narration": "Three rules cover Pauli algebra. Applying any Pauli twice gives the identity. Two different Paulis anticommute, so swapping their order flips the sign. And multiplying two different Paulis gives the third, with a factor.",
+   "id": "seg_05_s1",
+   "section": "Pauli Algebra",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 304",
+    "Slide 305"
+   ],
+   "heading": "The Product Rules",
+   "subheading": "Cyclic order: X → Y → Z → X",
+   "steps": [
+    "XY = iZ",
+    "YZ = iX",
+    "ZX = iY",
+    "Reverse order: factor −i instead"
+   ],
+   "narration": "X times Y gives i Z. Y times Z gives i X. Z times X gives i Y. Reversing any order flips the factor to minus i.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s2",
+   "section": "Pauli Algebra",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 304"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "What is YX?",
+   "steps": [
+    "XY = iZ",
+    "Paulis anticommute: YX = −XY",
+    "So YX = −iZ"
+   ],
+   "narration": "Pause: what is Y times X? We know X times Y is i Z. The Paulis anticommute, so Y X is minus X Y. Therefore Y times X is minus i Z.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Pauli Algebra",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 307",
+    "Slide 308"
+   ],
+   "heading": "The Hadamard Matrix",
+   "name": "H",
+   "rows": [
+    [
+     "1/√2",
+     "1/√2"
+    ],
+    [
+     "1/√2",
+     "−1/√2"
+    ]
+   ],
+   "explanation": "Its columns are |+⟩ and |−⟩",
+   "points": [
+    "First column: H|0⟩ = |+⟩",
+    "Second column: H|1⟩ = |−⟩",
+    "The minus sign makes the phase difference"
+   ],
+   "narration": "The Hadamard matrix has one over root two in every entry, with a minus in the corner. Its first column is ket plus, so H turns ket zero into ket plus. Its second column is ket minus. That corner minus sign creates the relative phase.",
+   "id": "seg_06_s1",
+   "section": "The Hadamard Gate",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "bloch",
+   "beat": "intuition",
+   "sources": [
+    "Slide 306",
+    "Slide 308"
+   ],
+   "heading": "H as a Rotation",
+   "subheading": "|0⟩ goes to |+⟩",
+   "fromThetaDeg": 0,
+   "thetaDeg": 90,
+   "phiDeg": 0,
+   "stateLabel": "|+⟩",
+   "points": [
+    "Half turn about the x–z diagonal",
+    "North pole lands on +x",
+    "Z and X axes swap"
+   ],
+   "narration": "Geometrically, H is a half turn about the axis between x and z. Starting at the north pole, ket zero, the arrow lands on plus x, which is ket plus. So H swaps the roles of the Z and X axes.",
+   "id": "seg_06_s2",
+   "section": "The Hadamard Gate",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 307",
+    "Slide 308"
+   ],
+   "heading": "Pause and Check",
+   "subheading": "Why the factor 1/√2?",
+   "steps": [
+    "Without it: H|0⟩ = |0⟩ + |1⟩",
+    "Probabilities would sum to 2",
+    "1/√2 restores 1/2 + 1/2 = 1"
+   ],
+   "narration": "Pause: why does H carry the factor one over root two? Without it, H on ket zero would be ket zero plus ket one. Its probabilities would add to two. The factor makes them one half plus one half, which is one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "The Hadamard Gate",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 309",
+    "Slide 310"
+   ],
+   "heading": "How to Read a Circuit Diagram",
+   "subheading": "Our first circuit, read in four rules",
+   "steps": [
+    "Each horizontal line, a wire, is one qubit, starting in |0⟩",
+    "Time runs from left to right",
+    "A box on a wire is a gate on that qubit",
+    "A meter symbol at the end is a measurement"
+   ],
+   "narration": "From now on we draw computations as circuit diagrams. Each horizontal line, called a wire, is one qubit, starting in ket zero. Time runs from left to right. A box on a wire is a gate acting on that qubit. And a meter symbol at the end means a measurement; Module B9 covers diagrams in full.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s1",
+   "section": "H Undoes Itself",
+   "durationInSeconds": 28
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 309",
+    "Slide 310"
+   ],
+   "heading": "Sandwiching Z between Hadamards",
+   "subheading": "H·Z·H acts like X",
+   "qubits": 1,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "Z",
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 2
+    }
+   ],
+   "caption": "H·Z·H = X: Z's phase flip becomes a bit flip",
+   "narration": "Put Z between two Hadamards. The first H moves into the X basis. Z then flips plus to minus. The last H brings us back, so the net effect is X.",
+   "id": "seg_07_s2",
+   "section": "H Undoes Itself",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 309",
+    "Slide 310"
+   ],
+   "heading": "Hadamard Identities",
+   "subheading": "Rewrite rules used by compilers",
+   "steps": [
+    "H·H = I: two Hadamards cancel",
+    "H·Z·H = X",
+    "H·X·H = Z"
+   ],
+   "narration": "Two Hadamards in a row cancel, because H times H is the identity. Sandwiching Z between Hadamards gives X. And sandwiching X gives Z. Compilers use these rules to simplify circuits automatically.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s3",
+   "section": "H Undoes Itself",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 309"
+   ],
+   "heading": "Pause and Trace",
+   "subheading": "|0⟩ through H, then H",
+   "steps": [
+    "|0⟩ → H → |+⟩",
+    "|+⟩ → H → |0⟩",
+    "Back where we started"
+   ],
+   "narration": "Pause: trace ket zero through two Hadamards. What comes out? The first H gives ket plus. The second H turns ket plus back into ket zero. We are back where we started.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s4",
+   "section": "H Undoes Itself",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 311",
+    "Slide 312"
+   ],
+   "heading": "H Swaps the Z and X Bases",
+   "leftTitle": "Input",
+   "leftPoints": [
+    "|0⟩",
+    "|1⟩",
+    "|+⟩"
+   ],
+   "rightTitle": "After H",
+   "rightPoints": [
+    "|+⟩",
+    "|−⟩",
+    "|0⟩"
+   ],
+   "narration": "Ket zero goes to ket plus. Ket one goes to ket minus. And ket plus goes back to ket zero, so H exchanges the two bases.",
+   "id": "seg_08_s1",
+   "section": "Changing Basis with H",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 311",
+    "Slide 312"
+   ],
+   "heading": "Reading a Sign: H|−⟩ Measured",
+   "subheading": "|−⟩ becomes |1⟩, a definite bit",
+   "stateLabel": "H|−⟩ = |1⟩",
+   "outcomes": [
+    {
+     "label": "0",
+     "probability": 0
+    },
+    {
+     "label": "1",
+     "probability": 1
+    }
+   ],
+   "shots": 100,
+   "caption": "The minus sign became a definite 1",
+   "narration": "Take ket minus, whose Z counts would be a coin flip. Apply H first, and it becomes ket one. Now every run gives one. The hidden minus sign became a definite bit.",
+   "id": "seg_08_s2",
+   "section": "Changing Basis with H",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 311"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Apply H to |+⟩, then measure",
+   "steps": [
+    "H|+⟩ = |0⟩",
+    "Every run gives 0",
+    "So the X-basis reading is +"
+   ],
+   "narration": "Pause: what do we read if we apply H to ket plus and then measure? H turns ket plus into ket zero. So every run gives zero. That means the X-basis reading is plus.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Changing Basis with H",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 313",
+    "Slide 314"
+   ],
+   "heading": "Hadamards on Two Qubits",
+   "subheading": "Starting from |00⟩",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 1
+    }
+   ],
+   "caption": "(|00⟩ + |01⟩ + |10⟩ + |11⟩)/2",
+   "narration": "Put a Hadamard on each of two qubits, starting from zero zero. Every two-bit string now has amplitude one half. Measuring both qubits gives any of the four strings.",
+   "id": "seg_09_s1",
+   "section": "Hadamards on Many Qubits",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "bar_chart",
+   "beat": "intuition",
+   "sources": [
+    "Slide 313"
+   ],
+   "heading": "Four Equal Outcomes",
+   "subheading": "Amplitude 1/2 each, so probability 1/4",
+   "bars": [
+    {
+     "label": "00",
+     "value": 0.25
+    },
+    {
+     "label": "01",
+     "value": 0.25
+    },
+    {
+     "label": "10",
+     "value": 0.25
+    },
+    {
+     "label": "11",
+     "value": 0.25
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "n Hadamards give 2ⁿ equal amplitudes",
+   "narration": "Zero zero has probability one quarter. So does zero one. So does one zero. And so does one one.",
+   "id": "seg_09_s2",
+   "section": "Hadamards on Many Qubits",
+   "durationInSeconds": 10
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 313",
+    "Slide 314"
+   ],
+   "heading": "Pause and Scale Up",
+   "subheading": "How many amplitudes from 10 Hadamards?",
+   "steps": [
+    "n = 10 qubits",
+    "2¹⁰ = 1024 bit-strings",
+    "All 1024 equal, from only 10 gates"
+   ],
+   "narration": "Pause: how many equal amplitudes do ten Hadamards create? With ten qubits there are two to the ten bit-strings. That is ten twenty-four. All of them get equal amplitudes, from only ten gates.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Hadamards on Many Qubits",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 313",
+    "Slide 314"
+   ],
+   "heading": "Superposition Alone Is Not an Answer",
+   "leftTitle": "Uniform superposition only",
+   "leftPoints": [
+    "Measure immediately",
+    "A random bit-string"
+   ],
+   "rightTitle": "Full algorithm",
+   "rightPoints": [
+    "A marking step, then more Hadamards",
+    "Interference picks the answer"
+   ],
+   "narration": "If we measure a uniform superposition immediately, we only get one random bit-string. A real algorithm first adds a step that marks the answer with phases, and then more Hadamards, so interference makes the answer likely.",
+   "id": "seg_10_s1",
+   "section": "Superposition Is Not a Speedup",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 306",
+    "Slide 311",
+    "Slide 313"
+   ],
+   "heading": "The Common Recipe",
+   "subheading": "Used by Deutsch–Jozsa, Bernstein–Vazirani and Grover",
+   "steps": [
+    "Hadamards: spread over all inputs",
+    "A marking step (Module B12): writes phases",
+    "Hadamards again: turn phases into bits",
+    "Measure"
+   ],
+   "narration": "Most early algorithms share one recipe. Hadamards spread the register over all inputs. A marking step, called an oracle, which we study in Module B12, stores information in phases. More Hadamards turn those phases into bit values. Finally, we measure.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s2",
+   "section": "Superposition Is Not a Speedup",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 314"
+   ],
+   "heading": "Pause and Evaluate",
+   "subheading": "\"Quantum checks all 1024 inputs at once\"",
+   "steps": [
+    "Measuring gives just one random input",
+    "No answer comes out by itself",
+    "Interference is the real ingredient"
+   ],
+   "narration": "Pause: someone says ten qubits check all ten twenty-four inputs at once. What is missing? Measuring gives just one random input. No answer comes out by itself. The real ingredient is the interference that follows.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Superposition Is Not a Speedup",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 299",
+    "Slide 301",
+    "Slide 305",
+    "Slide 310",
+    "Slide 314"
+   ],
+   "heading": "What We Learned",
+   "narration": "X flips bits and Z flips phases. Y does both, being i X Z. Paulis square to the identity and anticommute. H undoes itself and swaps the Z and X bases. And n Hadamards give two to the n amplitudes, but no speedup on their own.",
+   "variant": "recap",
+   "steps": [
+    "X flips bits, Z flips phases",
+    "Y = iXZ does both",
+    "Paulis square to I and anticommute",
+    "H undoes itself and swaps Z and X",
+    "2ⁿ amplitudes, but no speedup alone"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 309",
+    "Slide 300"
+   ],
+   "heading": "Quick Check",
+   "formula": "H·X·H |+⟩ = ?",
+   "explanation": "Use an identity first",
+   "points": [
+    "H·X·H = Z",
+    "Z|+⟩ = |−⟩"
+   ],
+   "narration": "Quick check: what is H X H applied to ket plus? First, H X H equals Z. And Z turns ket plus into ket minus.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Phase & Rotation Gates",
+   "subtext": "S, T and turning by any angle",
+   "callToAction": "Practise: compute ZY with the product rules",
+   "narration": "Next class, we meet the phase gates S and T, and rotation gates that turn by any angle. Until then, work out Z times Y using the product rules.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 15
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+  "segmentId": "seg_01",
+  "accepted": true,
+  "qualityScore": 87.7,
+  "confidence": 0.75,
+  "agreement": 0.47,
+  "iterations": 1,
+  "stopReason": "accepted at iteration 1",
+  "repairPlan": [
+    "[SchemaValidator/major] Scenes with little or no narration: seg_01_s1.",
+    "[SchemaValidator/major] 2 plain slide scenes; at most one per segment.",
+    "[SchemaValidator/major] seg_01_s3: Comparison seg_01_s3 has 1 vs 3 points; each side needs 2-4 matching points.",
+    "[PedagogyJudge/major] seg_01_s2: The term 'amplitude' is used before being defined; need to define amplitude as a complex number that determines the likelihood of each outcome.",
+    "[PedagogyJudge/major] seg_01_s2: The term 'measurement' is used before being defined; need to define measurement as the act of reading a qubit that yields a classical bit.",
+    "[VisualJudge/major] seg_01_s2: The term 'amplitudes' (and later 'probability') is used before being defined. Per lesson spec, every term must be defined in plain words before first use.",
+    "[SchemaValidator] Give every scene 20-70 words of narration that explains what is on screen.",
+    "[SchemaValidator] Turn extra bullet slides into steps, comparison, matrix or bar_chart visuals.",
+    "[SchemaValidator] Scene seg_01_s5: give the visual real content (see VISUAL QUALITY RULES).",
+    "[SchemaValidator] Scene seg_01_s3: give each side 2-4 short points where left point k contrasts with right point k.",
+    "[AccuracyJudge] In seg_01_s2, insert a definition before the first use of 'amplitudes': 'An amplitude is a complex number (α or β) that determines the likelihood of each outcome.'",
+    "[AccuracyJudge] In seg_01_s3, insert a definition before the first use of 'probability': 'A probability is a number between 0 and 1 indicating how likely an outcome is.'"
+  ],
+  "judges": [
+    {
+      "judge": "SchemaValidator",
+      "score": 80,
+      "confidence": 1
+    },
+    {
+      "judge": "AccuracyJudge",
+      "score": 100,
+      "confidence": 0.95
+    },
+    {
+      "judge": "PedagogyJudge",
+      "score": 68,
+      "confidence": 0.9
+    },
+    {
+      "judge": "VisualJudge",
+      "score": 98,
+      "confidence": 0.96
+    }
+  ],
+  "data": {
+    "classId": "DEMO_BEGINNER_QUBIT",
+    "classTitle": "Classical Bits vs Qubits",
+    "moduleId": "B1",
+    "level": "Level 01: Beginner",
+    "targetDurationSeconds": 60,
+    "theme": "tech-dark",
+    "teacherVoice": "en-US-ChristopherNeural",
+    "narrationScript": " Classical bit: exactly zero or exactly one. Qubit: α|0⟩ + β|1⟩, amplitudes α, β. Measurement returns a single bit: zero with probability |α|², one with probability |β|². Classical bit: 0 or 1. Qubit: amplitudes α, β; probabilities |α|², |β|² determine the outcomes. Pause: can measurement ever give both 0 and 1? No, it always returns exactly one bit, either 0 or 1. Qubit amplitudes squared give the chances of each possible outcome. Measuring fixes the qubit to a single bit and erases the amplitudes.",
+    "provenance": "llm",
+    "scenes": [
+      {
+        "id": "seg_01_s1",
+        "type": "title",
+        "beat": "hook",
+        "durationInSeconds": 3,
+        "title": "Classical Bits vs Qubits",
+        "subtitle": "What we will learn today",
+        "badge": "B1",
+        "narration": "",
+        "section": "Hook and Objectives"
+      },
+      {
+        "id": "seg_01_s2",
+        "type": "slide",
+        "beat": "define",
+        "durationInSeconds": 16,
+        "heading": "Key Concepts",
+        "points": [
+          "Classical bit – exactly 0 or exactly 1",
+          "Qubit – α|0⟩ + β|1⟩ with amplitudes α, β",
+          "Measurement – yields 0 with |α|², 1 with |β|²"
+        ],
+        "narration": "Classical bit: exactly zero or exactly one. Qubit: α|0⟩ + β|1⟩, amplitudes α, β. Measurement returns a single bit: zero with probability |α|², one with probability |β|².",
+        "sources": [
+          "Slide 242"
+        ],
+        "section": "Hook and Objectives"
+      },
+      {
+        "id": "seg_01_s3",
+        "type": "comparison",
+        "beat": "intuition",
+        "durationInSeconds": 9,
+        "heading": "Classical Bit vs Qubit",
+        "leftTitle": "Classical Bit",
+        "leftPoints": [
+          "Value is 0 or 1"
+        ],
+        "rightTitle": "Qubit",
+        "rightPoints": [
+          "Amplitudes α, β",
+          "Probabilities |α|², |β|²",
+          "Probabilities determine outcomes"
+        ],
+        "narration": "Classical bit: 0 or 1. Qubit: amplitudes α, β; probabilities |α|², |β|² determine the outcomes.",
+        "sources": [
+          "Slide 242"
+        ],
+        "section": "Hook and Objectives"
+      },
+      {
+        "id": "seg_01_s4",
+        "type": "slide",
+        "beat": "check",
+        "durationInSeconds": 12,
+        "heading": "Check Understanding",
+        "subheading": "Can measurement ever give both 0 and 1?",
+        "points": [
+          "Answer: No, only one outcome"
+        ],
+        "narration": "Pause: can measurement ever give both 0 and 1? No, it always returns exactly one bit, either 0 or 1.",
+        "sources": [
+          "Slide 242"
+        ],
+        "section": "Hook and Objectives"
+      },
+      {
+        "id": "seg_01_s5",
+        "type": "steps",
+        "beat": "recap",
+        "durationInSeconds": 13,
+        "heading": "Recap",
+        "narration": "Qubit amplitudes squared give the chances of each possible outcome. Measuring fixes the qubit to a single bit and erases the amplitudes.",
+        "sources": [
+          "Slide 242"
+        ],
+        "steps": [
+          "Amplitudes squared give outcome chances",
+          "Measurement collapses to a single bit"
+        ],
+        "section": "Hook and Objectives"
+      }
+    ]
+  }
+}

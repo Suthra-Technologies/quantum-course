@@ -1,0 +1,617 @@
+[
+  {
+    "classId": "B1_01",
+    "module": "B1",
+    "segments": 10,
+    "scenes": 30,
+    "words": 1048,
+    "conversationalRatio": "40.0",
+    "pauseCount": 0,
+    "codeScenes": 0,
+    "mathScenes": 19,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 40%)"
+    ]
+  },
+  {
+    "classId": "B1_02",
+    "module": "B1",
+    "segments": 11,
+    "scenes": 34,
+    "words": 1470,
+    "conversationalRatio": "35.3",
+    "pauseCount": 0,
+    "codeScenes": 0,
+    "mathScenes": 29,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 35%)"
+    ]
+  },
+  {
+    "classId": "B1_03",
+    "module": "B1",
+    "segments": 10,
+    "scenes": 30,
+    "words": 1313,
+    "conversationalRatio": "36.7",
+    "pauseCount": 0,
+    "codeScenes": 0,
+    "mathScenes": 20,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 37%)"
+    ]
+  },
+  {
+    "classId": "B1_04",
+    "module": "B1",
+    "segments": 9,
+    "scenes": 27,
+    "words": 1198,
+    "conversationalRatio": "33.3",
+    "pauseCount": 0,
+    "codeScenes": 0,
+    "mathScenes": 21,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 33%)"
+    ]
+  },
+  {
+    "classId": "B10_01",
+    "module": "B10",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1024,
+    "conversationalRatio": "60.6",
+    "pauseCount": 9,
+    "codeScenes": 8,
+    "mathScenes": 17,
+    "tier": "Polish",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)"
+    ]
+  },
+  {
+    "classId": "B10_02",
+    "module": "B10",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1060,
+    "conversationalRatio": "48.5",
+    "pauseCount": 9,
+    "codeScenes": 4,
+    "mathScenes": 20,
+    "tier": "Polish",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)"
+    ]
+  },
+  {
+    "classId": "B10_03",
+    "module": "B10",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1096,
+    "conversationalRatio": "42.4",
+    "pauseCount": 9,
+    "codeScenes": 7,
+    "mathScenes": 16,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 42%)"
+    ]
+  },
+  {
+    "classId": "B11_01",
+    "module": "B11",
+    "segments": 12,
+    "scenes": 36,
+    "words": 1232,
+    "conversationalRatio": "13.9",
+    "pauseCount": 10,
+    "codeScenes": 3,
+    "mathScenes": 21,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (10 found)",
+      "Increase direct teacher addressing (currently 14%)"
+    ]
+  },
+  {
+    "classId": "B11_02",
+    "module": "B11",
+    "segments": 12,
+    "scenes": 36,
+    "words": 1166,
+    "conversationalRatio": "16.7",
+    "pauseCount": 10,
+    "codeScenes": 1,
+    "mathScenes": 21,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (10 found)",
+      "Increase direct teacher addressing (currently 17%)"
+    ]
+  },
+  {
+    "classId": "B11_03",
+    "module": "B11",
+    "segments": 8,
+    "scenes": 24,
+    "words": 826,
+    "conversationalRatio": "29.2",
+    "pauseCount": 6,
+    "codeScenes": 1,
+    "mathScenes": 14,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 29%)"
+    ]
+  },
+  {
+    "classId": "B12_01",
+    "module": "B12",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1153,
+    "conversationalRatio": "39.4",
+    "pauseCount": 9,
+    "codeScenes": 0,
+    "mathScenes": 22,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 39%)"
+    ]
+  },
+  {
+    "classId": "B12_02",
+    "module": "B12",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1207,
+    "conversationalRatio": "39.4",
+    "pauseCount": 9,
+    "codeScenes": 1,
+    "mathScenes": 22,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 39%)"
+    ]
+  },
+  {
+    "classId": "B12_03",
+    "module": "B12",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1234,
+    "conversationalRatio": "24.2",
+    "pauseCount": 9,
+    "codeScenes": 0,
+    "mathScenes": 21,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 24%)"
+    ]
+  },
+  {
+    "classId": "B12_04",
+    "module": "B12",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1145,
+    "conversationalRatio": "18.2",
+    "pauseCount": 8,
+    "codeScenes": 0,
+    "mathScenes": 20,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 18%)"
+    ]
+  },
+  {
+    "classId": "B2_01",
+    "module": "B2",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1485,
+    "conversationalRatio": "66.7",
+    "pauseCount": 0,
+    "codeScenes": 0,
+    "mathScenes": 24,
+    "tier": "Polish",
+    "recommendations": [
+      "Strong baseline - ready with minor wording polish"
+    ]
+  },
+  {
+    "classId": "B2_02",
+    "module": "B2",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1432,
+    "conversationalRatio": "42.4",
+    "pauseCount": 0,
+    "codeScenes": 0,
+    "mathScenes": 24,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 42%)"
+    ]
+  },
+  {
+    "classId": "B3_01",
+    "module": "B3",
+    "segments": 10,
+    "scenes": 30,
+    "words": 1206,
+    "conversationalRatio": "30.0",
+    "pauseCount": 0,
+    "codeScenes": 0,
+    "mathScenes": 20,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 30%)"
+    ]
+  },
+  {
+    "classId": "B3_02",
+    "module": "B3",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1347,
+    "conversationalRatio": "27.3",
+    "pauseCount": 0,
+    "codeScenes": 0,
+    "mathScenes": 23,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 27%)"
+    ]
+  },
+  {
+    "classId": "B3_03",
+    "module": "B3",
+    "segments": 10,
+    "scenes": 30,
+    "words": 1240,
+    "conversationalRatio": "13.3",
+    "pauseCount": 0,
+    "codeScenes": 0,
+    "mathScenes": 20,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 13%)"
+    ]
+  },
+  {
+    "classId": "B4_01",
+    "module": "B4",
+    "segments": 8,
+    "scenes": 24,
+    "words": 1017,
+    "conversationalRatio": "45.8",
+    "pauseCount": 6,
+    "codeScenes": 0,
+    "mathScenes": 14,
+    "tier": "Polish",
+    "recommendations": [
+      "Strong baseline - ready with minor wording polish"
+    ]
+  },
+  {
+    "classId": "B4_02",
+    "module": "B4",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1305,
+    "conversationalRatio": "39.4",
+    "pauseCount": 9,
+    "codeScenes": 0,
+    "mathScenes": 23,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 39%)"
+    ]
+  },
+  {
+    "classId": "B4_03",
+    "module": "B4",
+    "segments": 12,
+    "scenes": 36,
+    "words": 1365,
+    "conversationalRatio": "30.6",
+    "pauseCount": 10,
+    "codeScenes": 0,
+    "mathScenes": 22,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (10 found)",
+      "Increase direct teacher addressing (currently 31%)"
+    ]
+  },
+  {
+    "classId": "B4_04",
+    "module": "B4",
+    "segments": 8,
+    "scenes": 24,
+    "words": 863,
+    "conversationalRatio": "41.7",
+    "pauseCount": 6,
+    "codeScenes": 0,
+    "mathScenes": 16,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 42%)"
+    ]
+  },
+  {
+    "classId": "B5_01",
+    "module": "B5",
+    "segments": 10,
+    "scenes": 30,
+    "words": 1189,
+    "conversationalRatio": "33.3",
+    "pauseCount": 8,
+    "codeScenes": 0,
+    "mathScenes": 19,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 33%)",
+      "Consider adding hands-on Qiskit / Python demonstration"
+    ]
+  },
+  {
+    "classId": "B5_02",
+    "module": "B5",
+    "segments": 10,
+    "scenes": 30,
+    "words": 1257,
+    "conversationalRatio": "36.7",
+    "pauseCount": 8,
+    "codeScenes": 0,
+    "mathScenes": 21,
+    "tier": "Refine",
+    "recommendations": [
+      "Increase direct teacher addressing (currently 37%)",
+      "Consider adding hands-on Qiskit / Python demonstration"
+    ]
+  },
+  {
+    "classId": "B5_03",
+    "module": "B5",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1297,
+    "conversationalRatio": "42.4",
+    "pauseCount": 9,
+    "codeScenes": 5,
+    "mathScenes": 20,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 42%)"
+    ]
+  },
+  {
+    "classId": "B6_01",
+    "module": "B6",
+    "segments": 11,
+    "scenes": 34,
+    "words": 1187,
+    "conversationalRatio": "29.4",
+    "pauseCount": 9,
+    "codeScenes": 0,
+    "mathScenes": 18,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 29%)",
+      "Consider adding hands-on Qiskit / Python demonstration"
+    ]
+  },
+  {
+    "classId": "B6_02",
+    "module": "B6",
+    "segments": 12,
+    "scenes": 36,
+    "words": 1358,
+    "conversationalRatio": "33.3",
+    "pauseCount": 10,
+    "codeScenes": 3,
+    "mathScenes": 22,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (10 found)",
+      "Increase direct teacher addressing (currently 33%)"
+    ]
+  },
+  {
+    "classId": "B6_03",
+    "module": "B6",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1243,
+    "conversationalRatio": "45.5",
+    "pauseCount": 9,
+    "codeScenes": 0,
+    "mathScenes": 22,
+    "tier": "Polish",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Consider adding hands-on Qiskit / Python demonstration"
+    ]
+  },
+  {
+    "classId": "B7_01",
+    "module": "B7",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1212,
+    "conversationalRatio": "21.2",
+    "pauseCount": 9,
+    "codeScenes": 0,
+    "mathScenes": 21,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 21%)",
+      "Consider adding hands-on Qiskit / Python demonstration"
+    ]
+  },
+  {
+    "classId": "B7_02",
+    "module": "B7",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1185,
+    "conversationalRatio": "36.4",
+    "pauseCount": 9,
+    "codeScenes": 1,
+    "mathScenes": 20,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 36%)"
+    ]
+  },
+  {
+    "classId": "B7_03",
+    "module": "B7",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1150,
+    "conversationalRatio": "36.4",
+    "pauseCount": 9,
+    "codeScenes": 0,
+    "mathScenes": 20,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 36%)",
+      "Consider adding hands-on Qiskit / Python demonstration"
+    ]
+  },
+  {
+    "classId": "B8_01",
+    "module": "B8",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1201,
+    "conversationalRatio": "30.3",
+    "pauseCount": 9,
+    "codeScenes": 0,
+    "mathScenes": 21,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 30%)",
+      "Consider adding hands-on Qiskit / Python demonstration"
+    ]
+  },
+  {
+    "classId": "B8_02",
+    "module": "B8",
+    "segments": 12,
+    "scenes": 36,
+    "words": 1328,
+    "conversationalRatio": "30.6",
+    "pauseCount": 10,
+    "codeScenes": 1,
+    "mathScenes": 23,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (10 found)",
+      "Increase direct teacher addressing (currently 31%)"
+    ]
+  },
+  {
+    "classId": "B8_03",
+    "module": "B8",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1192,
+    "conversationalRatio": "24.2",
+    "pauseCount": 9,
+    "codeScenes": 0,
+    "mathScenes": 23,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 24%)",
+      "Consider adding hands-on Qiskit / Python demonstration"
+    ]
+  },
+  {
+    "classId": "B9_01",
+    "module": "B9",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1202,
+    "conversationalRatio": "27.3",
+    "pauseCount": 9,
+    "codeScenes": 1,
+    "mathScenes": 22,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 27%)"
+    ]
+  },
+  {
+    "classId": "B9_02",
+    "module": "B9",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1121,
+    "conversationalRatio": "42.4",
+    "pauseCount": 9,
+    "codeScenes": 2,
+    "mathScenes": 19,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 42%)"
+    ]
+  },
+  {
+    "classId": "B9_03",
+    "module": "B9",
+    "segments": 11,
+    "scenes": 33,
+    "words": 1251,
+    "conversationalRatio": "33.3",
+    "pauseCount": 9,
+    "codeScenes": 0,
+    "mathScenes": 23,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 33%)",
+      "Consider adding hands-on Qiskit / Python demonstration"
+    ]
+  },
+  {
+    "classId": "I1_01",
+    "module": "I1",
+    "segments": 9,
+    "scenes": 36,
+    "words": 1149,
+    "conversationalRatio": "22.2",
+    "pauseCount": 9,
+    "codeScenes": 1,
+    "mathScenes": 16,
+    "tier": "Refine",
+    "recommendations": [
+      "Reduce formulaic 'Pause:' prompts (9 found)",
+      "Increase direct teacher addressing (currently 22%)"
+    ]
+  }
+]

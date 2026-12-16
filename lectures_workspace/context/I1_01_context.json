@@ -1,0 +1,345 @@
+{
+  "classId": "I1_01",
+  "classTitle": "The Discrete Fourier Transform & QFT Circuit",
+  "moduleId": "I1",
+  "searchTermsUsed": [
+    "discrete",
+    "fourier",
+    "transform",
+    "qft",
+    "circuit"
+  ],
+  "relevantSlidesCount": 46,
+  "topRelevantSlides": [
+    {
+      "slideNumber": 687,
+      "score": 5,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  MODULE I1 OVERVIEW  ·  ~6 HRS",
+        "Quantum Fourier Transform & Phase Estimation",
+        "The engine behind many exponential speedups  —  each topic is explained in depth on the following slides",
+        "1",
+        "Discrete Fourier Transform refresher",
+        "The DFT converts a sequence into its frequency components. Classically the Fast Fourier Transform needs O(N log N) operations for N values.",
+        "2",
+        "Quantum Fourier Transform (QFT)",
+        "Applies the Fourier transform to the amplitudes of an n-qubit state using about n²/2 gates — far fewer than an FFT over 2ⁿ values — although the amplitudes cannot simply be read out.",
+        "3",
+        "Building the QFT circuit",
+        "Constructed from H gates, controlled phase rotations and final SWAPs. Learners build it for 3–5 qubits, verify it against NumPy's FFT, and study the approximate QFT that drops tiny rotations.",
+        "4",
+        "Quantum Phase Estimation (QPE)",
+        "Given a unitary U and one of its eigenstates, QPE estimates the eigenphase using controlled-U^(2^k) gates and an inverse QFT. Precision grows with the number of counting qubits.",
+        "5",
+        "Why QPE matters",
+        "QPE is a subroutine in Shor's algorithm, HHL and fault-tolerant chemistry. It needs deep, low-error circuits, so it is mainly a tool for future error-corrected machines.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "687",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 689,
+      "score": 5,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 1 OF 5  ·  KEY CONCEPT 1 OF 4  ·  EXPLAINED",
+        "I1.1  Discrete Fourier Transform refresher",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "1",
+        "The DFT formula",
+        "WHAT IT SAYS",
+        "yₖ = (1/√N) Σⱼ xⱼ·e^(2πi·jk/N). Each output is a weighted sum of all inputs, with weights that are points on the unit circle rotating at frequency k.\nThe weights e^(2πi·jk/N) are the same 'roots of unity' that appear as phases in quantum circuits, which is why phase gates build the QFT.\nGoing deeper: Each output index k acts like a 'detector' tuned to one frequency; the formula is really just a weighted sum where the weights are waves of different speeds, and yₖ measures how strongly that particular speed is present.",
+        "EXAMPLE",
+        "N = 4, x = [1, 0, 1, 0]\ny₀ = (1+1)/2 = 1\ny₂ = (1 + e^(2πi·2·2/4))/2\n   = (1+1)/2 = 1,  y₁ = y₃ = 0",
+        "WHAT THE EXAMPLE SHOWS",
+        "For the input [1,0,1,0], only the frequencies 0 and 2 survive.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "689",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 688,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 1 OF 5  ·  INTRODUCTION",
+        "I1.1  Discrete Fourier Transform refresher",
+        "Module I1: Quantum Fourier Transform & Phase Estimation  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "The Discrete Fourier Transform (DFT) rewrites a list of N numbers as a combination of N waves with different frequencies. Each output value yₖ measures how strongly frequency k is present in the input. It is one of the most widely used tools in science and engineering, from audio compression and image processing to solving equations.\nThe DFT is especially good at revealing hidden periodic patterns. If the input repeats every r positions, its DFT has sharp peaks at multiples of N/r. Computed naively the DFT takes N² operations, but the Fast Fourier Transform (FFT) algorithm computes it in about N log N. Understanding the classical DFT is the first step to understanding its quantum version, the QFT, which is the engine of Shor's algorithm.",
+        "WHY IT MATTERS",
+        "Period finding is exactly the task at the heart of Shor's factoring algorithm. Knowing how the classical DFT exposes periods makes the quantum version intuitive.",
+        "WORKED EXAMPLE",
+        "Input: 1,0,1,0,1,0,1,0  (period 2)\nDFT peaks at k = 0 and k = 4\n→ N/period = 8/2 = 4",
+        "HOW TO READ IT",
+        "The input 1,0,1,0,… repeats every 2 positions. Its DFT has peaks at k = 0 and k = 4, and N/period = 8/2 = 4 confirms that the peak spacing reveals the period.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "688",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 693,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 1 OF 5  ·  KEY CONCEPT 3 OF 4  ·  EXPLAINED",
+        "I1.1  Discrete Fourier Transform refresher",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "3",
+        "The Fast Fourier Transform",
+        "WHAT IT SAYS",
+        "The FFT splits the DFT into smaller DFTs recursively, reducing the cost from N² to about N log₂N operations. It made digital signal processing practical.\nEven the FFT must process all N values. The QFT's advantage comes from acting on amplitudes stored in only log₂N qubits.\nGoing deeper: The FFT's trick of splitting a big transform into smaller ones recursively is one of the most celebrated ideas in computer science, and it is what makes everyday audio, image and signal processing fast enough to run in real time.",
+        "EXAMPLE",
+        "N = 1,048,576 (2²⁰)\nnaive DFT: ~10¹² operations\nFFT: ~2 × 10⁷ operations",
+        "WHAT THE EXAMPLE SHOWS",
+        "For about a million values, the FFT is roughly 50,000 times faster than the naive DFT.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "693",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 695,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 1 OF 5  ·  KEY CONCEPT 4 OF 4  ·  EXPLAINED",
+        "I1.1  Discrete Fourier Transform refresher",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "4",
+        "Inverse DFT",
+        "WHAT IT SAYS",
+        "The inverse transform converts frequencies back to the original data, using e^(−2πi·jk/N). With the 1/√N normalisation, the DFT is a unitary transformation — which is why a quantum version is possible.\nUnitarity is crucial: only unitary transformations can be implemented as quantum circuits, and the inverse transform is used in phase estimation and Shor's algorithm.\nGoing deeper: Round-tripping data through the forward and inverse transform and checking it comes back unchanged is a standard sanity check used constantly when testing new Fourier-based code.",
+        "EXAMPLE",
+        "x → DFT → y → inverse DFT → x\nnormalised DFT matrix is unitary",
+        "WHAT THE EXAMPLE SHOWS",
+        "Applying the DFT and then its inverse returns the original data.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "695",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 696,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 1 OF 5  ·  KEY CONCEPT 4 OF 4  ·  POINTS TO REMEMBER",
+        "I1.1  Discrete Fourier Transform refresher",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "4",
+        "Inverse DFT",
+        "Inverse uses conjugate phases.",
+        "The inverse transform uses the same formula with the sign of the exponent flipped.",
+        "Normalised DFT is unitary.",
+        "Applying the forward then the inverse transform returns the original data exactly.",
+        "Inverse QFT used in Shor and QPE.",
+        "The inverse QFT is used the same way, to turn frequency information back into readable form.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "696",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 699,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 2 OF 5  ·  KEY CONCEPT 1 OF 4  ·  POINTS TO REMEMBER",
+        "I1.2  Quantum Fourier Transform (QFT)",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "1",
+        "Definition",
+        "QFT = DFT on amplitudes.",
+        "The QFT acts on the 2ⁿ amplitudes of an n-qubit register.",
+        "One qubit: QFT = H.",
+        "It applies the discrete Fourier transform formula to those amplitudes.",
+        "Unitary and reversible.",
+        "Because it is unitary, it can always be implemented with quantum gates.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "699",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 706,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 3 OF 5  ·  INTRODUCTION",
+        "I1.3  Building the QFT circuit",
+        "Module I1: Quantum Fourier Transform & Phase Estimation  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "The QFT circuit is built from three kinds of gates: Hadamards, controlled phase rotations and SWAPs. Working from the most significant qubit, each qubit receives a Hadamard followed by controlled phase rotations from each of the remaining qubits, with angles π/2, π/4, π/8 and so on. Finally, SWAP gates reverse the order of the qubits.\nThe total cost is n(n+1)/2 Hadamards and controlled rotations plus about n/2 SWAPs. Very small rotations contribute little to the result, so the approximate QFT drops rotations below some angle, greatly reducing gate count with negligible error. Learners build the QFT for 3–5 qubits and verify it against NumPy's FFT to be sure every angle and ordering is correct.",
+        "WHY IT MATTERS",
+        "Building the QFT by hand gives a concrete, testable understanding of the most important quantum subroutine and practice with controlled phases and qubit ordering.",
+        "WORKED EXAMPLE",
+        "q2: ─H─P(π/2)─P(π/4)──────────────×─\nq1: ────●──────┼──────H─P(π/2)─────┼─\nq0: ───────────●────────●───────H──×─\nQiskit: from qiskit.circuit.library import QFT",
+        "HOW TO READ IT",
+        "The diagram shows H gates and controlled phases P(π/2) and P(π/4) on three qubits, ending with a SWAP. Qiskit also provides a ready-made QFT circuit in its library.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "706",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 707,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 3 OF 5  ·  KEY CONCEPT 1 OF 4  ·  EXPLAINED",
+        "I1.3  Building the QFT circuit",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "1",
+        "Hadamard plus controlled rotations",
+        "WHAT IT SAYS",
+        "Each qubit gets an H, then a controlled-P(π/2^(k)) from each lower-order qubit k steps away. The rotations encode the fractional binary digits of the input into phases.\nThe pattern of rotations is regular, so the circuit can be generated with a double loop — a good coding exercise.\nGoing deeper: Working through this gate sequence by hand for 2 or 3 qubits, and checking the resulting amplitudes against the definition formula, is the best way to really understand where the QFT's structure comes from.",
+        "EXAMPLE",
+        "qubit 2: H, CP(π/2) from q1,\n         CP(π/4) from q0\nqubit 1: H, CP(π/2) from q0\nqubit 0: H",
+        "WHAT THE EXAMPLE SHOWS",
+        "The top qubit receives the most rotations; the bottom qubit only an H.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "707",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 708,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 3 OF 5  ·  KEY CONCEPT 1 OF 4  ·  POINTS TO REMEMBER",
+        "I1.3  Building the QFT circuit",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "1",
+        "Hadamard plus controlled rotations",
+        "H then controlled phases per qubit.",
+        "Each qubit receives one Hadamard gate during the circuit.",
+        "Angles halve each step.",
+        "Controlled phase rotations link each qubit to every qubit that comes after it.",
+        "Encodes binary fractions into phases.",
+        "The rotation angles shrink by half with each additional control qubit.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "708",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 709,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 3 OF 5  ·  KEY CONCEPT 2 OF 4  ·  EXPLAINED",
+        "I1.3  Building the QFT circuit",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "2",
+        "Final SWAPs",
+        "WHAT IT SAYS",
+        "The construction produces the output with qubits in reverse order. SWAP gates restore the standard order; alternatively, software can simply relabel qubits and skip the SWAPs.\nDropping SWAPs by relabelling is common because SWAPs are expensive on hardware.\nGoing deeper: Many implementations skip the physical SWAPs entirely and simply remember, in software, that the qubit labels are reversed, since this is cheaper than adding real gates.",
+        "EXAMPLE",
+        "3 qubits: SWAP(q0, q2)\n4 qubits: SWAP(q0,q3), SWAP(q1,q2)\nor relabel instead of swapping",
+        "WHAT THE EXAMPLE SHOWS",
+        "Three qubits need one SWAP; four qubits need two.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "709",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 710,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 3 OF 5  ·  KEY CONCEPT 2 OF 4  ·  POINTS TO REMEMBER",
+        "I1.3  Building the QFT circuit",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "2",
+        "Final SWAPs",
+        "Output order is reversed.",
+        "The gates naturally produce the transformed amplitudes in reversed qubit order.",
+        "SWAPs or relabelling fix it.",
+        "SWAP gates at the end restore the expected ordering.",
+        "Relabelling saves gates.",
+        "Tracking the reversal in software instead avoids extra, costly two-qubit gates.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "710",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 711,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 3 OF 5  ·  KEY CONCEPT 3 OF 4  ·  EXPLAINED",
+        "I1.3  Building the QFT circuit",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "3",
+        "Approximate QFT",
+        "WHAT IT SAYS",
+        "Rotations smaller than a chosen threshold (e.g. π/2^m) are omitted. For large n, keeping only about log₂n rotations per qubit preserves high accuracy while reducing gates to O(n log n).\nThe approximate QFT is used in practice for Shor's algorithm because the dropped rotations have negligible effect on finding the period.\nGoing deeper: Deciding how many small rotations to drop is a direct trade-off between circuit size and accuracy, and on noisy hardware the 'wrong' choice, keeping every tiny rotation, can actually hurt results more than help them.",
+        "EXAMPLE",
+        "QFT(num_qubits=10,\n    approximation_degree=4)\n→ drops the 4 smallest rotations",
+        "WHAT THE EXAMPLE SHOWS",
+        "approximation_degree removes the smallest rotations from the circuit.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "711",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 712,
+      "score": 4,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I1  ·  TOPIC 3 OF 5  ·  KEY CONCEPT 3 OF 4  ·  POINTS TO REMEMBER",
+        "I1.3  Building the QFT circuit",
+        "Module I1: Quantum Fourier Transform & Phase Estimation",
+        "3",
+        "Approximate QFT",
+        "Drop very small rotations.",
+        "Very small rotation angles barely change the final amplitudes.",
+        "O(n log n) gates.",
+        "Dropping rotations below a chosen threshold reduces the gate count substantially.",
+        "Accuracy loss is negligible.",
+        "The resulting circuit is far shallower, with only a small loss of accuracy.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "712",
+        "↑ Back to index"
+      ],
+      "images": []
+    }
+  ],
+  "diagramAssets": [
+    "D:\\qnova genai\\assets\\extracted\\I1\\pdf_assets\\I1_01_fig_p45_0_Im1.png"
+  ],
+  "textbookExcerpts": [
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 44,
+      "relevanceScore": 4,
+      "snippet": "paper. In the quantum case, we are working onquantum states; these are vectors of amplitudes, but we don’t have those written down anywhere—they only exist as the amplitudes in a superposition. We will see below that the QFT can be implemented by a quantum circuit usingO(n 2) elementary gates. This is exponentially faster than even the FFT (which takesO(NlogN) =O(2 nn) steps), but it achieves something different: computing the QFT won’t give us the entries of the Fourier transform written down on a piece of paper, but only as the amplitudes of the resulting state. 4.5 An efficient quantum circuit Here we will describe the efficient circuit for then-qubit QFT. The elementary gates we will allow ourselves are Hadamards and controlled-R s gates, where is close to 1 and hence the Rs-gate is close to the identity-gateI. For simplicity we will just treat eachR s as an elementary gate, rather than building them up out of some finite gate set. Since the QFT is linear, it suffices if our circuit implements it correctly on alln-qubit basis states|k⟩, i.e., it should map"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 45,
+      "relevanceScore": 4,
+      "snippet": "And forn= 3 we have the 3-qubit product state These examples suggest what the circuit should be. To prepare the first qubit of the desired state F8|k1k2k3⟩, we can just apply a Hadamard to|k 3⟩, giving state 1√ 2(|0⟩+(−1) k3|1⟩) and observe that (−1)k3 =e 2πi0.k3. To prepare the second qubit of the desired state, apply a Hadamard to|k2⟩, giving 2(|0⟩+e 2πi0.k2|1⟩), and then conditioned onk 3 (beforewe apply the Hadamard to|k 3⟩) applyR 2. This multiplies|1⟩with a phasee 2πi0.0k3, producing the correct qubit 1√ 2(|0⟩+e 2πi0.k2k3|1⟩). Finally, to prepare the third qubit of the desired state, we apply a Hadamard to|k 1⟩, applyR 2 conditioned onk 2, andR 3 conditioned onk 3. This produces the correct qubit 1√ 2(|0⟩+e 2πi0.k1k2k3|1⟩). We have now produced all three qubits of the desired stateF 8|k1k2k3⟩,but in the wrong order: the first qubit should be the third and vice versa. So the final step is just to swap qubits 1 and 3. Figure 4.1 illustrates the circuit in the casen= 3. Here the black circles indicate the control-qubits for each"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 61,
+      "relevanceScore": 4,
+      "snippet": "The phasesχ s(g) do not affect the probabilities of the final measurement, since|χ s(g)|2 = 1. The above algorithm thus samples uniformly from the (labels of) elements ofH ⊥. Each such element χg ∈H ⊥ gives us a constraint onHbecauseχ g(h) = 1 for allh∈H. 4 Generating a small number of such elements will give sufficient information to find the generators ofHitself. Consider our earlier examples of Abelian HSP: Simon’s problem.Recall thatG=Z n 2 ={0,1} n andH={0, s}for the HSP corresponding to Simon’s problem. Setting up the uniform superposition overGcan be done by applyingH ⊗n to the initial state|0 n⟩of the first register. The QFT corresponding toGis justH ⊗n. The 2 n characters areχ g(x) = (−1)x·g. The algorithm will uniformly sample from labels of elements of H ⊥ ={χ g |χ g(h) = 1 for allh∈H}={χ g |g·s= 0}. Accordingly, the algorithm samples uniformly from theg∈ {0,1} n such thatg·s= 0 (mod 2). Doing this an expectedO(n) times givesn−1 linearly independent equations abouts, from which we can findsusing Gaussian elimination."
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 146,
+      "relevanceScore": 4,
+      "snippet": "(b) What are the states|ϕ x⟩that arise as quantum random access code when we apply the LDC lower bound proof of Section 15.3 toC? Give the 4 states, not one general formula. (c) What is the measurement used for recoveringx 2 from|ϕ x⟩at the end of that proof? You may either describe this as a sequence of two projective measurements, or as one (combined) projective measurement. 6. (a) Letx∈ {0,1} n. Suppose we apply the 2n-qubit Fourier transformF 22n on the 2n-bit basis state|x⟩|0 n⟩, followed byF −1 2n on the lastnqubits (and identity on the firstn qubits). Show that we end up with the 2n-qubit state|+⟩ ⊗n|x⟩. (b) (H) Consider a circuitCthat implementsF 22n in some way using arbitrary 1-qubit and 2-qubit gates (Ccan do anything, it need not be one of the specific QFT circuits from the lecture notes). Show that there must be Ω(n) 2-qubit gates inCwhere the control bit lies in the firstnqubits of the state and the target qubit lies in the secondnqubits 7. Suppose there are two classically-known mixed statesρ 0 andρ 1, and we are given one copy of"
+    }
+  ]
+}

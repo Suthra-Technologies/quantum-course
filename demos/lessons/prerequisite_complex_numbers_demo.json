@@ -1,0 +1,43 @@
+{
+  "id": "DEMO_PREREQ_COMPLEX",
+  "outputFile": "prerequisite_complex_numbers_demo.mp4",
+  "level": "Level 00: Prerequisites",
+  "moduleId": "P1",
+  "moduleTitle": "Essential Linear Algebra",
+  "title": "Complex Numbers: Real and Imaginary Parts",
+  "learningObjective": "Read any complex number written as z = a + bi: name its real part a and imaginary part b, state what i means (i² = −1), and place the number as a point on the complex plane.",
+  "targetDurationSeconds": 300,
+  "requiredPriorKnowledge": ["ordinary real numbers and the number line", "plotting a point (x, y) on a grid"],
+  "include": [
+    "a complex number has two parts: a real part and an imaginary part",
+    "it is written z = a + bi, where a and b are ordinary real numbers",
+    "i is the imaginary unit, defined by i² = −1",
+    "the complex plane: a is how far along the horizontal (real) axis, b is how far up the vertical (imaginary) axis"
+  ],
+  "excludeTerms": ["polar", "euler", "e^(", "e^{", "phase", "interfer", "gate", "qubit", "amplitude", "conjugate", "modulus", "magnitude", "|z|", "angle", "θ", "hadamard", "circuit", "bloch", "vector", "matrix", "probabilit"],
+  "requirements": [
+    "Plain-language definition first, then the notation z = a + bi with every symbol (z, a, b, i, +) explained",
+    "One or two simple worked examples: read a and b from numbers such as 3 + 2i, and include cases where a or b is 0 or negative; plot them on the complex plane",
+    "A visual of the complex plane with labelled axes",
+    "A short recap",
+    "Two or three simple check questions with answers",
+    "Worked-example numbers are applications of the slide-12 definition; do not attribute them to the slides as facts"
+  ],
+  "sources": [
+    {
+      "label": "Slide 12",
+      "reference": "PPTX slide 12, P1.1 Complex numbers, 'WHAT IT IS', first paragraph (verbatim)",
+      "text": "A complex number has two parts: a real part and an imaginary part. It is written z = a + bi, where a and b are ordinary real numbers and i is the imaginary unit defined by i² = −1. You can picture z as a point on a flat plane: a is how far it sits along the horizontal (real) axis and b is how far it sits up the vertical (imaginary) axis. This picture is called the complex plane."
+    },
+    {
+      "label": "Slide 11",
+      "reference": "PPTX slide 11, Module P1 overview, item 1 first sentence (verbatim)",
+      "text": "A complex number a + bi has real and imaginary parts."
+    },
+    {
+      "label": "Slide 5",
+      "reference": "PPTX slide 5, Level 00 overview (verbatim excerpt) — used only for audience and motivation",
+      "text": "Who it's for: Everyone starting the program — students, freshers and working professionals with no quantum background. Prerequisites: Class 12-level mathematics and willingness to learn basic Python. Outcome: Comfort with the linear algebra, probability, quantum-mechanics ideas and Python tools that every later module uses."
+    }
+  ]
+}

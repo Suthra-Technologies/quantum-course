@@ -1,0 +1,165 @@
+{
+  "segmentId": "seg_05",
+  "accepted": true,
+  "qualityScore": 93.9,
+  "confidence": 0.9,
+  "agreement": 0.86,
+  "iterations": 1,
+  "stopReason": "accepted at iteration 1",
+  "repairPlan": [
+    "[PedagogyJudge/major] seg_05_s2: Vector notation [α; β] is used without first defining what it represents (a column of amplitudes). According to the Level Guide, any new term must be defined in one plain sentence before first use.",
+    "[SchemaValidator] Scene seg_05_s4: give the visual real content (see VISUAL QUALITY RULES).",
+    "[SchemaValidator] Shorten these bullets to 3-6 words: \"collapse – change of a qubit’s state to the observed outcome after measurement\".",
+    "[AccuracyJudge] In seg_05_s1, add a one‑sentence definition before using 'basis state', e.g.: 'The basis states |0⟩ and |1⟩ are the two possible outcomes when measuring a qubit.'",
+    "[AccuracyJudge] In seg_05_s2, precede the vector notation with a short definition, e.g.: 'We write the amplitudes as a column vector [α; β] where the top entry is the amplitude of |0⟩ and the bottom entry is the amplitude of |1⟩.'",
+    "[PedagogyJudge] In scene seg_05_s2, add a defining sentence before the vector example: \"We write the amplitudes as a column vector [α; β] to show the state visually.\"",
+    "[PedagogyJudge] In scene seg_05_s4, extend the answer to include: \"After collapse, the original amplitudes α and β are lost and cannot be recovered from that qubit.\"",
+    "[VisualJudge] In scene seg_05_s1, shorten the first bullet to ≤10 words, e.g.: \"collapse – qubit state becomes observed outcome after measurement\"."
+  ],
+  "judges": [
+    {
+      "judge": "SchemaValidator",
+      "score": 94,
+      "confidence": 1
+    },
+    {
+      "judge": "AccuracyJudge",
+      "score": 98,
+      "confidence": 0.95
+    },
+    {
+      "judge": "PedagogyJudge",
+      "score": 88,
+      "confidence": 0.9
+    },
+    {
+      "judge": "VisualJudge",
+      "score": 93,
+      "confidence": 0.96
+    }
+  ],
+  "data": {
+    "classId": "DEMO_BEGINNER_QUBIT",
+    "classTitle": "Classical Bits vs Qubits",
+    "moduleId": "B1",
+    "level": "Level 01: Beginner",
+    "targetDurationSeconds": 70,
+    "theme": "tech-dark",
+    "teacherVoice": "en-US-ChristopherNeural",
+    "narrationScript": "Collapse means the qubit’s state changes to the observed basis state after measurement. Measurement reads the qubit and yields a classical bit. We start with vector [0.6; 0.8] for α and β. Measuring a 1 collapses it to [0; 1], the state |1⟩. The chance of 0 is |0.6|² = 0.36 and of 1 is |0.8|² = 0.64. Running it 1000 times gives about 360 zeros and 640 ones. Pause and predict: if the measurement result is 0, what state follows? Answer: the qubit collapses to |0⟩, the vector [1; 0]; amplitudes disappear. Measurement forces the qubit into |0⟩ or |1⟩, erasing the original amplitudes. Reading the qubit replaces quantum information with a single classical bit.",
+    "provenance": "llm",
+    "scenes": [
+      {
+        "id": "seg_05_s1",
+        "type": "slide",
+        "beat": "define",
+        "sources": [
+          "Slide 249",
+          "Slide 242"
+        ],
+        "durationInSeconds": 13,
+        "heading": "Collapse Definition",
+        "points": [
+          "collapse – change of a qubit’s state to the observed outcome after measurement",
+          "measurement – reading the qubit that returns a classical bit"
+        ],
+        "narration": "Collapse means the qubit’s state changes to the observed basis state after measurement. Measurement reads the qubit and yields a classical bit.",
+        "section": "Measurement collapses the state"
+      },
+      {
+        "id": "seg_05_s2",
+        "type": "matrix",
+        "beat": "example",
+        "sources": [
+          "Slide 249"
+        ],
+        "durationInSeconds": 13,
+        "heading": "State Transition",
+        "name": "Amplitude Vector",
+        "rows": [
+          [
+            "0.6",
+            "0"
+          ],
+          [
+            "0.8",
+            "1"
+          ]
+        ],
+        "explanation": "First column shows original amplitudes, second column shows state after measuring a 1",
+        "points": [
+          "initial amplitudes",
+          "collapsed state"
+        ],
+        "narration": "We start with vector [0.6; 0.8] for α and β. Measuring a 1 collapses it to [0; 1], the state |1⟩.",
+        "section": "Measurement collapses the state"
+      },
+      {
+        "id": "seg_05_s3",
+        "type": "measurement",
+        "beat": "formal",
+        "sources": [
+          "Slide 249"
+        ],
+        "durationInSeconds": 16,
+        "heading": "Probabilities and Outcomes",
+        "subheading": "",
+        "stateLabel": "0.6|0⟩ + 0.8|1⟩",
+        "outcomes": [
+          {
+            "label": "0",
+            "probability": 0.36
+          },
+          {
+            "label": "1",
+            "probability": 0.64
+          }
+        ],
+        "shots": 1000,
+        "caption": "Running it 1000 times gives about 360 zeros and 640 ones",
+        "narration": "The chance of 0 is |0.6|² = 0.36 and of 1 is |0.8|² = 0.64. Running it 1000 times gives about 360 zeros and 640 ones.",
+        "section": "Measurement collapses the state"
+      },
+      {
+        "id": "seg_05_s4",
+        "type": "steps",
+        "beat": "check",
+        "sources": [
+          "Slide 250"
+        ],
+        "durationInSeconds": 15,
+        "heading": "Pause and Predict",
+        "subheading": "",
+        "steps": [
+          "Predict: after outcome 0, state becomes |0⟩",
+          "Answer: state = [1; 0]; amplitudes disappear"
+        ],
+        "narration": "Pause and predict: if the measurement result is 0, what state follows? Answer: the qubit collapses to |0⟩, the vector [1; 0]; amplitudes disappear.",
+        "section": "Measurement collapses the state"
+      },
+      {
+        "id": "seg_05_s5",
+        "type": "comparison",
+        "beat": "recap",
+        "sources": [
+          "Slide 250",
+          "Slide 249"
+        ],
+        "durationInSeconds": 14,
+        "heading": "Measurement Summary",
+        "leftTitle": "Before measurement",
+        "leftPoints": [
+          "state = α|0⟩ + β|1⟩",
+          "amplitudes α, β"
+        ],
+        "rightTitle": "After measurement",
+        "rightPoints": [
+          "state = |0⟩ or |1⟩",
+          "amplitudes lost"
+        ],
+        "narration": "Measurement forces the qubit into |0⟩ or |1⟩, erasing the original amplitudes. Reading the qubit replaces quantum information with a single classical bit.",
+        "section": "Measurement collapses the state"
+      }
+    ]
+  }
+}

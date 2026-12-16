@@ -1,0 +1,349 @@
+{
+  "id": "B1_02",
+  "objectives": [
+    "Write, add and scale column vectors, including the labels |0⟩ and |1⟩.",
+    "Explain basis, linear independence, linear combination (superposition) and why n qubits need 2ⁿ entries.",
+    "Compute an inner product with conjugation, a norm, and normalise a vector.",
+    "Test orthogonality and turn overlaps with a basis into probabilities."
+  ],
+  "segments": [
+    {
+      "segId": "seg_01",
+      "title": "From One Number to a List",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "title",
+          "beat": "hook",
+          "heading": "Vectors, Inner Products & Orthogonality",
+          "subheading": "Lists of complex numbers, and how alike two lists are",
+          "narration": "Storing thirty qubits takes sixteen gigabytes. Just fifty qubits? Sixteen petabytes. The tool behind those numbers is the vector, and today we learn it from the very beginning."
+        },
+        {
+          "index": 2,
+          "type": "equation_build",
+          "beat": "example",
+          "heading": "Warm-up: last class’s homework",
+          "subheading": "(1 − 2i)(3 + i), and its size",
+          "narration": "First, a quick warm-up: last class’s homework. Multiply one minus two i by three plus i. Expanding gives three, plus i, minus six i, minus two i squared. Since i squared is minus one, that is five minus five i. Its size is the square root of fifty, about seven point oh seven."
+        },
+        {
+          "index": 3,
+          "type": "comparison",
+          "beat": "intuition",
+          "heading": "One Number or a List?",
+          "subheading": "",
+          "narration": "Last class, one amplitude was a single complex number, with a size and an angle. A qubit needs two of them, kept in order. That ordered list is a vector."
+        },
+        {
+          "index": 4,
+          "type": "equation_build",
+          "beat": "define",
+          "heading": "By the End of This Class",
+          "subheading": "",
+          "narration": "By the end, you will add and scale vectors. You will read the labels physicists use, like ket zero and ket one. You will compute inner products and lengths. And you will test whether two vectors are orthogonal."
+        }
+      ]
+    },
+    {
+      "segId": "seg_02",
+      "title": "Adding and Scaling Vectors",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "equation_build",
+          "beat": "define",
+          "heading": "Vector Arithmetic",
+          "subheading": "Entry by entry",
+          "narration": "A vector is an ordered list of numbers, usually written as a column. To add two vectors, add their matching entries. To scale a vector, multiply every entry by the same number, called a scalar. In quantum computing, those numbers may be complex."
+        },
+        {
+          "index": 2,
+          "type": "vector_plane",
+          "beat": "example",
+          "heading": "Worked Example",
+          "subheading": "[1, 2] + [3, −1] = [4, 1]",
+          "narration": "Add the column one, two to the column three, minus one. The top entries give one plus three, which is four. The bottom entries give two plus minus one, which is one. And scaling one, i by two gives two, two i."
+        },
+        {
+          "index": 3,
+          "type": "pause_question",
+          "beat": "check",
+          "heading": "Scaling with the Imaginary Unit",
+          "subheading": "i · [1, i] = ?",
+          "narration": "Now, let's see what happens when we scale by the imaginary unit i. What is i times the vector one, i? The top entry becomes i times one, which is i. The bottom entry becomes i times i, which is minus one. So the result is the column i, minus one."
+        }
+      ]
+    },
+    {
+      "segId": "seg_03",
+      "title": "Kets: Names for Columns",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "vector_plane",
+          "beat": "define",
+          "heading": "Two Named Columns",
+          "subheading": "Kets are names for columns",
+          "narration": "Physicists give special columns short names, written inside a bracket called a ket. Ket zero is the column one, zero. Ket one is the column zero, one. The little T simply means: stand this row up as a column."
+        },
+        {
+          "index": 2,
+          "type": "equation_build",
+          "beat": "example",
+          "heading": "A Qubit State as a Column",
+          "subheading": "|ψ⟩ = 0.6|0⟩ + 0.8i|1⟩",
+          "narration": "Take a state named psi. Zero point six times ket zero is the column zero point six, zero. Zero point eight i times ket one is the column zero, zero point eight i. Adding them gives psi, the column zero point six, zero point eight i."
+        },
+        {
+          "index": 3,
+          "type": "pause_question",
+          "beat": "check",
+          "heading": "Expressing Vectors in Ket Notation",
+          "subheading": "Write [0.8, −0.6]ᵀ with kets",
+          "narration": "Now, let's test our understanding: how would you write the column vector zero point eight, minus zero point six using kets? The top entry goes with ket zero. The bottom entry goes with ket one. So it is zero point eight ket zero, minus zero point six ket one."
+        }
+      ]
+    },
+    {
+      "segId": "seg_04",
+      "title": "Linear Combinations Are Superpositions",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "vector_plane",
+          "beat": "define",
+          "heading": "Superposition = Linear Combination",
+          "subheading": "Scale the basis vectors, then add",
+          "narration": "A linear combination scales vectors by numbers and then adds them. In physics, a linear combination of basis states is called a superposition. The weights are the amplitudes. Ket plus is an equal mix, with one over root two on each, about zero point seven oh seven. Think of mixing paint: so much of one colour, so much of another."
+        },
+        {
+          "index": 2,
+          "type": "bar_chart",
+          "beat": "example",
+          "heading": "Not Only 50/50",
+          "subheading": "|ψ⟩ = 0.6|0⟩ + 0.8|1⟩: squared amplitudes",
+          "narration": "Superpositions need not be fifty-fifty. With amplitudes zero point six and zero point eight, result zero has probability zero point three six. Result one has probability zero point six four, and together they make one."
+        },
+        {
+          "index": 3,
+          "type": "pause_question",
+          "beat": "check",
+          "heading": "The Nature of Quantum Superposition",
+          "subheading": "Is superposition mysterious mathematics?",
+          "narration": "Before moving ahead, consider this key conceptual question: is superposition mysterious mathematics? No, mathematically it is just adding scaled vectors. What is special is its physical meaning. The amplitudes set the probabilities, and their phases will matter later in the course."
+        }
+      ]
+    },
+    {
+      "segId": "seg_05",
+      "title": "Basis and Independence",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "equation_build",
+          "beat": "define",
+          "heading": "What Makes a Basis",
+          "subheading": "Just enough vectors, none wasted",
+          "narration": "A basis is a set of vectors from which every vector can be built. Each vector is built in exactly one way. That requires the basis vectors to be independent: none can be built from the others. For one qubit, every basis has exactly two vectors."
+        },
+        {
+          "index": 2,
+          "type": "vector_plane",
+          "beat": "example",
+          "heading": "Same State, Two Bases: |+⟩",
+          "subheading": "One arrow, two sets of axes",
+          "narration": "In the basis ket zero and ket one, ket plus has coordinates zero point seven oh seven, twice. Now rotate the axes by forty-five degrees. Watch the arrow: it does not move at all. But in the new basis, ket plus and ket minus, its coordinates are simply one, zero. Same arrow, two descriptions: an equal mix in the first basis, just one basis vector in the second. It is like describing one point with two sets of axes."
+        },
+        {
+          "index": 3,
+          "type": "pause_question",
+          "beat": "check",
+          "heading": "Testing Linear Independence",
+          "subheading": "Are [1, 1] and [2, 2] independent?",
+          "narration": "Here is a crucial check: are the vectors one, one and two, two truly independent? Two, two is just two times one, one. So one is built from the other. They are not independent, and cannot form a basis."
+        }
+      ]
+    },
+    {
+      "segId": "seg_06",
+      "title": "Dimension Doubles with Each Qubit",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "bar_chart",
+          "beat": "example",
+          "heading": "Entries Needed for n Qubits",
+          "subheading": "Dimension = 2ⁿ",
+          "narration": "One qubit needs a vector with two entries. Two qubits need four, labelled zero zero, zero one, one zero and one one. Three qubits need eight. Four qubits need sixteen."
+        },
+        {
+          "index": 2,
+          "type": "equation_build",
+          "beat": "formal",
+          "heading": "Why the Doubling Matters",
+          "subheading": "About 16 bytes per complex entry",
+          "narration": "The dimension is the number of basis vectors, two to the n. That is where the sixteen gigabytes came from: thirty qubits means two to the thirty entries. Fifty qubits would need about sixteen petabytes, more than any single classical computer holds."
+        },
+        {
+          "index": 3,
+          "type": "pause_question",
+          "beat": "check",
+          "heading": "Counting Multi-Qubit Basis States",
+          "subheading": "Basis labels for 3 qubits?",
+          "narration": "Notice how quickly dimension grows: what are the basis labels for three qubits? Every three-bit string is one label. They run from zero zero zero up to one one one. That is two cubed, eight entries."
+        }
+      ]
+    },
+    {
+      "segId": "seg_07",
+      "title": "The Inner Product",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "math_formula",
+          "beat": "define",
+          "heading": "The Inner Product",
+          "subheading": "",
+          "narration": "The inner product measures how much two vectors overlap. In physics, we write angle brackets around the two vectors. Conjugate each entry of the first vector. Multiply it by the matching entry of the second. Then add everything up; the sigma sign just means add over every entry."
+        },
+        {
+          "index": 2,
+          "type": "equation_build",
+          "beat": "example",
+          "heading": "Worked Example",
+          "subheading": "a = [1, i]/√2,  b = [1, 1]/√2",
+          "narration": "First conjugate a, so its i becomes minus i. Multiply pairwise: one times one, and minus i times one. Adding, with the factor one half in front, gives one minus i, over two. Its squared size is one plus one, over four, which is zero point five. Most people forget to conjugate the first vector here."
+        },
+        {
+          "index": 3,
+          "type": "pause_question",
+          "beat": "check",
+          "heading": "Conjugate Symmetry of the Inner Product",
+          "subheading": "What is ⟨b|a⟩?",
+          "narration": "Now, notice what happens when we reverse the order and compute the inner product of b with a. Swapping the order conjugates the result. So it becomes one plus i, over two. Its size is unchanged, so the squared size is still zero point five."
+        }
+      ]
+    },
+    {
+      "segId": "seg_08",
+      "title": "Length and Normalisation",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "equation_build",
+          "beat": "define",
+          "heading": "Length and Normalisation",
+          "subheading": "‖v‖ = √⟨v|v⟩",
+          "narration": "The norm is a vector's length: the square root of its inner product with itself. A valid quantum state has length one, so its probabilities add to one. To fix any other vector, divide it by its norm."
+        },
+        {
+          "index": 2,
+          "type": "vector_plane",
+          "beat": "example",
+          "heading": "Normalising [1, 1]",
+          "subheading": "Divide by the length so that it equals 1",
+          "narration": "Before, the inner product of one, one with itself is two, while after dividing by root two the vector is zero point seven oh seven in each entry. So before, its length is root two and it is not a state, but after, its squares add to one."
+        },
+        {
+          "index": 3,
+          "type": "pause_question",
+          "beat": "check",
+          "heading": "Normalising to Unit Length",
+          "subheading": "Fix [3, 4]",
+          "narration": "Let's apply this directly: how would you normalise the vector three, four to unit length? Its inner product with itself is nine plus sixteen, twenty-five. So its length is five. Dividing gives zero point six, zero point eight, whose squares add to one."
+        }
+      ]
+    },
+    {
+      "segId": "seg_09",
+      "title": "Orthogonal Vectors",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "vector_plane",
+          "beat": "formal",
+          "heading": "Overlap or No Overlap?",
+          "subheading": "Orthogonal means at right angles",
+          "narration": "Ket zero and ket one have inner product zero, so they are orthogonal. But ket zero and ket plus overlap, with inner product one over root two. Orthogonal states can always be told apart, but overlapping ones can sometimes be confused. Think of two streets crossing at right angles: they never overlap."
+        },
+        {
+          "index": 2,
+          "type": "vector_plane",
+          "beat": "example",
+          "heading": "Checking |+⟩ and |−⟩",
+          "subheading": "|±⟩ = [1, ±1]/√2",
+          "narration": "Ket plus and ket minus are one, plus or minus one, over root two. Multiplying pairwise gives one times one, and one times minus one. They add to zero. So ket plus and ket minus are orthogonal."
+        },
+        {
+          "index": 3,
+          "type": "pause_question",
+          "beat": "check",
+          "heading": "Non-Orthogonal States in Cryptography",
+          "subheading": "Why does cryptography use overlapping states?",
+          "narration": "Consider the physical consequence: why would quantum cryptography deliberately use overlapping states? Overlapping states can never be told apart with certainty. So anyone trying to read them makes mistakes. And those mistakes can be detected."
+        }
+      ]
+    },
+    {
+      "segId": "seg_10",
+      "title": "Orthonormal Bases and Probabilities",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "math_formula",
+          "beat": "formal",
+          "heading": "Probabilities from Overlaps",
+          "subheading": "",
+          "narration": "An orthonormal basis has vectors of length one that are all orthogonal to each other. Each basis vector stands for one possible result. The probability of a result is the squared size of the state's overlap with that vector. And these probabilities always add to one."
+        },
+        {
+          "index": 2,
+          "type": "vector_plane",
+          "beat": "example",
+          "heading": "Reading |+⟩ in the Basis {|0⟩, |1⟩}",
+          "subheading": "The overlap is the shadow on each basis vector",
+          "narration": "Ket plus overlaps ket zero by one over root two, so result zero has probability one half. It overlaps ket one by the same amount, so result one also has probability one half."
+        },
+        {
+          "index": 3,
+          "type": "pause_question",
+          "beat": "check",
+          "heading": "Measuring in an Alternative Basis",
+          "subheading": "Read |+⟩ in the basis {|+⟩, |−⟩}",
+          "narration": "Now, predict what happens if we measure ket plus in the basis of ket plus and ket minus instead. Its overlap with ket plus is one, so that result is certain. Its overlap with ket minus is zero. So the basis we choose decides what we see."
+        }
+      ]
+    },
+    {
+      "segId": "seg_11",
+      "title": "Recap",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "equation_build",
+          "beat": "recap",
+          "heading": "What We Learned",
+          "subheading": "",
+          "narration": "Vectors add entry by entry and scale by numbers. Ket zero and ket one name the two basis columns. A superposition is just a linear combination. The inner product conjugates the first vector. And states have length one, with probabilities given by squared overlaps."
+        },
+        {
+          "index": 2,
+          "type": "math_formula",
+          "beat": "check",
+          "heading": "Quick Check",
+          "subheading": "",
+          "narration": "Quick check: normalise the vector one, i. With conjugation, its inner product with itself is one plus minus i times i, which is one plus one, two. So the normalised vector is one, i, over root two."
+        },
+        {
+          "index": 3,
+          "type": "outro",
+          "beat": "recap",
+          "heading": "",
+          "subheading": "",
+          "narration": "Next class, we meet matrices, which transform one vector into another, and the special kinds quantum computing uses. Until then, check whether one, i and one, minus i, both over root two, are orthogonal."
+        }
+      ]
+    }
+  ]
+}

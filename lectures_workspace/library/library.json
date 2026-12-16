@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-18T07:29:58.650Z",
+  "episodes": {
+    "B1_01": {
+      "classId": "B1_01",
+      "moduleId": "B1",
+      "moduleTitle": "Mathematical Foundations",
+      "level": "Beginner (Level 1)",
+      "classTitle": "Complex Numbers: The Basics",
+      "chapterTitle": "B1: Mathematical Foundations",
+      "subchapterTitle": "B1.1 Complex Numbers: The Basics",
+      "status": "published",
+      "source": "agentic",
+      "video": {
+        "masterPath": "D:\\qnova genai\\output\\B1_01_master_lecture.mp4",
+        "rawPath": "D:\\qnova genai\\output\\B1_01_raw.mp4",
+        "durationSeconds": 568.3,
+        "sizeMB": 67.15,
+        "resolution": "1920x1080"
+      },
+      "audio": {
+        "path": "D:\\qnova genai\\assets\\B1_01_voiceover.mp3",
+        "voice": "en-US-ChristopherNeural",
+        "provider": "microsoft-neural",
+        "durationSeconds": 568.368
+      },
+      "quality": {
+        "qualityScore": 96,
+        "confidence": 1,
+        "agreement": 1,
+        "judges": [
+          {
+            "judge": "SchemaValidator",
+            "score": 96,
+            "confidence": 1
+          }
+        ],
+        "mediaQA": {
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "name": "file_readable",
+              "passed": true,
+              "detail": "67.15 MB"
+            },
+            {
+              "name": "has_video_stream",
+              "passed": true,
+              "detail": "true"
+            },
+            {
+              "name": "has_audio_stream",
+              "passed": true,
+              "detail": "true"
+            },
+            {
+              "name": "resolution",
+              "passed": true,
+              "detail": "1920x1080 (expected 1920x1080)"
+            },
+            {
+              "name": "av_duration_sync",
+              "passed": true,
+              "detail": "master 568.30s vs voiceover 568.37s"
+            },
+            {
+              "name": "min_size",
+              "passed": true,
+              "detail": "70412752 bytes"
+            }
+          ]
+        }
+      },
+      "episodeJsonPath": "D:\\qnova genai\\lectures_workspace\\episodes\\B1_01_episode.json",
+      "renderedBy": "worker_23080_1",
+      "revision": 4,
+      "publishedAt": "2026-11-18T07:02:53.695Z"
+    },
+    "B1_02": {
+      "classId": "B1_02",
+      "moduleId": "B1",
+      "moduleTitle": "Mathematical Foundations",
+      "level": "Beginner (Level 1)",
+      "classTitle": "Vectors, Inner Products & Orthogonality",
+      "chapterTitle": "B1: Mathematical Foundations",
+      "subchapterTitle": "B1.2 Vectors, Inner Products & Orthogonality",
+      "status": "published",
+      "source": "agentic",
+      "video": {
+        "masterPath": "D:\\qnova genai\\output\\B1_02_master_lecture.mp4",
+        "rawPath": "D:\\qnova genai\\output\\B1_02_raw.mp4",
+        "durationSeconds": 761.266667,
+        "sizeMB": 83.28,
+        "resolution": "1920x1080"
+      },
+      "audio": {
+        "path": "D:\\qnova genai\\assets\\B1_02_voiceover.mp3",
+        "voice": "en-US-ChristopherNeural",
+        "provider": "microsoft-neural",
+        "durationSeconds": 761.328
+      },
+      "quality": {
+        "qualityScore": 95.4,
+        "confidence": 1,
+        "agreement": 1,
+        "judges": [
+          {
+            "judge": "SchemaValidator",
+            "score": 95.4,
+            "confidence": 1
+          }
+        ],
+        "mediaQA": {
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "name": "file_readable",
+              "passed": true,
+              "detail": "83.28 MB"
+            },
+            {
+              "name": "has_video_stream",
+              "passed": true,
+              "detail": "true"
+            },
+            {
+              "name": "has_audio_stream",
+              "passed": true,
+              "detail": "true"
+            },
+            {
+              "name": "resolution",
+              "passed": true,
+              "detail": "1920x1080 (expected 1920x1080)"
+            },
+            {
+              "name": "av_duration_sync",
+              "passed": true,
+              "detail": "master 761.27s vs voiceover 761.33s"
+            },
+            {
+              "name": "min_size",
+              "passed": true,
+              "detail": "87330224 bytes"
+            }
+          ]
+        }
+      },
+      "episodeJsonPath": "D:\\qnova genai\\lectures_workspace\\episodes\\B1_02_episode.json",
+      "renderedBy": "worker_32272_1",
+      "revision": 8,
+      "publishedAt": "2026-11-18T07:29:58.650Z"
+    }
+  }
+}

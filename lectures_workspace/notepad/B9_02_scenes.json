@@ -1,0 +1,817 @@
+{
+ "classId": "B9_02",
+ "title": "Circuit Cost & Dynamic Circuits",
+ "moduleId": "B9",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Circuit Cost & Dynamic Circuits",
+   "subtitle": "Measuring circuits, and circuits that react",
+   "badge": "Beginner · Module B9",
+   "narration": "Before running a circuit on real hardware, can we predict whether it will work? Usually, yes. Today we measure circuit cost, and meet circuits that react to their own measurements.",
+   "id": "seg_01_s1",
+   "section": "Will This Circuit Work?",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 480",
+    "Slide 489"
+   ],
+   "heading": "Two Topics for Today",
+   "leftTitle": "Circuit cost",
+   "leftPoints": [
+    "Width, depth, gate counts",
+    "Predicts success on noisy hardware"
+   ],
+   "rightTitle": "Dynamic circuits",
+   "rightPoints": [
+    "Measure in the middle",
+    "Choose the next gates in real time"
+   ],
+   "narration": "First, circuit cost, described by width, depth and gate counts, while second, dynamic circuits measure in the middle. Cost predicts success on noisy hardware, while dynamic circuits choose their next gates in real time.",
+   "id": "seg_01_s2",
+   "section": "Will This Circuit Work?",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 480",
+    "Slide 487",
+    "Slide 492",
+    "Slide 496"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will measure a circuit's width, depth and gate counts. You will estimate its chance of success. You will use feed-forward and reset. And you will apply the deferred measurement principle.",
+   "variant": "recap",
+   "steps": [
+    "Measure width, depth and gate counts",
+    "Estimate success probability",
+    "Use feed-forward and reset",
+    "Apply deferred measurement"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Will This Circuit Work?",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 481",
+    "Slide 482"
+   ],
+   "heading": "What Counts toward Width",
+   "leftTitle": "Counts",
+   "leftPoints": [
+    "Algorithm register qubits",
+    "Ancilla helper qubits"
+   ],
+   "rightTitle": "Why it matters",
+   "rightPoints": [
+    "Must fit the device",
+    "Wider is harder to simulate"
+   ],
+   "narration": "Width counts the algorithm's register qubits, and the width must fit on the device. It also counts every ancilla, and wider circuits are harder to simulate.",
+   "id": "seg_02_s1",
+   "section": "Width",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 481"
+   ],
+   "heading": "Worked Example",
+   "subheading": "An oracle-based algorithm",
+   "steps": [
+    "Algorithm register: 5 qubits",
+    "Ancillas for the oracle: 2 qubits",
+    "Width = 5 + 2 = 7"
+   ],
+   "narration": "An algorithm uses a five-qubit register. Its oracle needs two ancilla qubits. So the width is five plus two, which is seven.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "Width",
+   "durationInSeconds": 12
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 481",
+    "Slide 482"
+   ],
+   "heading": "Pause and Trade Off",
+   "subheading": "Your device has only 6 qubits",
+   "steps": [
+    "Width 7 does not fit",
+    "Reuse a qubit to cut width",
+    "But reuse usually adds depth"
+   ],
+   "narration": "Pause: your device has only six qubits, but the width is seven. What can you do? Width seven does not fit as it stands. You could reuse a qubit to cut the width. But reuse usually adds depth, so designs balance the two.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Width",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 483",
+    "Slide 484"
+   ],
+   "heading": "Counting Layers",
+   "subheading": "Group gates that can run together",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 2
+    }
+   ],
+   "caption": "Depth = 3",
+   "narration": "Layer one holds two Hadamards in parallel. Layer two is the CNOT. Layer three is the final Hadamard, so the depth is three.",
+   "id": "seg_03_s1",
+   "section": "Depth",
+   "durationInSeconds": 12
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 483",
+    "Slide 484"
+   ],
+   "heading": "Depth",
+   "subheading": "The longest path through the circuit",
+   "steps": [
+    "Group gates on different qubits into layers",
+    "Count the layers",
+    "Approximates the run time",
+    "Usually grows after transpilation"
+   ],
+   "narration": "To find depth, group gates on different qubits into layers. Then count the layers, which is the longest path through the circuit. Depth approximates the run time. And it usually grows after transpilation, because of decompositions and routing.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s2",
+   "section": "Depth",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 483"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why is depth often a better predictor than gate count?",
+   "steps": [
+    "Every layer takes time",
+    "Idle qubits decohere while waiting",
+    "Shallower circuits suffer less noise"
+   ],
+   "narration": "Pause: why is depth often a better predictor of success than gate count? Every layer takes time. Idle qubits decohere while they wait for other gates to finish. So shallower circuits suffer less noise.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Depth",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 480",
+    "Slide 485"
+   ],
+   "heading": "Reading Off the Metrics",
+   "subheading": "The three numbers every report gives",
+   "steps": [
+    "Width: number of qubits, ancillas included",
+    "Depth: number of parallel layers",
+    "Gate counts by type, e.g. rz: 20, cx: 12, h: 5",
+    "Software reports all three (Module B10)"
+   ],
+   "narration": "Every circuit report gives three numbers. The width is the number of qubits, ancillas included. The depth is the number of parallel layers. And the gate counts list each type, for example twenty R z, twelve C X and five H. In Module B10, software reports all three for you.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s1",
+   "section": "Gate Counts",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "bar_chart",
+   "beat": "intuition",
+   "sources": [
+    "Slide 485",
+    "Slide 486"
+   ],
+   "heading": "Where the Cost Lies",
+   "subheading": "count_ops for one circuit",
+   "bars": [
+    {
+     "label": "rz",
+     "value": 20
+    },
+    {
+     "label": "cx",
+     "value": 12
+    },
+    {
+     "label": "h",
+     "value": 5
+    }
+   ],
+   "yLabel": "Gate count",
+   "caption": "The 12 CNOTs matter most on noisy hardware",
+   "narration": "This circuit has twenty R z gates, the tallest bar. It has twelve CNOTs. And five Hadamards. Yet the twelve CNOTs matter most, because two-qubit gates dominate the error.",
+   "id": "seg_04_s2",
+   "section": "Gate Counts",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 485",
+    "Slide 486"
+   ],
+   "heading": "Pause and Choose",
+   "subheading": "Which count matters most?",
+   "steps": [
+    "On today's noisy devices: two-qubit count",
+    "On fault-tolerant machines: T-count",
+    "Optimise the one your hardware cares about"
+   ],
+   "narration": "Pause: which gate count matters most? On today's noisy devices, the two-qubit gate count. On future fault-tolerant machines, the T-count. So optimise the number your target hardware cares about.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Gate Counts",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 487",
+    "Slide 488"
+   ],
+   "heading": "A Rough Success Estimate",
+   "formula": "P ≈ (1 − ε₁)^(n₁) × (1 − ε₂)^(n₂)",
+   "explanation": "Multiply the success chance of every gate",
+   "points": [
+    "ε: error rate per gate type",
+    "n: number of gates of that type",
+    "Errors compound exponentially"
+   ],
+   "narration": "A rough estimate multiplies the success chance of every gate. Epsilon is the error rate of each gate type. N is how many such gates the circuit has. Because we multiply, errors compound exponentially.",
+   "id": "seg_05_s1",
+   "section": "Estimating Success",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 487",
+    "Slide 488"
+   ],
+   "heading": "50 Two-Qubit Gates",
+   "leftTitle": "Error 1% per gate",
+   "leftPoints": [
+    "0.99⁵⁰",
+    "≈ 0.61 success"
+   ],
+   "rightTitle": "Error 0.1% per gate",
+   "rightPoints": [
+    "0.999⁵⁰",
+    "≈ 0.95 success"
+   ],
+   "narration": "At one percent error we compute zero point nine nine to the fifty. At zero point one percent, we compute zero point nine nine nine to the fifty. The first gives about sixty-one percent success, but the second gives about ninety-five.",
+   "id": "seg_05_s2",
+   "section": "Estimating Success",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 487",
+    "Slide 488"
+   ],
+   "heading": "Pause and Interpret",
+   "subheading": "What does a 10× lower error rate buy?",
+   "steps": [
+    "Success depends on n × ε",
+    "Divide ε by 10",
+    "About 10× more gates for the same success"
+   ],
+   "narration": "Pause: what does a ten times lower error rate buy you? Success roughly depends on n times epsilon. Divide epsilon by ten. Then about ten times more gates fit within the same success probability. This simple model ignores idle errors and correlated noise.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Estimating Success",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 489"
+   ],
+   "heading": "Static versus Dynamic Circuits",
+   "leftTitle": "Static circuit",
+   "leftPoints": [
+    "Every gate fixed in advance",
+    "Measure all qubits at the end"
+   ],
+   "rightTitle": "Dynamic circuit",
+   "rightPoints": [
+    "Next gates depend on results",
+    "Measure some qubits mid-way"
+   ],
+   "narration": "In a static circuit every gate is fixed in advance, while in a dynamic circuit the next gates depend on results. A static circuit measures everything at the end, while a dynamic one measures some qubits mid-way.",
+   "id": "seg_06_s1",
+   "section": "Dynamic Circuits",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 489"
+   ],
+   "heading": "Where Dynamic Circuits Are Needed",
+   "subheading": "Becoming a standard hardware feature",
+   "steps": [
+    "Sending quantum states: corrections depend on results",
+    "Error correction: fixes depend on syndromes",
+    "Repeat-until-success methods",
+    "Qubit reuse"
+   ],
+   "narration": "Protocols that send quantum states need them, because their corrections depend on measured bits; we build one in Module B11. Error correction needs them, because fixes depend on syndromes. Repeat-until-success methods rely on them. And so does reusing qubits.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s2",
+   "section": "Dynamic Circuits",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 489"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "What does a dynamic circuit need from hardware?",
+   "steps": [
+    "Measure without ending the circuit",
+    "Fast classical decisions",
+    "Conditional gates in real time"
+   ],
+   "narration": "Pause: what must hardware offer to run a dynamic circuit? It must measure without ending the circuit. It must make classical decisions fast. And it must apply conditional gates in real time.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Dynamic Circuits",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 490",
+    "Slide 491"
+   ],
+   "heading": "Measuring One Qubit Early",
+   "subheading": "q0 is read; q1 carries on",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 2
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 3
+    },
+    {
+     "gate": "M",
+     "target": 1,
+     "step": 4
+    }
+   ],
+   "caption": "A mid-circuit measurement on q0",
+   "narration": "H and a CNOT entangle the two qubits. Then qubit zero is measured early, in the middle of the circuit. Meanwhile qubit one carries on through another Hadamard, and is measured last.",
+   "id": "seg_07_s1",
+   "section": "Mid-Circuit Measurement",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 490",
+    "Slide 491"
+   ],
+   "heading": "Mid-Circuit Measurement",
+   "subheading": "What happens",
+   "steps": [
+    "The measured qubit collapses",
+    "The other qubits continue to evolve",
+    "Readout must not disturb them: watch crosstalk"
+   ],
+   "narration": "The measured qubit collapses to zero or one. The other qubits continue to evolve. And the readout must not disturb them, so crosstalk during measurement is an extra error to watch.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "Mid-Circuit Measurement",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 490"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "q0 reads 1. What is q1 before its H?",
+   "steps": [
+    "Before measuring: (|00⟩ + |11⟩)/√2",
+    "q0 = 1 keeps only |11⟩",
+    "q1 is |1⟩"
+   ],
+   "narration": "Pause: qubit zero reads one. What state is qubit one in, before its Hadamard? Before measuring, the pair was the Bell state. Reading one keeps only the term one one. So qubit one is ket one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Mid-Circuit Measurement",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 489",
+    "Slide 492"
+   ],
+   "heading": "Feed-Forward, Step by Step",
+   "language": "pseudocode",
+   "code": "apply H to q0\nmeasure q0 -> bit c0\nif c0 == 1:\n    apply X to q2      # runs only when c0 is 1\n# the check happens while the program runs",
+   "explanation": "Written as plain steps here; real code follows in Module B10",
+   "narration": "Written as plain steps, we first apply H to qubit zero, then measure it into classical bit c zero. Then the program checks that bit while it runs. If it equals one, X is applied to qubit two. Otherwise nothing happens.",
+   "id": "seg_08_s1",
+   "section": "Classical Feed-Forward",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 492",
+    "Slide 493"
+   ],
+   "heading": "Classical Feed-Forward",
+   "subheading": "Real-time decisions",
+   "steps": [
+    "Measure a qubit",
+    "Fast electronics read the bit",
+    "Trigger a gate on another qubit",
+    "All within the coherence time"
+   ],
+   "narration": "First, a qubit is measured. Fast classical electronics read the bit. They trigger a gate on another qubit. And all of this must happen within the qubits' coherence time.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s2",
+   "section": "Classical Feed-Forward",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 492"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "What if the decision takes too long?",
+   "steps": [
+    "Waiting qubits keep decohering",
+    "The correction arrives too late",
+    "Vendors report feed-forward latency for this reason"
+   ],
+   "narration": "Pause: what happens if the classical decision is too slow? The waiting qubits keep decohering. The correction arrives too late to help. That is why hardware vendors report their feed-forward latency.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Classical Feed-Forward",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 494",
+    "Slide 495"
+   ],
+   "heading": "Measure, Reset, Reuse",
+   "language": "pseudocode",
+   "code": "measure q0 -> bit c0\nreset q0            # q0 is back to |0>\napply H to q0       # q0 reused as a fresh ancilla\nmeasure q0 -> bit c1",
+   "explanation": "One physical qubit plays several roles",
+   "narration": "We measure qubit zero into a classical bit. Reset then forces it back to ket zero. Now it can be reused as a fresh ancilla. Here it is measured again into a second bit.",
+   "id": "seg_09_s1",
+   "section": "Reset and Qubit Reuse",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 494",
+    "Slide 495"
+   ],
+   "heading": "Without and With Reuse",
+   "leftTitle": "Without reset",
+   "leftPoints": [
+    "One qubit per helper role",
+    "More physical qubits"
+   ],
+   "rightTitle": "With reset",
+   "rightPoints": [
+    "One qubit, many roles",
+    "Fewer physical qubits"
+   ],
+   "narration": "Without reset, each helper role needs its own qubit, while with reset one qubit plays many roles. So without reuse we need more physical qubits, but with reuse a smaller chip can run the circuit.",
+   "id": "seg_09_s2",
+   "section": "Reset and Qubit Reuse",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 494"
+   ],
+   "heading": "Pause and Connect",
+   "subheading": "Which algorithm reuses one counting qubit?",
+   "steps": [
+    "Iterative phase estimation",
+    "Measure, reset, repeat",
+    "One qubit replaces a whole register"
+   ],
+   "narration": "Pause: which algorithm uses a single counting qubit over and over? Iterative phase estimation. It measures, resets and repeats. So one qubit replaces a whole counting register.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Reset and Qubit Reuse",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "circuit",
+   "beat": "formal",
+   "sources": [
+    "Slide 496",
+    "Slide 497"
+   ],
+   "heading": "Deferring the Measurement",
+   "subheading": "Replace 'if c0 = 1, apply X' with a CNOT",
+   "qubits": 3,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 2,
+     "step": 1
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 2
+    },
+    {
+     "gate": "M",
+     "target": 2,
+     "step": 2
+    }
+   ],
+   "caption": "Same final probabilities as measuring early and feeding forward",
+   "narration": "Instead of measuring qubit zero and then applying a conditional X, we use a CNOT from qubit zero to qubit two. Both qubits are measured at the end. The final probabilities are exactly the same.",
+   "id": "seg_10_s1",
+   "section": "Deferred Measurement",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 496",
+    "Slide 497"
+   ],
+   "heading": "Dynamic versus Deferred",
+   "leftTitle": "Dynamic version",
+   "leftPoints": [
+    "Mid-circuit measurement + feed-forward",
+    "Fewer qubits alive, fewer gates"
+   ],
+   "rightTitle": "Deferred version",
+   "rightPoints": [
+    "Controlled gate + final measurement",
+    "Works without dynamic hardware"
+   ],
+   "narration": "The dynamic version measures mid-way and feeds forward, while the deferred version uses a controlled gate and measures at the end. The dynamic one keeps fewer qubits alive, while the deferred one runs on hardware without dynamic circuits.",
+   "id": "seg_10_s2",
+   "section": "Deferred Measurement",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 496"
+   ],
+   "heading": "Pause and Weigh",
+   "subheading": "Why not always defer?",
+   "steps": [
+    "More qubits stay alive until the end",
+    "Extra two-qubit gates are added",
+    "True dynamic circuits are often more efficient"
+   ],
+   "narration": "Pause: if deferring always works, why not always defer? More qubits must stay alive until the end. Extra two-qubit gates are added. So on capable hardware, true dynamic circuits are often more efficient.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Deferred Measurement",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 482",
+    "Slide 484",
+    "Slide 488",
+    "Slide 493",
+    "Slide 497"
+   ],
+   "heading": "What We Learned",
+   "narration": "Width counts every qubit, ancillas included. Depth counts layers of parallel gates. Errors compound, roughly as one minus epsilon to the n. Dynamic circuits feed results forward and reset qubits for reuse. And deferred measurement swaps feed-forward for controlled gates.",
+   "variant": "recap",
+   "steps": [
+    "Width includes ancillas",
+    "Depth counts parallel layers",
+    "Errors compound: (1 − ε)ⁿ",
+    "Feed-forward and reset",
+    "Deferred = controlled gates"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 487",
+    "Slide 488"
+   ],
+   "heading": "Quick Check",
+   "formula": "100 two-qubit gates, ε = 1%:  P ≈ ?",
+   "explanation": "P ≈ (1 − ε)ⁿ",
+   "points": [
+    "0.99¹⁰⁰",
+    "≈ 0.37"
+   ],
+   "narration": "Quick check: a hundred two-qubit gates, each with one percent error. What is the rough success probability? Zero point nine nine to the hundred. That is only about thirty-seven percent.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Adiabatic Computing, Parallelism & Interference",
+   "subtext": "Where quantum power comes from",
+   "callToAction": "Practise: print depth() and count_ops() before and after transpile()",
+   "narration": "Next class, we look at adiabatic computing, and at where quantum power really comes from: parallelism and interference. Until then, compare a circuit's depth and gate counts before and after transpiling.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 16
+  }
+ ]
+}

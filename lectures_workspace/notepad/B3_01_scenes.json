@@ -1,0 +1,707 @@
+{
+ "classId": "B3_01",
+ "title": "From Classical Physics to Wave–Particle Duality",
+ "moduleId": "B3",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "From Classical Physics to Wave–Particle Duality",
+   "subtitle": "Why the world needed quantum mechanics",
+   "badge": "Beginner · Module B3",
+   "narration": "Around the year nineteen hundred, a handful of experiments broke physics. Light, atoms and electrons refused to behave as expected. Today we see what went wrong, and the strange ideas that fixed it.",
+   "id": "seg_01_s1",
+   "section": "When Classical Physics Broke",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 122"
+   ],
+   "heading": "Expected versus Observed",
+   "leftTitle": "Classical physics expected",
+   "leftPoints": [
+    "Energy flows smoothly",
+    "Light is only a wave",
+    "Particles follow one path"
+   ],
+   "rightTitle": "Experiments showed",
+   "rightPoints": [
+    "Energy comes in packets",
+    "Light also acts as particles",
+    "Particles interfere like waves"
+   ],
+   "narration": "Classical physics expected energy to flow smoothly, but experiments showed it comes in packets. It expected light to be only a wave, but light also acts as particles. And it expected particles to follow one path, yet they interfere like waves.",
+   "id": "seg_01_s2",
+   "section": "When Classical Physics Broke",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 122",
+    "Slide 129",
+    "Slide 132",
+    "Slide 134"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will explain energy quanta and photons. You will describe the double-slit experiment. You will tell a superposition apart from simple ignorance. And you will show amplitudes cancelling, which is the key resource of quantum computers.",
+   "variant": "recap",
+   "steps": [
+    "Explain energy quanta and photons",
+    "Describe the double-slit experiment",
+    "Tell superposition from ignorance",
+    "Show amplitudes cancelling"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "When Classical Physics Broke",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 122",
+    "Slide 123",
+    "Slide 124"
+   ],
+   "heading": "Planck's Quantum",
+   "formula": "E = h · f",
+   "explanation": "Energy is exchanged in packets, called quanta",
+   "points": [
+    "f: the light's frequency, cycles per second",
+    "h ≈ 6.6 × 10⁻³⁴ J·s: Planck's constant",
+    "Tiny h: invisible for big objects, dominant for atoms"
+   ],
+   "narration": "Hot objects glow with colours classical theory predicted wrongly. Planck fixed this by assuming energy comes in packets, called quanta, each with energy h times f. Here f is the frequency, how many wave cycles pass per second. And h, Planck's constant, is so tiny that the packets go unnoticed in daily life, yet dominate inside atoms.",
+   "id": "seg_02_s1",
+   "section": "Energy Comes in Packets",
+   "durationInSeconds": 28
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 123",
+    "Slide 124"
+   ],
+   "heading": "What Quantisation Means",
+   "subheading": "Steps, not a smooth ramp",
+   "steps": [
+    "Energy changes only in whole steps",
+    "Like a staircase rather than a slope",
+    "The same discreteness gives qubits clear 0 and 1 states"
+   ],
+   "narration": "Quantisation means energy changes only in whole steps. It is like a staircase rather than a smooth ramp. That same discreteness is what gives physical qubits two clearly separated states.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "Energy Comes in Packets",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 124"
+   ],
+   "heading": "Energy Scaling in Planck's Relation",
+   "subheading": "Double the frequency: what happens to E?",
+   "steps": [
+    "E = h · f",
+    "h is fixed",
+    "So doubling f doubles the energy of each quantum"
+   ],
+   "narration": "Now, apply Planck's relation: if we double the frequency of electromagnetic radiation, what happens to the energy of each quantum? The energy is h times f. Planck's constant never changes. So doubling the frequency doubles the energy per quantum.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Energy Comes in Packets",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 125",
+    "Slide 126"
+   ],
+   "heading": "The Photoelectric Effect",
+   "leftTitle": "Wave picture predicted",
+   "leftPoints": [
+    "Brighter light ejects electrons",
+    "Any colour works if bright enough"
+   ],
+   "rightTitle": "Experiment showed",
+   "rightPoints": [
+    "Only frequency above a threshold works",
+    "Brighter light just ejects more electrons"
+   ],
+   "narration": "The wave picture predicted that brighter light would eject electrons from metal, but only light above a threshold frequency does. The wave picture said any colour works if it is bright enough, yet brighter light simply ejects more electrons, never faster ones.",
+   "id": "seg_03_s1",
+   "section": "The Photoelectric Effect",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 125",
+    "Slide 126"
+   ],
+   "heading": "Einstein's Explanation",
+   "subheading": "Light is made of photons",
+   "steps": [
+    "Light comes in particles called photons",
+    "Each photon carries energy hf",
+    "One photon frees at most one electron",
+    "Brightness = how many photons arrive"
+   ],
+   "narration": "Einstein explained that light is made of particles, called photons. Each photon carries energy h f. One photon can free at most one electron, and only if its energy is high enough. Brightness just means how many photons arrive each second.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s2",
+   "section": "The Photoelectric Effect",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 126"
+   ],
+   "heading": "Threshold Frequency in Photoelectric Emission",
+   "subheading": "Dim blue light or very bright red light?",
+   "steps": [
+    "Suppose blue is above the metal's threshold, red below",
+    "Each red photon is too weak, however many arrive",
+    "Only the dim blue light ejects electrons"
+   ],
+   "narration": "Suppose blue light is above a metal's threshold frequency and red light is below it. Which one ejects electrons: dim blue or intense red? Each red photon is too weak, however many arrive. So only the dim blue light ejects electrons.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "The Photoelectric Effect",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 127",
+    "Slide 128"
+   ],
+   "heading": "Atoms Have Allowed Energies",
+   "subheading": "Discrete energy levels",
+   "steps": [
+    "Electrons in atoms have only certain energies",
+    "Jumping between levels emits or absorbs one photon",
+    "That photon's energy equals the gap ΔE",
+    "So each element shows its own colours"
+   ],
+   "narration": "Electrons in atoms can only have certain energies, not values in between. When an electron jumps between levels, it emits or absorbs one photon. That photon's energy exactly equals the gap between the levels. So each element shows its own pattern of colours, like a fingerprint.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s1",
+   "section": "Discrete Energy Levels",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 127",
+    "Slide 128"
+   ],
+   "heading": "From Atoms to Qubits",
+   "leftTitle": "In the atom",
+   "leftPoints": [
+    "Lower energy level",
+    "Higher energy level"
+   ],
+   "rightTitle": "In a quantum computer",
+   "rightPoints": [
+    "Used as the state 0",
+    "Used as the state 1"
+   ],
+   "narration": "Many quantum computers pick two energy levels of an atom, or of a tiny superconducting device. The lower level is used as zero, and the higher level as one. Lasers or microwaves tuned to the exact gap move the system between them.",
+   "id": "seg_04_s2",
+   "section": "Discrete Energy Levels",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 128"
+   ],
+   "heading": "Resonant Driving of Quantum Transitions",
+   "subheading": "Why must the drive be tuned exactly?",
+   "steps": [
+    "A jump needs a photon of exactly ΔE",
+    "Energy hf, so one exact frequency",
+    "Other frequencies cannot move the electron"
+   ],
+   "narration": "Why must microwave control pulses be tuned so precisely to the qubit's transition frequency? A jump needs a photon carrying exactly the gap energy. Since energy is h f, that means one exact frequency. Other frequencies cannot make the jump.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Discrete Energy Levels",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 122",
+    "Slide 129",
+    "Slide 130"
+   ],
+   "heading": "Double Slit, One Particle at a Time",
+   "leftTitle": "Each particle",
+   "leftPoints": [
+    "Lands as a single dot",
+    "Like a particle"
+   ],
+   "rightTitle": "Thousands of particles",
+   "rightPoints": [
+    "Build bright and dark stripes",
+    "Like a wave passing both slits"
+   ],
+   "narration": "Fire particles one at a time at a wall with two slits. Each lands on the screen as a single dot, like a particle. But thousands of dots build up bright and dark stripes, as if a wave passed through both slits at once. Those stripes are called interference.",
+   "id": "seg_05_s1",
+   "section": "The Double-Slit Experiment",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 129",
+    "Slide 130"
+   ],
+   "heading": "What the Stripes Mean",
+   "subheading": "An amplitude for each path",
+   "steps": [
+    "Each path has its own amplitude",
+    "The amplitudes add, and can cancel",
+    "Dark stripes: paths cancel; bright: they reinforce"
+   ],
+   "narration": "The lesson is that each path through a slit has its own amplitude. The amplitudes for the two paths add, and they can cancel. Where they cancel, a dark stripe appears; where they reinforce, a bright one.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "The Double-Slit Experiment",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 129",
+    "Slide 130"
+   ],
+   "heading": "Which-Way Measurement and Decoherence",
+   "subheading": "Record which slit each particle used",
+   "steps": [
+    "Now only one path counts for each particle",
+    "No second amplitude to cancel with",
+    "The stripes disappear"
+   ],
+   "narration": "Anticipate the physical outcome: what happens if detectors record exactly which slit each particle passes through? Then only one path counts for each particle. There is no second amplitude to cancel with. So the stripes disappear.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "The Double-Slit Experiment",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 131",
+    "Slide 132",
+    "Slide 133"
+   ],
+   "heading": "Superposition versus a Coin under a Cup",
+   "leftTitle": "Superposition |+⟩",
+   "leftPoints": [
+    "A definite state",
+    "Certain result in the right basis"
+   ],
+   "rightTitle": "Mixture (coin under a cup)",
+   "rightPoints": [
+    "Secretly 0 or 1, unknown",
+    "Random in every basis"
+   ],
+   "narration": "Quantum objects travel like waves and are detected like particles: wave–particle duality. A superposition like ket plus is a definite state, while a mixture is secretly zero or one, we just do not know which. And ket plus gives a certain result in the right basis, while a mixture stays random in every basis.",
+   "id": "seg_06_s1",
+   "section": "Superposition Is a Definite State",
+   "durationInSeconds": 27
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 132",
+    "Slide 133"
+   ],
+   "heading": "Telling Them Apart",
+   "subheading": "Look in a second basis",
+   "steps": [
+    "In the basis {|0⟩, |1⟩}: both give 50/50",
+    "In the basis {|+⟩, |−⟩}: |+⟩ gives '+' every time",
+    "The mixture still gives 50/50"
+   ],
+   "narration": "Read both in the basis ket zero and ket one: each gives fifty-fifty, so they look the same. Now read them in the basis ket plus and ket minus. Ket plus gives plus every time. The mixture is still a fifty-fifty gamble.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "Superposition Is a Definite State",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 132"
+   ],
+   "heading": "Superposition versus Classical Ignorance",
+   "subheading": "\"A qubit in superposition is really 0 or 1\"",
+   "steps": [
+    "That describes a mixture",
+    "A mixture is random in every basis",
+    "|+⟩ is certain in one basis, so the claim is wrong"
+   ],
+   "narration": "Suppose someone claims that a qubit in superposition is really zero or one and we simply don't know yet. Is that claim correct? That description fits a mixture. But a mixture is random in every basis. Ket plus is certain in one basis, so the claim is wrong.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Superposition Is a Definite State",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 134",
+    "Slide 135"
+   ],
+   "heading": "Add Amplitudes, Then Square",
+   "formula": "P = |a₁ + a₂|²",
+   "explanation": "a₁, a₂: the amplitudes of two paths to the same result",
+   "points": [
+    "First add the amplitudes",
+    "Then square the total's size",
+    "Never add the probabilities directly"
+   ],
+   "narration": "When two paths lead to the same result, first add their amplitudes. Only then square the size of the total, to get the probability. We never add the probabilities directly.",
+   "id": "seg_07_s1",
+   "section": "Amplitudes Can Cancel",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 134",
+    "Slide 135"
+   ],
+   "heading": "Two Paths, Each Amplitude ½ in Size",
+   "leftTitle": "Opposite signs: ½ and −½",
+   "leftPoints": [
+    "Sum: 0",
+    "Probability 0: destructive"
+   ],
+   "rightTitle": "Same signs: ½ and ½",
+   "rightPoints": [
+    "Sum: 1",
+    "Probability 1: constructive"
+   ],
+   "narration": "With opposite signs, a half and minus a half add to zero, while with the same signs they add to one. So opposite signs give probability zero, destructive interference, while the same signs give probability one, constructive interference.",
+   "id": "seg_07_s2",
+   "section": "Amplitudes Can Cancel",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 134"
+   ],
+   "heading": "Quantum Amplitudes versus Classical Probabilities",
+   "subheading": "What would classical probabilities predict?",
+   "steps": [
+    "Each path alone: |½|² = ¼",
+    "Classically: ¼ + ¼ = ½",
+    "Classical probability can never reach 0 or 1 here"
+   ],
+   "narration": "Notice the stark contrast: what would ordinary classical probabilities predict for these two paths? Each path alone has probability a quarter. Adding them classically gives one half. Classical probability can never reach zero or one here: only amplitudes can cancel.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Amplitudes Can Cancel",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 136",
+    "Slide 137"
+   ],
+   "heading": "A Miniature Double Slit with Matrices",
+   "subheading": "Start with |0⟩",
+   "steps": [
+    "H then H: |0⟩ → |+⟩ → |0⟩",
+    "H, then Z, then H: |0⟩ → |+⟩ → |−⟩ → |1⟩",
+    "Z only flipped one sign, yet the result flipped"
+   ],
+   "narration": "Use the matrices from Module B1. Apply H to ket zero, giving ket plus; apply H again, and the amplitudes recombine into ket zero. Now put Z in between: H gives ket plus, Z flips one sign to make ket minus, and the second H gives ket one. Z only flipped a sign, yet the final result flipped completely.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s1",
+   "section": "Interference with Matrices",
+   "durationInSeconds": 29
+  },
+  {
+   "type": "bar_chart",
+   "beat": "intuition",
+   "sources": [
+    "Slide 136"
+   ],
+   "heading": "Result of H, Z, H on |0⟩",
+   "subheading": "Reading the final state",
+   "bars": [
+    {
+     "label": "result 0",
+     "value": 0
+    },
+    {
+     "label": "result 1",
+     "value": 1
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "Without Z the bars swap: result 0 every time",
+   "narration": "After H, Z, H, result zero never appears, because its two contributions cancel. Result one appears every time, because its contributions reinforce. This is the engine of quantum algorithms, later in the course.",
+   "id": "seg_08_s2",
+   "section": "Interference with Matrices",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 137"
+   ],
+   "heading": "The Hadamard Gate as an Interferometer",
+   "subheading": "Why does H act like the two slits?",
+   "steps": [
+    "The first H splits |0⟩ into two equal amplitudes",
+    "The middle step can change one amplitude's sign",
+    "The second H recombines them, so they interfere"
+   ],
+   "narration": "In what precise physical sense does the Hadamard gate act just like a double-slit interferometer? The first H splits ket zero into two equal amplitudes, like two paths. The middle step can change the sign of one path. The second H recombines them, so they interfere.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Interference with Matrices",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 138",
+    "Slide 139"
+   ],
+   "heading": "Measuring (|0⟩ + |1⟩)/√2",
+   "subheading": "One definite result per run",
+   "stateLabel": "(|0⟩ + |1⟩)/√2",
+   "outcomes": [
+    {
+     "label": "0",
+     "probability": 0.5
+    },
+    {
+     "label": "1",
+     "probability": 0.5
+    }
+   ],
+   "shots": 100,
+   "caption": "Each run gives one result, with probability |amplitude|²",
+   "narration": "Measure an equal superposition many times. Each run returns one definite result. Zero comes up about half the time, and one the other half, matching the squared amplitudes.",
+   "id": "seg_09_s1",
+   "section": "Measurement Gives One Outcome",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 138",
+    "Slide 139"
+   ],
+   "heading": "What This Means for Computing",
+   "subheading": "Interference must come first",
+   "steps": [
+    "After measuring, the superposition is gone",
+    "So all interference must happen before measuring",
+    "A useful algorithm makes the right answer likely"
+   ],
+   "narration": "After a measurement, the superposition is gone. So all the interference must happen before we measure. A useful quantum algorithm arranges it so that the right answer is the most likely result.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_09_s2",
+   "section": "Measurement Gives One Outcome",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 138"
+   ],
+   "heading": "Amplifying Success Through Repetition",
+   "subheading": "The right answer has probability 2/3",
+   "steps": [
+    "One run may give a wrong answer",
+    "Repeat several times",
+    "The majority answer is right with near certainty"
+   ],
+   "narration": "Suppose an algorithm yields the correct output with probability two thirds. Is that single result useful? A single run may well be wrong. But repeating a few times and taking the majority answer is right with near certainty.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Measurement Gives One Outcome",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 124",
+    "Slide 126",
+    "Slide 128",
+    "Slide 130",
+    "Slide 133",
+    "Slide 135"
+   ],
+   "heading": "What We Learned",
+   "narration": "Energy comes in quanta, E equals h f. Light is made of photons. Atoms have discrete energy levels, and qubits use two of them. Particles travel like waves and land like particles. And amplitudes add before squaring, so they can cancel.",
+   "variant": "recap",
+   "steps": [
+    "Energy comes in quanta: E = hf",
+    "Light is made of photons",
+    "Atoms have discrete levels",
+    "Particles interfere like waves",
+    "Amplitudes add, then square"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_10_s1",
+   "section": "Recap",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 134",
+    "Slide 135"
+   ],
+   "heading": "Quick Check",
+   "formula": "Paths with amplitudes 0.5 and 0.5:  P = ?",
+   "explanation": "Add first, then square",
+   "points": [
+    "0.5 + 0.5 = 1",
+    "P = 1² = 1"
+   ],
+   "narration": "Quick check: two paths to a result have amplitudes zero point five and zero point five. What is the probability? Add first, to get one. Then square: the probability is one.",
+   "id": "seg_10_s2",
+   "section": "Recap",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: The Postulates of Quantum Mechanics",
+   "subtext": "And the Schrödinger equation",
+   "callToAction": "Practise: find the result of H, then Z, then H on |1⟩",
+   "narration": "Next class, we turn these ideas into the four rules of quantum mechanics, and see how states change in time. Until then, work out H, then Z, then H, applied to ket one.",
+   "id": "seg_10_s3",
+   "section": "Recap",
+   "durationInSeconds": 17
+  }
+ ]
+}

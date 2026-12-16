@@ -1,0 +1,816 @@
+{
+ "classId": "B12_01",
+ "title": "Oracles, Query Complexity & Deutsch's Algorithm",
+ "moduleId": "B12",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Oracles, Query Complexity & Deutsch's Algorithm",
+   "subtitle": "The first quantum algorithm that beats classical",
+   "badge": "Beginner · Module B12",
+   "narration": "To check whether a one-bit function is constant, a classical computer must ask it twice. A quantum computer needs to ask only once. Today we see exactly how.",
+   "id": "seg_01_s1",
+   "section": "One Question, Fewer Queries",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 627"
+   ],
+   "heading": "Constant or Balanced?",
+   "leftTitle": "Classical",
+   "leftPoints": [
+    "Evaluate f(0), then f(1)",
+    "Two queries"
+   ],
+   "rightTitle": "Deutsch's algorithm",
+   "rightPoints": [
+    "Query f once, in superposition",
+    "One query"
+   ],
+   "narration": "A classical computer evaluates f of zero and then f of one, while Deutsch's algorithm queries f once, in superposition. So classically we need two queries, but quantumly only one.",
+   "id": "seg_01_s2",
+   "section": "One Question, Fewer Queries",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 619",
+    "Slide 621",
+    "Slide 623",
+    "Slide 627"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will explain query complexity. You will build bit oracles and phase oracles. You will run Deutsch's algorithm step by step. And you will explain why one query is enough.",
+   "variant": "recap",
+   "steps": [
+    "Explain query complexity",
+    "Build bit and phase oracles",
+    "Run Deutsch's algorithm",
+    "Explain why one query suffices"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "One Question, Fewer Queries",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 618",
+    "Slide 619",
+    "Slide 620"
+   ],
+   "heading": "The Black-Box Model",
+   "subheading": "We may ask, but not look inside",
+   "steps": [
+    "The oracle computes f for us",
+    "We never see how f is implemented",
+    "We count how many times we call it",
+    "That count is the query complexity"
+   ],
+   "narration": "An oracle computes a function f for us. We never see how f is implemented inside. We only count how many times we call it. That count is the query complexity.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s1",
+   "section": "The Black-Box Model",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 619",
+    "Slide 620"
+   ],
+   "heading": "Why Count Queries?",
+   "leftTitle": "Counting internal gates",
+   "leftPoints": [
+    "Depends on how f is built",
+    "Hard to compare fairly"
+   ],
+   "rightTitle": "Counting queries",
+   "rightPoints": [
+    "Independent of f's internals",
+    "Clean, provable comparisons"
+   ],
+   "narration": "Counting internal gates depends on how f happens to be built, while counting queries does not. Gate counts are hard to compare fairly, but query counts allow clean, provable comparisons between classical and quantum methods.",
+   "id": "seg_02_s2",
+   "section": "The Black-Box Model",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 619"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why forbid peeking inside the oracle?",
+   "steps": [
+    "Peeking could reveal the answer directly",
+    "Then no algorithm would be needed",
+    "Strict rules keep the comparison fair"
+   ],
+   "narration": "Pause: why are we not allowed to peek inside the oracle? Peeking could reveal the answer directly. Then no algorithm would be needed at all. The strict rules keep the comparison fair.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "The Black-Box Model",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 621",
+    "Slide 622"
+   ],
+   "heading": "Bit Oracles",
+   "formula": "Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩",
+   "explanation": "XOR the function's value into an output qubit",
+   "points": [
+    "Input |x⟩ kept unchanged",
+    "Output y XORed with f(x)",
+    "Reversible, so it is unitary"
+   ],
+   "narration": "A bit oracle keeps the input x unchanged. It XORs the value f of x into an output qubit y. Because nothing is lost, the operation is reversible, as every quantum gate must be.",
+   "id": "seg_03_s1",
+   "section": "Bit Oracles",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 621",
+    "Slide 622"
+   ],
+   "heading": "Building Bit Oracles",
+   "subheading": "From reversible logic",
+   "steps": [
+    "f(x) = x₀ AND x₁: a Toffoli onto y",
+    "f(x) = x for one bit: a CNOT onto y",
+    "Bigger f: Toffolis and CNOTs combined"
+   ],
+   "narration": "If f is the AND of two input bits, the oracle is a Toffoli onto the output. If f simply copies a single input bit, the oracle is a CNOT. Larger functions combine Toffolis and CNOTs.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_03_s2",
+   "section": "Bit Oracles",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 621"
+   ],
+   "heading": "Pause and Build",
+   "subheading": "One-bit f(x) = NOT x",
+   "steps": [
+    "CNOT from x to y gives y ⊕ x",
+    "Then X on y gives y ⊕ x ⊕ 1",
+    "That is y ⊕ NOT x"
+   ],
+   "narration": "Pause: how would you build the oracle for f of x equal to NOT x? A CNOT from x to y gives y XOR x. Then an X on y adds one more flip. That gives y XOR NOT x, exactly as required.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Bit Oracles",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 623",
+    "Slide 624"
+   ],
+   "heading": "Phase Oracles",
+   "formula": "Uf|x⟩ = (−1)^f(x)|x⟩",
+   "explanation": "Marked inputs get a minus sign",
+   "points": [
+    "f(x) = 0: unchanged",
+    "f(x) = 1: sign flipped",
+    "Sizes unchanged: invisible until interference"
+   ],
+   "narration": "A phase oracle changes only signs. If f of x is zero, the input is unchanged. If f of x is one, its sign flips. Since sizes never change, the marking is invisible until a later interference step.",
+   "id": "seg_04_s1",
+   "section": "Phase Oracles",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 618",
+    "Slide 623"
+   ],
+   "heading": "Marking the Input 11",
+   "subheading": "f(x) = 1 only for x = 11",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "CZ",
+     "control": 0,
+     "target": 1,
+     "step": 1
+    }
+   ],
+   "caption": "CZ: |11⟩ → −|11⟩, all other inputs unchanged",
+   "narration": "Hadamards spread two qubits over all four inputs. Then a CZ acts as the phase oracle. It flips the sign of one one only, leaving the other three inputs unchanged.",
+   "id": "seg_04_s2",
+   "section": "Phase Oracles",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 623",
+    "Slide 624"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Measure right after the CZ?",
+   "steps": [
+    "Every amplitude still has size 1/2",
+    "Each outcome still has probability 1/4",
+    "The mark is invisible without interference"
+   ],
+   "narration": "Pause: if we measured right after the CZ, could we spot the marked input? Every amplitude still has size one half. So every outcome still has probability one quarter. Without interference, the mark is invisible.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Phase Oracles",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 625",
+    "Slide 626"
+   ],
+   "heading": "Bit Oracle + |−⟩ = Phase Oracle",
+   "formula": "Uf|x⟩|−⟩ = (−1)^f(x)|x⟩|−⟩",
+   "explanation": "Phase kickback moves f(x) onto the input",
+   "points": [
+    "Output qubit prepared in |−⟩",
+    "f(x) = 1 flips |−⟩, giving −|−⟩",
+    "The sign kicks back onto |x⟩"
+   ],
+   "narration": "Prepare the output qubit in ket minus. If f of x is one, the oracle flips it, and flipping ket minus just gives minus ket minus. That minus sign kicks back onto the input. So the bit oracle acts as a phase oracle.",
+   "id": "seg_05_s1",
+   "section": "From Bit Oracle to Phase Oracle",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 625"
+   ],
+   "heading": "Checking Both Cases",
+   "subheading": "|−⟩ = (|0⟩ − |1⟩)/√2",
+   "steps": [
+    "f(x) = 0: |−⟩ untouched, sign +1",
+    "f(x) = 1: (|1⟩ − |0⟩)/√2 = −|−⟩",
+    "Either way the output stays |−⟩"
+   ],
+   "narration": "If f of x is zero, the output stays ket minus, with sign plus one. If f of x is one, the output becomes ket one minus ket zero, which is minus ket minus. Either way, the output qubit itself stays ket minus.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "From Bit Oracle to Phase Oracle",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 625",
+    "Slide 626"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why is this trick so useful?",
+   "steps": [
+    "Oracles are usually built as bit oracles",
+    "Algorithms usually want phase oracles",
+    "One |−⟩ converts with no redesign"
+   ],
+   "narration": "Pause: why is this conversion so useful? Oracles are naturally built from reversible logic, as bit oracles. But most algorithms want phase oracles. A single output qubit in ket minus converts one into the other, with no redesign.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "From Bit Oracle to Phase Oracle",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 628",
+    "Slide 629"
+   ],
+   "heading": "All Four One-Bit Functions",
+   "leftTitle": "Constant",
+   "leftPoints": [
+    "f₁(x) = 0",
+    "f₂(x) = 1"
+   ],
+   "rightTitle": "Balanced",
+   "rightPoints": [
+    "f₃(x) = x",
+    "f₄(x) = NOT x"
+   ],
+   "narration": "The constant function f one always outputs zero, while the balanced f three copies its input. The constant f two always outputs one, while the balanced f four outputs NOT x.",
+   "id": "seg_06_s1",
+   "section": "Deutsch's Problem",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 628"
+   ],
+   "heading": "Their Oracles",
+   "subheading": "Output qubit y",
+   "steps": [
+    "f₁ = 0: no gate",
+    "f₂ = 1: X on y",
+    "f₃ = x: CNOT from x to y",
+    "f₄ = NOT x: CNOT, then X on y"
+   ],
+   "narration": "The constant zero function needs no gate at all. The constant one function is an X on the output. The identity function is a CNOT. And NOT x is a CNOT followed by an X.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s2",
+   "section": "Deutsch's Problem",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 629"
+   ],
+   "heading": "Pause and Count",
+   "subheading": "Classically, is one query ever enough?",
+   "steps": [
+    "Suppose f(0) = 0",
+    "f could be f₁ (constant) or f₃ (balanced)",
+    "We must also query f(1): two queries"
+   ],
+   "narration": "Pause: classically, could one query ever settle it? Suppose we learn f of zero equals zero. Then f could be the constant f one, or the balanced f three. So we must also query f of one, two queries in total.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Deutsch's Problem",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 630",
+    "Slide 631"
+   ],
+   "heading": "Preparing the Input",
+   "subheading": "Start in |0⟩|1⟩, then Hadamards",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "X",
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 1
+    }
+   ],
+   "caption": "|0⟩|1⟩ → |+⟩|−⟩",
+   "narration": "Both qubits start in zero, so X sets the second to ket one. Then Hadamards on both give ket plus on the first qubit. And ket minus on the second.",
+   "id": "seg_07_s1",
+   "section": "Preparing the Input",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 630",
+    "Slide 631"
+   ],
+   "heading": "What Each Qubit Does",
+   "subheading": "|+⟩|−⟩ = ½(|0⟩ + |1⟩)(|0⟩ − |1⟩)",
+   "steps": [
+    "First qubit |+⟩: queries x = 0 and x = 1 together",
+    "Second qubit |−⟩: turns Uf into a phase oracle",
+    "Reused in Deutsch–Jozsa and Bernstein–Vazirani"
+   ],
+   "narration": "The first qubit, in ket plus, queries both inputs together. The second, in ket minus, turns the oracle into a phase oracle. This same preparation returns in Deutsch–Jozsa and Bernstein–Vazirani.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "Preparing the Input",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 630"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "What if the second qubit started in |0⟩?",
+   "steps": [
+    "H|0⟩ = |+⟩, not |−⟩",
+    "X|+⟩ = |+⟩: no sign appears",
+    "No kickback, so no answer"
+   ],
+   "narration": "Pause: what if we forgot the X, so the second qubit started in zero? The Hadamard would give ket plus, not ket minus. Flipping ket plus changes nothing, so no sign appears. Without kickback, there is no answer.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Preparing the Input",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 632",
+    "Slide 633"
+   ],
+   "heading": "After One Oracle Call",
+   "subheading": "The first qubit, normalised",
+   "steps": [
+    "(−1)^f(0)|0⟩ + (−1)^f(1)|1⟩",
+    "Same signs if f(0) = f(1)",
+    "Opposite signs if f(0) ≠ f(1)"
+   ],
+   "narration": "After one call, the first qubit carries minus one to the f of zero on ket zero, and minus one to the f of one on ket one. If f of zero equals f of one, the signs match. If they differ, the signs are opposite.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s1",
+   "section": "One Oracle Call",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 632",
+    "Slide 633"
+   ],
+   "heading": "Where the Answer Lives",
+   "leftTitle": "f constant",
+   "leftPoints": [
+    "Signs match",
+    "First qubit: ±|+⟩"
+   ],
+   "rightTitle": "f balanced",
+   "rightPoints": [
+    "Signs differ",
+    "First qubit: ±|−⟩"
+   ],
+   "narration": "For a constant function the signs match, while for a balanced function they differ. So the first qubit becomes ket plus, up to a global sign, or ket minus. The global sign never matters.",
+   "id": "seg_08_s2",
+   "section": "One Oracle Call",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 632"
+   ],
+   "heading": "Pause and Trace",
+   "subheading": "f(x) = NOT x: f(0) = 1, f(1) = 0",
+   "steps": [
+    "Signs: (−1)¹ = −1 on |0⟩, (−1)⁰ = +1 on |1⟩",
+    "First qubit: (−|0⟩ + |1⟩)/√2 = −|−⟩",
+    "Balanced → ±|−⟩, as expected"
+   ],
+   "narration": "Pause: what happens for the NOT function? Ket zero gets minus one, and ket one gets plus one. So the first qubit is minus ket zero plus ket one, which is minus ket minus. Balanced, as expected.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "One Oracle Call",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "circuit",
+   "beat": "example",
+   "sources": [
+    "Slide 627",
+    "Slide 634"
+   ],
+   "heading": "Deutsch's Algorithm with f(x) = x",
+   "subheading": "The oracle is a CNOT",
+   "qubits": 2,
+   "gates": [
+    {
+     "gate": "X",
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 1
+    },
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 1
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 2
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 3
+    },
+    {
+     "gate": "M",
+     "target": 0,
+     "step": 4
+    }
+   ],
+   "caption": "Output 0 → constant, output 1 → balanced",
+   "narration": "Prepare ket plus and ket minus. The single oracle call is a CNOT, for f of x equal to x. A final Hadamard on the first qubit converts its phase into a bit. Then we measure it.",
+   "id": "seg_09_s1",
+   "section": "Readout by Interference",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "measurement",
+   "beat": "intuition",
+   "sources": [
+    "Slide 634",
+    "Slide 635"
+   ],
+   "heading": "The Result",
+   "subheading": "f(x) = x is balanced",
+   "stateLabel": "H(±|−⟩) = ±|1⟩",
+   "outcomes": [
+    {
+     "label": "0 (constant)",
+     "probability": 0
+    },
+    {
+     "label": "1 (balanced)",
+     "probability": 1
+    }
+   ],
+   "shots": 100,
+   "caption": "Deterministic: one query, no error",
+   "narration": "Run it many times. Outcome zero, meaning constant, never appears. Outcome one, meaning balanced, appears every time, after just one oracle call.",
+   "id": "seg_09_s2",
+   "section": "Readout by Interference",
+   "durationInSeconds": 12
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 634",
+    "Slide 635"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Swap the oracle for f(x) = 1 (an X on q1)",
+   "steps": [
+    "f is constant",
+    "First qubit ends in ±|+⟩",
+    "Final H gives 0 every time"
+   ],
+   "narration": "Pause: replace the CNOT with an X on the second qubit, the constant one function. What do we measure? F is constant, so the first qubit ends in ket plus. The final Hadamard gives zero, every time.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Readout by Interference",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 627",
+    "Slide 634"
+   ],
+   "heading": "Small Saving, Big Idea",
+   "leftTitle": "Deutsch's algorithm",
+   "leftPoints": [
+    "2 queries → 1",
+    "A tiny problem"
+   ],
+   "rightTitle": "Later algorithms",
+   "rightPoints": [
+    "Savings grow with input size",
+    "Same recipe, scaled up"
+   ],
+   "narration": "Deutsch's algorithm saves just one query, two down to one, while later algorithms save far more as inputs grow. The problem here is tiny, but those algorithms reuse the same recipe, scaled up.",
+   "id": "seg_10_s1",
+   "section": "Why This Tiny Algorithm Matters",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 627",
+    "Slide 632"
+   ],
+   "heading": "The Recipe",
+   "subheading": "Superposition, kickback, interference",
+   "steps": [
+    "Superposition: query both inputs at once",
+    "Kickback: write f into a relative phase",
+    "Interference: turn that phase into a bit",
+    "Answer a global property, not each value"
+   ],
+   "narration": "Superposition queries both inputs at once. Kickback writes f into a relative phase. Interference turns that phase into a bit. And the answer is a global property, constant or balanced, not each value.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s2",
+   "section": "Why This Tiny Algorithm Matters",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 632"
+   ],
+   "heading": "Pause and Clarify",
+   "subheading": "Did we learn f(0) and f(1)?",
+   "steps": [
+    "No: only whether they are equal",
+    "That is f(0) ⊕ f(1)",
+    "A global property, from one query"
+   ],
+   "narration": "Pause: after running Deutsch's algorithm, do we know f of zero and f of one? No, only whether they are equal. That is f of zero XOR f of one. A global property, learned from one query.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Why This Tiny Algorithm Matters",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 620",
+    "Slide 624",
+    "Slide 626",
+    "Slide 633",
+    "Slide 635"
+   ],
+   "heading": "What We Learned",
+   "narration": "Query complexity counts oracle calls. A bit oracle XORs f of x into an output. A phase oracle multiplies by minus one to the f of x. An output qubit in ket minus turns one into the other. And Deutsch's algorithm reads zero for constant and one for balanced.",
+   "variant": "recap",
+   "steps": [
+    "Query complexity counts oracle calls",
+    "Bit oracle: y ⊕ f(x)",
+    "Phase oracle: (−1)^f(x)",
+    "|−⟩ output gives kickback",
+    "Deutsch: 0 constant, 1 balanced"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 628",
+    "Slide 634"
+   ],
+   "heading": "Quick Check",
+   "formula": "f(0) = 1, f(1) = 1:  Deutsch's output = ?",
+   "explanation": "Equal values mean constant",
+   "points": [
+    "f(0) = f(1): constant",
+    "Output 0"
+   ],
+   "narration": "Quick check: f of zero is one and f of one is one. What does Deutsch's algorithm output? The two values are equal, so f is constant. The output is zero.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Deutsch–Jozsa & Bernstein–Vazirani",
+   "subtext": "From one bit to n bits",
+   "callToAction": "Practise: run Deutsch's algorithm for all four oracles in Qiskit",
+   "narration": "Next class, we scale up to n bits, with Deutsch–Jozsa and Bernstein–Vazirani. Until then, run Deutsch's algorithm for all four oracles in Qiskit.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 12
+  }
+ ]
+}

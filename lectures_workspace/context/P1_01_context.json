@@ -1,0 +1,346 @@
+{
+  "classId": "P1_01",
+  "classTitle": "Essential Complex Numbers & Quantum Phase",
+  "moduleId": "P1",
+  "searchTermsUsed": [
+    "essential",
+    "complex",
+    "numbers",
+    "quantum",
+    "phase"
+  ],
+  "relevantSlidesCount": 55,
+  "topRelevantSlides": [
+    {
+      "slideNumber": 11,
+      "score": 5,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  MODULE P1 OVERVIEW  ·  ~6 HRS",
+        "Essential Linear Algebra",
+        "The mathematical language of quantum computing  —  each topic is explained in depth on the following slides",
+        "1",
+        "Complex numbers",
+        "A complex number a + bi has real and imaginary parts and can be written in polar form re^(iθ). Quantum amplitudes are complex: the magnitude sets probability, the angle (phase) drives interference. Covers conjugates, modulus and Euler's formula.",
+        "2",
+        "Vectors & vector spaces",
+        "A quantum state is a column vector in a complex vector space. Covers basis vectors, linear combinations, span and linear independence — the language behind saying a qubit is 'a combination of |0⟩ and |1⟩'.",
+        "3",
+        "Inner products, norms & orthogonality",
+        "The inner product ⟨a|b⟩ measures the overlap of two states; its squared magnitude gives measurement probabilities. Valid states have length 1 (normalisation). Orthogonal states are perfectly distinguishable.",
+        "4",
+        "Matrices & matrix operations",
+        "Quantum gates are matrices acting on state vectors. Covers matrix multiplication, transpose, conjugate transpose (†), inverse and identity, and why the order of matrix products mirrors the order of gates in a circuit.",
+        "5",
+        "Unitary & Hermitian matrices",
+        "Unitary matrices (U†U = I) preserve vector length, so every gate is unitary and reversible. Hermitian matrices (H = H†) have real eigenvalues and represent measurable quantities (observables) such as energy.",
+        "6",
+        "Eigenvalues, eigenvectors & tensor products",
+        "Eigenvectors are the states a measurement can land on; eigenvalues are the results. The tensor (Kronecker) product ⊗ combines single-qubit spaces: n qubits need a vector of 2ⁿ complex numbers.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "11",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 12,
+      "score": 5,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 1 OF 6  ·  INTRODUCTION",
+        "P1.1  Complex numbers",
+        "Module P1: Essential Linear Algebra  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "A complex number has two parts: a real part and an imaginary part. It is written z = a + bi, where a and b are ordinary real numbers and i is the imaginary unit defined by i² = −1. You can picture z as a point on a flat plane: a is how far it sits along the horizontal (real) axis and b is how far it sits up the vertical (imaginary) axis. This picture is called the complex plane.\nThe same point can also be described by its distance from the origin, r = |z| = √(a² + b²), and the angle θ it makes with the real axis. This gives the polar form z = r·e^(iθ). In quantum computing every amplitude of a qubit is a complex number: its size r decides the probability of an outcome (through r²), and its angle θ — called the phase — decides how that amplitude combines with others when they interfere.",
+        "WHY IT MATTERS",
+        "Every quantum state is a list of complex amplitudes. Probabilities come from their magnitudes, but the interesting behaviour — interference, cancellation and the speedups of quantum algorithms — comes from their phases. A learner who is comfortable moving between a + bi and r·e^(iθ) can read any gate matrix and follow any quantum algorithm step by step.",
+        "WORKED EXAMPLE",
+        "z = 1/√2 + i/√2\n|z|² = 1/2 + 1/2 = 1\nPolar form: z = e^(iπ/4)\n→ magnitude 1, phase 45°",
+        "HOW TO READ IT",
+        "The number 1/√2 + i/√2 sits at 45° on the complex plane at distance 1 from the origin. Squaring its magnitude gives 1, and its polar form e^(iπ/4) shows the 45° phase — exactly the phase added by a T gate.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "12",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 13,
+      "score": 5,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 1 OF 4  ·  EXPLAINED",
+        "P1.1  Complex numbers",
+        "Module P1: Essential Linear Algebra",
+        "1",
+        "Arithmetic with complex numbers",
+        "WHAT IT SAYS",
+        "Addition works part by part: (a+bi) + (c+di) = (a+c) + (b+d)i. Multiplication uses i² = −1: (a+bi)(c+di) = (ac − bd) + (ad + bc)i. These two rules are all that is needed to multiply gate matrices by state vectors by hand.\nTo multiply, treat i like an ordinary symbol, expand the brackets as in normal algebra, and then replace every i² with −1. Collect the real terms together and the imaginary terms together. Division is done by multiplying the top and bottom by the conjugate of the bottom, which makes the denominator a real number.\nGoing deeper: A useful habit is to check results by converting to polar form: magnitudes multiply and angles add when complex numbers are multiplied. For example, (1 + i) has magnitude √2 and angle 45°, so (1 + i)² must have magnitude 2 and angle 90°, which is 2i. This polar view is exactly how phases accumulate when several phase gates act in a row on a qubit.",
+        "EXAMPLE",
+        "(2 + 3i)(1 − i)\n= 2 − 2i + 3i − 3i²\n= 2 + i + 3\n= 5 + i",
+        "WHAT THE EXAMPLE SHOWS",
+        "Expanding the brackets gives four terms; replacing 3i² by −3 and collecting like terms leaves 5 + i.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "13",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 16,
+      "score": 5,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 2 OF 4  ·  POINTS TO REMEMBER",
+        "P1.1  Complex numbers",
+        "Module P1: Essential Linear Algebra",
+        "2",
+        "Conjugate and magnitude",
+        "z* = a − bi mirrors z across the real axis.",
+        "Flipping the sign of the imaginary part reflects the point across the real axis. The angle θ becomes −θ while the distance from the origin stays the same.",
+        "|z|² = a² + b² is always ≥ 0.",
+        "Because |z|² is a sum of two squares of real numbers, it can never be negative. This makes it safe to interpret as a probability.",
+        "Probability of an outcome = |amplitude|².",
+        "The Born rule says the chance of an outcome equals the squared magnitude of its amplitude. Phases do not affect this number directly; only the magnitude does.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "16",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 17,
+      "score": 5,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 3 OF 4  ·  EXPLAINED",
+        "P1.1  Complex numbers",
+        "Module P1: Essential Linear Algebra",
+        "3",
+        "Euler's formula",
+        "WHAT IT SAYS",
+        "Euler's formula e^(iθ) = cos θ + i·sin θ connects exponentials with angles. It lets us write any complex number of length 1 as e^(iθ), a point on the unit circle at angle θ. Common values: e^(i·0) = 1, e^(iπ/2) = i, e^(iπ) = −1.\nEuler's formula lets us replace awkward sine-and-cosine expressions with a single exponential. Multiplying two such numbers simply adds their angles: e^(iα)·e^(iβ) = e^(i(α+β)). This is why phase gates combine so neatly: applying T twice (45° + 45°) gives S (90°), and S twice gives Z (180°).\nGoing deeper: Euler's formula also explains why phases 'wrap around': adding 360° (2π) to an angle gives the same complex number, since e^(i(θ+2π)) = e^(iθ). Gate phases are therefore always understood modulo 2π. In algorithms such as phase estimation, the unknown phase is written as e^(2πiθ) with θ between 0 and 1, which relies on exactly this periodic behaviour.",
+        "EXAMPLE",
+        "θ = π/2:\ne^(iπ/2) = cos 90° + i sin 90°\n        = 0 + i = i\n(the phase of the S gate)",
+        "WHAT THE EXAMPLE SHOWS",
+        "Substituting θ = 90° gives cos 90° = 0 and sin 90° = 1, so e^(iπ/2) equals i — the phase of the S gate.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "17",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 18,
+      "score": 5,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 3 OF 4  ·  POINTS TO REMEMBER",
+        "P1.1  Complex numbers",
+        "Module P1: Essential Linear Algebra",
+        "3",
+        "Euler's formula",
+        "e^(iθ) always has magnitude 1 (lies on the unit circle).",
+        "Since cos²θ + sin²θ = 1, every number of the form e^(iθ) has length exactly 1. These numbers lie on a circle of radius 1 around the origin.",
+        "Multiplying exponentials adds angles.",
+        "Multiplying e^(iα) by e^(iβ) gives e^(i(α+β)): the angles simply add. This is why consecutive phase gates combine by adding their angles.",
+        "Key values: e^(iπ/4) (T), e^(iπ/2) = i (S), e^(iπ) = −1 (Z).",
+        "The T, S and Z gates add phases of 45°, 90° and 180° to |1⟩. Remembering these three values makes many circuits easy to evaluate by hand.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "18",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 19,
+      "score": 5,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 4 OF 4  ·  EXPLAINED",
+        "P1.1  Complex numbers",
+        "Module P1: Essential Linear Algebra",
+        "4",
+        "Multiplying by a phase rotates",
+        "WHAT IT SAYS",
+        "Multiplying any number by e^(iθ) keeps its length but rotates it by θ around the origin. In quantum circuits, phase gates (Z, S, T, Rz) do exactly this to the |1⟩ amplitude: the probability stays the same, but the angle changes and alters later interference.\nWhen a phase gate acts on a qubit, it multiplies only the |1⟩ amplitude by e^(iθ). Measuring immediately in the Z basis shows no change, because magnitudes are unchanged. But if another gate (such as H) mixes the amplitudes afterwards, the rotated phase changes which outcomes add up and which cancel. This is how algorithms store information in phases and later reveal it.\nGoing deeper: A good way to see this is to track a qubit through H, then a phase gate, then H again. Without the phase gate, H·H returns |0⟩ with certainty. With a Z gate in the middle, the result becomes |1⟩ with certainty. The phase gate alone changed no probabilities, but after the second Hadamard it completely changed the outcome. Algorithms are built from exactly this effect.",
+        "EXAMPLE",
+        "z = 1 (angle 0°)\nz·e^(iπ/2) = i  (angle 90°)\nz·e^(iπ) = −1  (angle 180°)\n|z| = 1 every time",
+        "WHAT THE EXAMPLE SHOWS",
+        "Each multiplication by a phase moves the number around the unit circle, yet its length stays exactly 1.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "19",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 20,
+      "score": 5,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 4 OF 4  ·  POINTS TO REMEMBER",
+        "P1.1  Complex numbers",
+        "Module P1: Essential Linear Algebra",
+        "4",
+        "Multiplying by a phase rotates",
+        "A phase changes direction, not length, of an amplitude.",
+        "Multiplying by e^(iθ) rotates the amplitude around the origin without changing its length. So the 'size' of each amplitude is preserved while its direction changes.",
+        "Z-basis probabilities are unaffected by phase gates alone.",
+        "Measurement in the Z basis looks only at magnitudes, which phase gates never change. A phase gate followed immediately by a Z measurement therefore looks like it did nothing.",
+        "Phases become visible after interference (e.g. an H gate).",
+        "Gates such as H combine amplitudes, and then their phases decide whether they add or cancel. This is how hidden phase information becomes a visible change in measurement results.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "20",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 14,
+      "score": 4,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 1 OF 4  ·  POINTS TO REMEMBER",
+        "P1.1  Complex numbers",
+        "Module P1: Essential Linear Algebra",
+        "1",
+        "Arithmetic with complex numbers",
+        "Always simplify i² = −1, i³ = −i, i⁴ = 1.",
+        "Powers of i repeat in a cycle of four: i, −1, −i, 1. So any power can be simplified by dividing the exponent by 4 and keeping the remainder. For example, i⁷ = i³ = −i.",
+        "Keep real and imaginary parts separate when adding.",
+        "When adding, real parts are added only to real parts and imaginary parts only to imaginary parts, just like adding x- and y-coordinates of points. Mixing them is a common beginner error.",
+        "Division: multiply numerator and denominator by the conjugate.",
+        "Dividing by c + di is easiest after multiplying top and bottom by c − di. The bottom becomes c² + d², a real number, so the result can be written cleanly as a + bi.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "14",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 15,
+      "score": 4,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 2 OF 4  ·  EXPLAINED",
+        "P1.1  Complex numbers",
+        "Module P1: Essential Linear Algebra",
+        "2",
+        "Conjugate and magnitude",
+        "WHAT IT SAYS",
+        "The conjugate z* flips the sign of the imaginary part: (a + bi)* = a − bi. Multiplying a number by its conjugate always gives a real, non-negative number: z·z* = a² + b² = |z|². This is how a complex amplitude is turned into a real probability.\nThe magnitude |z| is the distance of z from the origin on the complex plane. In quantum mechanics, the probability of an outcome equals the squared magnitude of its amplitude, |z|² = z·z*. Because z·z* is always real and never negative, it can safely be used as a probability. Conjugates also appear in the inner product (bra vectors are conjugated kets).\nGoing deeper: Geometrically, the conjugate is the mirror image of z across the horizontal axis, so z and z* have the same length but opposite angles. In quantum computing, conjugates appear whenever we turn a ket into a bra, and the product of an amplitude with its conjugate is exactly the probability of that outcome. This is why probabilities are always real and never negative.",
+        "EXAMPLE",
+        "z = 0.6 + 0.8i\nz* = 0.6 − 0.8i\n|z|² = 0.36 + 0.64 = 1\n→ probability 1",
+        "WHAT THE EXAMPLE SHOWS",
+        "The amplitude 0.6 + 0.8i has squared magnitude 0.36 + 0.64 = 1, so this outcome would be certain.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "15",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 21,
+      "score": 4,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 2 OF 6  ·  INTRODUCTION",
+        "P1.2  Vectors & vector spaces",
+        "Module P1: Essential Linear Algebra  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "A vector is an ordered list of numbers, usually written as a column. A vector space is the collection of all vectors of a given size together with two operations: adding vectors and multiplying them by numbers (scalars). In quantum computing the scalars are complex numbers, so we work in complex vector spaces.\nThe state of one qubit is a vector with two complex entries, such as [α, β]ᵀ. Two qubits need four entries and n qubits need 2ⁿ entries. The standard building blocks are the basis vectors |0⟩ = [1, 0]ᵀ and |1⟩ = [0, 1]ᵀ; every single-qubit state is a combination α|0⟩ + β|1⟩ of these two. Thinking of states as vectors turns quantum mechanics into concrete arithmetic that a computer can do.",
+        "WHY IT MATTERS",
+        "Every simulator, every SDK and every textbook stores quantum states as vectors. Understanding vectors makes superposition concrete (it is just a linear combination), explains why simulation memory doubles with each extra qubit, and prepares learners to write their own NumPy simulations of small circuits.",
+        "WORKED EXAMPLE",
+        "|0⟩ = [1, 0]ᵀ   |1⟩ = [0, 1]ᵀ\n|ψ⟩ = 0.6|0⟩ + 0.8i|1⟩\n    = [0.6, 0.8i]ᵀ",
+        "HOW TO READ IT",
+        "|ψ⟩ = 0.6|0⟩ + 0.8i|1⟩ simply means the column vector [0.6, 0.8i]ᵀ: the first entry is the amplitude of |0⟩ and the second is the amplitude of |1⟩.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "21",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 31,
+      "score": 4,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 3 OF 6  ·  KEY CONCEPT 1 OF 4  ·  EXPLAINED",
+        "P1.3  Inner products, norms & orthogonality",
+        "Module P1: Essential Linear Algebra",
+        "1",
+        "Computing an inner product",
+        "WHAT IT SAYS",
+        "Conjugate the entries of the first vector, multiply entry by entry with the second vector, then sum. Forgetting to conjugate is the most common mistake and gives wrong answers whenever complex numbers are involved.\nIn Dirac notation, the conjugation happens automatically when you turn a ket into a bra. The inner product is linear in the second vector and conjugate-linear in the first. Swapping the order gives the complex conjugate: ⟨b|a⟩ = ⟨a|b⟩*. The magnitude is the same either way, so probabilities do not depend on order.\nGoing deeper: The inner product is linear in its second argument: ⟨a|(b + c)⟩ = ⟨a|b⟩ + ⟨a|c⟩. This makes it easy to compute overlaps with superpositions term by term. In practice, the inner product of two states is the core of fidelity measurements, kernel methods in quantum machine learning and the Born rule for measurement probabilities.",
+        "EXAMPLE",
+        "a = [1, i]ᵀ/√2, b = [1, 1]ᵀ/√2\n⟨a|b⟩ = (1·1 + (−i)·1)/2\n      = (1 − i)/2",
+        "WHAT THE EXAMPLE SHOWS",
+        "Conjugating the first vector changes i to −i, giving an inner product of (1 − i)/2 with magnitude² = 0.5.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "31",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 24,
+      "score": 3,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 2 OF 6  ·  KEY CONCEPT 2 OF 4  ·  EXPLAINED",
+        "P1.2  Vectors & vector spaces",
+        "Module P1: Essential Linear Algebra",
+        "2",
+        "Linear combinations = superposition",
+        "WHAT IT SAYS",
+        "A linear combination multiplies vectors by numbers and adds them. In quantum language, a linear combination of basis states is called a superposition. The numbers in front (amplitudes) tell how much of each basis state is present.\nSuperposition is therefore not mysterious mathematically: it is simply adding vectors. What is special is the physical meaning — the amplitudes decide measurement probabilities and they can interfere. Any vector, once normalised, is a valid quantum state, so there are infinitely many possible superpositions of a single qubit.\nGoing deeper: Because any normalised vector is allowed, a single qubit has a continuous family of possible states, not just |0⟩, |1⟩ and 50/50 mixtures. Amplitudes such as 0.6 and 0.8i are just as valid as 1/√2. Choosing amplitudes carefully — through rotation gates — is how we prepare the specific states that algorithms and machine-learning models need.",
+        "EXAMPLE",
+        "|+⟩ = (1/√2)|0⟩ + (1/√2)|1⟩\n    = [0.707, 0.707]ᵀ",
+        "WHAT THE EXAMPLE SHOWS",
+        "|+⟩ is an equal-weight combination of |0⟩ and |1⟩, which gives the column vector [0.707, 0.707].",
+        "Quantum Computing Program — Beginner to Advanced",
+        "24",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 30,
+      "score": 3,
+      "text": [
+        "LEVEL 00 · PREREQUISITES  ·  P1  ·  TOPIC 3 OF 6  ·  INTRODUCTION",
+        "P1.3  Inner products, norms & orthogonality",
+        "Module P1: Essential Linear Algebra  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "The inner product takes two vectors and produces a single complex number that measures how much they overlap. In Dirac notation it is written ⟨a|b⟩ and computed by conjugating each entry of the first vector, multiplying it by the matching entry of the second, and adding everything up: ⟨a|b⟩ = Σ aᵢ*·bᵢ.\nFrom the inner product we get the norm (length) of a vector, ‖a‖ = √⟨a|a⟩. Physical quantum states always have length 1 — this is called normalisation and guarantees that all measurement probabilities add up to 1. Two vectors are orthogonal when their inner product is zero; orthogonal quantum states can be distinguished perfectly by a measurement, while overlapping states can be confused.",
+        "WHY IT MATTERS",
+        "The rule 'probability = |inner product|²' is how every measurement result is predicted. Inner products also define fidelity (how close two states are), which is used to report hardware quality, verify protocols and check the accuracy of algorithms.",
+        "WORKED EXAMPLE",
+        "|+⟩ = (|0⟩+|1⟩)/√2\n⟨0|+⟩ = 1/√2\nP(measure 0) = |⟨0|+⟩|² = 0.5\n⟨+|−⟩ = 0  → orthogonal",
+        "HOW TO READ IT",
+        "The overlap of |0⟩ with |+⟩ is 1/√2. Squaring its magnitude gives 0.5 — the probability of measuring 0 when the qubit is in |+⟩. The overlap of |+⟩ and |−⟩ is 0, so those two states can always be told apart.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "30",
+        "↑ Back to index"
+      ],
+      "images": []
+    }
+  ],
+  "diagramAssets": [],
+  "textbookExcerpts": [
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 28,
+      "relevanceScore": 4,
+      "snippet": "Figure 2.1: Simple circuit for turning|00⟩into an entangled state at least 2/3 by (a family of) quantum circuits whose size grows at most polynomially with the input-length. We will study this quantum complexity class and its relation with various classical complexity classes in more detail in Chapter 13. 2.2 Universality of various sets of elementary gates Which set of elementary gates should we allow? There are several reasonable choices. (1) The set of all 1-qubit operations together with the 2-qubit CNOT gate is universal, meaning that any other unitary transformation can be built from these gates. Allowing all 1-qubit gates is not very realistic from an implementational point of view, as there are continuously many of them, and we cannot expect experimentalists to implement gates to infinite precision. However, the model is usually restricted, only allowing a small finite set of 1-qubit gates from which all other 1-qubit gates can be efficiently approximated. (2) The set consisting of CNOT, Hadamard, and the phase-gateT=R π/4 is universal in the sense of approximation, meaning that any other unitary can be arbitrarily well"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 102,
+      "relevanceScore": 4,
+      "snippet": "at most 1/3, say). Note that we just count queries to measure the complexity of the algorithm 2, while the intermediate fixed unitaries are treated as costless. In many cases, the overall computation time of quantum query algorithms (as measured by the total number of elementary gates, say) is not much bigger than the query complexity. This justifies analyzing the latter as a proxy for the former. This is the model in which essentially all the quantum algorithms we’ve seen work: Deutsch-Jozsa, Simon, Grover, the various random walk algorithms. Even the period-finding algorithm that is the quantum core of Shor’s algorithm works because it needs only few queries to the periodic function. 11.2 The polynomial method From quantum query algorithms to polynomials.AnN-variate multilinear polynomialp is a functionp:C N →Cthat can be written as for some complex numbersa S. Thedegreeofpisdeg(p) = max{|S|:a S ̸= 0}. It is easy to show that every functionf:{0,1} N →Chas a unique representation as such a polynomial;deg(f) is defined as the degree of that polynomial (see Exercise 1). For example, the 2-bit AND function is"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 116,
+      "relevanceScore": 4,
+      "snippet": "Becausev+v ′ = 2Λv, the vectorv+v ′ lies in the subspace corresponding to Λ and hence is orthogonal to|ψ x⟩and tow= 100 0 =⟨v+v ′|w⟩=⟨v+v ′|Πx|w⟩+⟨v+v ′|(I−Π x)|w⟩=⟨v+v ′′|Πx|w⟩+⟨v−v ′′|(I−Π x)|w⟩, where the last equality used thatv ′ +v ′′ = 2Πxv′ (hence Πx(v′ +v ′′) = 2Πxv′ and so Πxv′ = Πxv′′) andv ′ −v ′′ = 2(I−Π x)v′ (hence (I−Π x)v′ =−(I−Π x)v′′). We can now upper bound∥v∥by ∥v∥2 =|⟨v|P ΘΠx|w⟩|=|⟨v|Π x|w⟩| 2 |⟨v−v ′′|Πx|w⟩+⟨v+v ′′|Πx|w⟩|= 1 where the first inequality is Cauchy-Schwarz. This implies∥v∥ ≤1/20 + 1/(2000A), which is small Phase estimation with precision Θ/2 can distinguish between these two cases (eigenphase 0 vs ≥Θ). This allows us to put a + in front of|t + x ⟩: run phase estimation, multiply with−1 whenever the absolute value of the phase estimate is>Θ/2, and then invert the phase estimation. Phase estimation usesO(1/Θ) =O(A) applications ofU x, and henceO(A) queries tox, as promised. There are small errors in this process due to the fact that Claims 3 and 4"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 130,
+      "relevanceScore": 4,
+      "snippet": "a 2 n ×2 n matrix, but because it isk-local we do not need to describe it literally. Instead the description ofHthat is given as input will just consist of each of themterms as a 2 k ×2 k matrix (m·2 2k complex numbers) andm⌈log ⌉bits telling us for each of themterms on whichkqubits that term acts non-trivially. Accordingly, ifm= poly(n),k=O(logn), and each complex entry is represented with poly(n) bits, then the actual input-length is poly(n) bits. The assumption that eachH j (and thereforeHas well) is positive semidefinite, is not essential. If we were instead to start with the weaker condition−I⪯H j ⪯I, then by defining psd matrices j = (H j +I)/2 we obtain an instance where 0⪯H ′ j ⪯Iwith a simple relation between the minimal eigenvaluesλ min ofH= P This allows us to also model negative energies. The minimal eigenvalueλ min is known as the “ground state energy” of the Hamiltonian: it is the energy of the state(s) we get if we cool ann-qubit system governed byHto temperature 0."
+    }
+  ]
+}

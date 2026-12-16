@@ -1,0 +1,1635 @@
+[
+ {
+  "id": "B1_01",
+  "title": "Complex Numbers: The Basics",
+  "kb": "P1.1",
+  "module": "Mathematical Foundations",
+  "status": "script ready",
+  "objectives": [
+   "Use the imaginary unit i, with i² = −1, and simplify powers of i.",
+   "Write, plot, add, multiply and divide complex numbers a + bi.",
+   "Compute the conjugate and the magnitude, and explain why |z|² is never negative.",
+   "Use angles in radians, cos and sin, Euler's formula e^(iθ) and the polar form r·e^(iθ)."
+  ],
+  "segments": 10,
+  "targetMin": 12.8,
+  "scenes": 30,
+  "types": {
+   "title": 1,
+   "line_to_plane": 1,
+   "equation_build": 8,
+   "math_formula": 1,
+   "pause_question": 8,
+   "complex_plane": 1,
+   "complex_number_motion": 1,
+   "conjugate_motion": 1,
+   "unit_circle_motion": 6,
+   "comparison": 1,
+   "outro": 1
+  },
+  "textShare": 7,
+  "formulas": [
+   "i² = −1"
+  ],
+  "exampleScenes": 5,
+  "sources": 9,
+  "published": true,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B1_02",
+  "title": "Vectors, Inner Products & Orthogonality",
+  "kb": "P1.2,P1.3",
+  "module": "Mathematical Foundations",
+  "status": "script ready",
+  "objectives": [
+   "Write, add and scale column vectors, including the labels |0⟩ and |1⟩.",
+   "Explain basis, linear independence, linear combination (superposition) and why n qubits need 2ⁿ entries.",
+   "Compute an inner product with conjugation, a norm, and normalise a vector.",
+   "Test orthogonality and turn overlaps with a basis into probabilities."
+  ],
+  "segments": 11,
+  "targetMin": 12.9,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 4,
+   "slide": 2,
+   "steps": 16,
+   "math_formula": 5,
+   "matrix": 1,
+   "bar_chart": 3,
+   "outro": 1
+  },
+  "textShare": 82,
+  "formulas": [
+   "[1, 2] + [3, −1] = [4, 1]",
+   "|+⟩ = (1/√2)|0⟩ + (1/√2)|1⟩ = [0.707, 0.707]ᵀ",
+   "⟨a|b⟩ = Σ aᵢ* · bᵢ",
+   "P(result k) = |⟨bₖ|ψ⟩|²",
+   "Normalise [1, i]"
+  ],
+  "exampleScenes": 9,
+  "sources": 18,
+  "published": true,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B1_03",
+  "title": "Matrices, Unitary & Hermitian Operators",
+  "kb": "P1.4,P1.5",
+  "module": "Mathematical Foundations",
+  "status": "script ready",
+  "objectives": [
+   "Multiply a matrix by a vector, and read a matrix's columns as its action on |0⟩ and |1⟩.",
+   "Multiply matrices, and put a sequence of operations in the right order.",
+   "Form the conjugate transpose A† and test whether a matrix is unitary.",
+   "Recognise Hermitian matrices as measurable quantities, and the matrices X, Y, Z, H and S."
+  ],
+  "segments": 10,
+  "targetMin": 12.4,
+  "scenes": 30,
+  "types": {
+   "title": 1,
+   "comparison": 4,
+   "slide": 2,
+   "matrix": 5,
+   "steps": 14,
+   "math_formula": 2,
+   "bar_chart": 1,
+   "outro": 1
+  },
+  "textShare": 73,
+  "formulas": [
+   "U†U = I",
+   "Z then X on |0⟩:  product?  result?"
+  ],
+  "exampleScenes": 5,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "matrix acting on a vector (extend `matrix`: animate rows x column)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B1_04",
+  "title": "Eigenvalues, Eigenvectors & Tensor Products",
+  "kb": "P1.6",
+  "module": "Mathematical Foundations",
+  "status": "script ready",
+  "objectives": [
+   "Explain what eigenvectors and eigenvalues are, and find them for a 2×2 matrix using a determinant.",
+   "Connect eigenvalues to the possible results of measuring an observable.",
+   "Compute tensor products of vectors in binary order, and recognise vectors that are not products.",
+   "Build operations on one part of a larger system with tensor products of matrices."
+  ],
+  "segments": 9,
+  "targetMin": 11.4,
+  "scenes": 27,
+  "types": {
+   "title": 1,
+   "comparison": 3,
+   "slide": 2,
+   "math_formula": 4,
+   "steps": 14,
+   "measurement": 1,
+   "bar_chart": 1,
+   "outro": 1
+  },
+  "textShare": 85,
+  "formulas": [
+   "A · v = λ · v",
+   "det(A − λI) = 0",
+   "(A ⊗ B)(|a⟩ ⊗ |b⟩) = A|a⟩ ⊗ B|b⟩",
+   "[0.6, 0.8] ⊗ [1, 0] = ?"
+  ],
+  "exampleScenes": 6,
+  "sources": 9,
+  "published": false,
+  "suggest": [
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "matrix acting on a vector (extend `matrix`: animate rows x column)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "two-qubit state table + entanglement correlation view"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B2_01",
+  "title": "Probability, Expectation & Variance",
+  "kb": "P2.1,P2.2",
+  "module": "Probability & Statistics for Quantum Computing",
+  "status": "script ready",
+  "objectives": [
+   "Describe sample spaces, events and probabilities, and use the 'or' and 'not' rules.",
+   "Test independence and compute conditional probabilities.",
+   "Assign ±1 values to results and compute an expectation value.",
+   "Compute variance and standard deviation, and use linearity of expectation."
+  ],
+  "segments": 11,
+  "targetMin": 13.2,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 5,
+   "slide": 2,
+   "steps": 17,
+   "bar_chart": 1,
+   "math_formula": 5,
+   "measurement": 1,
+   "outro": 1
+  },
+  "textShare": 88,
+  "formulas": [
+   "Σ P(outcome) = 1",
+   "P(A | B) = P(A and B) / P(B)",
+   "E[X] = Σ x · P(x)",
+   "Var[X] = E[X²] − (E[X])²",
+   "P(0) = 0.3:  ⟨Z⟩ = ?   Var = ?"
+  ],
+  "exampleScenes": 7,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "physics intuition animation (wave / levels; new)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B2_02",
+  "title": "Bayes' Theorem, Sampling & Shots",
+  "kb": "P2.3,P2.4",
+  "module": "Probability & Statistics for Quantum Computing",
+  "status": "script ready",
+  "objectives": [
+   "Apply Bayes' theorem with a prior, a likelihood and the evidence.",
+   "Correct for imperfect readout, and avoid base-rate neglect.",
+   "Estimate probabilities from shot counts, and tell statistical from systematic error.",
+   "Compute a standard error, a 95% interval and a shot budget, using the 1/√N law."
+  ],
+  "segments": 11,
+  "targetMin": 13.5,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 5,
+   "slide": 2,
+   "math_formula": 4,
+   "steps": 18,
+   "bar_chart": 1,
+   "measurement": 1,
+   "outro": 1
+  },
+  "textShare": 88,
+  "formulas": [
+   "P(A|B) = P(B|A) · P(A) / P(B)",
+   "SE ≈ √(p(1 − p) / N)",
+   "N = 0.25 / 0.01² = 2,500 shots",
+   "p = 0.5, N = 2,500:  SE = ?"
+  ],
+  "exampleScenes": 9,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "physics intuition animation (wave / levels; new)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B3_01",
+  "title": "From Classical Physics to Wave–Particle Duality",
+  "kb": "P3.1,P3.2",
+  "module": "Basics of Quantum Physics",
+  "status": "script ready",
+  "objectives": [
+   "Describe three experiments classical physics could not explain, and the idea of quanta, E = hf.",
+   "Explain wave–particle duality using the double-slit experiment.",
+   "Explain why a superposition is a definite state, not hidden ignorance.",
+   "Show how amplitudes add and cancel (interference), using the matrices H and Z."
+  ],
+  "segments": 10,
+  "targetMin": 11.7,
+  "scenes": 30,
+  "types": {
+   "title": 1,
+   "comparison": 6,
+   "slide": 2,
+   "math_formula": 3,
+   "steps": 15,
+   "bar_chart": 1,
+   "measurement": 1,
+   "outro": 1
+  },
+  "textShare": 87,
+  "formulas": [
+   "E = h · f",
+   "P = |a₁ + a₂|²",
+   "Paths with amplitudes 0.5 and 0.5:  P = ?"
+  ],
+  "exampleScenes": 6,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "matrix acting on a vector (extend `matrix`: animate rows x column)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "algorithm flow: input -> operations -> output (new process flow)",
+   "physics intuition animation (wave / levels; new)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B3_02",
+  "title": "The Postulates & the Schrödinger Equation",
+  "kb": "P3.3,P3.4",
+  "module": "Basics of Quantum Physics",
+  "status": "script ready",
+  "objectives": [
+   "State the four postulates: state, evolution, measurement (Born rule and collapse), composite systems.",
+   "Explain why quantum evolution is reversible and why deleting information needs measurement and reset.",
+   "Describe the Schrödinger equation and the Hamiltonian conceptually, and why time evolution is unitary.",
+   "Explain how gates are made from Hamiltonians, and what stationary states are."
+  ],
+  "segments": 11,
+  "targetMin": 12.8,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 6,
+   "slide": 2,
+   "math_formula": 3,
+   "steps": 18,
+   "measurement": 1,
+   "matrix": 1,
+   "outro": 1
+  },
+  "textShare": 88,
+  "formulas": [
+   "|ψ⟩ = α|0⟩ + β|1⟩,  |α|² + |β|² = 1",
+   "iħ · d|ψ⟩/dt = H|ψ⟩",
+   "0.8|0⟩ + 0.6|1⟩ gives 1.  Next measurement?"
+  ],
+  "exampleScenes": 3,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "matrix acting on a vector (extend `matrix`: animate rows x column)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "two-qubit state table + entanglement correlation view",
+   "truth-table build (new: animated truth table)",
+   "physics intuition animation (wave / levels; new)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B3_03",
+  "title": "Measurement, Uncertainty & Two-Level Systems",
+  "kb": "P3.5,P3.6",
+  "module": "Basics of Quantum Physics",
+  "status": "script ready",
+  "objectives": [
+   "Explain why quantum measurement disturbs a state, and when collapse is used deliberately.",
+   "Explain incompatible observables and the qubit uncertainty relation ⟨X⟩² + ⟨Y⟩² + ⟨Z⟩² ≤ 1.",
+   "Explain how measurement disturbance reveals an eavesdropper.",
+   "Describe two-level systems (spin, polarisation, engineered qubits) and leakage."
+  ],
+  "segments": 10,
+  "targetMin": 12.1,
+  "scenes": 30,
+  "types": {
+   "title": 1,
+   "comparison": 7,
+   "slide": 2,
+   "measurement": 1,
+   "steps": 16,
+   "math_formula": 2,
+   "outro": 1
+  },
+  "textShare": 90,
+  "formulas": [
+   "⟨X⟩² + ⟨Y⟩² + ⟨Z⟩² ≤ 1",
+   "⟨Z⟩ = 0.8, ⟨Y⟩ = 0:  largest ⟨X⟩?"
+  ],
+  "exampleScenes": 5,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "physics intuition animation (wave / levels; new)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B4_01",
+  "title": "Classical Bits vs Qubits",
+  "kb": "B1.1",
+  "module": "Qubits & Superposition",
+  "status": "script ready",
+  "objectives": [
+   "Define a qubit as a normalised state α|0⟩ + β|1⟩ and contrast it with a classical bit.",
+   "Check and repair normalisation.",
+   "Explain why a qubit has infinitely many states yet yields one bit per measurement.",
+   "Explain why n qubits need 2ⁿ amplitudes, why reading disturbs them, and where quantum power comes from."
+  ],
+  "segments": 8,
+  "targetMin": 10.0,
+  "scenes": 24,
+  "types": {
+   "title": 1,
+   "comparison": 7,
+   "slide": 2,
+   "measurement": 1,
+   "steps": 10,
+   "math_formula": 2,
+   "outro": 1
+  },
+  "textShare": 88,
+  "formulas": [
+   "|α|² + |β|² = 1",
+   "α = 0.6:  |β| = ?"
+  ],
+  "exampleScenes": 4,
+  "sources": 9,
+  "published": false,
+  "suggest": [
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B4_02",
+  "title": "Dirac Notation, Superposition & Measurement Bases",
+  "kb": "B1.2,B1.3",
+  "module": "Qubits & Superposition",
+  "status": "script ready",
+  "objectives": [
+   "Read and write kets, bras, inner products and outer products in Dirac notation.",
+   "Compute an inner product with correct conjugation and turn it into a probability.",
+   "Name the Z, X and Y bases and their states.",
+   "Explain why superposition is always relative to a basis."
+  ],
+  "segments": 11,
+  "targetMin": 12.8,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 5,
+   "slide": 2,
+   "math_formula": 6,
+   "steps": 15,
+   "matrix": 1,
+   "measurement": 1,
+   "bar_chart": 1,
+   "outro": 1
+  },
+  "textShare": 85,
+  "formulas": [
+   "|ψ⟩ = 0.6|0⟩ + 0.8|1⟩ = [0.6, 0.8]ᵀ",
+   "⟨ψ| = (|ψ⟩)†",
+   "P = |⟨φ|ψ⟩|²",
+   "|±⟩ = (|0⟩ ± |1⟩)/√2",
+   "|±i⟩ = (|0⟩ ± i|1⟩)/√2",
+   "⟨1|+⟩ = ?   P(1) = ?"
+  ],
+  "exampleScenes": 7,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "step-by-step protocol diagram (new: sender/receiver swim-lane)",
+   "algorithm flow: input -> operations -> output (new process flow)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B4_03",
+  "title": "Global vs Relative Phase & the Bloch Sphere",
+  "kb": "B1.4,B1.5",
+  "module": "Qubits & Superposition",
+  "status": "script ready",
+  "objectives": [
+   "Distinguish global phase, which is unobservable, from relative phase, which is physical.",
+   "Explain how phase gates change relative phase and how interference reveals it.",
+   "Place a qubit state on the Bloch sphere from its angles θ and φ, and compute P(0) = cos²(θ/2).",
+   "Describe gates as rotations and noise as a shrinking Bloch vector."
+  ],
+  "segments": 12,
+  "targetMin": 13.5,
+  "scenes": 36,
+  "types": {
+   "title": 1,
+   "comparison": 5,
+   "slide": 2,
+   "math_formula": 3,
+   "steps": 17,
+   "bar_chart": 2,
+   "bloch": 4,
+   "measurement": 1,
+   "outro": 1
+  },
+  "textShare": 75,
+  "formulas": [
+   "e^(iθ) = cos θ + i sin θ",
+   "|ψ⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩",
+   "θ = 120°:  P(0) = ?"
+  ],
+  "exampleScenes": 7,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "bloch sphere (existing `bloch`)",
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "algorithm flow: input -> operations -> output (new process flow)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B4_04",
+  "title": "Measurement & the Born Rule",
+  "kb": "B1.6",
+  "module": "Qubits & Superposition",
+  "status": "script ready",
+  "objectives": [
+   "Apply the Born rule to predict outcome probabilities, including complex amplitudes.",
+   "Explain that measured counts only estimate the Born probabilities.",
+   "Describe collapse and why repeated measurement gives the same result.",
+   "Measure in the X or Y basis by rotating it onto Z, and explain why measurement is not a gate."
+  ],
+  "segments": 8,
+  "targetMin": 8.5,
+  "scenes": 24,
+  "types": {
+   "title": 1,
+   "measurement": 2,
+   "slide": 2,
+   "math_formula": 2,
+   "steps": 12,
+   "comparison": 3,
+   "bar_chart": 1,
+   "outro": 1
+  },
+  "textShare": 79,
+  "formulas": [
+   "P(b) = |⟨b|ψ⟩|²",
+   "0.8|0⟩ − 0.6i|1⟩:  ones in 1000 shots?"
+  ],
+  "exampleScenes": 5,
+  "sources": 9,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "matrix acting on a vector (extend `matrix`: animate rows x column)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "truth-table build (new: animated truth table)",
+   "step-by-step protocol diagram (new: sender/receiver swim-lane)",
+   "algorithm flow: input -> operations -> output (new process flow)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B5_01",
+  "title": "Boolean Logic & Reversible Computing",
+  "kb": "P4.1,P4.2",
+  "module": "Computing Toolkit: Logic, Optimization & Python",
+  "status": "script ready",
+  "objectives": [
+   "Convert between decimal and binary, and count the values n bits can hold.",
+   "Use the NOT, AND, OR, XOR and NAND truth tables, and build gates from NAND.",
+   "Explain why most classical gates are irreversible and why quantum computing needs reversible logic.",
+   "Use the CNOT and Toffoli gates as reversible XOR and AND, with ancillas and uncomputation."
+  ],
+  "segments": 10,
+  "targetMin": 11.7,
+  "scenes": 30,
+  "types": {
+   "title": 1,
+   "comparison": 7,
+   "slide": 2,
+   "steps": 16,
+   "matrix": 2,
+   "math_formula": 1,
+   "outro": 1
+  },
+  "textShare": 87,
+  "formulas": [
+   "Toffoli on (1, 0, 1) = ?"
+  ],
+  "exampleScenes": 3,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "two-qubit state table + entanglement correlation view",
+   "truth-table build (new: animated truth table)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B5_02",
+  "title": "Calculus, Gradients & Optimization",
+  "kb": "P2.5,P2.6",
+  "module": "Computing Toolkit: Logic, Optimization & Python",
+  "status": "script ready",
+  "objectives": [
+   "Explain a derivative as a slope, and use the rules for x², sin θ and cos θ.",
+   "Compute partial derivatives and a gradient, and take a gradient-descent step.",
+   "Apply the parameter-shift rule to get an exact derivative from two runs.",
+   "Describe cost functions, local and global minima, and choose between common optimisers."
+  ],
+  "segments": 10,
+  "targetMin": 12.3,
+  "scenes": 30,
+  "types": {
+   "title": 1,
+   "comparison": 6,
+   "slide": 2,
+   "steps": 15,
+   "math_formula": 4,
+   "bar_chart": 1,
+   "outro": 1
+  },
+  "textShare": 90,
+  "formulas": [
+   "d/dx (x²) = 2x",
+   "∇f = [∂f/∂θ₁, ∂f/∂θ₂, …]",
+   "f'(θ) = [f(θ + π/2) − f(θ − π/2)] / 2",
+   "f = θ², θ = 2, η = 0.25:  next θ?"
+  ],
+  "exampleScenes": 7,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "curve / descent animation (new)",
+   "algorithm flow: input -> operations -> output (new process flow)",
+   "physics intuition animation (wave / levels; new)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B5_03",
+  "title": "Algorithms, Complexity & Python Tools",
+  "kb": "P4.3,P4.4",
+  "module": "Computing Toolkit: Logic, Optimization & Python",
+  "status": "script ready",
+  "objectives": [
+   "Use Big-O notation to compare linear, quadratic and exponential growth.",
+   "Describe P, NP, NP-complete and BQP, and classify exponential, quadratic and no speedup.",
+   "Write basic Python: variables, lists, loops, dictionaries and functions.",
+   "Use NumPy for vectors, matrices, tensor products and eigenvalues, plot with Matplotlib, and work reproducibly in notebooks."
+  ],
+  "segments": 11,
+  "targetMin": 12.7,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 5,
+   "slide": 2,
+   "math_formula": 2,
+   "steps": 16,
+   "code_snippet": 5,
+   "bar_chart": 1,
+   "outro": 1
+  },
+  "textShare": 76,
+  "formulas": [
+   "O(n)  ·  O(n²)  ·  O(2ⁿ)",
+   "counts = {'0': 250, '1': 750}:  P(1) = ?"
+  ],
+  "exampleScenes": 6,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "matrix acting on a vector (extend `matrix`: animate rows x column)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "two-qubit state table + entanglement correlation view",
+   "code walk-through (existing `code_snippet`, add line-by-line highlight)",
+   "algorithm flow: input -> operations -> output (new process flow)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B6_01",
+  "title": "Pauli Gates & the Hadamard Gate",
+  "kb": "B2.1,B2.2",
+  "module": "Single-Qubit Gates & Measurements",
+  "status": "script ready",
+  "objectives": [
+   "Apply X, Y and Z to basis states and to superpositions, using matrices and Bloch rotations.",
+   "Use Pauli algebra: P² = I, anticommutation and products such as XY = iZ.",
+   "Apply H, use H·H = I and H·Z·H = X, and use H to change between the Z and X bases.",
+   "Explain why n Hadamards create 2ⁿ equal amplitudes but are not a speedup by themselves."
+  ],
+  "segments": 11,
+  "targetMin": 11.8,
+  "scenes": 34,
+  "types": {
+   "title": 1,
+   "comparison": 3,
+   "slide": 2,
+   "matrix": 4,
+   "bar_chart": 2,
+   "steps": 14,
+   "bloch": 2,
+   "math_formula": 2,
+   "circuit": 2,
+   "measurement": 1,
+   "outro": 1
+  },
+  "textShare": 62,
+  "formulas": [
+   "X² = Y² = Z² = I,   XZ = −ZX",
+   "H·X·H |+⟩ = ?"
+  ],
+  "exampleScenes": 7,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "bloch sphere (existing `bloch`)",
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "matrix acting on a vector (extend `matrix`: animate rows x column)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B6_02",
+  "title": "Phase Gates & Rotation Gates",
+  "kb": "B2.3,B2.4",
+  "module": "Single-Qubit Gates & Measurements",
+  "status": "script ready",
+  "objectives": [
+   "Apply S, T and their inverses, and use S² = Z, T² = S, T⁸ = I.",
+   "Explain why adding T to Clifford gates gives universality, and why T-count measures cost.",
+   "Use Rx, Ry and Rz; choose an Ry angle that gives a desired probability.",
+   "Describe parameterised circuits as trainable models."
+  ],
+  "segments": 12,
+  "targetMin": 13.4,
+  "scenes": 36,
+  "types": {
+   "title": 1,
+   "comparison": 4,
+   "slide": 2,
+   "math_formula": 3,
+   "steps": 17,
+   "matrix": 2,
+   "bloch": 3,
+   "code_snippet": 3,
+   "outro": 1
+  },
+  "textShare": 72,
+  "formulas": [
+   "P(φ) = diag(1, e^(iφ))",
+   "R_P(θ) = e^(−iθP/2),  P = X, Y, Z",
+   "Ry(θ)|0⟩ with P(1) = 0.5:  θ = ?"
+  ],
+  "exampleScenes": 6,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "curve / descent animation (new)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B6_03",
+  "title": "The General Single-Qubit Gate & Measuring in Other Bases",
+  "kb": "B2.5,B2.6",
+  "module": "Single-Qubit Gates & Measurements",
+  "status": "script ready",
+  "objectives": [
+   "Express common gates as U(θ, φ, λ) and as a ZYZ Euler decomposition.",
+   "Explain native gate sets, transpilation and why virtual Rz gates are nearly free.",
+   "Measure in the X and Y bases and compute ⟨X⟩ = P(0) − P(1).",
+   "Reconstruct a Bloch vector from counts, and explain why full tomography scales as 3ⁿ."
+  ],
+  "segments": 11,
+  "targetMin": 12.3,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 5,
+   "slide": 2,
+   "matrix": 1,
+   "steps": 17,
+   "math_formula": 3,
+   "circuit": 2,
+   "bloch": 1,
+   "outro": 1
+  },
+  "textShare": 82,
+  "formulas": [
+   "U = e^(iα) Rz(β) Ry(γ) Rz(δ)",
+   "ρ = (I + xX + yY + zZ)/2",
+   "After H: 600 zeros, 400 ones.  ⟨X⟩ = ?"
+  ],
+  "exampleScenes": 8,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "bloch sphere (existing `bloch`)",
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B7_01",
+  "title": "Multi-Qubit States: Product vs Entangled",
+  "kb": "B3.1,B3.2",
+  "module": "Two-Qubit States & Entanglement",
+  "status": "script ready",
+  "objectives": [
+   "Write two-qubit states as four amplitudes over |00⟩, |01⟩, |10⟩, |11⟩ and check normalisation.",
+   "Explain why n qubits need 2ⁿ amplitudes and what that means for simulation.",
+   "Apply a one-qubit gate inside a larger register and handle textbook versus Qiskit bit order.",
+   "Use the ad = bc test to tell product states from entangled states, and create a Bell state."
+  ],
+  "segments": 11,
+  "targetMin": 12.0,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 5,
+   "slide": 2,
+   "matrix": 1,
+   "steps": 14,
+   "math_formula": 5,
+   "bar_chart": 1,
+   "circuit": 2,
+   "measurement": 1,
+   "outro": 1
+  },
+  "textShare": 79,
+  "formulas": [
+   "|a|² + |b|² + |c|² + |d|² = 1",
+   "(X ⊗ I)|00⟩ = |10⟩",
+   "|0⟩ ⊗ |+⟩ = (|00⟩ + |01⟩)/√2",
+   "product state ⟺ ad = bc",
+   "(|01⟩ − |10⟩)/√2:  product or entangled?"
+  ],
+  "exampleScenes": 8,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "two-qubit state table + entanglement correlation view",
+   "code walk-through (existing `code_snippet`, add line-by-line highlight)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B7_02",
+  "title": "Bell States & the CHSH Test",
+  "kb": "B3.3,B3.4",
+  "module": "Two-Qubit States & Entanglement",
+  "status": "script ready",
+  "objectives": [
+   "Write the four Bell states and say which bit patterns and signs they carry.",
+   "Create any Bell state with H and CNOT, and identify one with a Bell measurement.",
+   "Explain why correlation in both Z and X distinguishes entanglement from classical correlation.",
+   "State the CHSH quantity, the classical bound 2 and the quantum value 2√2, and how S is measured."
+  ],
+  "segments": 11,
+  "targetMin": 11.7,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 5,
+   "slide": 2,
+   "steps": 15,
+   "circuit": 3,
+   "code_snippet": 1,
+   "bar_chart": 2,
+   "math_formula": 3,
+   "outro": 1
+  },
+  "textShare": 76,
+  "formulas": [
+   "⟨Z⊗Z⟩ = +1,  ⟨X⊗X⟩ = +1,  ⟨Y⊗Y⟩ = −1",
+   "S = E(a,b) − E(a,b′) + E(a′,b) + E(a′,b′)",
+   "Measured S = 1.9 ± 0.05.  Entangled?"
+  ],
+  "exampleScenes": 6,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "two-qubit state table + entanglement correlation view",
+   "step-by-step protocol diagram (new: sender/receiver swim-lane)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B7_03",
+  "title": "No-Cloning & Partial Measurement",
+  "kb": "B3.5,B3.6",
+  "module": "Two-Qubit States & Entanglement",
+  "status": "script ready",
+  "objectives": [
+   "State the no-cloning theorem and prove it with linearity using CNOT as a would-be copier.",
+   "Distinguish re-preparing a known state from copying an unknown one.",
+   "Compute outcome probabilities and post-measurement states when measuring one qubit of two.",
+   "Explain why entangled correlations cannot carry faster-than-light messages."
+  ],
+  "segments": 11,
+  "targetMin": 11.4,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 7,
+   "slide": 2,
+   "math_formula": 3,
+   "steps": 15,
+   "circuit": 1,
+   "bar_chart": 3,
+   "outro": 1
+  },
+  "textShare": 82,
+  "formulas": [
+   "No U with  U|ψ⟩|0⟩ = |ψ⟩|ψ⟩  for all |ψ⟩",
+   "|ψ⟩ = (|00⟩ + |01⟩ + |11⟩)/√3",
+   "(|00⟩ + |10⟩ + |11⟩)/√3:  first = 1?"
+  ],
+  "exampleScenes": 6,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "two-qubit state table + entanglement correlation view",
+   "step-by-step protocol diagram (new: sender/receiver swim-lane)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B8_01",
+  "title": "CNOT, CZ, SWAP & Controlled Gates",
+  "kb": "B4.1,B4.2",
+  "module": "Two-Qubit Gates, Observables & Multi-Qubit States",
+  "status": "script ready",
+  "objectives": [
+   "Apply CNOT to basis states and superpositions, and describe it as a reversible XOR.",
+   "Explain how CNOT creates entanglement and why two-qubit gates dominate hardware error.",
+   "Use CZ, SWAP, controlled-U and CP(φ), and the identities CZ = (I⊗H)·CNOT·(I⊗H) and SWAP = 3 CNOTs.",
+   "Estimate a circuit's two-qubit cost in CNOTs."
+  ],
+  "segments": 11,
+  "targetMin": 11.9,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 4,
+   "slide": 2,
+   "matrix": 2,
+   "steps": 16,
+   "math_formula": 3,
+   "circuit": 3,
+   "bar_chart": 1,
+   "outro": 1
+  },
+  "textShare": 76,
+  "formulas": [
+   "|a, b⟩ → |a, a ⊕ b⟩",
+   "CP(φ)|11⟩ = e^(iφ)|11⟩",
+   "CNOT · (|0⟩ + |1⟩)/√2 ⊗ |1⟩ = ?"
+  ],
+  "exampleScenes": 8,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "matrix acting on a vector (extend `matrix`: animate rows x column)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "two-qubit state table + entanglement correlation view",
+   "truth-table build (new: animated truth table)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B8_02",
+  "title": "Observables, Expectation Values & GHZ/W States",
+  "kb": "B4.3,B4.4",
+  "module": "Two-Qubit Gates, Observables & Multi-Qubit States",
+  "status": "script ready",
+  "objectives": [
+   "Describe observables as Hermitian operators whose eigenvalues are the possible results.",
+   "Compute ⟨Z⟩, ⟨X⟩ and ⟨Z⊗Z⟩ from counts, and a Hamiltonian's expectation from Pauli terms.",
+   "Build GHZ states with chains or trees of CNOTs, and describe the W state.",
+   "Contrast fragile GHZ entanglement with robust W entanglement."
+  ],
+  "segments": 12,
+  "targetMin": 13.2,
+  "scenes": 36,
+  "types": {
+   "title": 1,
+   "comparison": 5,
+   "slide": 2,
+   "steps": 16,
+   "math_formula": 5,
+   "bar_chart": 3,
+   "code_snippet": 1,
+   "measurement": 1,
+   "circuit": 1,
+   "outro": 1
+  },
+  "textShare": 78,
+  "formulas": [
+   "⟨Z⟩ = P(0) − P(1)",
+   "⟨O⟩ = ⟨ψ|O|ψ⟩",
+   "⟨H⟩ = 0.5⟨Z⊗Z⟩ + 0.3⟨X⊗I⟩",
+   "W₃ = (|001⟩ + |010⟩ + |100⟩)/√3",
+   "00: 400, 01: 100, 10: 100, 11: 400.  ⟨Z⊗Z⟩ = ?"
+  ],
+  "exampleScenes": 8,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "matrix acting on a vector (extend `matrix`: animate rows x column)",
+   "two-qubit state table + entanglement correlation view",
+   "algorithm flow: input -> operations -> output (new process flow)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B8_03",
+  "title": "Toffoli Gates & Phase Kickback",
+  "kb": "B4.5,B4.6",
+  "module": "Two-Qubit Gates, Observables & Multi-Qubit States",
+  "status": "script ready",
+  "objectives": [
+   "Apply the Toffoli gate and use it as a reversible AND.",
+   "Estimate the cost of Toffoli and multi-controlled gates in CNOTs and T gates.",
+   "Explain phase kickback: a controlled-U on an eigenstate moves the phase onto the control.",
+   "Show that a CNOT with target |−⟩ flips its control from |+⟩ to |−⟩, and read the phase out with H."
+  ],
+  "segments": 11,
+  "targetMin": 11.7,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 5,
+   "slide": 2,
+   "steps": 17,
+   "math_formula": 4,
+   "bar_chart": 1,
+   "circuit": 1,
+   "measurement": 1,
+   "outro": 1
+  },
+  "textShare": 85,
+  "formulas": [
+   "|a, b, 0⟩ → |a, b, a·b⟩",
+   "U|u⟩ = e^(iφ)|u⟩",
+   "(|0⟩ + |1⟩)|u⟩ → (|0⟩ + e^(iφ)|1⟩)|u⟩",
+   "|+⟩|+⟩ → CNOT → H on control → ?"
+  ],
+  "exampleScenes": 5,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "matrix acting on a vector (extend `matrix`: animate rows x column)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "truth-table build (new: animated truth table)",
+   "algorithm flow: input -> operations -> output (new process flow)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B9_01",
+  "title": "The Circuit Model & Universal Gate Sets",
+  "kb": "B5.1,B5.2",
+  "module": "Universal Gates & the Quantum Circuit Model",
+  "status": "script ready",
+  "objectives": [
+   "Read circuit diagrams: wires, time order, parallel gates, control dots, ⊕ and measurements.",
+   "Write a circuit as one unitary, multiplying gate matrices in reverse time order.",
+   "Explain universality, Clifford + T, and the Gottesman–Knill theorem.",
+   "Estimate gate-synthesis cost with about 3·log₂(1/ε) T gates."
+  ],
+  "segments": 11,
+  "targetMin": 11.9,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 4,
+   "slide": 2,
+   "circuit": 3,
+   "steps": 16,
+   "math_formula": 4,
+   "code_snippet": 1,
+   "bar_chart": 1,
+   "outro": 1
+  },
+  "textShare": 79,
+  "formulas": [
+   "U = CNOT · (H ⊗ I)",
+   "‖C − U‖ < ε  for any ε > 0",
+   "T gates ≈ 3 · log₂(1/ε)",
+   "H on q0, then CNOT, then Z on q1:  U = ?"
+  ],
+  "exampleScenes": 5,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "matrix acting on a vector (extend `matrix`: animate rows x column)",
+   "two-qubit state table + entanglement correlation view",
+   "code walk-through (existing `code_snippet`, add line-by-line highlight)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B9_02",
+  "title": "Circuit Cost & Dynamic Circuits",
+  "kb": "B5.3,B5.4",
+  "module": "Universal Gates & the Quantum Circuit Model",
+  "status": "script ready",
+  "objectives": [
+   "Measure a circuit's width, depth and gate counts, by hand and in Qiskit.",
+   "Estimate success probability as a product of per-gate success rates.",
+   "Describe dynamic circuits: mid-circuit measurement, feed-forward and reset.",
+   "Apply the deferred measurement principle and weigh its costs."
+  ],
+  "segments": 11,
+  "targetMin": 11.1,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 6,
+   "slide": 2,
+   "steps": 15,
+   "circuit": 3,
+   "bar_chart": 1,
+   "math_formula": 2,
+   "code_snippet": 2,
+   "outro": 1
+  },
+  "textShare": 76,
+  "formulas": [
+   "P ≈ (1 − ε₁)^(n₁) × (1 − ε₂)^(n₂)",
+   "100 two-qubit gates, ε = 1%:  P ≈ ?"
+  ],
+  "exampleScenes": 9,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "two-qubit state table + entanglement correlation view",
+   "code walk-through (existing `code_snippet`, add line-by-line highlight)",
+   "step-by-step protocol diagram (new: sender/receiver swim-lane)",
+   "algorithm flow: input -> operations -> output (new process flow)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B9_03",
+  "title": "Adiabatic Computing, Parallelism & Interference",
+  "kb": "B5.5,B5.6",
+  "module": "Universal Gates & the Quantum Circuit Model",
+  "status": "script ready",
+  "objectives": [
+   "Describe adiabatic computation: encode answers in a ground state and evolve slowly.",
+   "Write a simple Ising Hamiltonian and find its ground states.",
+   "Explain why the minimum energy gap sets the run time.",
+   "Explain why quantum parallelism alone gives no speedup and how interference extracts global properties."
+  ],
+  "segments": 11,
+  "targetMin": 12.3,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 7,
+   "slide": 2,
+   "steps": 16,
+   "math_formula": 5,
+   "measurement": 1,
+   "outro": 1
+  },
+  "textShare": 91,
+  "formulas": [
+   "H = Σ Jᵢⱼ ZᵢZⱼ + Σ hᵢ Zᵢ",
+   "H(s) = (1 − s)·H₀ + s·H_problem",
+   "run time ~ 1/Δ²",
+   "Uf: Σₓ |x⟩|0⟩ → Σₓ |x⟩|f(x)⟩",
+   "H = Z₁Z₂ − Z₁:  which state is lowest?"
+  ],
+  "exampleScenes": 6,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "code walk-through (existing `code_snippet`, add line-by-line highlight)",
+   "algorithm flow: input -> operations -> output (new process flow)",
+   "physics intuition animation (wave / levels; new)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B10_01",
+  "title": "Setting Up and Building Circuits in Qiskit",
+  "kb": "B6.1,B6.2",
+  "module": "Quantum Programming with Qiskit & Cloud Platforms",
+  "status": "script ready",
+  "objectives": [
+   "Set up a reproducible Python environment for quantum programming, locally or in Colab.",
+   "Pin package versions and track work with Git.",
+   "Create a QuantumCircuit, add gates and measurements, and draw it.",
+   "Inspect exact amplitudes and probabilities with Statevector before measuring."
+  ],
+  "segments": 11,
+  "targetMin": 10.2,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 4,
+   "slide": 2,
+   "code_snippet": 8,
+   "steps": 14,
+   "circuit": 1,
+   "bar_chart": 1,
+   "math_formula": 1,
+   "outro": 1
+  },
+  "textShare": 64,
+  "formulas": [
+   "QuantumCircuit(1); qc.h(0) → probabilities_dict() = ?"
+  ],
+  "exampleScenes": 7,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "code walk-through (existing `code_snippet`, add line-by-line highlight)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B10_02",
+  "title": "Simulators & Real Cloud Hardware",
+  "kb": "B6.3,B6.4",
+  "module": "Quantum Programming with Qiskit & Cloud Platforms",
+  "status": "script ready",
+  "objectives": [
+   "Choose between statevector, shot-based, noisy, stabilizer and MPS simulators.",
+   "Run a circuit on AerSimulator and build a noise model from a backend.",
+   "Follow the cloud workflow: authenticate, choose a backend, transpile, submit, retrieve.",
+   "Plan usage and costs, and compare hardware results with ideal simulation."
+  ],
+  "segments": 11,
+  "targetMin": 10.6,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 5,
+   "slide": 2,
+   "steps": 17,
+   "code_snippet": 4,
+   "measurement": 1,
+   "bar_chart": 1,
+   "math_formula": 1,
+   "outro": 1
+  },
+  "textShare": 76,
+  "formulas": [
+   "Bell on hardware: 01 = 2.5%, 10 = 2.0%.  Error?"
+  ],
+  "exampleScenes": 7,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "two-qubit state table + entanglement correlation view",
+   "code walk-through (existing `code_snippet`, add line-by-line highlight)",
+   "step-by-step protocol diagram (new: sender/receiver swim-lane)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B10_03",
+  "title": "OpenQASM & Interpreting Results",
+  "kb": "B6.5,B6.6",
+  "module": "Quantum Programming with Qiskit & Cloud Platforms",
+  "status": "script ready",
+  "objectives": [
+   "Read and write small OpenQASM 3 programs: header, declarations, gates, measurement, if statements.",
+   "Export and import circuits with qiskit.qasm3.",
+   "Plot histograms and state visualisations, and read Qiskit's bit order correctly.",
+   "Report results honestly with shots, backend, date and uncertainties."
+  ],
+  "segments": 11,
+  "targetMin": 10.9,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 6,
+   "slide": 2,
+   "code_snippet": 7,
+   "steps": 13,
+   "circuit": 1,
+   "bloch": 1,
+   "math_formula": 1,
+   "outro": 1
+  },
+  "textShare": 67,
+  "formulas": [
+   "Qiskit '110' (3 qubits) = textbook |?⟩"
+  ],
+  "exampleScenes": 7,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "bloch sphere (existing `bloch`)",
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "vector in the plane / basis decomposition (reuse unit-circle & vector scenes)",
+   "code walk-through (existing `code_snippet`, add line-by-line highlight)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B11_01",
+  "title": "Quantum Teleportation, Step by Step",
+  "kb": "B7.1,B7.2",
+  "module": "Quantum Protocols",
+  "status": "script ready",
+  "objectives": [
+   "State the resources of teleportation: one Bell pair and two classical bits per qubit.",
+   "Explain why teleportation respects no-cloning and cannot beat the speed of light.",
+   "Build the three-qubit teleportation circuit and follow each step.",
+   "Apply Bob's corrections for all four outcomes."
+  ],
+  "segments": 12,
+  "targetMin": 12.2,
+  "scenes": 36,
+  "types": {
+   "title": 1,
+   "comparison": 6,
+   "slide": 2,
+   "steps": 19,
+   "bar_chart": 1,
+   "circuit": 1,
+   "code_snippet": 3,
+   "measurement": 1,
+   "math_formula": 1,
+   "outro": 1
+  },
+  "textShare": 78,
+  "formulas": [
+   "m0 = 1, m1 = 1:  Bob applies ?"
+  ],
+  "exampleScenes": 6,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "two-qubit state table + entanglement correlation view",
+   "step-by-step protocol diagram (new: sender/receiver swim-lane)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B11_02",
+  "title": "Superdense Coding & Entanglement Swapping",
+  "kb": "B7.3,B7.4",
+  "module": "Quantum Protocols",
+  "status": "script ready",
+  "objectives": [
+   "Encode two classical bits in one qubit of a shared Bell pair with I, X, Z or ZX.",
+   "Decode with a Bell measurement, and read Qiskit's bit order correctly.",
+   "Explain the Holevo bound and why entanglement is a communication resource.",
+   "Describe entanglement swapping and how chained swaps make quantum repeaters."
+  ],
+  "segments": 12,
+  "targetMin": 11.6,
+  "scenes": 36,
+  "types": {
+   "title": 1,
+   "comparison": 7,
+   "slide": 2,
+   "steps": 18,
+   "circuit": 4,
+   "code_snippet": 1,
+   "bar_chart": 1,
+   "math_formula": 1,
+   "outro": 1
+  },
+  "textShare": 78,
+  "formulas": [
+   "Message 10:  Alice applies ?  Bell state ?"
+  ],
+  "exampleScenes": 5,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "two-qubit state table + entanglement correlation view",
+   "code walk-through (existing `code_snippet`, add line-by-line highlight)",
+   "step-by-step protocol diagram (new: sender/receiver swim-lane)",
+   "algorithm flow: input -> operations -> output (new process flow)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B11_03",
+  "title": "Protocol Simulation Lab",
+  "kb": "B7.5",
+  "module": "Quantum Protocols",
+  "status": "script ready",
+  "objectives": [
+   "Plan a protocol lab: implement, verify on a simulator, run on hardware, analyse.",
+   "Test teleportation with random states and estimate fidelity from the fraction of 0s.",
+   "Use the deferred-measurement version when feed-forward is unavailable.",
+   "Build a confusion matrix for superdense coding and explain hardware errors."
+  ],
+  "segments": 8,
+  "targetMin": 8.2,
+  "scenes": 24,
+  "types": {
+   "title": 1,
+   "comparison": 4,
+   "slide": 2,
+   "steps": 11,
+   "code_snippet": 1,
+   "measurement": 1,
+   "circuit": 1,
+   "matrix": 1,
+   "math_formula": 1,
+   "outro": 1
+  },
+  "textShare": 75,
+  "formulas": [
+   "Diagonal: 97%, 96%, 95%, 95%.  Success rate?"
+  ],
+  "exampleScenes": 4,
+  "sources": 9,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "matrix acting on a vector (extend `matrix`: animate rows x column)",
+   "two-qubit state table + entanglement correlation view",
+   "step-by-step protocol diagram (new: sender/receiver swim-lane)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B12_01",
+  "title": "Oracles, Query Complexity & Deutsch's Algorithm",
+  "kb": "B8.1,B8.2",
+  "module": "First Quantum Algorithms & the Quantum Landscape",
+  "status": "script ready",
+  "objectives": [
+   "Explain the black-box model and query complexity.",
+   "Write bit oracles and phase oracles, and convert one into the other with |−⟩.",
+   "Run Deutsch's algorithm and trace its state through each step.",
+   "Explain why one query suffices to tell constant from balanced."
+  ],
+  "segments": 11,
+  "targetMin": 11.5,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 5,
+   "slide": 2,
+   "steps": 16,
+   "math_formula": 4,
+   "circuit": 3,
+   "measurement": 1,
+   "outro": 1
+  },
+  "textShare": 82,
+  "formulas": [
+   "Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩",
+   "Uf|x⟩ = (−1)^f(x)|x⟩",
+   "Uf|x⟩|−⟩ = (−1)^f(x)|x⟩|−⟩",
+   "f(0) = 1, f(1) = 1:  Deutsch's output = ?"
+  ],
+  "exampleScenes": 6,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "algorithm flow: input -> operations -> output (new process flow)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B12_02",
+  "title": "Deutsch–Jozsa & Bernstein–Vazirani",
+  "kb": "B8.3,B8.4",
+  "module": "First Quantum Algorithms & the Quantum Landscape",
+  "status": "script ready",
+  "objectives": [
+   "State the Deutsch–Jozsa promise problem and run its circuit.",
+   "Explain why the all-zeros amplitude is ±1 for constant and 0 for balanced functions.",
+   "Compare the quantum query count honestly with deterministic and randomised classical methods.",
+   "Build a Bernstein–Vazirani oracle from s and recover s with one query."
+  ],
+  "segments": 11,
+  "targetMin": 12.0,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 4,
+   "slide": 2,
+   "steps": 16,
+   "circuit": 2,
+   "math_formula": 4,
+   "bar_chart": 2,
+   "code_snippet": 1,
+   "outro": 1
+  },
+  "textShare": 79,
+  "formulas": [
+   "amp(0…0) = (1/2ⁿ) Σₓ (−1)^f(x)",
+   "f(x) = s·x mod 2",
+   "Σₓ (−1)^(s·x)|x⟩ / √2ⁿ = H⊗ⁿ|s⟩",
+   "DJ, n = 3: measured 010.  Constant or balanced?"
+  ],
+  "exampleScenes": 7,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "animated circuit build (existing `circuit`, extend with state-after-gate)",
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "algorithm flow: input -> operations -> output (new process flow)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B12_03",
+  "title": "Simon's Algorithm & What These Algorithms Teach",
+  "kb": "B8.5,B8.6",
+  "module": "First Quantum Algorithms & the Quantum Landscape",
+  "status": "script ready",
+  "objectives": [
+   "State Simon's problem: find s where f(x) = f(y) exactly when y = x or y = x ⊕ s.",
+   "Explain how each run yields an equation y·s = 0 and how Gaussian elimination recovers s.",
+   "Compare query counts for Deutsch–Jozsa, Bernstein–Vazirani and Simon, and their promises.",
+   "Apply the universal recipe and an advantage-claim checklist."
+  ],
+  "segments": 11,
+  "targetMin": 12.1,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 8,
+   "slide": 2,
+   "steps": 18,
+   "circuit": 1,
+   "measurement": 1,
+   "math_formula": 1,
+   "outro": 1
+  },
+  "textShare": 88,
+  "formulas": [
+   "Runs: y = 011 and y = 100.  s = ? (n = 3)"
+  ],
+  "exampleScenes": 7,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "measurement runs / probability bars (existing `measurement`, `bar_chart`)",
+   "algorithm flow: input -> operations -> output (new process flow)",
+   "distribution histogram build (extend `bar_chart`)"
+  ],
+  "checkQs": 1
+ },
+ {
+  "id": "B12_04",
+  "title": "The Quantum Landscape: What Quantum Can and Cannot Do",
+  "kb": "P4.5,P4.6",
+  "module": "First Quantum Algorithms & the Quantum Landscape",
+  "status": "script ready",
+  "objectives": [
+   "Name the three pillars of quantum technology and give an example of each.",
+   "Describe today's NISQ devices and why quality metrics matter more than qubit count.",
+   "Sort applications into strong cases, promising but unproven areas, and tasks that stay classical.",
+   "Explain how data loading, noise and error-correction overheads can erase a theoretical speedup."
+  ],
+  "segments": 11,
+  "targetMin": 11.3,
+  "scenes": 33,
+  "types": {
+   "title": 1,
+   "comparison": 11,
+   "slide": 2,
+   "steps": 16,
+   "math_formula": 2,
+   "outro": 1
+  },
+  "textShare": 94,
+  "formulas": [
+   "NISQ = Noisy Intermediate-Scale Quantum",
+   "√N gain  vs  1000× overhead"
+  ],
+  "exampleScenes": 6,
+  "sources": 18,
+  "published": false,
+  "suggest": [
+   "code walk-through (existing `code_snippet`, add line-by-line highlight)",
+   "curve / descent animation (new)",
+   "step-by-step protocol diagram (new: sender/receiver swim-lane)",
+   "algorithm flow: input -> operations -> output (new process flow)"
+  ],
+  "checkQs": 1
+ }
+]

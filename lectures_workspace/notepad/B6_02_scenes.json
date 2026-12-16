@@ -1,0 +1,825 @@
+{
+ "classId": "B6_02",
+ "title": "Phase Gates & Rotation Gates",
+ "moduleId": "B6",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Phase Gates & Rotation Gates",
+   "subtitle": "Fixed turns and adjustable knobs",
+   "badge": "Beginner · Module B6",
+   "narration": "Some gates turn a qubit by a fixed amount, while others turn it by any angle you choose. Today we meet both, and see why one tiny gate, T, is so valuable.",
+   "id": "seg_01_s1",
+   "section": "Fixed Turns and Adjustable Knobs",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 315",
+    "Slide 324"
+   ],
+   "heading": "Two Kinds of Gate",
+   "leftTitle": "Phase gates S, T",
+   "leftPoints": [
+    "Fixed phase: 90° or 45°",
+    "Turn only about z"
+   ],
+   "rightTitle": "Rotation gates Rx, Ry, Rz",
+   "rightPoints": [
+    "Any angle θ",
+    "Turn about x, y or z"
+   ],
+   "narration": "Phase gates add a fixed phase of ninety or forty-five degrees, while rotation gates turn by any angle theta. Phase gates turn only about the z axis, while rotation gates can turn about x, y or z.",
+   "id": "seg_01_s2",
+   "section": "Fixed Turns and Adjustable Knobs",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 316",
+    "Slide 322",
+    "Slide 325",
+    "Slide 331"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will apply S, T and their inverses. You will explain why T makes a gate set universal. You will pick a rotation angle for a target probability. And you will see circuits as trainable models.",
+   "variant": "recap",
+   "steps": [
+    "Apply S, T and their inverses",
+    "Explain why T makes gates universal",
+    "Pick an angle for a target probability",
+    "See circuits as trainable models"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Fixed Turns and Adjustable Knobs",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 315"
+   ],
+   "heading": "The Phase Gate Family",
+   "formula": "P(φ) = diag(1, e^(iφ))",
+   "explanation": "Leaves |0⟩ alone, multiplies |1⟩ by e^(iφ)",
+   "points": [
+    "Diagonal matrix",
+    "Changes only the relative phase",
+    "A rotation by φ about the z axis"
+   ],
+   "narration": "Every phase gate has the same shape: a diagonal matrix with one, and e to the i phi. It leaves ket zero alone and changes only the relative phase. On the Bloch sphere, it rotates the state by phi about the z axis.",
+   "id": "seg_02_s1",
+   "section": "What Phase Gates Do",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 315"
+   ],
+   "heading": "Why Z Counts Do Not Change",
+   "subheading": "Magnitudes stay the same",
+   "steps": [
+    "|e^(iφ)| = 1",
+    "So |amplitude of 1| is unchanged",
+    "P(0) and P(1) stay the same"
+   ],
+   "narration": "The phase factor always has size one. So the size of the ket one amplitude does not change. Therefore the chances of zero and one stay exactly the same in a Z measurement.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "What Phase Gates Do",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 315"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Then why use phase gates at all?",
+   "steps": [
+    "They rotate the state about z",
+    "A later H turns phase into probability",
+    "QFT and phase estimation rely on them"
+   ],
+   "narration": "Pause: if phase gates leave Z counts unchanged, why use them? They still rotate the state about z. A later Hadamard turns that phase into different probabilities. The quantum Fourier transform and phase estimation rely on exactly this.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "What Phase Gates Do",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 316",
+    "Slide 317"
+   ],
+   "heading": "The S Gate",
+   "name": "S",
+   "rows": [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "i"
+    ]
+   ],
+   "explanation": "A 90° turn about the z axis",
+   "points": [
+    "S|0⟩ = |0⟩",
+    "S|1⟩ = i|1⟩",
+    "S·S = Z"
+   ],
+   "narration": "The S gate is diagonal with one and i. It leaves ket zero alone. It multiplies ket one by i. And applying it twice gives i times i, minus one, which is the Z gate.",
+   "id": "seg_03_s1",
+   "section": "The S Gate",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "bloch",
+   "beat": "example",
+   "sources": [
+    "Slide 316"
+   ],
+   "heading": "S Turns |+⟩ into |+i⟩",
+   "subheading": "A quarter turn around the equator",
+   "fromThetaDeg": 90,
+   "thetaDeg": 90,
+   "phiDeg": 90,
+   "stateLabel": "|+i⟩",
+   "points": [
+    "Start: |+⟩ on +x",
+    "S: quarter turn about z",
+    "End: |+i⟩ on +y"
+   ],
+   "narration": "Start at ket plus on the plus x axis. S turns the sphere a quarter turn about z. The arrow ends on plus y, the state ket plus i. So S links the X and Y bases.",
+   "id": "seg_03_s2",
+   "section": "The S Gate",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 316",
+    "Slide 317"
+   ],
+   "heading": "Pause and Classify",
+   "subheading": "Is S a Clifford gate?",
+   "steps": [
+    "Clifford gates map Paulis to Paulis",
+    "S maps X to Y under conjugation",
+    "Yes: S is Clifford, so its circuits stay easy to simulate"
+   ],
+   "narration": "Pause: is S a Clifford gate? Clifford gates map Pauli operators to Pauli operators. S maps X to Y in this way. So yes, S is a Clifford gate, and circuits built from it stay classically simulable.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "The S Gate",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "matrix",
+   "beat": "define",
+   "sources": [
+    "Slide 318",
+    "Slide 319"
+   ],
+   "heading": "The T Gate",
+   "name": "T",
+   "rows": [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "e^(iπ/4)"
+    ]
+   ],
+   "explanation": "A 45° turn about the z axis",
+   "points": [
+    "T|1⟩ = e^(iπ/4)|1⟩",
+    "One eighth of a full turn",
+    "Not a Clifford gate"
+   ],
+   "narration": "The T gate is diagonal with one and e to the i pi over four. It gives ket one a forty-five degree phase. That is one eighth of a full turn. And unlike S, T is not a Clifford gate.",
+   "id": "seg_04_s1",
+   "section": "The T Gate",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 318"
+   ],
+   "heading": "Powers of T",
+   "subheading": "Each T adds 45°",
+   "steps": [
+    "T² = S: 90°",
+    "T⁴ = Z: 180°",
+    "T⁸ = I: 360°"
+   ],
+   "narration": "Two T gates add up to ninety degrees, which is S. Four T gates make one hundred eighty degrees, which is Z. Eight T gates make a full turn, the identity.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "The T Gate",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 318",
+    "Slide 319"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "How many T gates equal S·Z?",
+   "steps": [
+    "S is 90°, Z is 180°",
+    "Total: 270°",
+    "270° ÷ 45° = 6 T gates"
+   ],
+   "narration": "Pause: how many T gates equal S followed by Z? S is ninety degrees and Z is one hundred eighty. Together that is two hundred seventy degrees. Dividing by forty-five gives six T gates.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "The T Gate",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 320",
+    "Slide 321"
+   ],
+   "heading": "Gates and Their Inverses",
+   "leftTitle": "Gate",
+   "leftPoints": [
+    "S = diag(1, i)",
+    "T = diag(1, e^(iπ/4))"
+   ],
+   "rightTitle": "Inverse",
+   "rightPoints": [
+    "S† = diag(1, −i)",
+    "T† = diag(1, e^(−iπ/4))"
+   ],
+   "narration": "S multiplies ket one by i, and S dagger multiplies it by minus i. T adds forty-five degrees, and T dagger takes forty-five degrees away. For any diagonal gate, the inverse just conjugates each entry.",
+   "id": "seg_05_s1",
+   "section": "Undoing Phase Gates",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 320",
+    "Slide 321"
+   ],
+   "heading": "Checking the Inverses in NumPy",
+   "language": "python",
+   "code": "import numpy as np\nS = np.array([[1, 0], [0, 1j]])\nT = np.array([[1, 0], [0, np.exp(1j * np.pi / 4)]])\nprint(np.allclose(S @ S.conj().T, np.eye(2)))   # True\nprint(np.allclose(T @ T.conj().T, np.eye(2)))   # True",
+   "explanation": "The dagger, .conj().T, undoes each phase gate",
+   "narration": "We can check this with NumPy from Module B5. We build S and T as arrays. Multiplying S by its dagger gives the identity. The same holds for T, so each dagger undoes its gate. Neighbouring phase gates can also be merged into one, which software does automatically.",
+   "id": "seg_05_s2",
+   "section": "Undoing Phase Gates",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 320"
+   ],
+   "heading": "Pause and Recall",
+   "subheading": "Where have we used S† before?",
+   "steps": [
+    "Measuring in the Y basis",
+    "Apply S†, then H",
+    "Then measure in Z"
+   ],
+   "narration": "Pause: where have we already used S dagger? In measuring the Y basis. We apply S dagger, and then H. Then we measure in Z as usual.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Undoing Phase Gates",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 322",
+    "Slide 323"
+   ],
+   "heading": "Why T Is Special",
+   "leftTitle": "Clifford only: H, S, CNOT",
+   "leftPoints": [
+    "Classically simulable",
+    "Cannot reach every operation"
+   ],
+   "rightTitle": "Clifford + T",
+   "rightPoints": [
+    "Hard for classical computers",
+    "Universal: approximates any operation"
+   ],
+   "narration": "Circuits of only H, S and CNOT can be simulated efficiently on classical computers, by the Gottesman–Knill theorem. Adding T makes them hard to simulate. And it makes the gate set universal, able to approximate any operation.",
+   "id": "seg_06_s1",
+   "section": "T and Universality",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 322",
+    "Slide 323"
+   ],
+   "heading": "The Price of T",
+   "subheading": "On fault-tolerant machines",
+   "steps": [
+    "Each T needs magic-state distillation",
+    "That is the expensive part",
+    "So T-count dominates resource estimates"
+   ],
+   "narration": "On error-corrected machines, each T gate needs a costly procedure called magic-state distillation. That makes T the expensive part of the computation. So the number of T gates, the T-count, dominates resource estimates.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "T and Universality",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 322"
+   ],
+   "heading": "Pause and Compare",
+   "subheading": "Circuit A: 40 T gates. Circuit B: 400. Same task.",
+   "steps": [
+    "T gates dominate fault-tolerant cost",
+    "B needs ten times more",
+    "Prefer circuit A"
+   ],
+   "narration": "Pause: two circuits do the same task, one with forty T gates and one with four hundred. Which do you prefer? T gates dominate the cost. Circuit B needs ten times more of them. So circuit A is the better choice.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "T and Universality",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 324"
+   ],
+   "heading": "Rotation Gates",
+   "formula": "R_P(θ) = e^(−iθP/2),  P = X, Y, Z",
+   "explanation": "Turn the Bloch vector by θ about an axis",
+   "points": [
+    "Rx: about the x axis",
+    "Ry: about the y axis",
+    "Rz: about the z axis"
+   ],
+   "narration": "Rotation gates turn the Bloch vector by a chosen angle theta. R x turns about the x axis. R y turns about the y axis. And R z turns about the z axis.",
+   "id": "seg_07_s1",
+   "section": "Rotation Gates",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 324"
+   ],
+   "heading": "Knobs, Not Switches",
+   "subheading": "θ is a continuous parameter",
+   "steps": [
+    "Fixed gates: H, S, T",
+    "Rotations: any θ you choose",
+    "Most hardware runs all gates as rotations"
+   ],
+   "narration": "Fixed gates like H, S and T always do the same thing. Rotations take any angle you choose, like a knob. In fact, most hardware implements every single-qubit gate as a rotation.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "Rotation Gates",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 324"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why do VQE and QAOA need rotation gates?",
+   "steps": [
+    "Their angles can be tuned",
+    "A classical computer optimises them",
+    "The circuit becomes a trainable model"
+   ],
+   "narration": "Pause: why do algorithms like V Q E and Q A O A rely on rotation gates? Their angles can be tuned. A classical computer optimises those angles. So a fixed circuit becomes a trainable model.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Rotation Gates",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "bloch",
+   "beat": "formal",
+   "sources": [
+    "Slide 325",
+    "Slide 326"
+   ],
+   "heading": "Ry Tilts towards the South Pole",
+   "subheading": "Ry(π/3) from |0⟩",
+   "fromThetaDeg": 0,
+   "thetaDeg": 60,
+   "phiDeg": 0,
+   "stateLabel": "Ry(π/3)|0⟩",
+   "points": [
+    "Real amplitudes only",
+    "P(1) = sin²(θ/2)",
+    "θ = π/3 gives P(1) = 0.25"
+   ],
+   "narration": "R y tilts the state from the north pole towards the south pole, keeping amplitudes real. The chance of reading one is sin squared of half the angle. To get one quarter, we need sin of half theta to be one half, so theta is pi over three.",
+   "id": "seg_08_s1",
+   "section": "Ry Sets Probabilities",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 324",
+    "Slide 325"
+   ],
+   "heading": "Checking P(1) = 0.25 in NumPy",
+   "language": "python",
+   "code": "import numpy as np\nt = np.pi / 3\nRy = np.array([[np.cos(t/2), -np.sin(t/2)],\n               [np.sin(t/2),  np.cos(t/2)]])\npsi = Ry @ np.array([1, 0])\nprint(np.abs(psi)**2)   # [0.75 0.25]",
+   "explanation": "sin²(π/6) = 0.25",
+   "narration": "We can check this with NumPy. We build the R y matrix for an angle of pi over three, using cosines and sines of half the angle. Applying it to ket zero gives the new state. The probabilities come out as zero point seven five and zero point two five.",
+   "id": "seg_08_s2",
+   "section": "Ry Sets Probabilities",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 325"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Ry(0), Ry(π/2), Ry(π) on |0⟩",
+   "steps": [
+    "Ry(0)|0⟩ = |0⟩",
+    "Ry(π/2)|0⟩ = |+⟩",
+    "Ry(π)|0⟩ = |1⟩"
+   ],
+   "narration": "Pause: what do angles zero, pi over two and pi give? An angle of zero leaves ket zero. Pi over two tilts it to ket plus. And pi tilts it all the way to ket one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Ry Sets Probabilities",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 327",
+    "Slide 328"
+   ],
+   "heading": "Rz Reproduces the Phase Gates",
+   "leftTitle": "Rz angle",
+   "leftPoints": [
+    "Rz(π)",
+    "Rz(π/2)",
+    "Rz(π/4)"
+   ],
+   "rightTitle": "Same as, up to global phase",
+   "rightPoints": [
+    "Z",
+    "S",
+    "T"
+   ],
+   "narration": "R z of pi matches Z. R z of pi over two matches S. And R z of pi over four matches T, each up to a global phase.",
+   "id": "seg_09_s1",
+   "section": "Rz Sets Phase",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 327",
+    "Slide 328"
+   ],
+   "heading": "Why Rz Is Often Free",
+   "subheading": "A software trick on hardware",
+   "steps": [
+    "Rz only changes the phase reference",
+    "Hardware shifts later pulses in software",
+    "No time cost and almost no error"
+   ],
+   "narration": "R z only changes the reference phase of the qubit. So many devices do it in software, by shifting the phase of later pulses. It costs no time and adds almost no error, so compilers push work into R z gates.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_09_s2",
+   "section": "Rz Sets Phase",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 327"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Rz(θ) then a Z measurement?",
+   "steps": [
+    "Rz changes only phase",
+    "Z counts are unchanged",
+    "It matters only before a basis change"
+   ],
+   "narration": "Pause: what does a Z measurement show right after R z? R z changes only the phase. So the Z counts are unchanged. It matters only when a basis change or interference follows.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Rz Sets Phase",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "bloch",
+   "beat": "example",
+   "sources": [
+    "Slide 329",
+    "Slide 330"
+   ],
+   "heading": "Rx(π/2) on |0⟩",
+   "subheading": "A quarter turn about the x axis",
+   "fromThetaDeg": 0,
+   "thetaDeg": 90,
+   "phiDeg": 270,
+   "stateLabel": "|−i⟩",
+   "points": [
+    "Rx(θ)|0⟩ = cos(θ/2)|0⟩ − i sin(θ/2)|1⟩",
+    "Complex amplitudes appear",
+    "θ = π/2 lands on −y"
+   ],
+   "narration": "R x turns the sphere about the x axis, so it mixes ket zero and ket one with a factor minus i. A quarter turn, pi over two, carries the north pole down to minus y. That point is ket minus i.",
+   "id": "seg_10_s1",
+   "section": "Rx Rotates About x",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 329",
+    "Slide 330"
+   ],
+   "heading": "Rx Facts",
+   "subheading": "Native to many devices",
+   "steps": [
+    "Rx(π)|0⟩ = −i|1⟩, so Rx(π) ≈ X",
+    "Microwave pulses drive Rx-type turns",
+    "Any rotation: combine Rz with Ry or Rx"
+   ],
+   "narration": "A half turn, R x of pi, gives minus i ket one, so it equals X up to a global phase. On hardware, microwave pulses naturally drive R x type rotations. And any single-qubit rotation can be built from R z with R y or R x.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_10_s2",
+   "section": "Rx Rotates About x",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 329"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "Rx(π/2)|0⟩: what is P(1)?",
+   "steps": [
+    "Amplitude of |1⟩: −i sin(π/4)",
+    "Its size: 1/√2",
+    "P(1) = 0.5"
+   ],
+   "narration": "Pause: after R x of pi over two on ket zero, what is the chance of one? The ket one amplitude is minus i times sin of pi over four. Its size is one over root two. So the probability is one half.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Rx Rotates About x",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 331",
+    "Slide 332"
+   ],
+   "heading": "An Angle as an Input",
+   "language": "python",
+   "code": "import numpy as np\ndef ry(t):                       # a matrix that depends on t\n    return np.array([[np.cos(t/2), -np.sin(t/2)],\n                     [np.sin(t/2),  np.cos(t/2)]])\nfor t in [0.5, 1.0, 1.5]:        # try several angles\n    print(t, np.abs(ry(t) @ [1, 0])**2)",
+   "explanation": "Module B10 does the same for real circuits",
+   "narration": "We write a Python function whose input is the angle theta. It returns the rotation matrix for that angle. Then we try several angles in a loop, and print the probabilities for each. In Module B10, Qiskit's Parameter objects do the same for real circuits.",
+   "id": "seg_11_s1",
+   "section": "Angles as Trainable Weights",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 331",
+    "Slide 332"
+   ],
+   "heading": "The Training Loop",
+   "subheading": "Like weights in a neural network",
+   "steps": [
+    "Run the circuit with current angles",
+    "Measure a cost",
+    "A classical optimiser picks new angles",
+    "Repeat without rebuilding the circuit"
+   ],
+   "narration": "Training works like a neural network. We run the circuit with the current angles. We measure a cost. A classical optimiser picks better angles. And we repeat, binding new values instead of rebuilding the circuit.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_11_s2",
+   "section": "Angles as Trainable Weights",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 331",
+    "Slide 332"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why bind values instead of rebuilding?",
+   "steps": [
+    "The circuit is compiled only once",
+    "Each new angle just plugs in",
+    "Optimisation loops run much faster"
+   ],
+   "narration": "Pause: why bind new values instead of building a new circuit each time? The circuit is compiled only once. Each new angle simply plugs in. So optimisation loops with thousands of runs go much faster.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_11_s3",
+   "section": "Angles as Trainable Weights",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 317",
+    "Slide 319",
+    "Slide 323",
+    "Slide 326",
+    "Slide 332"
+   ],
+   "heading": "What We Learned",
+   "narration": "S adds a ninety degree phase, and two S gates make Z. T adds forty-five degrees, and two T gates make S. Adding T to Clifford gates gives universality. R y sets the chance of one to sin squared of half the angle. And rotation angles can be trained.",
+   "variant": "recap",
+   "steps": [
+    "S: 90° phase, S² = Z",
+    "T: 45° phase, T² = S",
+    "Clifford + T is universal",
+    "Ry sets P(1) = sin²(θ/2)",
+    "Angles can be trained"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_12_s1",
+   "section": "Recap",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 325",
+    "Slide 326"
+   ],
+   "heading": "Quick Check",
+   "formula": "Ry(θ)|0⟩ with P(1) = 0.5:  θ = ?",
+   "explanation": "P(1) = sin²(θ/2)",
+   "points": [
+    "sin²(θ/2) = 0.5 → θ/2 = π/4",
+    "θ = π/2"
+   ],
+   "narration": "Quick check: which R y angle gives a fifty percent chance of one? We need sin squared of half theta to be one half, so half theta is pi over four. Therefore theta is pi over two.",
+   "id": "seg_12_s2",
+   "section": "Recap",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: The General Single-Qubit Gate",
+   "subtext": "And measuring in other bases",
+   "callToAction": "Practise: find the Ry angle for P(1) = 0.75",
+   "narration": "Next class, we combine rotations into the general single-qubit gate, and measure in any basis. Until then, find the R y angle that gives a seventy-five percent chance of one.",
+   "id": "seg_12_s3",
+   "section": "Recap",
+   "durationInSeconds": 15
+  }
+ ]
+}

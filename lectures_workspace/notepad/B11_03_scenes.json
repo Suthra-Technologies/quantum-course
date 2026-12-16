@@ -1,0 +1,614 @@
+{
+ "classId": "B11_03",
+ "title": "Protocol Simulation Lab",
+ "moduleId": "B11",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Protocol Simulation Lab",
+   "subtitle": "Teleportation and superdense coding, tested for real",
+   "badge": "Beginner · Module B11",
+   "narration": "A protocol on paper is a promise. A protocol on hardware is evidence. Today's lab turns teleportation and superdense coding into tested, measured experiments.",
+   "id": "seg_01_s1",
+   "section": "Your First Complete Experiment",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 608"
+   ],
+   "heading": "Simulator versus Hardware (Indicative)",
+   "leftTitle": "Simulator",
+   "leftPoints": [
+    "Teleportation fidelity: 1.00",
+    "Superdense success: 100%"
+   ],
+   "rightTitle": "Real hardware",
+   "rightPoints": [
+    "Fidelity about 0.85 to 0.95",
+    "Success about 90% or more"
+   ],
+   "narration": "On a simulator, teleportation fidelity is exactly one, while on hardware it is typically between zero point eight five and zero point nine five. Superdense coding succeeds every time on a simulator, but about ninety percent or more on hardware. These ranges vary by device.",
+   "id": "seg_01_s2",
+   "section": "Your First Complete Experiment",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 608",
+    "Slide 609",
+    "Slide 613",
+    "Slide 615"
+   ],
+   "heading": "By the End of This Lab",
+   "narration": "By the end, you will test teleportation with random states. You will switch to the deferred version if a device needs it. You will build a confusion matrix for superdense coding. And you will explain hardware errors clearly.",
+   "variant": "recap",
+   "steps": [
+    "Test teleportation with random states",
+    "Use the deferred version if needed",
+    "Build a superdense confusion matrix",
+    "Explain hardware errors"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Your First Complete Experiment",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 608"
+   ],
+   "heading": "The Lab Workflow",
+   "subheading": "Your first complete experiment",
+   "steps": [
+    "Implement both protocols in code",
+    "Verify them on a simulator",
+    "Run them on real cloud hardware",
+    "Analyse and explain the differences"
+   ],
+   "narration": "First, implement both protocols in code. Second, verify them on a simulator. Third, run them on real cloud hardware. Fourth, analyse the results and explain the differences.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s1",
+   "section": "The Lab Plan",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 608"
+   ],
+   "heading": "What We Measure",
+   "leftTitle": "Teleportation",
+   "leftPoints": [
+    "Random input states",
+    "Metric: fidelity"
+   ],
+   "rightTitle": "Superdense coding",
+   "rightPoints": [
+    "All four 2-bit messages",
+    "Metric: decoding success rate"
+   ],
+   "narration": "For teleportation we send random input states, while for superdense coding we send all four two-bit messages. Teleportation is scored by fidelity, while superdense coding is scored by its decoding success rate.",
+   "id": "seg_02_s2",
+   "section": "The Lab Plan",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 608"
+   ],
+   "heading": "Pause and Order",
+   "subheading": "Why verify on a simulator before hardware?",
+   "steps": [
+    "Bugs show up instantly and for free",
+    "The ideal result becomes the baseline",
+    "Hardware time is spent only on working code"
+   ],
+   "narration": "Pause: why always verify on a simulator before using hardware? Bugs show up instantly and for free. The ideal result becomes your baseline. And precious hardware time is spent only on code that works.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "The Lab Plan",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 609",
+    "Slide 610"
+   ],
+   "heading": "A Self-Checking Teleportation Test",
+   "language": "python",
+   "code": "import numpy as np\nfrom qiskit.circuit.library import UGate\nt, p, l = np.random.uniform(0, np.pi, 3)\nqc.append(UGate(t, p, l), [0])            # random |psi> on q0\n# ... teleportation steps from q0 to q2 ...\nqc.append(UGate(t, p, l).inverse(), [2])  # undo it on q2\n# measure q2: ideally always 0",
+   "explanation": "If teleportation is perfect, undoing the preparation gives |0⟩",
+   "narration": "We pick three random angles. A U gate prepares a random state on q zero. Then the usual teleportation steps move it to q two. Finally we apply the inverse preparation on q two, and measure it.",
+   "id": "seg_03_s1",
+   "section": "Testing Teleportation with Random States",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 609",
+    "Slide 610"
+   ],
+   "heading": "Why This Works",
+   "subheading": "U then U† returns |0⟩",
+   "steps": [
+    "Preparation: |ψ⟩ = U|0⟩ on q0",
+    "Perfect teleportation: q2 holds U|0⟩",
+    "Apply U†: q2 returns to |0⟩",
+    "Fraction of 0s estimates fidelity"
+   ],
+   "narration": "The preparation makes psi equal U on ket zero. Perfect teleportation leaves exactly that state on q two. Applying U dagger then returns q two to ket zero. So the fraction of zeros estimates the fidelity.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s2",
+   "section": "Testing Teleportation with Random States",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 609",
+    "Slide 610"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why not just test |0⟩ and |1⟩?",
+   "steps": [
+    "They are special cases",
+    "A buggy phase correction can pass them",
+    "Random states test every input"
+   ],
+   "narration": "Pause: why not just test ket zero and ket one? They are convenient special cases. A wrong Z correction, for example, would pass them both unnoticed. Random states prove the protocol works for every input.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Testing Teleportation with Random States",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 609",
+    "Slide 615"
+   ],
+   "heading": "Measuring q2 after U† on Hardware",
+   "subheading": "Illustrative run: about 90% zeros",
+   "stateLabel": "U† applied to Bob's qubit",
+   "outcomes": [
+    {
+     "label": "0",
+     "probability": 0.9
+    },
+    {
+     "label": "1",
+     "probability": 0.1
+    }
+   ],
+   "shots": 100,
+   "caption": "On a simulator every shot gives 0",
+   "narration": "On real hardware, most shots now give zero. But some give one, because of noise. Here about ninety percent are zeros, so the fidelity is about zero point nine.",
+   "id": "seg_04_s1",
+   "section": "Reading the Fidelity",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 608",
+    "Slide 615"
+   ],
+   "heading": "Reading the Result",
+   "subheading": "Fidelity ≈ fraction of zeros",
+   "steps": [
+    "Simulator: 1000 of 1000 zeros, fidelity 1.00",
+    "Hardware: e.g. 900 of 1000, fidelity ≈ 0.90",
+    "Typical hardware range: 0.85 to 0.95"
+   ],
+   "narration": "On a simulator, all thousand shots give zero, so the fidelity is one. On hardware, nine hundred zeros out of a thousand gives about zero point nine. Indicative hardware values lie between zero point eight five and zero point nine five.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "Reading the Fidelity",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 609"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "870 zeros in 1000 shots",
+   "steps": [
+    "Fraction of zeros: 870 / 1000",
+    "Fidelity ≈ 0.87",
+    "Average over many random states"
+   ],
+   "narration": "Pause: a run gives eight hundred seventy zeros in a thousand shots. What is the fidelity estimate? The fraction of zeros is zero point eight seven. Average this over many random states for a fair result.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Reading the Fidelity",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "circuit",
+   "beat": "formal",
+   "sources": [
+    "Slide 611",
+    "Slide 612"
+   ],
+   "heading": "Teleportation without Feed-Forward",
+   "subheading": "Controlled gates replace classical corrections",
+   "qubits": 3,
+   "gates": [
+    {
+     "gate": "H",
+     "target": 1,
+     "step": 0
+    },
+    {
+     "gate": "CNOT",
+     "control": 1,
+     "target": 2,
+     "step": 1
+    },
+    {
+     "gate": "CNOT",
+     "control": 0,
+     "target": 1,
+     "step": 2
+    },
+    {
+     "gate": "H",
+     "target": 0,
+     "step": 3
+    },
+    {
+     "gate": "CNOT",
+     "control": 1,
+     "target": 2,
+     "step": 4
+    },
+    {
+     "gate": "CZ",
+     "control": 0,
+     "target": 2,
+     "step": 5
+    },
+    {
+     "gate": "M",
+     "target": 2,
+     "step": 6
+    }
+   ],
+   "caption": "CNOT q1 → q2 replaces 'if m1: X'; CZ q0 → q2 replaces 'if m0: Z'",
+   "narration": "The first four gates are the usual Bell pair and Alice's rotation. Then, instead of measuring and sending bits, a CNOT from q one to q two replaces Bob's conditional X. A CZ from q zero to q two replaces his conditional Z. Everything is measured at the end.",
+   "id": "seg_05_s1",
+   "section": "The Deferred-Measurement Version",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 611",
+    "Slide 612"
+   ],
+   "heading": "Dynamic versus Deferred",
+   "leftTitle": "Dynamic circuit",
+   "leftPoints": [
+    "Measure, then classical X and Z",
+    "Fewer two-qubit gates"
+   ],
+   "rightTitle": "Deferred version",
+   "rightPoints": [
+    "Quantum-controlled CNOT and CZ",
+    "Works on any device"
+   ],
+   "narration": "The dynamic circuit measures and then applies classical corrections, while the deferred version uses quantum-controlled CNOT and CZ. The dynamic one needs fewer two-qubit gates, while the deferred one runs on any device.",
+   "id": "seg_05_s2",
+   "section": "The Deferred-Measurement Version",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 611"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Which version scores higher on hardware?",
+   "steps": [
+    "Ideal results are identical",
+    "Deferred adds two-qubit gates",
+    "So it may score slightly lower"
+   ],
+   "narration": "Pause: on real hardware, which version should score higher? Ideally, both give identical results. But the deferred version adds extra two-qubit gates. So it may score slightly lower.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "The Deferred-Measurement Version",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "matrix",
+   "beat": "example",
+   "sources": [
+    "Slide 613",
+    "Slide 614"
+   ],
+   "heading": "Superdense Coding Confusion Matrix",
+   "name": "Results",
+   "rows": [
+    [
+     "97%",
+     "1%",
+     "1%",
+     "1%"
+    ],
+    [
+     "1%",
+     "96%",
+     "1%",
+     "2%"
+    ],
+    [
+     "2%",
+     "1%",
+     "95%",
+     "2%"
+    ],
+    [
+     "1%",
+     "2%",
+     "2%",
+     "95%"
+    ]
+   ],
+   "explanation": "Rows: sent 00 to 11. Columns: received. Illustrative.",
+   "points": [
+    "Diagonal: decoded correctly",
+    "Off-diagonal: errors",
+    "Look for patterns, not just the average"
+   ],
+   "narration": "Each row is a sent message, and each column a received one. The diagonal shows correct decoding, here around ninety-five to ninety-seven percent. The off-diagonal entries are errors. Patterns in them point to specific error sources.",
+   "id": "seg_06_s1",
+   "section": "Testing Superdense Coding",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 613",
+    "Slide 614"
+   ],
+   "heading": "Running the Test",
+   "subheading": "All four messages",
+   "steps": [
+    "Send each message many times",
+    "Decode and record what Bob reads",
+    "Fill the 4 × 4 table",
+    "Success rate = average of the diagonal"
+   ],
+   "narration": "Send each of the four messages many times. Decode each shot and record what Bob reads. Fill in the four by four table. The overall success rate is the average of its diagonal.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s2",
+   "section": "Testing Superdense Coding",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 613"
+   ],
+   "heading": "Pause and Diagnose",
+   "subheading": "Errors mostly turn 10 into 11",
+   "steps": [
+    "Not random: a systematic pattern",
+    "11 differs from 10 in Bob's B bit",
+    "Suspect readout or gate error on that qubit"
+   ],
+   "narration": "Pause: suppose the table shows message one zero is often read as one one. What does that suggest? The errors are systematic, not random. One one differs from one zero only in the B bit. So suspect a readout or gate error on that qubit.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Testing Superdense Coding",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 615",
+    "Slide 616"
+   ],
+   "heading": "Explaining the Gap",
+   "leftTitle": "Observation",
+   "leftPoints": [
+    "Hardware fidelity below 1.00",
+    "Off-diagonal decoding errors"
+   ],
+   "rightTitle": "Likely causes",
+   "rightPoints": [
+    "CNOT gate errors",
+    "Readout errors"
+   ],
+   "narration": "Hardware fidelity falls below one, mostly because of CNOT gate errors. And off-diagonal decoding errors come partly from readout errors, which we can check against the device calibration.",
+   "id": "seg_07_s1",
+   "section": "Analysing Hardware Results",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 615",
+    "Slide 616"
+   ],
+   "heading": "Writing the Mini-Report",
+   "subheading": "A small research report",
+   "steps": [
+    "Simulator baseline versus hardware numbers",
+    "Link differences to calibration error rates",
+    "Discuss which mitigation could help",
+    "State the backend, shots and date"
+   ],
+   "narration": "Compare the simulator baseline with the hardware numbers. Link the differences to the device's calibration error rates. Discuss which mitigation could help. And state the backend, shots and date, as always.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s2",
+   "section": "Analysing Hardware Results",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 615"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Which protocol suffers more on hardware?",
+   "steps": [
+    "Teleportation: three qubits, more gates",
+    "Superdense: two qubits, fewer gates",
+    "Expect teleportation to lose more"
+   ],
+   "narration": "Pause: which protocol do you expect to suffer more on hardware? Teleportation uses three qubits and more two-qubit gates. Superdense coding uses only two qubits and fewer gates. So expect teleportation to lose more.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Analysing Hardware Results",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 610",
+    "Slide 612",
+    "Slide 614",
+    "Slide 616"
+   ],
+   "heading": "What We Learned",
+   "narration": "Test teleportation with random states, undoing them with U dagger. The fraction of zeros estimates fidelity. Without feed-forward, use CNOT and CZ and measure last. A confusion matrix reveals error patterns. And explain hardware gaps with gate and readout errors.",
+   "variant": "recap",
+   "steps": [
+    "Test with random states and U†",
+    "Fraction of 0s ≈ fidelity",
+    "Deferred: CNOT and CZ, measure last",
+    "Confusion matrix reveals patterns",
+    "Explain gaps with gate and readout errors"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_08_s1",
+   "section": "Recap",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 613",
+    "Slide 614"
+   ],
+   "heading": "Quick Check",
+   "formula": "Diagonal: 97%, 96%, 95%, 95%.  Success rate?",
+   "explanation": "Average the diagonal",
+   "points": [
+    "(97 + 96 + 95 + 95) / 4",
+    "≈ 95.75%"
+   ],
+   "narration": "Quick check: the confusion matrix diagonal reads ninety-seven, ninety-six, ninety-five and ninety-five percent. What is the overall success rate? Average them. That gives about ninety-five point seven five percent.",
+   "id": "seg_08_s2",
+   "section": "Recap",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Oracles & Deutsch's Algorithm",
+   "subtext": "Module B12: first quantum algorithms",
+   "callToAction": "Practise: run the random-state teleportation test for 10 states",
+   "narration": "That completes Module B11. Next, we begin quantum algorithms, with oracles, query complexity and Deutsch's algorithm. Until then, run the random-state teleportation test for ten states.",
+   "id": "seg_08_s3",
+   "section": "Recap",
+   "durationInSeconds": 13
+  }
+ ]
+}

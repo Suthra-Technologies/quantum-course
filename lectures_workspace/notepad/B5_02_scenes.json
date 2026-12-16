@@ -1,0 +1,710 @@
+{
+ "classId": "B5_02",
+ "title": "Calculus, Gradients & Optimization",
+ "moduleId": "B5",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Calculus, Gradients & Optimization",
+   "subtitle": "Finding the lowest point, one step at a time",
+   "badge": "Beginner · Module B5",
+   "narration": "Many quantum programs have adjustable settings, like knobs. Turn them well, and the program solves your problem. Today we learn how to turn the knobs: by following the slope downhill.",
+   "id": "seg_01_s1",
+   "section": "Turning the Knobs",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 103",
+    "Slide 112"
+   ],
+   "heading": "Two Ways to Tune a Setting",
+   "leftTitle": "Blind guessing",
+   "leftPoints": [
+    "Try random values",
+    "Wastes many expensive runs"
+   ],
+   "rightTitle": "Following the slope",
+   "rightPoints": [
+    "Measure which way is downhill",
+    "Step in that direction"
+   ],
+   "narration": "Blind guessing tries random values, while following the slope measures which way is downhill. Guessing wastes many expensive runs, while following the slope steps steadily towards a better setting.",
+   "id": "seg_01_s2",
+   "section": "Turning the Knobs",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 103",
+    "Slide 108",
+    "Slide 110",
+    "Slide 115"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will compute derivatives and gradients. You will take a gradient-descent step. You will use the parameter-shift rule to get exact slopes from a quantum computer. And you will avoid getting stuck in a bad valley.",
+   "variant": "recap",
+   "steps": [
+    "Compute derivatives and gradients",
+    "Take a gradient-descent step",
+    "Use the parameter-shift rule",
+    "Avoid getting stuck in a bad valley"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Turning the Knobs",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 103",
+    "Slide 104",
+    "Slide 105"
+   ],
+   "heading": "What a Derivative Is",
+   "subheading": "Slope = rise ÷ run",
+   "steps": [
+    "A straight line has one slope: rise divided by run",
+    "A curve's steepness changes from point to point",
+    "The derivative is the slope at one point",
+    "Large value: a small input change moves the output a lot"
+   ],
+   "narration": "A straight line has one slope: how far it rises, divided by how far it runs. A curve's steepness changes from point to point. The derivative is the slope at one particular point. A large derivative means a small change in the input moves the output a lot.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s1",
+   "section": "Derivatives as Slopes",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "math_formula",
+   "beat": "example",
+   "sources": [
+    "Slide 104"
+   ],
+   "heading": "Worked Example",
+   "formula": "d/dx (x²) = 2x",
+   "explanation": "The slope of x² at any point x",
+   "points": [
+    "At x = 3: slope 6, rising steeply",
+    "At x = 0: slope 0, the bottom",
+    "At x = −1: slope −2, falling"
+   ],
+   "narration": "The derivative of x squared is two x. At x equal to three, the slope is six, so the curve is rising steeply. At zero, the slope is zero: that is the bottom of the curve. At minus one, the slope is minus two, so the curve is falling there.",
+   "id": "seg_02_s2",
+   "section": "Derivatives as Slopes",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 105"
+   ],
+   "heading": "Pause and Decide",
+   "subheading": "At x = −1, which way is downhill?",
+   "steps": [
+    "The slope is −2: negative",
+    "The function falls as x increases",
+    "So increase x to go downhill"
+   ],
+   "narration": "Pause: at x equal to minus one, should we increase or decrease x to go downhill? The slope there is minus two, which is negative. That means the function falls as x increases. So we should increase x.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Derivatives as Slopes",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 104",
+    "Slide 105"
+   ],
+   "heading": "Slopes of Sine and Cosine",
+   "leftTitle": "Function",
+   "leftPoints": [
+    "cos θ",
+    "sin θ"
+   ],
+   "rightTitle": "Derivative",
+   "rightPoints": [
+    "−sin θ",
+    "cos θ"
+   ],
+   "narration": "The slope of cosine is minus sine. The slope of sine is cosine. These matter because quantum programs with adjustable angles produce results made of sines and cosines.",
+   "id": "seg_03_s1",
+   "section": "Slopes of Sine and Cosine",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 104"
+   ],
+   "heading": "Worked Example",
+   "subheading": "f(θ) = cos θ at θ = π/3 (60°)",
+   "steps": [
+    "f'(θ) = −sin θ",
+    "−sin(60°) ≈ −0.87",
+    "Negative: f decreases as θ grows"
+   ],
+   "narration": "Take cosine at sixty degrees, pi over three. Its slope is minus sine of sixty degrees. That is about minus zero point eight seven. Being negative, the function is falling as theta grows.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_03_s2",
+   "section": "Slopes of Sine and Cosine",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 104",
+    "Slide 105"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "Slope of sin θ at θ = 0?",
+   "steps": [
+    "d(sin θ)/dθ = cos θ",
+    "cos 0 = 1",
+    "Slope +1: rising"
+   ],
+   "narration": "Pause: what is the slope of sine at theta equal to zero? The slope of sine is cosine. Cosine of zero is one. So the slope is plus one, and sine is rising there.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Slopes of Sine and Cosine",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 103",
+    "Slide 106",
+    "Slide 107"
+   ],
+   "heading": "The Gradient",
+   "formula": "∇f = [∂f/∂θ₁, ∂f/∂θ₂, …]",
+   "explanation": "One slope per setting, stacked into a vector",
+   "points": [
+    "∂f/∂θᵢ: change one setting, hold the rest",
+    "∇f points uphill, the steepest rise",
+    "Opposite to ∇f is the steepest descent"
+   ],
+   "narration": "When a function has many settings, we take one slope at a time. A partial derivative changes one setting while holding all the others fixed. Stacking every partial derivative gives the gradient, which points uphill. Going the opposite way is the steepest way down.",
+   "id": "seg_04_s1",
+   "section": "Partial Derivatives and the Gradient",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 106"
+   ],
+   "heading": "Worked Example",
+   "subheading": "f(a, b) = a² + 3b at (1, 2)",
+   "steps": [
+    "∂f/∂a = 2a = 2",
+    "∂f/∂b = 3",
+    "∇f(1, 2) = [2, 3]"
+   ],
+   "narration": "Take f of a and b equal to a squared plus three b. Holding b fixed, the slope in a is two a, which is two at a equal to one. Holding a fixed, the slope in b is three. So the gradient at one, two is the vector two, three.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "Partial Derivatives and the Gradient",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 106",
+    "Slide 107"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "A program has 50 settings. What does the gradient cost?",
+   "steps": [
+    "One entry per setting: 50 entries",
+    "Each entry needs its own runs",
+    "So the cost grows with the number of settings"
+   ],
+   "narration": "Pause: a quantum program has fifty adjustable settings. What does its gradient cost? The gradient has one entry per setting, so fifty entries. Each entry needs its own runs on the machine. So the cost grows with the number of settings, which is why models stay small today.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Partial Derivatives and the Gradient",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "bar_chart",
+   "beat": "example",
+   "sources": [
+    "Slide 108",
+    "Slide 109"
+   ],
+   "heading": "Gradient Descent on f = θ²",
+   "subheading": "Start θ = 3, learning rate η = 0.1",
+   "bars": [
+    {
+     "label": "start",
+     "value": 3
+    },
+    {
+     "label": "step 1",
+     "value": 2.4
+    },
+    {
+     "label": "step 2",
+     "value": 1.92
+    },
+    {
+     "label": "step 3",
+     "value": 1.54
+    }
+   ],
+   "yLabel": "θ",
+   "caption": "Each step: θ ← θ − 0.1 × 2θ, moving towards the minimum at 0",
+   "narration": "Start at theta equal to three. The gradient is six, so one step of size zero point one moves theta to two point four. The next step reaches one point nine two. The third reaches about one point five four, steadily closer to the minimum at zero.",
+   "id": "seg_05_s1",
+   "section": "Gradient Descent",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 108",
+    "Slide 109"
+   ],
+   "heading": "Choosing the Learning Rate η",
+   "leftTitle": "η too large",
+   "leftPoints": [
+    "Jumps past the minimum",
+    "May bounce or diverge"
+   ],
+   "rightTitle": "η too small",
+   "rightPoints": [
+    "Safe but very slow",
+    "Wastes many runs"
+   ],
+   "narration": "Each update is theta minus eta times the gradient. If eta is too large, the step jumps past the minimum, while if it is too small, progress is safe but very slow. A large eta may bounce around or diverge, while a tiny one wastes many runs.",
+   "id": "seg_05_s2",
+   "section": "Gradient Descent",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 109"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Same start, but η = 1.1",
+   "steps": [
+    "Step: θ = 3 − 1.1 × 6 = −3.6",
+    "It jumped past 0 and landed farther away",
+    "Too large: it diverges"
+   ],
+   "narration": "Pause: what happens from the same start with eta equal to one point one? One step gives three minus one point one times six, which is minus three point six. It jumped past zero and landed even farther away. That learning rate is too large, and the steps diverge.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Gradient Descent",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 103",
+    "Slide 110",
+    "Slide 111"
+   ],
+   "heading": "The Parameter-Shift Rule",
+   "formula": "f'(θ) = [f(θ + π/2) − f(θ − π/2)] / 2",
+   "explanation": "For quantum results that are sines and cosines of an angle",
+   "points": [
+    "Run once with the angle shifted up by π/2",
+    "Run once with it shifted down by π/2",
+    "Half the difference is the exact slope"
+   ],
+   "narration": "On a quantum computer, we cannot read a slope directly. Instead, run the program once with the angle shifted up by pi over two. Run it again shifted down by pi over two. Half the difference is the exact slope, for results built from sines and cosines.",
+   "id": "seg_06_s1",
+   "section": "The Parameter-Shift Rule",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 110"
+   ],
+   "heading": "Worked Example",
+   "subheading": "f(θ) = cos θ at θ = π/4",
+   "steps": [
+    "f(3π/4) = cos 135° ≈ −0.707",
+    "f(−π/4) = cos(−45°) ≈ +0.707",
+    "(−0.707 − 0.707) / 2 = −0.707",
+    "Matches −sin(π/4) = −0.707 exactly"
+   ],
+   "narration": "Try cosine at pi over four. Shifted up, cosine of one hundred thirty-five degrees is about minus zero point seven oh seven. Shifted down, cosine of minus forty-five degrees is plus zero point seven oh seven. Half their difference is minus zero point seven oh seven, exactly minus sine of forty-five degrees.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s2",
+   "section": "The Parameter-Shift Rule",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 104",
+    "Slide 110"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why not just nudge θ by a tiny amount?",
+   "steps": [
+    "A tiny nudge changes the result very little",
+    "Shot noise is larger than that change",
+    "The big π/2 shifts give an exact, noise-robust slope"
+   ],
+   "narration": "Pause: why not just nudge the angle by a tiny amount and compare? A tiny nudge changes the result very little. On real hardware, shot noise is larger than that change. The big shifts of pi over two give an exact slope that stands out above the noise.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "The Parameter-Shift Rule",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 112",
+    "Slide 113",
+    "Slide 114"
+   ],
+   "heading": "What a Cost Function Does",
+   "leftTitle": "Task",
+   "leftPoints": [
+    "Find a low energy",
+    "Make good predictions"
+   ],
+   "rightTitle": "Cost to minimise",
+   "rightPoints": [
+    "The average energy measured",
+    "The mean squared error, mean((y − ŷ)²)"
+   ],
+   "narration": "To find a low energy, the cost is the average energy we measure, as in algorithms later in the course. To make good predictions, the cost is the mean squared error between true and predicted values. Either way, the cost turns quality into one number to minimise.",
+   "id": "seg_07_s1",
+   "section": "Cost Functions",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 113",
+    "Slide 114"
+   ],
+   "heading": "A Good Cost Function",
+   "subheading": "Three requirements",
+   "steps": [
+    "A single number",
+    "Rewards exactly the real goal",
+    "Cheap to estimate from measurements"
+   ],
+   "narration": "A good cost is a single number. It rewards exactly what we really want. And it is cheap to estimate from measurements, usually as an average.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "Cost Functions",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 114"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "What if the cost does not match the goal?",
+   "steps": [
+    "The optimiser only sees the cost",
+    "It may find settings that score well",
+    "But that are useless for the real task"
+   ],
+   "narration": "Pause: what goes wrong if the cost does not match the real goal? The optimiser only ever sees the cost. It may find settings that score very well. But those settings may be useless for the task we actually care about.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Cost Functions",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 115",
+    "Slide 116"
+   ],
+   "heading": "A Cost with Two Valleys",
+   "leftTitle": "Valley at θ = 1",
+   "leftPoints": [
+    "Lowest cost there: 0.3",
+    "A local minimum"
+   ],
+   "rightTitle": "Valley at θ = 4",
+   "rightPoints": [
+    "Lowest cost there: 0.0",
+    "The global minimum"
+   ],
+   "narration": "Picture a cost with two valleys. The valley at theta equal to one bottoms out at zero point three, while the valley at four goes all the way down to zero. So the first is only a local minimum, while the second is the global minimum, the best overall.",
+   "id": "seg_08_s1",
+   "section": "Local and Global Minima",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 115",
+    "Slide 116"
+   ],
+   "heading": "Local versus Global",
+   "subheading": "Strategies against getting stuck",
+   "steps": [
+    "Global minimum: the best value anywhere",
+    "Local minimum: best only nearby",
+    "Restart from several random points",
+    "Start from a good, physics-based guess"
+   ],
+   "narration": "The global minimum is the best value anywhere. A local minimum is only best in its own neighbourhood, and an optimiser can stop there. Restarting from several random points helps. So does starting from a good, physics-based guess.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s2",
+   "section": "Local and Global Minima",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 115"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Start at θ = 0.5 and descend",
+   "steps": [
+    "Downhill from 0.5 leads into the valley at θ = 1",
+    "There the slope is zero, so descent stops",
+    "Stuck at cost 0.3, not the best 0.0"
+   ],
+   "narration": "Pause: we start at theta equal to zero point five and follow the slope down. Where do we end up? Downhill from there leads into the valley at one. At its bottom the slope is zero, so descent stops. We are stuck at a cost of zero point three, not the best value.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Local and Global Minima",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 117",
+    "Slide 118"
+   ],
+   "heading": "Gradient-Based versus SPSA, for 50 Settings",
+   "leftTitle": "Parameter shift",
+   "leftPoints": [
+    "2 runs per setting",
+    "100 runs per step, exact"
+   ],
+   "rightTitle": "SPSA",
+   "rightPoints": [
+    "2 runs in total per step",
+    "Cheap and noise-tolerant, but rougher"
+   ],
+   "narration": "The parameter-shift rule needs two runs per setting, while SPSA needs just two runs in total per step. So with fifty settings, parameter shift needs a hundred runs per exact step, while SPSA's step is cheap and tolerates noise, but is rougher.",
+   "id": "seg_09_s1",
+   "section": "Choosing an Optimiser",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 117",
+    "Slide 118",
+    "Slide 119",
+    "Slide 120"
+   ],
+   "heading": "Common Optimisers",
+   "subheading": "No single best choice",
+   "steps": [
+    "COBYLA, Nelder–Mead: use only cost values; few settings",
+    "SPSA: two runs per step; popular on noisy hardware",
+    "Adam: own step size per setting, with momentum"
+   ],
+   "narration": "COBYLA and Nelder–Mead use only cost values, and suit a few settings. SPSA uses two runs per step, so it is popular on noisy hardware. Adam gives each setting its own step size and smooths noise with momentum.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_09_s2",
+   "section": "Choosing an Optimiser",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 118"
+   ],
+   "heading": "Pause and Choose",
+   "subheading": "Noisy hardware, 200 settings, small budget",
+   "steps": [
+    "Parameter shift: 400 runs per step: expensive",
+    "SPSA: 2 runs per step, tolerates noise",
+    "SPSA is the sensible first choice"
+   ],
+   "narration": "Pause: you have noisy hardware, two hundred settings and a small budget. Which optimiser? Parameter shift would need four hundred runs per step. SPSA needs two, and tolerates noise. So SPSA is the sensible first choice.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Choosing an Optimiser",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 105",
+    "Slide 107",
+    "Slide 109",
+    "Slide 111",
+    "Slide 116",
+    "Slide 118"
+   ],
+   "heading": "What We Learned",
+   "narration": "A derivative is a slope, and its sign shows the direction of change. The gradient collects slopes and points uphill. Gradient descent steps the other way, scaled by the learning rate. The parameter-shift rule gives exact slopes from two runs. And local minima can trap us, so choose the optimiser with care.",
+   "variant": "recap",
+   "steps": [
+    "Derivative = slope; sign = direction",
+    "Gradient points uphill",
+    "Descent: θ ← θ − η·∇f",
+    "Parameter shift: exact slope from 2 runs",
+    "Beware local minima; choose the optimiser"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_10_s1",
+   "section": "Recap",
+   "durationInSeconds": 26
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 108"
+   ],
+   "heading": "Quick Check",
+   "formula": "f = θ², θ = 2, η = 0.25:  next θ?",
+   "explanation": "θ ← θ − η·f'(θ)",
+   "points": [
+    "f'(2) = 2 × 2 = 4",
+    "θ = 2 − 0.25 × 4 = 1"
+   ],
+   "narration": "Quick check: f is theta squared, theta is two, and eta is a quarter. What is the next theta? The slope at two is four. So the next value is two minus a quarter times four, which is one.",
+   "id": "seg_10_s2",
+   "section": "Recap",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Algorithms, Complexity & Python",
+   "subtext": "Which problems get faster, and the tools to test them",
+   "callToAction": "Practise: use the parameter-shift rule for sin θ at θ = 0",
+   "narration": "Next class, we learn how to measure an algorithm's cost, which problems quantum computers could speed up, and the Python tools we will use. Until then, use the parameter-shift rule on sine at zero.",
+   "id": "seg_10_s3",
+   "section": "Recap",
+   "durationInSeconds": 17
+  }
+ ]
+}

@@ -1,0 +1,773 @@
+{
+ "classId": "B9_03",
+ "title": "Adiabatic Computing, Parallelism & Interference",
+ "moduleId": "B9",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Adiabatic Computing, Parallelism & Interference",
+   "subtitle": "Where quantum power really comes from",
+   "badge": "Beginner · Module B9",
+   "narration": "Does a quantum computer try every answer at once and pick the right one? That popular picture is wrong. Today we see a different model of computing, and where the real power comes from.",
+   "id": "seg_01_s1",
+   "section": "Two Routes to an Answer",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 498"
+   ],
+   "heading": "Two Models of Quantum Computing",
+   "leftTitle": "Gate model",
+   "leftPoints": [
+    "A sequence of gates",
+    "Answer read from the final state"
+   ],
+   "rightTitle": "Adiabatic model",
+   "rightPoints": [
+    "A slowly changing Hamiltonian",
+    "Answer is the ground state"
+   ],
+   "narration": "The gate model applies a sequence of gates, while the adiabatic model slowly changes a Hamiltonian. In the gate model we read the answer from the final state, while in the adiabatic model the answer is the lowest-energy state.",
+   "id": "seg_01_s2",
+   "section": "Two Routes to an Answer",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 498",
+    "Slide 505",
+    "Slide 507",
+    "Slide 514"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will encode a simple problem as an energy. You will explain why the energy gap sets the run time. You will explain why parallelism alone gives no speedup. And you will describe algorithms as designed interference.",
+   "variant": "recap",
+   "steps": [
+    "Encode a problem as an energy",
+    "Explain the role of the gap",
+    "Explain why parallelism is not enough",
+    "Describe algorithms as interference"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Two Routes to an Answer",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 499",
+    "Slide 500"
+   ],
+   "heading": "From Costs to Energies",
+   "subheading": "A change of perspective",
+   "steps": [
+    "Write the problem as a cost C(x)",
+    "Build a Hamiltonian whose energies equal C(x)",
+    "Its ground state is the best x",
+    "Prepare it and measure"
+   ],
+   "narration": "Start by writing the problem as a cost for each candidate x. Then build a Hamiltonian whose energies equal those costs. Its lowest-energy state, the ground state, is the best x. Prepare that state and measure it to read the answer.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s1",
+   "section": "Ground States Encode Answers",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 499"
+   ],
+   "heading": "Two Ways to Think",
+   "leftTitle": "Circuit thinking",
+   "leftPoints": [
+    "Which gates compute the answer?",
+    "Step-by-step procedure"
+   ],
+   "rightTitle": "Energy-landscape thinking",
+   "rightPoints": [
+    "Which landscape has the answer at its lowest point?",
+    "Find the bottom of the valley"
+   ],
+   "narration": "Circuit thinking asks which gates compute the answer, while landscape thinking asks which landscape has the answer at its lowest point. One builds a step-by-step procedure, while the other searches for the bottom of a valley.",
+   "id": "seg_02_s2",
+   "section": "Ground States Encode Answers",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 499",
+    "Slide 500"
+   ],
+   "heading": "Pause and Translate",
+   "subheading": "Cheapest route: what is the ground state?",
+   "steps": [
+    "Energy = route cost",
+    "Lowest energy = lowest cost",
+    "Ground state = cheapest route"
+   ],
+   "narration": "Pause: if each candidate is a delivery route, what does the ground state represent? The energy of each state equals that route's cost. The lowest energy is the lowest cost. So the ground state is the cheapest route.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Ground States Encode Answers",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 498",
+    "Slide 501",
+    "Slide 502"
+   ],
+   "heading": "The Ising Hamiltonian",
+   "formula": "H = Σ Jᵢⱼ ZᵢZⱼ + Σ hᵢ Zᵢ",
+   "explanation": "Interacting spins, each +1 or −1",
+   "points": [
+    "zᵢ = ±1: one yes/no decision",
+    "Jᵢⱼ: coupling between spins i and j",
+    "hᵢ: local field biasing spin i"
+   ],
+   "narration": "Many optimisation problems become an Ising Hamiltonian. Each spin takes the value plus one or minus one, one yes or no decision. J couples pairs of spins. And h is a local field that biases a single spin.",
+   "id": "seg_03_s1",
+   "section": "The Ising Model",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 501",
+    "Slide 502"
+   ],
+   "heading": "Reading the Sign of J",
+   "leftTitle": "J > 0",
+   "leftPoints": [
+    "Penalises equal spins",
+    "Spins prefer to differ"
+   ],
+   "rightTitle": "J < 0",
+   "rightPoints": [
+    "Rewards equal spins",
+    "Spins prefer to align"
+   ],
+   "narration": "A positive coupling penalises equal spins, while a negative coupling rewards them. So with positive J the spins prefer to differ, while with negative J they prefer to align.",
+   "id": "seg_03_s2",
+   "section": "The Ising Model",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 501"
+   ],
+   "heading": "Pause and Connect",
+   "subheading": "Where do real problems come from?",
+   "steps": [
+    "Business problems become QUBO",
+    "QUBO maps directly onto Ising",
+    "Then onto annealers or QAOA"
+   ],
+   "narration": "Pause: how does a real business problem reach a quantum device? It is first written as a binary optimisation, a QUBO. QUBO maps directly onto an Ising model. That model then runs on annealers, or inspires QAOA.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "The Ising Model",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 498",
+    "Slide 501"
+   ],
+   "heading": "Energies of H = Z₁Z₂",
+   "leftTitle": "State",
+   "leftPoints": [
+    "|00⟩: spins (+1, +1)",
+    "|01⟩: spins (+1, −1)",
+    "|10⟩: spins (−1, +1)",
+    "|11⟩: spins (−1, −1)"
+   ],
+   "rightTitle": "Energy z₁z₂",
+   "rightPoints": [
+    "+1",
+    "−1: lowest",
+    "−1: lowest",
+    "+1"
+   ],
+   "narration": "For zero zero, both spins are plus one, so the energy is plus one. For zero one, the spins differ, giving minus one. One zero also gives minus one. And one one gives plus one again.",
+   "id": "seg_04_s1",
+   "section": "Worked Example: H = Z₁Z₂",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 498"
+   ],
+   "heading": "What the Ground States Mean",
+   "subheading": "Two items, two groups",
+   "steps": [
+    "Ground states: |01⟩ and |10⟩",
+    "Spins differ in both",
+    "Meaning: put the two items in different groups"
+   ],
+   "narration": "The ground states are zero one and one zero. In both, the two spins differ. So this Hamiltonian encodes a simple rule: put the two items in different groups.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "Worked Example: H = Z₁Z₂",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 501"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "What about H = −Z₁Z₂?",
+   "steps": [
+    "Now J = −1 < 0",
+    "Aligned spins have energy −1",
+    "Ground states: |00⟩ and |11⟩"
+   ],
+   "narration": "Pause: flip the sign, so H is minus Z one Z two. Which states are lowest now? The coupling is negative, so spins prefer to align. Aligned spins have energy minus one. So the ground states are zero zero and one one.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Worked Example: H = Z₁Z₂",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 503",
+    "Slide 504"
+   ],
+   "heading": "Interpolating Slowly",
+   "formula": "H(s) = (1 − s)·H₀ + s·H_problem",
+   "explanation": "s goes slowly from 0 to 1",
+   "points": [
+    "H₀ = −Σ Xᵢ: easy ground state |+…+⟩",
+    "H_problem: encodes the answer",
+    "Slow change keeps the ground state"
+   ],
+   "narration": "We blend two Hamiltonians with a dial s. At s equal to zero, we have the simple H zero, minus the sum of X, whose ground state is all plus. At s equal to one, we have the problem Hamiltonian. Turned slowly enough, the system stays in the ground state throughout.",
+   "id": "seg_05_s1",
+   "section": "Adiabatic Evolution",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 503",
+    "Slide 504"
+   ],
+   "heading": "The Adiabatic Run",
+   "subheading": "Three stages",
+   "steps": [
+    "s = 0: prepare |+⟩⊗ⁿ, easy",
+    "s rises slowly from 0 to 1",
+    "s = 1: measure the problem's ground state"
+   ],
+   "narration": "At s equal to zero, we prepare ket plus on every qubit, which is easy. Then s rises slowly from zero to one. At s equal to one, the system sits in the problem's ground state, and we measure the answer.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_05_s2",
+   "section": "Adiabatic Evolution",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 503"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "What if we rush the change?",
+   "steps": [
+    "The system may jump to a higher-energy state",
+    "The final state is not the ground state",
+    "We get a wrong or suboptimal answer"
+   ],
+   "narration": "Pause: what happens if we turn the dial too quickly? The system may jump into a higher-energy state. Then the final state is not the ground state. And the measured answer is wrong, or merely suboptimal.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Adiabatic Evolution",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 505",
+    "Slide 506"
+   ],
+   "heading": "How Slow Is Slow Enough?",
+   "formula": "run time ~ 1/Δ²",
+   "explanation": "Δ: smallest gap between ground and first excited energy",
+   "points": [
+    "Large gap: fast evolution is fine",
+    "Tiny gap: very slow evolution needed",
+    "Hard instances can have tiny gaps"
+   ],
+   "narration": "The required run time grows roughly like one over the gap squared. Delta is the smallest gap between the ground energy and the next level up. A large gap allows a fast run. A tiny gap forces a very slow one.",
+   "id": "seg_06_s1",
+   "section": "The Energy Gap",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 505",
+    "Slide 506"
+   ],
+   "heading": "Gap and Run Time",
+   "leftTitle": "Large gap",
+   "leftPoints": [
+    "Ground state well separated",
+    "Fast, confident evolution"
+   ],
+   "rightTitle": "Exponentially small gap",
+   "rightPoints": [
+    "Levels nearly touch",
+    "Impractically long runs"
+   ],
+   "narration": "With a large gap the ground state is well separated, but with an exponentially small gap the levels nearly touch. So a large gap allows a fast run, while a tiny gap forces impractically long runs.",
+   "id": "seg_06_s2",
+   "section": "The Energy Gap",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 505"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "The gap halves. Run time?",
+   "steps": [
+    "Run time ~ 1/Δ²",
+    "Halving Δ multiplies 1/Δ² by 4",
+    "Four times longer: no magic NP-hard solver"
+   ],
+   "narration": "Pause: if the minimum gap halves, what happens to the run time? It scales like one over delta squared. Halving delta multiplies that by four. So the run takes four times longer, which is why annealing is no magic NP-hard solver.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "The Energy Gap",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 507",
+    "Slide 508",
+    "Slide 509"
+   ],
+   "heading": "Quantum Parallelism",
+   "formula": "Uf: Σₓ |x⟩|0⟩ → Σₓ |x⟩|f(x)⟩",
+   "explanation": "One call acts on every input in the superposition",
+   "points": [
+    "Uf|x⟩|0⟩ = |x⟩|f(x)⟩ for each x",
+    "Linearity extends it to superpositions",
+    "Results live in amplitudes"
+   ],
+   "narration": "Suppose a circuit Uf writes f of x into a second register. By linearity, applying it to a superposition of all inputs gives every x paired with its f of x. One call acts on every input. But the results live in amplitudes, not readable memory.",
+   "id": "seg_07_s1",
+   "section": "Quantum Parallelism",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 508"
+   ],
+   "heading": "Worked Example",
+   "subheading": "A 2-bit function",
+   "steps": [
+    "f(00) = 1, f(01) = 0",
+    "f(10) = 0, f(11) = 1",
+    "One call: ½ Σ |x⟩|f(x)⟩ holds all four"
+   ],
+   "narration": "Take a two-bit function with f of zero zero equal to one and f of zero one equal to zero. Also f of one zero is zero, and f of one one is one. A single call creates a state holding all four input-output pairs.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "Quantum Parallelism",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 509"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Did we compute all four answers?",
+   "steps": [
+    "Yes, f was evaluated on every input",
+    "But the values are hidden in amplitudes",
+    "Reading them is the hard part"
+   ],
+   "narration": "Pause: did that one call really compute all four answers? In a sense yes, f was evaluated on every input. But the values are hidden inside amplitudes. Getting them out is the hard part.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Quantum Parallelism",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "measurement",
+   "beat": "example",
+   "sources": [
+    "Slide 510",
+    "Slide 511"
+   ],
+   "heading": "Measuring Directly",
+   "subheading": "Each run gives one (x, f(x)) pair",
+   "stateLabel": "½ Σₓ |x⟩|f(x)⟩",
+   "outcomes": [
+    {
+     "label": "00,1",
+     "probability": 0.25
+    },
+    {
+     "label": "01,0",
+     "probability": 0.25
+    },
+    {
+     "label": "10,0",
+     "probability": 0.25
+    },
+    {
+     "label": "11,1",
+     "probability": 0.25
+    }
+   ],
+   "shots": 100,
+   "caption": "One random pair per run: like sampling f classically",
+   "narration": "Measure the parallel state directly. Sometimes we get zero zero with one. Sometimes zero one with zero. Sometimes one zero with zero, and sometimes one one with one.",
+   "id": "seg_08_s1",
+   "section": "Measurement Reveals One Pair",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 510",
+    "Slide 511"
+   ],
+   "heading": "Why Parallelism Alone Fails",
+   "subheading": "The myth meets measurement",
+   "steps": [
+    "Measurement collapses to one random pair",
+    "Repeating gives random samples",
+    "Learning all values needs as many runs as classical"
+   ],
+   "narration": "Measurement collapses the state to one random pair. Repeating gives more random samples. To learn every value, we would need as many runs as a classical computer needs evaluations. So parallelism alone gives no speedup.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "Measurement Reveals One Pair",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 510"
+   ],
+   "heading": "Pause and Evaluate",
+   "subheading": "\"It checks a million passwords at once\"",
+   "steps": [
+    "One call does touch every input",
+    "But measurement returns one random input",
+    "Without interference: no better than guessing"
+   ],
+   "narration": "Pause: an article says a quantum computer checks a million passwords at once. What is missing? One call does touch every input. But measurement returns just one random input. Without interference, that is no better than guessing.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "Measurement Reveals One Pair",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 512",
+    "Slide 513"
+   ],
+   "heading": "Asking the Right Question",
+   "leftTitle": "Bad question",
+   "leftPoints": [
+    "What is f(x) for every x?",
+    "Needs many runs"
+   ],
+   "rightTitle": "Good question",
+   "rightPoints": [
+    "What global property does f have?",
+    "Interference answers in few queries"
+   ],
+   "narration": "A bad question asks for f of x at every input, while a good question asks for a global property of f. The bad question needs many runs, while interference can answer the good one in just a few queries.",
+   "id": "seg_09_s1",
+   "section": "Interference Extracts Global Properties",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 512",
+    "Slide 513"
+   ],
+   "heading": "Global Properties in Famous Algorithms",
+   "subheading": "Interference cancels wrong paths",
+   "steps": [
+    "Deutsch–Jozsa: constant or balanced?",
+    "Simon and Shor: the hidden period",
+    "Grover: the marked input"
+   ],
+   "narration": "Deutsch–Jozsa asks whether f is constant or balanced. Simon's and Shor's algorithms ask for a hidden period. And Grover's algorithm finds a marked input. In each, interference cancels the paths to wrong answers.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_09_s2",
+   "section": "Interference Extracts Global Properties",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 512"
+   ],
+   "heading": "Pause and Design",
+   "subheading": "What comes after the oracle call?",
+   "steps": [
+    "Not an immediate measurement",
+    "More gates, such as Hadamards or a QFT",
+    "Then measure the global property"
+   ],
+   "narration": "Pause: in a real algorithm, what comes right after the oracle call? Not an immediate measurement. Instead, more gates, such as Hadamards or a Q F T, make amplitudes interfere. Only then do we measure the global property.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Interference Extracts Global Properties",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 514",
+    "Slide 515"
+   ],
+   "heading": "An Algorithm Is an Interference Experiment",
+   "subheading": "Spread, mark, interfere",
+   "steps": [
+    "Superposition: create many paths",
+    "Oracle: mark useful paths with phases",
+    "Interference: amplify the answer",
+    "Measure: a useful answer is likely"
+   ],
+   "narration": "First, superposition creates many computational paths. Second, an oracle marks the useful paths with phases. Third, interference amplifies the answer. Finally, measurement returns a useful answer with high probability.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s1",
+   "section": "The Right Mental Model",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 507",
+    "Slide 514"
+   ],
+   "heading": "The Myth and the Model",
+   "leftTitle": "The myth",
+   "leftPoints": [
+    "Try every answer at once",
+    "Pick out the right one"
+   ],
+   "rightTitle": "The model",
+   "rightPoints": [
+    "Evaluate on all inputs, hidden",
+    "Interfere to reveal a global property"
+   ],
+   "narration": "The myth says a quantum computer tries every answer at once, while the real model evaluates every input, but hidden in amplitudes. The myth says it picks out the right one, while really interference reveals a global property.",
+   "id": "seg_10_s2",
+   "section": "The Right Mental Model",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 514"
+   ],
+   "heading": "Pause and Evaluate",
+   "subheading": "A new quantum application is proposed",
+   "steps": [
+    "Where is the interference?",
+    "What global property does it reveal?",
+    "No clear answer: be sceptical"
+   ],
+   "narration": "Pause: someone proposes a new quantum application. What two questions should you ask? Where is the interference? And what global property does it reveal? If there is no clear answer, be sceptical.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "The Right Mental Model",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 500",
+    "Slide 502",
+    "Slide 506",
+    "Slide 511",
+    "Slide 515"
+   ],
+   "heading": "What We Learned",
+   "narration": "In the adiabatic model, the answer is a ground state. In an Ising model, the sign of J sets whether spins align or differ. Run time grows like one over the gap squared. Parallelism alone gives one random pair. And the real speedup comes from interference.",
+   "variant": "recap",
+   "steps": [
+    "Answer = ground state",
+    "Ising: sign of J sets the preference",
+    "Run time ~ 1/Δ²",
+    "Parallelism alone: one random pair",
+    "Speedup comes from interference"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 501"
+   ],
+   "heading": "Quick Check",
+   "formula": "H = Z₁Z₂ − Z₁:  which state is lowest?",
+   "explanation": "Energy = z₁z₂ − z₁ with z = ±1",
+   "points": [
+    "|10⟩: energy −1 + 1 = 0",
+    "|01⟩: energy −1 − 1 = −2, lowest"
+   ],
+   "narration": "Quick check: add a local field, so H is Z one Z two minus Z one. Which state is lowest? For one zero, the energy is minus one plus one, zero. For zero one, it is minus one minus one, minus two. So zero one is the unique ground state.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Building Circuits in Qiskit",
+   "subtext": "Module B10 begins",
+   "callToAction": "Practise: list the four energies of H = −Z₁Z₂ + Z₂",
+   "narration": "That completes Module B9. Next, we set up Qiskit and build real circuits in code. Until then, list the four energies of minus Z one Z two plus Z two, and find the ground state.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 18
+  }
+ ]
+}

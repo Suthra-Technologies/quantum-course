@@ -1,0 +1,345 @@
+{
+  "classId": "I3_01",
+  "classTitle": "Unstructured Database Search Problem",
+  "moduleId": "I3",
+  "searchTermsUsed": [
+    "unstructured",
+    "database",
+    "search",
+    "problem"
+  ],
+  "relevantSlidesCount": 55,
+  "topRelevantSlides": [
+    {
+      "slideNumber": 780,
+      "score": 3,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 1 OF 6  ·  INTRODUCTION",
+        "I3.1  Unstructured search",
+        "Module I3: Quantum Search: Grover's Algorithm  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "Grover's algorithm solves unstructured search: finding an item that satisfies a condition among N possibilities, when there is no structure to exploit (no sorting, no shortcuts). Classically, the only option is to check items one by one, taking about N/2 checks on average and N in the worst case.\nGrover's algorithm finds the marked item using only about (π/4)√N queries to an oracle that recognises solutions. This is a quadratic speedup, not an exponential one, but it applies to a very wide range of problems, including constraint satisfaction and brute-force key search. It has also been proven optimal: no quantum algorithm can solve unstructured search with fewer than about √N queries.",
+        "WHY IT MATTERS",
+        "Grover's algorithm provides a general-purpose quantum speedup and sets expectations for what quantum computers can do for search-like problems, including symmetric-key cryptanalysis.",
+        "WORKED EXAMPLE",
+        "N = 1,048,576 (2²⁰)\nClassical: ~524,288 checks\nGrover:    ~804 iterations",
+        "HOW TO READ IT",
+        "For about a million items (2²⁰), a classical search needs around 524,288 checks on average, while Grover needs only about 804 iterations.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "780",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 781,
+      "score": 3,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 1 OF 4  ·  EXPLAINED",
+        "I3.1  Unstructured search",
+        "Module I3: Quantum Search: Grover's Algorithm",
+        "1",
+        "The unstructured search problem",
+        "WHAT IT SAYS",
+        "We have a function f(x) that is 1 for marked items and 0 otherwise, and can only evaluate it. Nothing about the order or content of items helps.\nMany problems can be phrased as search: finding a satisfying assignment, a key, or a configuration meeting constraints.\nGoing deeper: The complete absence of structure is the defining feature of this problem; the moment any ordering, hint or shortcut exists, the problem is no longer 'unstructured' and Grover's specific guarantee no longer applies.",
+        "EXAMPLE",
+        "N = 2ⁿ possible inputs\nf(x) = 1 only for marked x\nno structure to exploit",
+        "WHAT THE EXAMPLE SHOWS",
+        "The search space has 2ⁿ inputs, and only the marked ones satisfy f.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "781",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 782,
+      "score": 3,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 1 OF 4  ·  POINTS TO REMEMBER",
+        "I3.1  Unstructured search",
+        "Module I3: Quantum Search: Grover's Algorithm",
+        "1",
+        "The unstructured search problem",
+        "Only f(x) evaluations allowed.",
+        "There is no way to narrow the search beyond checking individual items.",
+        "No structure to exploit.",
+        "Each check only reveals whether that one item is a solution or not.",
+        "Many problems can be cast as search.",
+        "This worst-case setting is deliberately pessimistic, to give a clean, general guarantee.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "782",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 784,
+      "score": 3,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 2 OF 4  ·  POINTS TO REMEMBER",
+        "I3.1  Unstructured search",
+        "Module I3: Quantum Search: Grover's Algorithm",
+        "2",
+        "Classical cost",
+        "N/2 checks on average.",
+        "On average, about half the items must be checked before finding the marked one.",
+        "Randomisation does not help.",
+        "In the worst case, every single item might need to be checked.",
+        "Structured data is searched faster classically.",
+        "No classical method can reliably do better than this for a genuinely unstructured problem.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "784",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 787,
+      "score": 3,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 4 OF 4  ·  EXPLAINED",
+        "I3.1  Unstructured search",
+        "Module I3: Quantum Search: Grover's Algorithm",
+        "4",
+        "Optimality and limits",
+        "WHAT IT SAYS",
+        "It is proven that any quantum algorithm needs Ω(√N) queries for unstructured search. So Grover is optimal — quantum computers cannot search unstructured data exponentially faster.\nThe √N bound also means quantum computers cannot, in general, solve NP-complete problems efficiently by brute-force search.\nGoing deeper: This proven optimality result is a rare and valuable thing in computer science; it means nobody needs to keep searching for a faster unstructured-search algorithm, because mathematics guarantees none can exist.",
+        "EXAMPLE",
+        "Lower bound: ~√N queries\nGrover achieves it\n→ no exponential search speedup",
+        "WHAT THE EXAMPLE SHOWS",
+        "No quantum method can use fewer than about √N queries for unstructured search.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "787",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 788,
+      "score": 3,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 4 OF 4  ·  POINTS TO REMEMBER",
+        "I3.1  Unstructured search",
+        "Module I3: Quantum Search: Grover's Algorithm",
+        "4",
+        "Optimality and limits",
+        "Proven lower bound √N.",
+        "A rigorous mathematical lower bound confirms no quantum algorithm can do asymptotically better than square-root scaling for this problem.",
+        "Grover is optimal.",
+        "Grover's algorithm reaches this lower bound almost exactly.",
+        "No exponential speedup for search.",
+        "This also implies quantum computers cannot brute-force NP-hard problems to polynomial time this way.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "788",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 779,
+      "score": 2,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  MODULE I3 OVERVIEW  ·  ~6 HRS",
+        "Quantum Search: Grover's Algorithm",
+        "Amplitude amplification and its limits  —  each topic is explained in depth on the following slides",
+        "1",
+        "Unstructured search",
+        "Find a marked item among N with no structure to exploit. Classically about N/2 checks on average; Grover needs about (π/4)√N oracle calls — a quadratic, not exponential, speedup.",
+        "2",
+        "The Grover oracle",
+        "A phase oracle flips the sign of the marked states' amplitudes. Learners build oracles for chosen bit-strings and for simple Boolean (SAT-style) conditions.",
+        "3",
+        "The diffusion operator",
+        "'Inversion about the mean' reflects all amplitudes about their average, boosting the marked one. Oracle + diffuser form one Grover iteration — geometrically, a rotation toward the answer.",
+        "4",
+        "Optimal number of iterations",
+        "Too few or too many iterations lower the success probability because the state over-rotates. Learners plot success probability vs. iterations, including cases with several solutions.",
+        "5",
+        "Amplitude amplification & estimation",
+        "Generalises Grover to boost any algorithm's success probability. Amplitude estimation gives a quadratic speedup for Monte-Carlo-style estimation, e.g. in financial risk.",
+        "6",
+        "Practical limits",
+        "Error-correction overhead and slow gate speeds can erase the √N gain. Grover also roughly halves symmetric-key strength, which is why AES-256 is recommended for long-term security.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "779",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 783,
+      "score": 2,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 2 OF 4  ·  EXPLAINED",
+        "I3.1  Unstructured search",
+        "Module I3: Quantum Search: Grover's Algorithm",
+        "2",
+        "Classical cost",
+        "WHAT IT SAYS",
+        "With one marked item, classical search checks items until it finds it: N/2 checks on average, N in the worst case. Randomisation does not help.\nWhen structure exists (for example sorted data), classical algorithms such as binary search are already fast and Grover gives no advantage.\nGoing deeper: This average-case figure is the benchmark every quantum search claim must be compared against; it is the number to beat, not the worst-case N, since nobody would use a smarter method if a simple average-case classical search already does well.",
+        "EXAMPLE",
+        "N = 1,000,000\naverage: 500,000 checks\nworst: 1,000,000 checks",
+        "WHAT THE EXAMPLE SHOWS",
+        "Searching a million items classically takes about half a million checks on average.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "783",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 785,
+      "score": 2,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 3 OF 4  ·  EXPLAINED",
+        "I3.1  Unstructured search",
+        "Module I3: Quantum Search: Grover's Algorithm",
+        "3",
+        "Grover's cost",
+        "WHAT IT SAYS",
+        "With M marked items out of N, Grover needs about (π/4)√(N/M) oracle calls. For one item, that is about 0.785√N.\nWith multiple solutions the search becomes faster, since there are more targets to find.\nGoing deeper: This square-root relationship is Grover's single headline result, and it is worth internalising the shape of the formula, since the same (π/4)√(N/M) expression reappears throughout the rest of this module.",
+        "EXAMPLE",
+        "N = 2²⁰, M = 1\n(π/4)·√1,048,576 ≈ 804\niterations",
+        "WHAT THE EXAMPLE SHOWS",
+        "About 804 iterations suffice for a million items with one solution.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "785",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 786,
+      "score": 2,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 1 OF 6  ·  KEY CONCEPT 3 OF 4  ·  POINTS TO REMEMBER",
+        "I3.1  Unstructured search",
+        "Module I3: Quantum Search: Grover's Algorithm",
+        "3",
+        "Grover's cost",
+        "~(π/4)√(N/M) queries.",
+        "The number of oracle calls needed scales with the square root of N divided by the number of solutions M.",
+        "Quadratic speedup.",
+        "More solutions make the search proportionally easier and faster.",
+        "More solutions → fewer iterations.",
+        "This scaling is dramatically better than the linear classical scaling, especially for very large N.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "786",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 789,
+      "score": 2,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 2 OF 6  ·  INTRODUCTION",
+        "I3.2  The Grover oracle",
+        "Module I3: Quantum Search: Grover's Algorithm  —  the topic explained from scratch",
+        "WHAT IT IS",
+        "The oracle is the part of Grover's algorithm that recognises solutions. It is a phase oracle: it multiplies the amplitude of every marked state by −1 and leaves all other states unchanged. The oracle does not reveal which state is marked; it only changes a phase, which later interference turns into a higher probability.\nFor a single known target string, the oracle is simple: X gates flip the qubits where the target has a 0, a multi-controlled Z applies the phase flip to |11…1⟩, and the X gates are undone. For a logical condition (for example a Boolean formula), the condition is computed into an ancilla qubit using reversible logic, a Z (or the |−⟩ trick) applies the phase, and the computation is reversed to clean up. The oracle's cost usually dominates Grover's total gate count.",
+        "WHY IT MATTERS",
+        "Turning a real-world condition into an efficient quantum oracle is the practical skill that decides whether Grover's algorithm can be applied to a problem.",
+        "WORKED EXAMPLE",
+        "Mark |101⟩ (3 qubits):\nqc.x(1)\nqc.h(2); qc.mcx([0,1],2); qc.h(2)\nqc.x(1)",
+        "HOW TO READ IT",
+        "To mark |101⟩ on 3 qubits, X gates are applied to the qubit that should be 0, a multi-controlled Z (built with H and MCX) flips the phase, and the X gates are undone.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "789",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 794,
+      "score": 2,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 2 OF 6  ·  KEY CONCEPT 3 OF 4  ·  EXPLAINED",
+        "I3.2  The Grover oracle",
+        "Module I3: Quantum Search: Grover's Algorithm",
+        "3",
+        "Oracles for logical conditions",
+        "WHAT IT SAYS",
+        "For a condition like (x₀ OR x₁) AND NOT x₂, compute it into an ancilla with Toffolis and X gates, apply Z to the ancilla (phase kickback), then uncompute.\nUncomputation is essential: leftover ancilla values would entangle with the search register and ruin interference.\nGoing deeper: This is where real applications live: almost no interesting search problem is defined by a single known bit-string, it is defined by a condition, like 'is this a valid Sudoku solution', that the oracle must compute and then undo.",
+        "EXAMPLE",
+        "compute c = condition(x) → ancilla\nZ on ancilla (phase flip)\nuncompute ancilla → |0⟩",
+        "WHAT THE EXAMPLE SHOWS",
+        "The condition is computed, used for a phase flip and then reversed.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "794",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 796,
+      "score": 2,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 2 OF 6  ·  KEY CONCEPT 4 OF 4  ·  EXPLAINED",
+        "I3.2  The Grover oracle",
+        "Module I3: Quantum Search: Grover's Algorithm",
+        "4",
+        "Oracle cost",
+        "WHAT IT SAYS",
+        "Multi-controlled gates and reversible logic often need many Toffolis and ancillas. Each Grover iteration calls the oracle once, so oracle cost × √N iterations gives total cost.\nOracle efficiency is often what decides whether Grover offers any practical benefit for a real problem.\nGoing deeper: Estimating this cost honestly, before writing a single line of circuit code, is often the single most useful step in deciding whether Grover's algorithm is actually worth attempting for a given real-world problem.",
+        "EXAMPLE",
+        "Oracle: e.g. 20 Toffolis\n× 804 iterations\n= ~16,000 Toffolis\n(dominates total cost)",
+        "WHAT THE EXAMPLE SHOWS",
+        "Twenty Toffolis per oracle call across 804 iterations add up to about 16,000 Toffolis.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "796",
+        "↑ Back to index"
+      ],
+      "images": []
+    },
+    {
+      "slideNumber": 797,
+      "score": 2,
+      "text": [
+        "LEVEL 02 · INTERMEDIATE  ·  I3  ·  TOPIC 2 OF 6  ·  KEY CONCEPT 4 OF 4  ·  POINTS TO REMEMBER",
+        "I3.2  The Grover oracle",
+        "Module I3: Quantum Search: Grover's Algorithm",
+        "4",
+        "Oracle cost",
+        "Oracle called every iteration.",
+        "Complex conditions often require many ancilla qubits and multi-controlled gates to evaluate.",
+        "Toffolis and ancillas dominate.",
+        "This evaluation circuit must run twice per iteration, once to compute and once to uncompute.",
+        "Total cost = oracle cost × iterations.",
+        "For many realistic problems, oracle cost, not the number of iterations, ends up dominating the total resource requirement.",
+        "Quantum Computing Program — Beginner to Advanced",
+        "797",
+        "↑ Back to index"
+      ],
+      "images": []
+    }
+  ],
+  "diagramAssets": [],
+  "textbookExcerpts": [
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 65,
+      "relevanceScore": 3,
+      "snippet": "The second-most important quantum algorithm after Shor’s is Grover’s search algorithm [132]. It doesn’t provide an exponential speed-up, only a quadratic speed-up, but it is much more widely ForN= 2 n, we are given an arbitraryx∈ {0,1} N. The goal is to find anisuch thatx i = 1 (and to output ‘no solutions’ if there are no suchi). We denote the number of solutions inxbyt(i.e., tis the Hamming weight ofx). This problem may be viewed as a simplification of the problem of searching anN-slot unordered database or search space, modeled by anN-bit string. Classically, a randomized algorithm would need Θ(N) queries to solve the search problem. Grover’s algorithm solves it inO( NlogN) other gates (the number of gates can be reduced a bit further, see Exercise 9). LetO x,±|i⟩= (−1) xi|i⟩denote the±-type oracle for the inputx(i.e., a phase-query), andR 0 be the unitary transformation that puts a−1 in front of all basis states|i⟩wherei̸= 0 n, and that does nothing to the basis state|0 n⟩.1 TheGrover iterateis Note that 1 Grover iterate makes 1 query, and usesO(logN) other gates. Grover’s algorithm starts in then-bit state|0 n⟩, applies a Hadamard transformation to each"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 68,
+      "relevanceScore": 2,
+      "snippet": "The following formulas, due to Boyer et al. [64], provide a closed form fora k andb k (which may be verified by substituting them into the recursion). Withθ= arcsin Accordingly, afterkiterations the success probability (the sum of squares of the amplitudes of the locations of thet1-bits) is the same as in the geometric analysis Thus we have a bounded-error quantum search algorithm withO( knowt. We now list (without full proofs) a number of useful variants of Grover: •If we knowtexactly, then the algorithm can be tweaked to end up inexactlythe good state. Roughly speaking, you can make the angleθslightly smaller, such that ˜k=π/4θ−1/2 becomes an integer (see Exercise 5). •If we donotknowt, then there is a problem: we do not know whichkto use, so we do not know when to stop doing the Grover iterates. Note that ifkgets too big, the success probabilityP k = (sin((2k+ 1)θ)) 2 goes down again! However, a slightly more complicated algorithm due to [64] (basically running the above algorithm with exponentially increasing guesses fork) shows that anexpectednumber ofO("
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 69,
+      "relevanceScore": 2,
+      "snippet": "where|ψ 1⟩and|ψ 0⟩are normalizedm-qubit states that are orthogonal to each other; it could for instance be that the last qubit of|ψ 1⟩is|1⟩and the last qubit of|ψ 0⟩is|0⟩. For some reason we like the state|ψ 1⟩and we want to increase its “weight” √pin the superposition. The following In analogy with the analysis of Grover, think of|ψ 1⟩as the “good state” and|ψ 0⟩as the “bad state,” and view these two states as the vertical and horizontal axes in a 2-dimensional picture. Our starting state will be|U⟩=A|0 m⟩, which plays the role that the uniform state played in Grover, and which is of course easy to obtain by applyingAonce to basis state|0 m⟩. The angle between |U⟩and the horizontal axis isθ= arcsin √p. We would like to rotate this initial state towards the good state, i.e., towards the vertical axis. As for Grover, we could implement the desired rotation as a product of two reflections: a reflection through the bad state and a reflection through|U⟩. For the first reflection, suppose we have a circuitR G that can somehow distinguish the good state from the bad state by putting a “−” in front of|ψ 1⟩and leaving|ψ 0⟩alone. For example, if the last qubit of|ψ 1⟩is|1⟩and the last qubit of|ψ 0⟩is|0⟩, thenR G would be extremely easy: it would just apply aZ-gate to the last qubit. The second reflection can be implemented as"
+    },
+    {
+      "source": "Quantum Computing Lecture Notes (Ronald de Wolf)",
+      "page": 70,
+      "relevanceScore": 2,
+      "snippet": "Amplitude amplification allows to speed up a large class of classical algorithms: any unitary algorithmAthat has some non-trivial probabilitypof finding a solution to whatever problem we’re trying to solve, and where we can efficiently recognize a solution, can be amplified to success probability nearly 1 byO(1/ √p) runs ofAandA −1. In contrast, classically we would need to repeatA O(1/p) times before we have success probability close to 1. 7.4 Application: faster solution for satisfiability Grover’s algorithm has many applications: basically any classical algorithm that has some search- component can be improved using Grover’s algorithm as a subroutine. This includes many basic computer applications such as finding shortest paths and minimum spanning trees, various other We can also use it to speed up the computation ofNP-complete problems (see Chapter 13 for the complexity classNP), albeit only quadratically, not exponentially. As an example, consider the satisfiability problem: we are given a Boolean formulaϕ(i 1, . . . , in) and want to know if it has a satisfying assignment, i.e., a setting of the bitsi 1, . . . , in that makesϕ(i 1, . . . , in) = 1. A classical brute-force search along all 2 n possible assignments takes time roughly 2 n."
+    }
+  ]
+}

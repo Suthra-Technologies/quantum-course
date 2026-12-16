@@ -1,0 +1,576 @@
+{
+ "classId": "B4_04",
+ "title": "Measurement & the Born Rule",
+ "moduleId": "B4",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Measurement & the Born Rule",
+   "subtitle": "How a qubit becomes a bit",
+   "badge": "Beginner · Module B4",
+   "narration": "Every quantum program ends the same way: we measure, and get ordinary bits. Today we learn exactly what those bits can tell us, and what measuring costs.",
+   "id": "seg_01_s1",
+   "section": "Where Quantum Meets Classical",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "measurement",
+   "beat": "intuition",
+   "sources": [
+    "Slide 287"
+   ],
+   "heading": "A First Measurement",
+   "subheading": "Apply H to |0⟩, then read it many times",
+   "stateLabel": "H|0⟩ = |+⟩",
+   "outcomes": [
+    {
+     "label": "0",
+     "probability": 0.5
+    },
+    {
+     "label": "1",
+     "probability": 0.5
+    }
+   ],
+   "shots": 100,
+   "caption": "1024 shots give about 512 of each",
+   "narration": "Start with one qubit in ket zero, and apply H to make ket plus. Each reading gives a single classical bit. About half the readings give zero, and half give one: over ten twenty-four shots, about five hundred twelve of each.",
+   "id": "seg_01_s2",
+   "section": "Where Quantum Meets Classical",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 287",
+    "Slide 290",
+    "Slide 292",
+    "Slide 294"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will predict outcomes with the Born rule. You will read counts as estimates, not exact values. You will explain collapse. And you will measure in any basis you choose.",
+   "variant": "recap",
+   "steps": [
+    "Predict outcomes with the Born rule",
+    "Read counts as estimates",
+    "Explain collapse",
+    "Measure in any basis"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Where Quantum Meets Classical",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "math_formula",
+   "beat": "formal",
+   "sources": [
+    "Slide 288",
+    "Slide 289"
+   ],
+   "heading": "The Born Rule",
+   "formula": "P(b) = |⟨b|ψ⟩|²",
+   "explanation": "Probability = squared magnitude of the amplitude",
+   "points": [
+    "⟨0|ψ⟩: amplitude of 0",
+    "⟨1|ψ⟩: amplitude of 1",
+    "For many qubits: one amplitude per bit-string"
+   ],
+   "narration": "The Born rule says the chance of each outcome is the squared magnitude of its amplitude. For outcome zero, use the amplitude on ket zero. For outcome one, use the amplitude on ket one. With many qubits, every bit-string has its own amplitude.",
+   "id": "seg_02_s1",
+   "section": "The Born Rule",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 288"
+   ],
+   "heading": "Worked Example",
+   "subheading": "|ψ⟩ = 0.6|0⟩ + 0.8i|1⟩",
+   "steps": [
+    "P(0) = |0.6|² = 0.36",
+    "P(1) = |0.8i|² = 0.64",
+    "Check: 0.36 + 0.64 = 1"
+   ],
+   "narration": "The chance of zero is zero point six squared, which is zero point three six. The amplitude on one is complex, but its magnitude is zero point eight, giving zero point six four. And together they add to one.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "The Born Rule",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 288",
+    "Slide 289"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Does the i in 0.8i change the odds?",
+   "steps": [
+    "Only the magnitude counts",
+    "|0.8i| = |0.8| = 0.8",
+    "Same odds as 0.8: the i is a phase"
+   ],
+   "narration": "Pause: does the factor i change the odds compared with plain zero point eight? Only the magnitude matters. The magnitude of zero point eight i is zero point eight. So the odds are the same; the i is a phase.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "The Born Rule",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "measurement",
+   "beat": "intuition",
+   "sources": [
+    "Slide 288",
+    "Slide 289"
+   ],
+   "heading": "Counts Fluctuate",
+   "subheading": "A state with P(0) = 0.3",
+   "stateLabel": "P(0) = 0.3, P(1) = 0.7",
+   "outcomes": [
+    {
+     "label": "0",
+     "probability": 0.3
+    },
+    {
+     "label": "1",
+     "probability": 0.7
+    }
+   ],
+   "shots": 100,
+   "caption": "Frequencies only approximate the true probabilities",
+   "narration": "Prepare a state with a thirty percent chance of zero and measure it repeatedly. Each shot gives a single random bit. The tallies drift towards thirty and seventy percent, but rarely land exactly on them.",
+   "id": "seg_03_s1",
+   "section": "Counts Are Estimates",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 288"
+   ],
+   "heading": "How Big Is the Wobble?",
+   "subheading": "P(0) = 0.3 with 1000 shots",
+   "steps": [
+    "Expected zeros: 0.3 × 1000 = 300",
+    "Typical spread: about ± 15",
+    "So 285 to 315 zeros is normal"
+   ],
+   "narration": "With a thousand shots we expect three hundred zeros. But a typical spread is about fifteen either way. So anything from about two eighty-five to three fifteen is perfectly normal.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_03_s2",
+   "section": "Counts Are Estimates",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 288",
+    "Slide 289"
+   ],
+   "heading": "Pause and Judge",
+   "subheading": "You see 309 zeros in 1000 shots. Is P(0) wrong?",
+   "steps": [
+    "309 is within 300 ± 15",
+    "It is ordinary shot noise",
+    "More shots shrink the relative wobble"
+   ],
+   "narration": "Pause: you expected three hundred zeros but counted three hundred nine. Is the prediction wrong? Three hundred nine is within the normal spread. It is ordinary shot noise. More shots would shrink the relative wobble.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "Counts Are Estimates",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 290",
+    "Slide 291"
+   ],
+   "heading": "Collapse",
+   "subheading": "Measure |+⟩ and see 0",
+   "steps": [
+    "Result observed: 0",
+    "The state is now |0⟩",
+    "Measure again: 0, with 100% certainty"
+   ],
+   "narration": "Measure ket plus, and suppose we see zero. The qubit is now in ket zero, matching the result. So measuring it again immediately gives zero, every single time.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s1",
+   "section": "Collapse",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 290",
+    "Slide 291"
+   ],
+   "heading": "Before and After a Measurement",
+   "leftTitle": "Before",
+   "leftPoints": [
+    "(|0⟩ + |1⟩)/√2",
+    "Two amplitudes and a phase",
+    "Outcome uncertain"
+   ],
+   "rightTitle": "After seeing 0",
+   "rightPoints": [
+    "|0⟩",
+    "Amplitudes and phase lost",
+    "Outcome fixed"
+   ],
+   "narration": "Before, the qubit was ket plus, but afterwards it is simply ket zero. Before, it carried two amplitudes and a relative phase, and now that information is gone. Before, the outcome was uncertain, but now it is fixed.",
+   "id": "seg_04_s2",
+   "section": "Collapse",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 291"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Can a second measurement reveal the old state?",
+   "steps": [
+    "It only sees the collapsed state",
+    "The original superposition is gone",
+    "One qubit cannot be re-read for more information"
+   ],
+   "narration": "Pause: could a second measurement tell us what the state was before? No, it only sees the collapsed state. The original superposition cannot be recovered. That is why one qubit yields only one bit.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "Collapse",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "comparison",
+   "beat": "example",
+   "sources": [
+    "Slide 292",
+    "Slide 293"
+   ],
+   "heading": "Measuring X and Y",
+   "leftTitle": "X basis",
+   "leftPoints": [
+    "Apply H",
+    "Then measure as usual"
+   ],
+   "rightTitle": "Y basis",
+   "rightPoints": [
+    "Apply S†, then H",
+    "Then measure as usual"
+   ],
+   "narration": "To measure in the X basis, we apply H, which turns the X axis onto Z. For the Y basis, we apply S dagger first, and then H. Either way, we then measure as usual: the same trick of a short change before a Z measurement.",
+   "id": "seg_05_s1",
+   "section": "Measuring in Other Bases",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 292",
+    "Slide 293"
+   ],
+   "heading": "The General Recipe",
+   "subheading": "Basis {|b₀⟩, |b₁⟩}",
+   "steps": [
+    "Find a gate U with U|b₀⟩ = |0⟩, U|b₁⟩ = |1⟩",
+    "Apply U",
+    "Measure in Z",
+    "Read 0 as b₀, 1 as b₁"
+   ],
+   "narration": "In general, find a gate that maps the first basis state to ket zero and the second to ket one. Apply that gate. Measure in Z. Then read zero as the first basis state, and one as the second.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s2",
+   "section": "Measuring in Other Bases",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 292"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Measure |−⟩ in the X basis",
+   "steps": [
+    "Apply H: H|−⟩ = |1⟩",
+    "Measure: 1 every time",
+    "So the X result is − with certainty"
+   ],
+   "narration": "Pause: what do we get if we measure ket minus in the X basis? Applying H turns ket minus into ket one. Measuring then gives one every time. So the X-basis result is minus, with certainty.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Measuring in Other Bases",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 294",
+    "Slide 295"
+   ],
+   "heading": "Gate versus Measurement",
+   "leftTitle": "Gate",
+   "leftPoints": [
+    "Reversible",
+    "Deterministic",
+    "Has a unitary matrix"
+   ],
+   "rightTitle": "Measurement",
+   "rightPoints": [
+    "Irreversible",
+    "Random outcome",
+    "No unitary matrix"
+   ],
+   "narration": "A gate can always be undone, while a measurement cannot. A gate acts the same way every time, while a measurement gives a random outcome. And a gate has a unitary matrix, while measurement has none.",
+   "id": "seg_06_s1",
+   "section": "Measurement Is Not a Gate",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 294"
+   ],
+   "heading": "Undo or Not?",
+   "subheading": "Start from |+⟩",
+   "steps": [
+    "Apply H, then H again: back to |+⟩",
+    "Measure instead: |0⟩ or |1⟩",
+    "No operation brings |+⟩ back"
+   ],
+   "narration": "Apply H twice to ket plus, and we are back where we started. Measure it instead, and we are left with ket zero or ket one. No operation can bring back the original ket plus.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "Measurement Is Not a Gate",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 294",
+    "Slide 295"
+   ],
+   "heading": "Pause and Explain",
+   "subheading": "Why do computations usually end with measurement?",
+   "steps": [
+    "Measurement destroys the superposition",
+    "Later gates would act on a collapsed state",
+    "So we measure last, unless we need the result early"
+   ],
+   "narration": "Pause: why do quantum computations usually end with measurement? Measuring destroys the superposition. Any gates after it would act on a collapsed state. So we measure last, unless we deliberately need a result early.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Measurement Is Not a Gate",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "bar_chart",
+   "beat": "intuition",
+   "sources": [
+    "Slide 287"
+   ],
+   "heading": "Designing for the Readout",
+   "subheading": "A good algorithm makes the answer likely",
+   "bars": [
+    {
+     "label": "00",
+     "value": 0.05
+    },
+    {
+     "label": "01",
+     "value": 0.85
+    },
+    {
+     "label": "10",
+     "value": 0.05
+    },
+    {
+     "label": "11",
+     "value": 0.05
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "Illustrative: the answer 01 dominates the histogram",
+   "narration": "Since every program ends in measurement, algorithms are designed so the correct answer is the most probable result. Picture an algorithm whose answer is zero one. Its histogram should show zero one towering over the rest.",
+   "id": "seg_07_s1",
+   "section": "Designing for Measurement",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 290",
+    "Slide 294"
+   ],
+   "heading": "Measuring Part-Way Through",
+   "subheading": "Deliberate early measurements",
+   "steps": [
+    "Measure a helper qubit early",
+    "Use its result to choose the next step",
+    "Protocols in Modules B5 and B7 rely on this"
+   ],
+   "narration": "Sometimes we measure early on purpose. We measure a helper qubit part-way through the computation. Then its result decides the next step. Several protocols rely on this, as we will see in Module B11.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_07_s2",
+   "section": "Designing for Measurement",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 287",
+    "Slide 288"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why run an algorithm many times?",
+   "steps": [
+    "Each shot gives one random outcome",
+    "Repeats reveal the most probable answer",
+    "More shots, more confidence"
+   ],
+   "narration": "Pause: if an algorithm makes the answer likely, why run it many times? Each shot gives just one random outcome. Repeats reveal which answer is most probable. And more shots give more confidence.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "Designing for Measurement",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 289",
+    "Slide 291",
+    "Slide 293",
+    "Slide 295"
+   ],
+   "heading": "What We Learned",
+   "narration": "The probability of an outcome is the squared size of its amplitude. Counts only estimate those probabilities. Measurement collapses the qubit to the observed state. Any basis can be measured by rotating it onto Z. And measurement cannot be undone.",
+   "variant": "recap",
+   "steps": [
+    "Probability = |amplitude|²",
+    "Counts are estimates",
+    "Measurement collapses the state",
+    "Rotate any basis onto Z",
+    "Measurement is irreversible"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_08_s1",
+   "section": "Recap",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 288",
+    "Slide 289"
+   ],
+   "heading": "Quick Check",
+   "formula": "0.8|0⟩ − 0.6i|1⟩:  ones in 1000 shots?",
+   "explanation": "Square the magnitude, then multiply by the shots",
+   "points": [
+    "P(1) = |−0.6i|² = 0.36",
+    "Expected ones ≈ 360"
+   ],
+   "narration": "Quick check: for zero point eight ket zero minus zero point six i ket one, how many ones in a thousand shots? The magnitude squared is zero point three six. So expect about three hundred sixty ones.",
+   "id": "seg_08_s2",
+   "section": "Recap",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Boolean Logic & Reversible Computing",
+   "subtext": "Module B5: the computing toolkit",
+   "callToAction": "Practise: predict the counts for 0.6|0⟩ + 0.8|1⟩ over 500 shots",
+   "narration": "That completes Module B4. Next, Module B5 builds our computing toolkit, starting with bits, logic and reversible computing. Until then, predict the counts for zero point six, zero point eight over five hundred shots.",
+   "id": "seg_08_s3",
+   "section": "Recap",
+   "durationInSeconds": 17
+  }
+ ]
+}

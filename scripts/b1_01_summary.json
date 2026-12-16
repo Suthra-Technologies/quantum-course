@@ -1,0 +1,311 @@
+{
+  "id": "B1_01",
+  "objectives": [
+    "Use the imaginary unit i, with i² = −1, and simplify powers of i.",
+    "Write, plot, add, multiply and divide complex numbers a + bi.",
+    "Compute the conjugate and the magnitude, and explain why |z|² is never negative.",
+    "Use angles in radians, cos and sin, Euler's formula e^(iθ) and the polar form r·e^(iθ)."
+  ],
+  "segments": [
+    {
+      "segId": "seg_01",
+      "title": "A New Kind of Number",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "title",
+          "beat": "hook",
+          "heading": "Complex Numbers: The Basics",
+          "subheading": "The Master Flight Plan & 2D Amplitudes",
+          "narration": "Welcome to Quantum Computing! In this masterclass series, we take you from scratch to running real quantum programs. We begin with our Foundations Bridge, exploring the mathematical language of quantum amplitudes."
+        },
+        {
+          "index": 2,
+          "type": "line_to_plane",
+          "beat": "intuition",
+          "heading": "Two Kinds of Number",
+          "subheading": "A line has one direction; a plane has two",
+          "narration": "An ordinary real number lives on a one-dimensional line: it can only move forward or backward. But quantum amplitudes need both size and direction: they live on a whole two-dimensional plane. Think of a single road versus an open canvas."
+        },
+        {
+          "index": 3,
+          "type": "equation_build",
+          "beat": "define",
+          "heading": "By the End of This Class",
+          "subheading": "",
+          "narration": "In this first class, you will master the imaginary unit i. Then you will plot and calculate with complex numbers on a plane. Next you will find the conjugate and the size of any number. Finally, you will use angles and Euler's formula to rotate arrows."
+        }
+      ]
+    },
+    {
+      "segId": "seg_02",
+      "title": "The Imaginary Unit",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "math_formula",
+          "beat": "define",
+          "heading": "The Imaginary Unit",
+          "subheading": "",
+          "narration": "In everyday math, squares are never negative. But quantum mechanics needs something more. So we define a brand-new number, the imaginary unit i, where i squared equals minus one."
+        },
+        {
+          "index": 2,
+          "type": "equation_build",
+          "beat": "example",
+          "heading": "Powers of i Repeat",
+          "subheading": "A cycle of four",
+          "narration": "Now, notice what happens as powers of i build up. The first power is i. Squaring it gives minus one. Cubing it yields minus i. And i to the fourth brings us right back to positive one, repeating every four steps."
+        },
+        {
+          "index": 3,
+          "type": "pause_check",
+          "beat": "check",
+          "heading": "Simplifying Higher Powers of i",
+          "subheading": "What is i⁷?",
+          "narration": "Now, notice what happens when we simplify higher powers: what is i to the seventh power? Seven breaks into four plus three. The four-step lap resets to one, leaving i cubed, which evaluates directly to minus i."
+        }
+      ]
+    },
+    {
+      "segId": "seg_03",
+      "title": "The Complex Plane",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "complex_plane",
+          "beat": "define",
+          "heading": "Complex Numbers on a Plane",
+          "subheading": "Real part across, imaginary part up",
+          "narration": "Write z as a plus b i, and plot three plus two i: three across, two up. Minus one plus i sits one step left and one step up. Two minus i sits two across and one down, below the real axis."
+        },
+        {
+          "index": 2,
+          "type": "complex_number_motion",
+          "beat": "formal",
+          "heading": "Reading z = a + bi",
+          "subheading": "Two ordinary numbers in one",
+          "narration": "Take a close look at z equals three plus two i. The real part a moves across horizontally, while the imaginary part b moves vertically upward. Two numbers, one point."
+        },
+        {
+          "index": 3,
+          "type": "pause_check",
+          "beat": "check",
+          "heading": "Locating Purely Imaginary Numbers",
+          "subheading": "Where does −2i sit on the plane?",
+          "narration": "Where on this plane would minus two i sit? The real part is zero, so there is no movement across. The imaginary part is minus two, dropping straight down on the vertical axis."
+        }
+      ]
+    },
+    {
+      "segId": "seg_04",
+      "title": "Adding and Multiplying",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "equation_build",
+          "beat": "formal",
+          "heading": "The Two Basic Rules",
+          "subheading": "Add part by part, multiply by expanding",
+          "narration": "Adding complex numbers is intuitive: just combine like parts. To multiply, expand the brackets like ordinary algebra, and then convert every i squared into minus one."
+        },
+        {
+          "index": 2,
+          "type": "equation_build",
+          "beat": "example",
+          "heading": "Worked Example",
+          "subheading": "(2 + 3i)(1 − i)",
+          "narration": "Let's work through two plus three i, times one minus i. Expanding gives four terms. Since i squared is minus one, minus three i squared turns into plus three. Grouping the parts gives five plus i."
+        },
+        {
+          "index": 3,
+          "type": "pause_check",
+          "beat": "check",
+          "heading": "Squaring a Complex Number",
+          "subheading": "What is (1 + i)²?",
+          "narration": "Let's see how multiplication works in practice: what is one plus i squared? Expanding the brackets gives one plus two i plus i squared. Since i squared is minus one, the real parts cancel out, leaving exactly two i."
+        }
+      ]
+    },
+    {
+      "segId": "seg_05",
+      "title": "Conjugate and Magnitude",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "conjugate_motion",
+          "beat": "define",
+          "heading": "A Number and Its Conjugate",
+          "subheading": "z* flips the sign of the imaginary part",
+          "narration": "Meet an indispensable tool: the complex conjugate, written z star. It simply flips the sign of the imaginary part, creating a mirror reflection across the horizontal real axis."
+        },
+        {
+          "index": 2,
+          "type": "equation_build",
+          "beat": "formal",
+          "heading": "Size from the Conjugate",
+          "subheading": "|z| is the distance from the origin",
+          "narration": "Now watch what happens when you multiply any number by its conjugate. The cross-terms cancel, leaving a squared plus b squared, which is never negative. That sum is the squared length, written magnitude of z, squared. Try zero point six plus zero point eight i: the squares add to one."
+        },
+        {
+          "index": 3,
+          "type": "pause_check",
+          "beat": "check",
+          "heading": "Dividing with the Complex Conjugate",
+          "subheading": "What is 1 / (1 + i)?",
+          "narration": "Now, let's look at division: what is one divided by one plus i? We multiply both numerator and denominator by the complex conjugate, one minus i. The denominator simplifies to two, giving zero point five minus zero point five i."
+        }
+      ]
+    },
+    {
+      "segId": "seg_06",
+      "title": "Angles, Sine and Cosine",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "unit_circle_motion",
+          "beat": "define",
+          "heading": "Measuring Angles in Radians",
+          "subheading": "Degrees and radians measure the same turn",
+          "narration": "To navigate this two-dimensional canvas with precision, we measure rotations in radians. A full circle is two pi radians, a half-turn is pi, and a quarter-turn is pi over two."
+        },
+        {
+          "index": 2,
+          "type": "unit_circle_motion",
+          "beat": "intuition",
+          "heading": "Cosine and Sine",
+          "subheading": "On a circle of radius 1 around the origin",
+          "narration": "Imagine a pointer anchored at the origin, sweeping around a circle of radius one. Cosine simply tells you how far across the pointer reaches horizontally, while sine tells you how high it reaches vertically."
+        },
+        {
+          "index": 3,
+          "type": "pause_check",
+          "beat": "check",
+          "heading": "Evaluating Angles on the Unit Circle",
+          "subheading": "Angle 90°: cos and sin?",
+          "narration": "Now, test your geometric intuition: at ninety degrees, what are cosine and sine? A ninety-degree quarter-turn points straight to the top of the unit circle. Its horizontal reach is zero, so cosine is zero, while its vertical height is one, giving sine equal to one."
+        }
+      ]
+    },
+    {
+      "segId": "seg_07",
+      "title": "Euler’s Formula and Polar Form",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "unit_circle_motion",
+          "beat": "formal",
+          "heading": "Euler’s Formula",
+          "subheading": "e^(iθ) = cos θ + i·sin θ",
+          "narration": "Euler's formula states: e to the i theta equals cosine theta plus i sine theta. As theta increases, this point glides around the unit circle, rotating by angle theta with constant length one."
+        },
+        {
+          "index": 2,
+          "type": "equation_build",
+          "beat": "formal",
+          "heading": "Polar Form",
+          "subheading": "Size times a point on the unit circle",
+          "narration": "This gives the polar form: z equals r times e to the i theta. Magnitude r scales the arrow, while theta sets its direction. Tangent theta equals b over a."
+        },
+        {
+          "index": 3,
+          "type": "pause_check",
+          "beat": "check",
+          "heading": "Determining the Polar Phase Angle",
+          "subheading": "What angle does 1 + i make?",
+          "narration": "Now, consider the phase angle: what angle does one plus i make? Both a and b equal one, so tangent theta is one. That places our angle theta at pi over four, or exactly forty-five degrees."
+        }
+      ]
+    },
+    {
+      "segId": "seg_08",
+      "title": "Multiplying Rotates",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "equation_build",
+          "beat": "formal",
+          "heading": "Multiplying Adds Angles",
+          "subheading": "e^(iα) · e^(iβ) = e^(i(α + β))",
+          "narration": "Multiplying complex numbers multiplies their sizes and adds their angles. Since e to the i theta has length one, multiplying by it simply rotates the number by angle theta."
+        },
+        {
+          "index": 2,
+          "type": "unit_circle_motion",
+          "beat": "example",
+          "heading": "Turning 1 by Quarter Turns",
+          "subheading": "Each multiplication by i turns the point 90° counter-clockwise",
+          "narration": "Start at one and multiply by i. It rotates ninety degrees to i. Multiply again, reaching minus one. A third turn reaches minus i, and four quarter-turns complete a full circle."
+        },
+        {
+          "index": 3,
+          "type": "pause_check",
+          "beat": "check",
+          "heading": "Geometric Multiplication by Adding Angles",
+          "subheading": "(1 + i)² again, using sizes and angles",
+          "narration": "Notice how elegant this is using angles: what is one plus i squared? The number has magnitude root two and angle forty-five degrees. Squaring doubles the angle to ninety degrees and squares the length to two, landing precisely on two i."
+        }
+      ]
+    },
+    {
+      "segId": "seg_09",
+      "title": "Why Quantum Needs Complex Numbers",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "comparison",
+          "beat": "intuition",
+          "heading": "What Each Part Will Do in Quantum Computing",
+          "subheading": "",
+          "narration": "Quantum mechanics relies on complex numbers because of phase. Magnitude squared gives an outcome probability, but the angle decides whether two competing paths reinforce each other or cancel."
+        },
+        {
+          "index": 2,
+          "type": "vector_plane",
+          "beat": "example",
+          "heading": "Cancelling Amplitudes",
+          "subheading": "Equal size, opposite phase",
+          "narration": "Look at these two arrows: each has length one, but their phases point in opposite directions. Added together, they make zero! This destructive cancellation is the secret engine behind quantum algorithms."
+        },
+        {
+          "index": 3,
+          "type": "pause_check",
+          "beat": "check",
+          "heading": "Amplitudes versus Classical Probabilities",
+          "subheading": "Why can't classical probabilities cancel?",
+          "narration": "Consider this fundamental distinction: why cannot classical probabilities cancel? Real probabilities are strictly non-negative, so they only accumulate. In quantum mechanics, complex amplitudes carry phase angles, allowing opposite signs to subtract and cancel destructively to zero."
+        }
+      ]
+    },
+    {
+      "segId": "seg_10",
+      "title": "Recap",
+      "scenes": [
+        {
+          "index": 1,
+          "type": "equation_build",
+          "beat": "recap",
+          "heading": "What We Learned",
+          "subheading": "",
+          "narration": "Let's recap our journey. The rule i squared equals minus one gives numbers both size and direction. Polar form writes z as r times e to the i theta, which rotates arrows. Equal sizes with opposite phases cancel to zero."
+        },
+        {
+          "index": 2,
+          "type": "pause_check",
+          "beat": "check",
+          "heading": "Quick Check",
+          "subheading": "|3 + 4i| = ?",
+          "narration": "Quick check: what is the size of three plus four i? Square three and four to get nine and sixteen, summing to twenty-five. The square root is five."
+        },
+        {
+          "index": 3,
+          "type": "outro",
+          "beat": "recap",
+          "heading": "",
+          "subheading": "",
+          "narration": "Next class in Module B1, we stack these numbers into state vectors and measure their inner products. Until then, compute the magnitude of one minus two i times three plus i."
+        }
+      ]
+    }
+  ]
+}

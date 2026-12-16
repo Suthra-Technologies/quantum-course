@@ -1,0 +1,38 @@
+{
+  "lessonFile": "demos/lessons/beginner_quantum_topic_demo.json",
+  "accepted": true,
+  "stopReason": "lecture accepted",
+  "consensus": {
+    "qualityScore": 91.5,
+    "confidence": 0.88,
+    "reasons": [],
+    "judges": [
+      {
+        "judge": "SchemaValidator",
+        "score": 93,
+        "confidence": 1
+      },
+      {
+        "judge": "AccuracyJudge",
+        "score": 97,
+        "confidence": 0.96
+      },
+      {
+        "judge": "PedagogyJudge",
+        "score": 85,
+        "confidence": 0.93
+      },
+      {
+        "judge": "VisualJudge",
+        "score": 94,
+        "confidence": 0.95
+      },
+      {
+        "judge": "CoherenceJudge",
+        "score": 89,
+        "confidence": 0.9
+      }
+    ]
+  },
+  "generatedAt": "2026-10-22T10:37:56.857Z"
+}

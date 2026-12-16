@@ -1,0 +1,1235 @@
+{
+  "courseId": "quantum_computing_course_2026",
+  "builtAt": "2026-10-27T06:14:11.313Z",
+  "knowledgeBase": [
+    "curcullum reference.pdf",
+    "quantum computing lectures notes.pdf",
+    "quantum curruculum.pdf",
+    "Quantum_Nova_Labs_Quantum_Computing_Course_InDepth.pptx"
+  ],
+  "sequence": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10",
+    "B11",
+    "B12",
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "I10",
+    "I11",
+    "I12",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10"
+  ],
+  "modules": {
+    "B1": {
+      "moduleId": "B1",
+      "level": "Beginner (Level 1)",
+      "moduleTitle": "The Mathematics of Quantum States",
+      "classes": [
+        {
+          "classId": "B1_01",
+          "title": "Complex Numbers",
+          "kbSection": "P1.1",
+          "chapterTitle": "B1: Mathematical Foundations",
+          "subchapterTitle": "B1.1 Complex Numbers: The Basics",
+          "targetDurationSeconds": 480
+        },
+        {
+          "classId": "B1_02",
+          "title": "Vectors, Inner Products & Orthogonality",
+          "kbSection": "P1.2,P1.3",
+          "chapterTitle": "B1: Mathematical Foundations",
+          "subchapterTitle": "B1.2 Vectors, Inner Products & Orthogonality",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B1_03",
+          "title": "Matrices, Unitary & Hermitian Operators",
+          "kbSection": "P1.4,P1.5",
+          "chapterTitle": "B1: Mathematical Foundations",
+          "subchapterTitle": "B1.3 Matrices, Unitary & Hermitian Operators",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B1_04",
+          "title": "Eigenvalues, Eigenvectors & Tensor Products",
+          "kbSection": "P1.6",
+          "chapterTitle": "B1: Mathematical Foundations",
+          "subchapterTitle": "B1.4 Eigenvalues, Eigenvectors & Tensor Products",
+          "targetDurationSeconds": 480
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\P1\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "B2": {
+      "moduleId": "B2",
+      "level": "Beginner (Level 1)",
+      "moduleTitle": "Probability & Statistics for Quantum Computing",
+      "classes": [
+        {
+          "classId": "B2_01",
+          "title": "Probability, Expectation & Variance",
+          "kbSection": "P2.1,P2.2",
+          "chapterTitle": "B2: Probability & Statistics for Quantum Computing",
+          "subchapterTitle": "B2.1 Probability, Expectation & Variance",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B2_02",
+          "title": "Bayes' Theorem, Sampling & Shots",
+          "kbSection": "P2.3,P2.4",
+          "chapterTitle": "B2: Probability & Statistics for Quantum Computing",
+          "subchapterTitle": "B2.2 Bayes' Theorem, Sampling & Shots",
+          "targetDurationSeconds": 720
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\P2\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "B3": {
+      "moduleId": "B3",
+      "level": "Beginner (Level 1)",
+      "moduleTitle": "Quantum Physics for Computing",
+      "classes": [
+        {
+          "classId": "B3_01",
+          "title": "From Classical Physics to Wave–Particle Duality",
+          "kbSection": "P3.1,P3.2",
+          "chapterTitle": "B3: Basics of Quantum Physics",
+          "subchapterTitle": "B3.1 From Classical Physics to Wave–Particle Duality",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B3_02",
+          "title": "The Postulates & the Schrödinger Equation",
+          "kbSection": "P3.3,P3.4",
+          "chapterTitle": "B3: Basics of Quantum Physics",
+          "subchapterTitle": "B3.2 The Postulates & the Schrödinger Equation",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B3_03",
+          "title": "Measurement, Uncertainty & Two-Level Systems",
+          "kbSection": "P3.5,P3.6",
+          "chapterTitle": "B3: Basics of Quantum Physics",
+          "subchapterTitle": "B3.3 Measurement, Uncertainty & Two-Level Systems",
+          "targetDurationSeconds": 720
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\P3\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "B4": {
+      "moduleId": "B4",
+      "level": "Beginner (Level 1)",
+      "moduleTitle": "Qubits & Superposition",
+      "classes": [
+        {
+          "classId": "B4_01",
+          "title": "Classical Bits vs Qubits",
+          "kbSection": "B1.1",
+          "chapterTitle": "B4: Qubits & Superposition",
+          "subchapterTitle": "B4.1 Classical Bits vs Qubits",
+          "targetDurationSeconds": 480
+        },
+        {
+          "classId": "B4_02",
+          "title": "Dirac Notation, Superposition & Measurement Bases",
+          "kbSection": "B1.2,B1.3",
+          "chapterTitle": "B4: Qubits & Superposition",
+          "subchapterTitle": "B4.2 Dirac Notation, Superposition & Measurement Bases",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B4_03",
+          "title": "Global vs Relative Phase & the Bloch Sphere",
+          "kbSection": "B1.4,B1.5",
+          "chapterTitle": "B4: Qubits & Superposition",
+          "subchapterTitle": "B4.3 Global vs Relative Phase & the Bloch Sphere",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B4_04",
+          "title": "Measurement & the Born Rule",
+          "kbSection": "B1.6",
+          "chapterTitle": "B4: Qubits & Superposition",
+          "subchapterTitle": "B4.4 Measurement & the Born Rule",
+          "targetDurationSeconds": 480
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\B1\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "B5": {
+      "moduleId": "B5",
+      "level": "Beginner (Level 1)",
+      "moduleTitle": "Computing Toolkit: Logic, Optimization & Python",
+      "classes": [
+        {
+          "classId": "B5_01",
+          "title": "Boolean Logic & Reversible Computing",
+          "kbSection": "P4.1,P4.2",
+          "chapterTitle": "B5: Computing Toolkit: Logic, Optimization & Python",
+          "subchapterTitle": "B5.1 Boolean Logic & Reversible Computing",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B5_02",
+          "title": "Calculus, Gradients & Optimization",
+          "kbSection": "P2.5,P2.6",
+          "chapterTitle": "B5: Computing Toolkit: Logic, Optimization & Python",
+          "subchapterTitle": "B5.2 Calculus, Gradients & Optimization",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B5_03",
+          "title": "Algorithms, Complexity & Python Tools",
+          "kbSection": "P4.3,P4.4",
+          "chapterTitle": "B5: Computing Toolkit: Logic, Optimization & Python",
+          "subchapterTitle": "B5.3 Algorithms, Complexity & Python Tools",
+          "targetDurationSeconds": 720
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\P4\\module_knowledge.json;D:\\qnova genai\\assets\\extracted\\P2\\module_knowledge.json",
+        "slides": 120,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "B6": {
+      "moduleId": "B6",
+      "level": "Beginner (Level 1)",
+      "moduleTitle": "Single-Qubit Gates & Measurements",
+      "classes": [
+        {
+          "classId": "B6_01",
+          "title": "Pauli Gates & the Hadamard Gate",
+          "kbSection": "B2.1,B2.2",
+          "chapterTitle": "B6: Single-Qubit Gates & Measurements",
+          "subchapterTitle": "B6.1 Pauli Gates & the Hadamard Gate",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B6_02",
+          "title": "Phase Gates & Rotation Gates",
+          "kbSection": "B2.3,B2.4",
+          "chapterTitle": "B6: Single-Qubit Gates & Measurements",
+          "subchapterTitle": "B6.2 Phase Gates & Rotation Gates",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B6_03",
+          "title": "The General Single-Qubit Gate & Measuring in Other Bases",
+          "kbSection": "B2.5,B2.6",
+          "chapterTitle": "B6: Single-Qubit Gates & Measurements",
+          "subchapterTitle": "B6.3 The General Single-Qubit Gate & Measuring in Other Bases",
+          "targetDurationSeconds": 720
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\B2\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "B7": {
+      "moduleId": "B7",
+      "level": "Beginner (Level 1)",
+      "moduleTitle": "Two-Qubit States & Entanglement",
+      "classes": [
+        {
+          "classId": "B7_01",
+          "title": "Multi-Qubit States: Product vs Entangled",
+          "kbSection": "B3.1,B3.2",
+          "chapterTitle": "B7: Two-Qubit States & Entanglement",
+          "subchapterTitle": "B7.1 Multi-Qubit States: Product vs Entangled",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B7_02",
+          "title": "Bell States & the CHSH Test",
+          "kbSection": "B3.3,B3.4",
+          "chapterTitle": "B7: Two-Qubit States & Entanglement",
+          "subchapterTitle": "B7.2 Bell States & the CHSH Test",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B7_03",
+          "title": "No-Cloning & Partial Measurement",
+          "kbSection": "B3.5,B3.6",
+          "chapterTitle": "B7: Two-Qubit States & Entanglement",
+          "subchapterTitle": "B7.3 No-Cloning & Partial Measurement",
+          "targetDurationSeconds": 720
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\B3\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "B8": {
+      "moduleId": "B8",
+      "level": "Beginner (Level 1)",
+      "moduleTitle": "Two-Qubit Gates, Observables & Multi-Qubit States",
+      "classes": [
+        {
+          "classId": "B8_01",
+          "title": "CNOT, CZ, SWAP & Controlled Gates",
+          "kbSection": "B4.1,B4.2",
+          "chapterTitle": "B8: Two-Qubit Gates, Observables & Multi-Qubit States",
+          "subchapterTitle": "B8.1 CNOT, CZ, SWAP & Controlled Gates",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B8_02",
+          "title": "Observables, Expectation Values & GHZ/W States",
+          "kbSection": "B4.3,B4.4",
+          "chapterTitle": "B8: Two-Qubit Gates, Observables & Multi-Qubit States",
+          "subchapterTitle": "B8.2 Observables, Expectation Values & GHZ/W States",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B8_03",
+          "title": "Toffoli Gates & Phase Kickback",
+          "kbSection": "B4.5,B4.6",
+          "chapterTitle": "B8: Two-Qubit Gates, Observables & Multi-Qubit States",
+          "subchapterTitle": "B8.3 Toffoli Gates & Phase Kickback",
+          "targetDurationSeconds": 720
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\B4\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "B9": {
+      "moduleId": "B9",
+      "level": "Beginner (Level 1)",
+      "moduleTitle": "Universal Gates & the Quantum Circuit Model",
+      "classes": [
+        {
+          "classId": "B9_01",
+          "title": "The Circuit Model & Universal Gate Sets",
+          "kbSection": "B5.1,B5.2",
+          "chapterTitle": "B9: Universal Gates & the Quantum Circuit Model",
+          "subchapterTitle": "B9.1 The Circuit Model & Universal Gate Sets",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B9_02",
+          "title": "Circuit Cost & Dynamic Circuits",
+          "kbSection": "B5.3,B5.4",
+          "chapterTitle": "B9: Universal Gates & the Quantum Circuit Model",
+          "subchapterTitle": "B9.2 Circuit Cost & Dynamic Circuits",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B9_03",
+          "title": "Adiabatic Computing, Parallelism & Interference",
+          "kbSection": "B5.5,B5.6",
+          "chapterTitle": "B9: Universal Gates & the Quantum Circuit Model",
+          "subchapterTitle": "B9.3 Adiabatic Computing, Parallelism & Interference",
+          "targetDurationSeconds": 720
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\B5\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "B10": {
+      "moduleId": "B10",
+      "level": "Beginner (Level 1)",
+      "moduleTitle": "Quantum Programming with Qiskit & Cloud Platforms",
+      "classes": [
+        {
+          "classId": "B10_01",
+          "title": "Setting Up and Building Circuits in Qiskit",
+          "kbSection": "B6.1,B6.2",
+          "chapterTitle": "B10: Quantum Programming with Qiskit & Cloud Platforms",
+          "subchapterTitle": "B10.1 Setting Up and Building Circuits in Qiskit",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B10_02",
+          "title": "Simulators & Real Cloud Hardware",
+          "kbSection": "B6.3,B6.4",
+          "chapterTitle": "B10: Quantum Programming with Qiskit & Cloud Platforms",
+          "subchapterTitle": "B10.2 Simulators & Real Cloud Hardware",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B10_03",
+          "title": "OpenQASM & Interpreting Results",
+          "kbSection": "B6.5,B6.6",
+          "chapterTitle": "B10: Quantum Programming with Qiskit & Cloud Platforms",
+          "subchapterTitle": "B10.3 OpenQASM & Interpreting Results",
+          "targetDurationSeconds": 720
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\B6\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "B11": {
+      "moduleId": "B11",
+      "level": "Beginner (Level 1)",
+      "moduleTitle": "Quantum Protocols",
+      "classes": [
+        {
+          "classId": "B11_01",
+          "title": "Quantum Teleportation, Step by Step",
+          "kbSection": "B7.1,B7.2",
+          "chapterTitle": "B11: Quantum Protocols",
+          "subchapterTitle": "B11.1 Quantum Teleportation, Step by Step",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B11_02",
+          "title": "Superdense Coding & Entanglement Swapping",
+          "kbSection": "B7.3,B7.4",
+          "chapterTitle": "B11: Quantum Protocols",
+          "subchapterTitle": "B11.2 Superdense Coding & Entanglement Swapping",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B11_03",
+          "title": "Protocol Simulation Lab",
+          "kbSection": "B7.5",
+          "chapterTitle": "B11: Quantum Protocols",
+          "subchapterTitle": "B11.3 Protocol Simulation Lab",
+          "targetDurationSeconds": 480
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\B7\\module_knowledge.json",
+        "slides": 46,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "B12": {
+      "moduleId": "B12",
+      "level": "Beginner (Level 1)",
+      "moduleTitle": "First Quantum Algorithms & the Quantum Landscape",
+      "classes": [
+        {
+          "classId": "B12_01",
+          "title": "Oracles, Query Complexity & Deutsch's Algorithm",
+          "kbSection": "B8.1,B8.2",
+          "chapterTitle": "B12: First Quantum Algorithms & the Quantum Landscape",
+          "subchapterTitle": "B12.1 Oracles, Query Complexity & Deutsch's Algorithm",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B12_02",
+          "title": "Deutsch–Jozsa & Bernstein–Vazirani",
+          "kbSection": "B8.3,B8.4",
+          "chapterTitle": "B12: First Quantum Algorithms & the Quantum Landscape",
+          "subchapterTitle": "B12.2 Deutsch–Jozsa & Bernstein–Vazirani",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B12_03",
+          "title": "Simon's Algorithm & What These Algorithms Teach",
+          "kbSection": "B8.5,B8.6",
+          "chapterTitle": "B12: First Quantum Algorithms & the Quantum Landscape",
+          "subchapterTitle": "B12.3 Simon's Algorithm & What These Algorithms Teach",
+          "targetDurationSeconds": 720
+        },
+        {
+          "classId": "B12_04",
+          "title": "The Quantum Landscape: What Quantum Can and Cannot Do",
+          "kbSection": "P4.5,P4.6",
+          "chapterTitle": "B12: First Quantum Algorithms & the Quantum Landscape",
+          "subchapterTitle": "B12.4 The Quantum Landscape: What Quantum Can and Cannot Do",
+          "targetDurationSeconds": 720
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\B8\\module_knowledge.json;D:\\qnova genai\\assets\\extracted\\P4\\module_knowledge.json",
+        "slides": 135,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "I1": {
+      "moduleId": "I1",
+      "level": "Intermediate (Level 2)",
+      "moduleTitle": "Quantum Algorithms & Transform Architectures",
+      "classes": [
+        {
+          "classId": "I1_01",
+          "title": "The Discrete Fourier Transform & QFT Circuit",
+          "chapterTitle": "Chapter 5: Spectral Quantum Transforms",
+          "subchapterTitle": "5.1 Quantum Fourier Transform Decomposition",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I1_02",
+          "title": "Quantum Phase Estimation (QPE) Architecture",
+          "chapterTitle": "Chapter 5: Spectral Quantum Transforms",
+          "subchapterTitle": "5.2 Eigenvalue Extraction via QPE",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\I1\\module_knowledge.json",
+        "slides": 46,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "I2": {
+      "moduleId": "I2",
+      "level": "Level 02: Intermediate",
+      "moduleTitle": "Quantum Factoring: Shor's Algorithm",
+      "classes": [
+        {
+          "classId": "I2_01",
+          "title": "Order-Finding as Period Finding",
+          "chapterTitle": "I2: Quantum Factoring: Shor's Algorithm",
+          "subchapterTitle": "I2.1 Order-Finding as Period Finding",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I2_02",
+          "title": "Modular Exponentiation Circuit",
+          "chapterTitle": "I2: Quantum Factoring: Shor's Algorithm",
+          "subchapterTitle": "I2.2 Modular Exponentiation Circuit",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I2_03",
+          "title": "Continued Fractions & RSA Breaking Implications",
+          "chapterTitle": "I2: Quantum Factoring: Shor's Algorithm",
+          "subchapterTitle": "I2.3 Continued Fractions & RSA Breaking Implications",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\I2\\module_knowledge.json",
+        "slides": 46,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "I3": {
+      "moduleId": "I3",
+      "level": "Level 02: Intermediate",
+      "moduleTitle": "Quantum Search: Grover's Algorithm",
+      "classes": [
+        {
+          "classId": "I3_01",
+          "title": "Unstructured Database Search Problem",
+          "chapterTitle": "I3: Quantum Search: Grover's Algorithm",
+          "subchapterTitle": "I3.1 Unstructured Database Search Problem",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I3_02",
+          "title": "The Grover Diffusion Operator & Geometric Inversion",
+          "chapterTitle": "I3: Quantum Search: Grover's Algorithm",
+          "subchapterTitle": "I3.2 The Grover Diffusion Operator & Geometric Inversion",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I3_03",
+          "title": "Quadratic Speedup Proof & Multiple Marked Items",
+          "chapterTitle": "I3: Quantum Search: Grover's Algorithm",
+          "subchapterTitle": "I3.3 Quadratic Speedup Proof & Multiple Marked Items",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\I3\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "I4": {
+      "moduleId": "I4",
+      "level": "Level 02: Intermediate",
+      "moduleTitle": "Advanced Qiskit: Primitives & Transpilation",
+      "classes": [
+        {
+          "classId": "I4_01",
+          "title": "Sampler and Estimator V2 Primitives",
+          "chapterTitle": "I4: Advanced Qiskit: Primitives & Transpilation",
+          "subchapterTitle": "I4.1 Sampler and Estimator V2 Primitives",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I4_02",
+          "title": "Circuit Transpilation, Basis Gates & Routing",
+          "chapterTitle": "I4: Advanced Qiskit: Primitives & Transpilation",
+          "subchapterTitle": "I4.2 Circuit Transpilation, Basis Gates & Routing",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I4_03",
+          "title": "Optimization Levels & Pass Managers",
+          "chapterTitle": "I4: Advanced Qiskit: Primitives & Transpilation",
+          "subchapterTitle": "I4.3 Optimization Levels & Pass Managers",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\I4\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "I5": {
+      "moduleId": "I5",
+      "level": "Level 02: Intermediate",
+      "moduleTitle": "NISQ Devices & Noise Models",
+      "classes": [
+        {
+          "classId": "I5_01",
+          "title": "Coherence Times: T1 Relaxation & T2 Dephasing",
+          "chapterTitle": "I5: NISQ Devices & Noise Models",
+          "subchapterTitle": "I5.1 Coherence Times: T1 Relaxation & T2 Dephasing",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I5_02",
+          "title": "Quantum Depolarizing & Amplitude Damping Channels",
+          "chapterTitle": "I5: NISQ Devices & Noise Models",
+          "subchapterTitle": "I5.2 Quantum Depolarizing & Amplitude Damping Channels",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I5_03",
+          "title": "Gate & Readout Errors on Real Processors",
+          "chapterTitle": "I5: NISQ Devices & Noise Models",
+          "subchapterTitle": "I5.3 Gate & Readout Errors on Real Processors",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\I5\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "I6": {
+      "moduleId": "I6",
+      "level": "Level 02: Intermediate",
+      "moduleTitle": "Quantum Error Mitigation",
+      "classes": [
+        {
+          "classId": "I6_01",
+          "title": "Zero-Noise Extrapolation (ZNE)",
+          "chapterTitle": "I6: Quantum Error Mitigation",
+          "subchapterTitle": "I6.1 Zero-Noise Extrapolation (ZNE)",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I6_02",
+          "title": "Readout Error Mitigation (M3)",
+          "chapterTitle": "I6: Quantum Error Mitigation",
+          "subchapterTitle": "I6.2 Readout Error Mitigation (M3)",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I6_03",
+          "title": "Probabilistic Error Cancellation (PEC)",
+          "chapterTitle": "I6: Quantum Error Mitigation",
+          "subchapterTitle": "I6.3 Probabilistic Error Cancellation (PEC)",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\I6\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "I7": {
+      "moduleId": "I7",
+      "level": "Level 02: Intermediate",
+      "moduleTitle": "Variational Algorithms & VQE",
+      "classes": [
+        {
+          "classId": "I7_01",
+          "title": "The Variational Principle of Quantum Mechanics",
+          "chapterTitle": "I7: Variational Algorithms & VQE",
+          "subchapterTitle": "I7.1 The Variational Principle of Quantum Mechanics",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I7_02",
+          "title": "Parameterized Quantum Circuits (Ansätze)",
+          "chapterTitle": "I7: Variational Algorithms & VQE",
+          "subchapterTitle": "I7.2 Parameterized Quantum Circuits (Ansätze)",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I7_03",
+          "title": "Classical Optimizers (COBYLA, SPSA, Adam)",
+          "chapterTitle": "I7: Variational Algorithms & VQE",
+          "subchapterTitle": "I7.3 Classical Optimizers (COBYLA, SPSA, Adam)",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\I7\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "I8": {
+      "moduleId": "I8",
+      "level": "Level 02: Intermediate",
+      "moduleTitle": "VQE in Practice",
+      "classes": [
+        {
+          "classId": "I8_01",
+          "title": "Mapping Molecular Hamiltonians (Jordan-Wigner)",
+          "chapterTitle": "I8: VQE in Practice",
+          "subchapterTitle": "I8.1 Mapping Molecular Hamiltonians (Jordan-Wigner)",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I8_02",
+          "title": "Calculating Ground State Energy of H2 & LiH",
+          "chapterTitle": "I8: VQE in Practice",
+          "subchapterTitle": "I8.2 Calculating Ground State Energy of H2 & LiH",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I8_03",
+          "title": "Barren Plateaus & Gradient Vanishing",
+          "chapterTitle": "I8: VQE in Practice",
+          "subchapterTitle": "I8.3 Barren Plateaus & Gradient Vanishing",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\I8\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "I9": {
+      "moduleId": "I9",
+      "level": "Level 02: Intermediate",
+      "moduleTitle": "Quantum Optimization: QAOA",
+      "classes": [
+        {
+          "classId": "I9_01",
+          "title": "Max-Cut and Combinatorial Optimization",
+          "chapterTitle": "I9: Quantum Optimization: QAOA",
+          "subchapterTitle": "I9.1 Max-Cut and Combinatorial Optimization",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I9_02",
+          "title": "Problem and Mixer Hamiltonians",
+          "chapterTitle": "I9: Quantum Optimization: QAOA",
+          "subchapterTitle": "I9.2 Problem and Mixer Hamiltonians",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I9_03",
+          "title": "QAOA Circuit P-Layers & Quantum Annealing",
+          "chapterTitle": "I9: Quantum Optimization: QAOA",
+          "subchapterTitle": "I9.3 QAOA Circuit P-Layers & Quantum Annealing",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\I9\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "I10": {
+      "moduleId": "I10",
+      "level": "Level 02: Intermediate",
+      "moduleTitle": "Quantum Machine Learning",
+      "classes": [
+        {
+          "classId": "I10_01",
+          "title": "Quantum Feature Maps & State Encoding",
+          "chapterTitle": "I10: Quantum Machine Learning",
+          "subchapterTitle": "I10.1 Quantum Feature Maps & State Encoding",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I10_02",
+          "title": "Quantum Support Vector Machines (QSVM)",
+          "chapterTitle": "I10: Quantum Machine Learning",
+          "subchapterTitle": "I10.2 Quantum Support Vector Machines (QSVM)",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I10_03",
+          "title": "Quantum Neural Networks (QNN) & Hybrid Models",
+          "chapterTitle": "I10: Quantum Machine Learning",
+          "subchapterTitle": "I10.3 Quantum Neural Networks (QNN) & Hybrid Models",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\I10\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "I11": {
+      "moduleId": "I11",
+      "level": "Level 02: Intermediate",
+      "moduleTitle": "Multi-Framework Development",
+      "classes": [
+        {
+          "classId": "I11_01",
+          "title": "PennyLane for Differentiable Quantum Computing",
+          "chapterTitle": "I11: Multi-Framework Development",
+          "subchapterTitle": "I11.1 PennyLane for Differentiable Quantum Computing",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I11_02",
+          "title": "Google Cirq Fundamentals",
+          "chapterTitle": "I11: Multi-Framework Development",
+          "subchapterTitle": "I11.2 Google Cirq Fundamentals",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I11_03",
+          "title": "AWS Braket Cloud Orchestration",
+          "chapterTitle": "I11: Multi-Framework Development",
+          "subchapterTitle": "I11.3 AWS Braket Cloud Orchestration",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\I11\\module_knowledge.json",
+        "slides": 55,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "I12": {
+      "moduleId": "I12",
+      "level": "Level 02: Intermediate",
+      "moduleTitle": "Quantum Communication & Key Distribution",
+      "classes": [
+        {
+          "classId": "I12_01",
+          "title": "BB84 Protocol with Single Photons",
+          "chapterTitle": "I12: Quantum Communication & Key Distribution",
+          "subchapterTitle": "I12.1 BB84 Protocol with Single Photons",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I12_02",
+          "title": "E91 Entanglement-Based QKD",
+          "chapterTitle": "I12: Quantum Communication & Key Distribution",
+          "subchapterTitle": "I12.2 E91 Entanglement-Based QKD",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "I12_03",
+          "title": "Quantum Repeaters & Quantum Internet Vision",
+          "chapterTitle": "I12: Quantum Communication & Key Distribution",
+          "subchapterTitle": "I12.3 Quantum Repeaters & Quantum Internet Vision",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\I12\\module_knowledge.json",
+        "slides": 67,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "A1": {
+      "moduleId": "A1",
+      "level": "Level 03: Advanced",
+      "moduleTitle": "Advanced Quantum Information Theory",
+      "classes": [
+        {
+          "classId": "A1_01",
+          "title": "Density Matrices & Pure vs Mixed States",
+          "chapterTitle": "A1: Advanced Quantum Information Theory",
+          "subchapterTitle": "A1.1 Density Matrices & Pure vs Mixed States",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A1_02",
+          "title": "Partial Trace & Reduced Density Operators",
+          "chapterTitle": "A1: Advanced Quantum Information Theory",
+          "subchapterTitle": "A1.2 Partial Trace & Reduced Density Operators",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A1_03",
+          "title": "Quantum Fidelity, Trace Distance & Von Neumann Entropy",
+          "chapterTitle": "A1: Advanced Quantum Information Theory",
+          "subchapterTitle": "A1.3 Quantum Fidelity, Trace Distance & Von Neumann Entropy",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\A1\\module_knowledge.json",
+        "slides": 31,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "A2": {
+      "moduleId": "A2",
+      "level": "Advanced (Level 3)",
+      "moduleTitle": "Quantum Error Correction & Fault Tolerance",
+      "classes": [
+        {
+          "classId": "A2_01",
+          "title": "Shor 9-Qubit Code & Quantum Error Correction",
+          "chapterTitle": "Chapter 6: Fault-Tolerant Architectures",
+          "subchapterTitle": "6.1 Bit-Flip & Phase-Flip Protection",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\A2\\module_knowledge.json",
+        "slides": 35,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "A3": {
+      "moduleId": "A3",
+      "level": "Level 03: Advanced",
+      "moduleTitle": "Advanced Quantum Algorithms",
+      "classes": [
+        {
+          "classId": "A3_01",
+          "title": "HHL Algorithm for Linear Systems of Equations",
+          "chapterTitle": "A3: Advanced Quantum Algorithms",
+          "subchapterTitle": "A3.1 HHL Algorithm for Linear Systems of Equations",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A3_02",
+          "title": "Quantum Random Walks",
+          "chapterTitle": "A3: Advanced Quantum Algorithms",
+          "subchapterTitle": "A3.2 Quantum Random Walks",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A3_03",
+          "title": "Hamiltonian Simulation via Trotterization",
+          "chapterTitle": "A3: Advanced Quantum Algorithms",
+          "subchapterTitle": "A3.3 Hamiltonian Simulation via Trotterization",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\A3\\module_knowledge.json",
+        "slides": 26,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "A4": {
+      "moduleId": "A4",
+      "level": "Level 03: Advanced",
+      "moduleTitle": "Quantum Compilation & Resource Estimation",
+      "classes": [
+        {
+          "classId": "A4_01",
+          "title": "T-Count and T-Depth Optimization",
+          "chapterTitle": "A4: Quantum Compilation & Resource Estimation",
+          "subchapterTitle": "A4.1 T-Count and T-Depth Optimization",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A4_02",
+          "title": "Azure Quantum Resource Estimator",
+          "chapterTitle": "A4: Quantum Compilation & Resource Estimation",
+          "subchapterTitle": "A4.2 Azure Quantum Resource Estimator",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A4_03",
+          "title": "Physical Qubit Overhead Calculations",
+          "chapterTitle": "A4: Quantum Compilation & Resource Estimation",
+          "subchapterTitle": "A4.3 Physical Qubit Overhead Calculations",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\A4\\module_knowledge.json",
+        "slides": 31,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "A5": {
+      "moduleId": "A5",
+      "level": "Level 03: Advanced",
+      "moduleTitle": "Quantum Simulation for Materials",
+      "classes": [
+        {
+          "classId": "A5_01",
+          "title": "Strongly Correlated Electron Systems",
+          "chapterTitle": "A5: Quantum Simulation for Materials",
+          "subchapterTitle": "A5.1 Strongly Correlated Electron Systems",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A5_02",
+          "title": "Nitrogenase & Carbon Capture Catalysis Modeling",
+          "chapterTitle": "A5: Quantum Simulation for Materials",
+          "subchapterTitle": "A5.2 Nitrogenase & Carbon Capture Catalysis Modeling",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A5_03",
+          "title": "Battery Materials Simulation",
+          "chapterTitle": "A5: Quantum Simulation for Materials",
+          "subchapterTitle": "A5.3 Battery Materials Simulation",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\A5\\module_knowledge.json",
+        "slides": 26,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "A6": {
+      "moduleId": "A6",
+      "level": "Level 03: Advanced",
+      "moduleTitle": "Advanced Quantum AI",
+      "classes": [
+        {
+          "classId": "A6_01",
+          "title": "Quantum Generative Adversarial Networks (QGAN)",
+          "chapterTitle": "A6: Advanced Quantum AI",
+          "subchapterTitle": "A6.1 Quantum Generative Adversarial Networks (QGAN)",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A6_02",
+          "title": "Quantum Boltzmann Machines",
+          "chapterTitle": "A6: Advanced Quantum AI",
+          "subchapterTitle": "A6.2 Quantum Boltzmann Machines",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A6_03",
+          "title": "Quantum Transformer & Attention Models",
+          "chapterTitle": "A6: Advanced Quantum AI",
+          "subchapterTitle": "A6.3 Quantum Transformer & Attention Models",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\A6\\module_knowledge.json",
+        "slides": 26,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "A7": {
+      "moduleId": "A7",
+      "level": "Level 03: Advanced",
+      "moduleTitle": "Post-Quantum Cryptography (PQC)",
+      "classes": [
+        {
+          "classId": "A7_01",
+          "title": "NIST PQC Standardization Overview",
+          "chapterTitle": "A7: Post-Quantum Cryptography (PQC)",
+          "subchapterTitle": "A7.1 NIST PQC Standardization Overview",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A7_02",
+          "title": "Lattice-Based Cryptography (ML-KEM / Kyber)",
+          "chapterTitle": "A7: Post-Quantum Cryptography (PQC)",
+          "subchapterTitle": "A7.2 Lattice-Based Cryptography (ML-KEM / Kyber)",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A7_03",
+          "title": "Digital Signatures (ML-DSA / Dilithium)",
+          "chapterTitle": "A7: Post-Quantum Cryptography (PQC)",
+          "subchapterTitle": "A7.3 Digital Signatures (ML-DSA / Dilithium)",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\A7\\module_knowledge.json",
+        "slides": 35,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "A8": {
+      "moduleId": "A8",
+      "level": "Level 03: Advanced",
+      "moduleTitle": "Hardware: Superconducting Qubits",
+      "classes": [
+        {
+          "classId": "A8_01",
+          "title": "Josephson Junctions & Transmon Qubits",
+          "chapterTitle": "A8: Hardware: Superconducting Qubits",
+          "subchapterTitle": "A8.1 Josephson Junctions & Transmon Qubits",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A8_02",
+          "title": "Resonators, Dispersive Readout & Microwave Drives",
+          "chapterTitle": "A8: Hardware: Superconducting Qubits",
+          "subchapterTitle": "A8.2 Resonators, Dispersive Readout & Microwave Drives",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A8_03",
+          "title": "Dilution Refrigerators & Cryogenic Wiring",
+          "chapterTitle": "A8: Hardware: Superconducting Qubits",
+          "subchapterTitle": "A8.3 Dilution Refrigerators & Cryogenic Wiring",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\A8\\module_knowledge.json",
+        "slides": 26,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "A9": {
+      "moduleId": "A9",
+      "level": "Level 03: Advanced",
+      "moduleTitle": "Trapped Ions, Silicon & Photonics",
+      "classes": [
+        {
+          "classId": "A9_01",
+          "title": "Trapped Ion Qubits & Laser Gates (Mølmer-Sørensen)",
+          "chapterTitle": "A9: Trapped Ions, Silicon & Photonics",
+          "subchapterTitle": "A9.1 Trapped Ion Qubits & Laser Gates (Mølmer-Sørensen)",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A9_02",
+          "title": "Silicon Spin Qubits & Quantum Dots",
+          "chapterTitle": "A9: Trapped Ions, Silicon & Photonics",
+          "subchapterTitle": "A9.2 Silicon Spin Qubits & Quantum Dots",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A9_03",
+          "title": "Photonic Quantum Computing & Measurement-Based QC",
+          "chapterTitle": "A9: Trapped Ions, Silicon & Photonics",
+          "subchapterTitle": "A9.3 Photonic Quantum Computing & Measurement-Based QC",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\A9\\module_knowledge.json",
+        "slides": 26,
+        "images": 0,
+        "ok": true
+      }
+    },
+    "A10": {
+      "moduleId": "A10",
+      "level": "Level 03: Advanced",
+      "moduleTitle": "Enterprise Quantum Applications",
+      "classes": [
+        {
+          "classId": "A10_01",
+          "title": "Quantum in Finance: Portfolio Optimization & Risk",
+          "chapterTitle": "A10: Enterprise Quantum Applications",
+          "subchapterTitle": "A10.1 Quantum in Finance: Portfolio Optimization & Risk",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A10_02",
+          "title": "Quantum Logistics: Traveling Salesperson & Routing",
+          "chapterTitle": "A10: Enterprise Quantum Applications",
+          "subchapterTitle": "A10.2 Quantum Logistics: Traveling Salesperson & Routing",
+          "targetDurationSeconds": 600
+        },
+        {
+          "classId": "A10_03",
+          "title": "Building a Quantum Enterprise Roadmap",
+          "chapterTitle": "A10: Enterprise Quantum Applications",
+          "subchapterTitle": "A10.3 Building a Quantum Enterprise Roadmap",
+          "targetDurationSeconds": 600
+        }
+      ],
+      "knowledge": {
+        "manifestPath": "D:\\qnova genai\\assets\\extracted\\A10\\module_knowledge.json",
+        "slides": 44,
+        "images": 0,
+        "ok": true
+      }
+    }
+  }
+}

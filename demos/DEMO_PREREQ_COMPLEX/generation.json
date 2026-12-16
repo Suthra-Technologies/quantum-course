@@ -1,0 +1,38 @@
+{
+  "lessonFile": "demos/lessons/prerequisite_complex_numbers_demo.json",
+  "accepted": true,
+  "stopReason": "lecture accepted",
+  "consensus": {
+    "qualityScore": 91.8,
+    "confidence": 0.82,
+    "reasons": [],
+    "judges": [
+      {
+        "judge": "SchemaValidator",
+        "score": 88,
+        "confidence": 1
+      },
+      {
+        "judge": "AccuracyJudge",
+        "score": 96,
+        "confidence": 0.85
+      },
+      {
+        "judge": "PedagogyJudge",
+        "score": 90,
+        "confidence": 0.94
+      },
+      {
+        "judge": "VisualJudge",
+        "score": 84,
+        "confidence": 0.93
+      },
+      {
+        "judge": "CoherenceJudge",
+        "score": 95,
+        "confidence": 0.95
+      }
+    ]
+  },
+  "generatedAt": "2026-10-22T11:04:02.592Z"
+}

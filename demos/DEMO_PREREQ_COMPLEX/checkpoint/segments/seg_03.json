@@ -1,0 +1,126 @@
+{
+  "segmentId": "seg_03",
+  "accepted": true,
+  "qualityScore": 91.7,
+  "confidence": 0.82,
+  "agreement": 0.67,
+  "iterations": 1,
+  "stopReason": "accepted at iteration 1",
+  "repairPlan": [
+    "[VisualJudge/major] seg_03_s3: The narration refers to a grid and the point (-1,0), but the slide shows only heading/subheading with no complex plane or point visualized, leaving the learner without the visual counterpart.",
+    "[AccuracyJudge] For seg_03_s1, edit the first step to 'Read a = -1, move left from the origin' and the step after b=0 to 'Read b = 0, stay at the origin'.",
+    "[AccuracyJudge] For seg_03_s2, add a bullet point under Real Part a: 'Zero a → no horizontal movement' and under Imaginary Part b: 'Zero b → no vertical movement'.",
+    "[PedagogyJudge] In scene seg_03_s1, remove the repeated sentence \"Second, the real part a determines horizontal position. Third, the imaginary part b determines vertical position.\" and begin directly with the first example.",
+    "[PedagogyJudge] In scene seg_03_s3, split the narration: first ask only the question \"Pause and predict: on this grid, where does the number minus one plus zero i lie?\" (leave a pause), then add a follow‑up scene that provides the answer \"The point sits one unit left of the origin on the horizontal axis, so the point is (-1,0).\".",
+    "[VisualJudge] For scene seg_03_s3, add a visual of the complex plane with labeled real (horizontal) and imaginary (vertical) axes, and highlight the point (-1,0) with a label or dot.",
+    "[VisualJudge] For scene seg_03_s1, revise the first step to read 'Starting at the origin, read a = -1, move left' and similarly adjust the second example's first step to 'Starting at the origin, read a = 0, stay on the vertical line'."
+  ],
+  "judges": [
+    {
+      "judge": "SchemaValidator",
+      "score": 100,
+      "confidence": 1
+    },
+    {
+      "judge": "AccuracyJudge",
+      "score": 96,
+      "confidence": 0.95
+    },
+    {
+      "judge": "PedagogyJudge",
+      "score": 86,
+      "confidence": 0.95
+    },
+    {
+      "judge": "VisualJudge",
+      "score": 79,
+      "confidence": 0.9
+    }
+  ],
+  "data": {
+    "classId": "DEMO_PREREQ_COMPLEX",
+    "classTitle": "Complex Numbers: Real and Imaginary Parts",
+    "moduleId": "P1",
+    "level": "Level 00: Prerequisites",
+    "targetDurationSeconds": 80,
+    "theme": "tech-dark",
+    "teacherVoice": "en-US-ChristopherNeural",
+    "narrationScript": "Second, the real part a determines horizontal position. Third, the imaginary part b determines vertical position. First number: a equals minus one, move left; b equals zero, stay; point (-1,0). Second number: a equals zero, stay; b equals minus four, move down; point (0,-4). Imagine the plane as a city grid. Positive a moves you right; negative a moves you left. Positive b moves you up; negative b moves you down. Pause and predict: on this grid, where does the number minus one plus zero i lie? It sits one unit left of the origin on the horizontal axis, so the point is (-1,0). We saw a and b can be any real numbers, even zero or negative. Horizontal axis shows a, vertical axis shows b. Plotting z = a + b i puts point (a, b) on the complex plane.",
+    "provenance": "llm",
+    "scenes": [
+      {
+        "id": "seg_03_s1",
+        "type": "steps",
+        "beat": "example",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 26,
+        "heading": "Worked Examples with Zero or Negative Parts",
+        "steps": [
+          "Read a = -1, move left",
+          "Read b = 0, stay on axis",
+          "Plot point (-1,0)",
+          "Read a = 0, stay on vertical line",
+          "Read b = -4, move down",
+          "Plot point (0,-4)"
+        ],
+        "narration": "Second, the real part a determines horizontal position. Third, the imaginary part b determines vertical position. First number: a equals minus one, move left; b equals zero, stay; point (-1,0). Second number: a equals zero, stay; b equals minus four, move down; point (0,-4).",
+        "section": "Examples with zero or negative parts"
+      },
+      {
+        "id": "seg_03_s2",
+        "type": "comparison",
+        "beat": "intuition",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 16,
+        "heading": "How Signs Affect Movement",
+        "leftTitle": "Real Part a",
+        "leftPoints": [
+          "Positive a → move right",
+          "Negative a → move left"
+        ],
+        "rightTitle": "Imaginary Part b",
+        "rightPoints": [
+          "Positive b → move up",
+          "Negative b → move down"
+        ],
+        "narration": "Imagine the plane as a city grid. Positive a moves you right; negative a moves you left. Positive b moves you up; negative b moves you down.",
+        "section": "Examples with zero or negative parts"
+      },
+      {
+        "id": "seg_03_s3",
+        "type": "slide",
+        "beat": "check",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 20,
+        "heading": "Pause and Predict",
+        "subheading": "Location of -1 + 0i",
+        "points": [],
+        "narration": "Pause and predict: on this grid, where does the number minus one plus zero i lie? It sits one unit left of the origin on the horizontal axis, so the point is (-1,0).",
+        "section": "Examples with zero or negative parts"
+      },
+      {
+        "id": "seg_03_s4",
+        "type": "steps",
+        "beat": "recap",
+        "sources": [
+          "Slide 12"
+        ],
+        "durationInSeconds": 22,
+        "heading": "Recap",
+        "steps": [
+          "a and b can be any real numbers, even zero or negative",
+          "Horizontal axis shows a, vertical axis shows b",
+          "Plotting z = a + b i puts point (a, b) on the complex plane"
+        ],
+        "narration": "We saw a and b can be any real numbers, even zero or negative. Horizontal axis shows a, vertical axis shows b. Plotting z = a + b i puts point (a, b) on the complex plane.",
+        "section": "Examples with zero or negative parts"
+      }
+    ]
+  }
+}

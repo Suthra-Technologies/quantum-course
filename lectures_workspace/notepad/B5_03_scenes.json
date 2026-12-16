@@ -1,0 +1,746 @@
+{
+ "classId": "B5_03",
+ "title": "Algorithms, Complexity & Python Tools",
+ "moduleId": "B5",
+ "scenes": [
+  {
+   "type": "title",
+   "beat": "hook",
+   "title": "Algorithms, Complexity & Python Tools",
+   "subtitle": "Which problems get faster, and the tools to test them",
+   "badge": "Beginner · Module B5",
+   "narration": "Does a quantum computer speed up everything? It does not. Today we learn how to tell which problems really benefit, and we write our first lines of Python.",
+   "id": "seg_01_s1",
+   "section": "Not Every Problem Gets Faster",
+   "durationInSeconds": 14
+  },
+  {
+   "type": "comparison",
+   "beat": "intuition",
+   "sources": [
+    "Slide 195",
+    "Slide 202"
+   ],
+   "heading": "Myth and Reality",
+   "leftTitle": "The myth",
+   "leftPoints": [
+    "Quantum speeds up every problem",
+    "Speed is about the machine"
+   ],
+   "rightTitle": "The reality",
+   "rightPoints": [
+    "Only problems with the right structure",
+    "Speed is about how cost grows"
+   ],
+   "narration": "The myth says quantum computers speed up every problem, but in reality only problems with the right structure benefit. And the myth makes speed about the machine, while really it is about how the cost grows with the size of the problem.",
+   "id": "seg_01_s2",
+   "section": "Not Every Problem Gets Faster",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 196",
+    "Slide 200",
+    "Slide 205",
+    "Slide 207"
+   ],
+   "heading": "By the End of This Class",
+   "narration": "By the end, you will compare how algorithms grow, using Big-O notation. You will place problems in the classes P, N P and B Q P. You will write basic Python. And you will simulate a qubit with NumPy.",
+   "variant": "recap",
+   "steps": [
+    "Compare growth with Big-O",
+    "Place problems in P, NP and BQP",
+    "Write basic Python",
+    "Simulate a qubit with NumPy"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_01_s3",
+   "section": "Not Every Problem Gets Faster",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "math_formula",
+   "beat": "define",
+   "sources": [
+    "Slide 195",
+    "Slide 196",
+    "Slide 197"
+   ],
+   "heading": "Big-O Notation",
+   "formula": "O(n)  ·  O(n²)  ·  O(2ⁿ)",
+   "explanation": "How cost grows with input size n; constants ignored",
+   "points": [
+    "O(n): linear",
+    "O(n²): quadratic",
+    "O(2ⁿ): exponential"
+   ],
+   "narration": "Big-O notation describes how the cost of a method grows with the input size, n. It keeps only the fastest-growing part, and ignores constant factors. O of n grows linearly, O of n squared quadratically, and O of two to the n exponentially.",
+   "id": "seg_02_s1",
+   "section": "Big-O Notation",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 196"
+   ],
+   "heading": "Worked Example",
+   "subheading": "Input size n = 1000",
+   "steps": [
+    "O(n): about 1,000 steps",
+    "O(n²): about 1,000,000 steps",
+    "O(2ⁿ): about 10³⁰¹ steps: impossible"
+   ],
+   "narration": "Take an input of size one thousand. A linear method needs about a thousand steps. A quadratic one needs about a million. An exponential one needs about ten to the three hundred and one, utterly impossible.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_02_s2",
+   "section": "Big-O Notation",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 196",
+    "Slide 197"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Better Big-O: always faster in practice?",
+   "steps": [
+    "Big-O ignores constant factors",
+    "Slow gates and extra error-handling act like huge constants",
+    "They can delay any practical advantage"
+   ],
+   "narration": "Pause: does better Big-O always mean faster in practice? No, because Big-O ignores constant factors. For quantum computers, slow gates and the extra work of handling errors act like huge constants. They can delay any practical advantage.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_02_s3",
+   "section": "Big-O Notation",
+   "durationInSeconds": 19
+  },
+  {
+   "type": "comparison",
+   "beat": "define",
+   "sources": [
+    "Slide 198",
+    "Slide 199"
+   ],
+   "heading": "Solving versus Checking",
+   "leftTitle": "P",
+   "leftPoints": [
+    "Solvable quickly",
+    "Steps grow polynomially"
+   ],
+   "rightTitle": "NP",
+   "rightPoints": [
+    "Checkable quickly",
+    "Finding a solution may be hard"
+   ],
+   "narration": "Problems in P can be solved quickly, while problems in N P can at least be checked quickly. For P, the steps grow polynomially with the input, while for N P, finding a solution may be much harder than checking one.",
+   "id": "seg_03_s1",
+   "section": "P and NP",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 198",
+    "Slide 199"
+   ],
+   "heading": "Sudoku and the Hardest Problems",
+   "subheading": "Checking is easy; solving can be hard",
+   "steps": [
+    "Checking a filled Sudoku grid is fast",
+    "Solving large Sudokus can be very hard",
+    "NP-complete: the hardest problems in NP",
+    "Is P = NP? Unknown; most believe not"
+   ],
+   "narration": "Checking a filled-in Sudoku grid is fast. But solving large Sudoku puzzles can be very hard. The hardest problems in N P are called N P complete. Whether P equals N P is a famous open question, and most researchers believe it does not.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s2",
+   "section": "P and NP",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 199"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Someone solves one NP-complete problem quickly",
+   "steps": [
+    "NP-complete problems are linked",
+    "A fast method for one gives all of NP",
+    "So it would prove P = NP"
+   ],
+   "narration": "Pause: suppose someone finds a fast method for one N P complete problem. What follows? These problems are all linked to each other. A fast method for one gives a fast method for all of N P. So it would prove that P equals N P.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_03_s3",
+   "section": "P and NP",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 200",
+    "Slide 201"
+   ],
+   "heading": "Where Quantum Computers Fit",
+   "leftTitle": "Believed inside BQP",
+   "leftPoints": [
+    "Factoring large numbers",
+    "Simulating quantum systems"
+   ],
+   "rightTitle": "Believed outside BQP",
+   "rightPoints": [
+    "NP-complete problems",
+    "Such as the travelling salesman"
+   ],
+   "narration": "B Q P is what quantum computers solve efficiently, with small error. It contains factoring, thanks to Shor's algorithm, while N P complete problems are believed to lie outside it. It also contains simulating quantum systems, but not, we believe, problems like the travelling salesman.",
+   "id": "seg_04_s1",
+   "section": "BQP and Kinds of Speedup",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "example",
+   "sources": [
+    "Slide 202",
+    "Slide 203"
+   ],
+   "heading": "Three Kinds of Speedup",
+   "subheading": "Always ask which one is claimed",
+   "steps": [
+    "Exponential: factoring, with Shor's algorithm",
+    "Quadratic: search, with Grover's algorithm",
+    "None known: sorting, word processing"
+   ],
+   "narration": "An exponential speedup, like Shor's for factoring, can make impossible problems feasible. A quadratic speedup, like Grover's for searching, helps only at very large sizes. And many problems, like sorting a list, have no known quantum speedup at all.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_04_s2",
+   "section": "BQP and Kinds of Speedup",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 202",
+    "Slide 203"
+   ],
+   "heading": "Pause and Evaluate",
+   "subheading": "A quadratic speedup on an easy problem",
+   "steps": [
+    "Ask: what is the best classical method?",
+    "If it is already fast, the gain is tiny",
+    "Overheads may leave no benefit at all"
+   ],
+   "narration": "Pause: someone claims a quadratic speedup on a problem classical computers already solve quickly. What should you ask? First ask what the best classical method is. If it is already fast, the gain is tiny. And hardware overheads may leave no benefit at all.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_04_s3",
+   "section": "BQP and Kinds of Speedup",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "code_snippet",
+   "beat": "define",
+   "sources": [
+    "Slide 204",
+    "Slide 205",
+    "Slide 206"
+   ],
+   "heading": "First Steps in Python",
+   "language": "python",
+   "code": "shots = 1000              # a variable\noutcomes = ['0', '1']     # a list\nfor bit in outcomes:      # a loop\n    print('outcome', bit)\n# prints: outcome 0, then outcome 1",
+   "explanation": "Indentation marks what the loop repeats",
+   "narration": "Python is the main language of quantum computing. A variable stores a value under a name, like shots equals one thousand. A list holds several values in order, inside square brackets. A for loop repeats the indented lines once for each item in the list.",
+   "id": "seg_05_s1",
+   "section": "Python Basics",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 204",
+    "Slide 205"
+   ],
+   "heading": "What We Need from Python",
+   "subheading": "A small toolkit covers most labs",
+   "steps": [
+    "Variables and numbers",
+    "Lists and loops",
+    "Dictionaries and functions",
+    "Importing libraries such as NumPy"
+   ],
+   "narration": "A small toolkit covers almost every lab. Variables and numbers. Lists and loops. Dictionaries and functions, which we meet next. And importing libraries, such as NumPy, to do the heavy lifting.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s2",
+   "section": "Python Basics",
+   "durationInSeconds": 16
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 205"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "for n in [1, 2, 3]: print(n * n)",
+   "steps": [
+    "The loop runs once per list item",
+    "It prints 1 × 1, then 2 × 2, then 3 × 3",
+    "Output: 1, 4, 9"
+   ],
+   "narration": "Pause: what does this loop print? It runs once for each item in the list. It prints one times one, then two times two, then three times three. So the output is one, four, nine.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_05_s3",
+   "section": "Python Basics",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 205",
+    "Slide 206"
+   ],
+   "heading": "Counts to Probabilities",
+   "language": "python",
+   "code": "counts = {'00': 498, '11': 502}    # a dictionary\n\ndef to_probs(counts):              # a function\n    total = sum(counts.values())\n    return {k: v / total for k, v in counts.items()}\n\nprint(to_probs(counts))   # {'00': 0.498, '11': 0.502}",
+   "explanation": "Results usually arrive as dictionaries of counts",
+   "narration": "Measurement results usually arrive as a dictionary, mapping each bit-string to its count. Here zero zero appeared four hundred ninety-eight times, and one one five hundred two times. We define a function that adds up the total. Then it divides every count by that total, giving estimated probabilities.",
+   "id": "seg_06_s1",
+   "section": "Dictionaries and Functions",
+   "durationInSeconds": 24
+  },
+  {
+   "type": "equation_build",
+   "beat": "formal",
+   "sources": [
+    "Slide 205"
+   ],
+   "heading": "Why Write Functions?",
+   "subheading": "Reuse, and fewer mistakes",
+   "steps": [
+    "Write a step once, give it a name",
+    "Reuse it in every lab",
+    "The analysis stays consistent and correct"
+   ],
+   "narration": "A function lets us write a step once and give it a name. We can then reuse it in every lab. That keeps the analysis consistent, and avoids copying mistakes.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_06_s2",
+   "section": "Dictionaries and Functions",
+   "durationInSeconds": 15
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 205",
+    "Slide 206"
+   ],
+   "heading": "Pause and Compute",
+   "subheading": "to_probs({'0': 300, '1': 700})",
+   "steps": [
+    "total = 300 + 700 = 1000",
+    "'0': 300 / 1000 = 0.3",
+    "'1': 700 / 1000 = 0.7"
+   ],
+   "narration": "Pause: what does our function return for three hundred zeros and seven hundred ones? The total is one thousand. Zero gets three hundred over a thousand, zero point three. And one gets zero point seven.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_06_s3",
+   "section": "Dictionaries and Functions",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 204",
+    "Slide 207",
+    "Slide 208"
+   ],
+   "heading": "A Qubit in Four Lines of NumPy",
+   "language": "python",
+   "code": "import numpy as np\nH = np.array([[1, 1], [1, -1]]) / np.sqrt(2)\nket0 = np.array([1, 0])\npsi = H @ ket0\nprint(np.abs(psi)**2)   # [0.5 0.5]",
+   "explanation": "@ multiplies a matrix by a vector",
+   "narration": "Now we combine Python with Module B1. We import NumPy, and define the matrix H as an array. Ket zero is the array one, zero. The at sign multiplies the matrix by the vector. Finally we print the squared sizes of the amplitudes, the probabilities.",
+   "id": "seg_07_s1",
+   "section": "NumPy Arrays",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "bar_chart",
+   "beat": "intuition",
+   "sources": [
+    "Slide 204"
+   ],
+   "heading": "What the Code Prints",
+   "subheading": "Probabilities of H|0⟩",
+   "bars": [
+    {
+     "label": "0",
+     "value": 0.5
+    },
+    {
+     "label": "1",
+     "value": 0.5
+    }
+   ],
+   "yLabel": "Probability",
+   "caption": "A complete one-qubit simulation, with no special software",
+   "narration": "The output is zero point five for zero. And zero point five for one. That is a complete one-qubit simulation, with nothing but arrays.",
+   "id": "seg_07_s2",
+   "section": "NumPy Arrays",
+   "durationInSeconds": 13
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 204",
+    "Slide 207"
+   ],
+   "heading": "Pause and Change It",
+   "subheading": "Use X = [[0, 1], [1, 0]] instead of H",
+   "steps": [
+    "X @ ket0 = [0, 1]",
+    "Squared sizes: [0, 1]",
+    "Prints [0 1]: always result 1"
+   ],
+   "narration": "Pause: what prints if we replace H with the matrix X? X times ket zero is zero, one. Its squared sizes are zero and one. So the code prints zero, one: result one every time.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_07_s3",
+   "section": "NumPy Arrays",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "code_snippet",
+   "beat": "formal",
+   "sources": [
+    "Slide 207",
+    "Slide 208"
+   ],
+   "heading": "Four NumPy Tools",
+   "language": "python",
+   "code": "X = np.array([[0, 1], [1, 0]])\nI = np.eye(2)\nXI = np.kron(X, I)            # tensor product X ⊗ I\nS = np.array([[1, 0], [0, 1j]])\nS_dag = S.conj().T            # conjugate transpose\nprint(np.linalg.eigvalsh(X))  # [-1.  1.]",
+   "explanation": "1j is Python's imaginary unit i",
+   "narration": "Four NumPy tools cover most of our linear algebra. The at sign multiplies, as we saw. np dot kron builds tensor products, like X tensor I. Dot conj dot T gives the conjugate transpose, the dagger. And eigvalsh finds the eigenvalues of a Hermitian matrix: for X, minus one and one.",
+   "id": "seg_08_s1",
+   "section": "More Linear Algebra in NumPy",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "equation_build",
+   "beat": "intuition",
+   "sources": [
+    "Slide 207"
+   ],
+   "heading": "Why Simulate by Hand First?",
+   "subheading": "Before using quantum software",
+   "steps": [
+    "Quantum software stops feeling like magic",
+    "You can check surprising results independently",
+    "Each line matches a formula from Module B1"
+   ],
+   "narration": "Simulating with NumPy first makes quantum software feel transparent rather than magical. It gives an independent check when results look surprising. And every line matches a formula you already know from Module B1.",
+   "stageCues": [
+    0,
+    1,
+    2
+   ],
+   "id": "seg_08_s2",
+   "section": "More Linear Algebra in NumPy",
+   "durationInSeconds": 17
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 207",
+    "Slide 208"
+   ],
+   "heading": "Pause and Predict",
+   "subheading": "Shape of np.kron(X, I)?",
+   "steps": [
+    "X is 2 × 2 and I is 2 × 2",
+    "The tensor product multiplies sizes",
+    "Result: a 4 × 4 matrix"
+   ],
+   "narration": "Pause: what shape is np dot kron of X and I? X is two by two, and so is I. The tensor product multiplies the sizes. So the result is a four by four matrix, acting on two qubits.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_08_s3",
+   "section": "More Linear Algebra in NumPy",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "code_snippet",
+   "beat": "example",
+   "sources": [
+    "Slide 209",
+    "Slide 210"
+   ],
+   "heading": "Plotting a Histogram",
+   "language": "python",
+   "code": "import matplotlib.pyplot as plt\ncounts = {'00': 498, '11': 502}\nplt.bar(counts.keys(), counts.values())\nplt.xlabel('outcome'); plt.ylabel('count')\nplt.title('1000 shots')\nplt.show()",
+   "explanation": "Bar charts for counts; line plots for training curves",
+   "narration": "Matplotlib turns results into plots. A bar chart, plt dot bar, is the standard way to show counts. We label the axes. The title states the number of shots. Line plots, instead, show how a cost changes during training.",
+   "id": "seg_09_s1",
+   "section": "Plotting with Matplotlib",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 209",
+    "Slide 210"
+   ],
+   "heading": "A Weak Plot versus a Good Plot",
+   "leftTitle": "Weak",
+   "leftPoints": [
+    "No axis labels",
+    "Shots not stated",
+    "Measured data alone"
+   ],
+   "rightTitle": "Good",
+   "rightPoints": [
+    "Labelled axes",
+    "Shot count in the title",
+    "Ideal prediction alongside"
+   ],
+   "narration": "A weak plot has no axis labels, while a good plot labels both axes. A weak plot hides the number of shots, while a good one states it. And a weak plot shows measured data alone, while a good one shows the ideal prediction alongside.",
+   "id": "seg_09_s2",
+   "section": "Plotting with Matplotlib",
+   "durationInSeconds": 23
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 209"
+   ],
+   "heading": "Pause and Think",
+   "subheading": "Why plot ideal and measured together?",
+   "steps": [
+    "The gap shows the effect of noise",
+    "Problems like reversed bit order stand out",
+    "Readers can judge the result at a glance"
+   ],
+   "narration": "Pause: why plot the ideal prediction next to the measured data? The gap between them shows the effect of noise. Mistakes, like a reversed bit order, stand out at once. And readers can judge the result at a glance.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_09_s3",
+   "section": "Plotting with Matplotlib",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "equation_build",
+   "beat": "define",
+   "sources": [
+    "Slide 204",
+    "Slide 211",
+    "Slide 212"
+   ],
+   "heading": "Jupyter Notebooks and Colab",
+   "subheading": "The format of every lab in this course",
+   "steps": [
+    "A notebook mixes code, results and explanation",
+    "Code runs cell by cell",
+    "Google Colab runs notebooks in the browser, no installation",
+    "Install packages with pip, for example pip install numpy"
+   ],
+   "narration": "A notebook mixes code, its results, and written explanation in one document. Code runs cell by cell, so you can experiment step by step. Google Colab runs notebooks in the browser, with no installation. And extra packages are installed with pip.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s1",
+   "section": "Notebooks and Reproducibility",
+   "durationInSeconds": 21
+  },
+  {
+   "type": "comparison",
+   "beat": "formal",
+   "sources": [
+    "Slide 211",
+    "Slide 212"
+   ],
+   "heading": "Reproducible versus Fragile Notebooks",
+   "leftTitle": "Fragile",
+   "leftPoints": [
+    "Works only if cells run in a lucky order",
+    "Random results change every time"
+   ],
+   "rightTitle": "Reproducible",
+   "rightPoints": [
+    "Restart and run all before sharing",
+    "Fix random seeds"
+   ],
+   "narration": "A fragile notebook works only if cells were run in a lucky order, while a reproducible one passes restart and run all. A fragile one gives different random results each time, while a reproducible one fixes its random seeds.",
+   "id": "seg_10_s2",
+   "section": "Notebooks and Reproducibility",
+   "durationInSeconds": 20
+  },
+  {
+   "type": "pause_question",
+   "beat": "check",
+   "sources": [
+    "Slide 211"
+   ],
+   "heading": "Pause and Diagnose",
+   "subheading": "A notebook fails after 'restart and run all'",
+   "steps": [
+    "It depended on cells run out of order",
+    "Or on a variable defined and later deleted",
+    "Fix it until a clean top-to-bottom run works"
+   ],
+   "narration": "Pause: a notebook worked yesterday, but fails after restart and run all. Why? It probably depended on cells run out of order. Or on a variable that was defined and later deleted. Fix it until a clean run from top to bottom works.",
+   "stageCues": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "seg_10_s3",
+   "section": "Notebooks and Reproducibility",
+   "durationInSeconds": 22
+  },
+  {
+   "type": "equation_build",
+   "beat": "recap",
+   "sources": [
+    "Slide 197",
+    "Slide 201",
+    "Slide 203",
+    "Slide 206",
+    "Slide 208",
+    "Slide 212"
+   ],
+   "heading": "What We Learned",
+   "narration": "Polynomial versus exponential growth is the key divide. B Q P contains factoring and quantum simulation, but not, we believe, N P complete problems. Always ask which speedup is claimed, against the best classical method. Python's lists, loops, dictionaries and functions cover our labs. And NumPy does the linear algebra.",
+   "variant": "recap",
+   "steps": [
+    "Polynomial vs exponential is the key divide",
+    "BQP: factoring and simulation",
+    "Ask which speedup, against the best classical",
+    "Python: lists, loops, dictionaries, functions",
+    "NumPy: @, kron, conj().T, eigvalsh"
+   ],
+   "stageCues": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "seg_11_s1",
+   "section": "Recap",
+   "durationInSeconds": 25
+  },
+  {
+   "type": "math_formula",
+   "beat": "check",
+   "sources": [
+    "Slide 205",
+    "Slide 206"
+   ],
+   "heading": "Quick Check",
+   "formula": "counts = {'0': 250, '1': 750}:  P(1) = ?",
+   "explanation": "Divide each count by the total",
+   "points": [
+    "total = 250 + 750 = 1000",
+    "P(1) = 750 / 1000 = 0.75"
+   ],
+   "narration": "Quick check: two hundred fifty zeros and seven hundred fifty ones. What is the probability of one? The total is one thousand. So it is seven hundred fifty over a thousand, zero point seven five.",
+   "id": "seg_11_s2",
+   "section": "Recap",
+   "durationInSeconds": 18
+  },
+  {
+   "type": "outro",
+   "beat": "recap",
+   "headline": "Next: Pauli Gates & the Hadamard Gate",
+   "subtext": "Module B6: single-qubit gates",
+   "callToAction": "Practise: simulate X|0⟩ and H|1⟩ in NumPy and print the probabilities",
+   "narration": "That completes the computing toolkit. Next, Module B6 starts quantum gates, with the Pauli and Hadamard gates. Until then, simulate X on ket zero and H on ket one in NumPy.",
+   "id": "seg_11_s3",
+   "section": "Recap",
+   "durationInSeconds": 16
+  }
+ ]
+}
