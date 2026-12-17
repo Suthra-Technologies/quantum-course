@@ -1,0 +1,38 @@
+<!doctype html><html><body style="margin:0;background:#050d1c;overflow:hidden"><div id="r"></div><script>
+// Original artwork for the lessons: a dilution-refrigerator quantum computer, a qubit lattice and wave interference. 1920x1080.
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;const o=[];const W=1920,H=1080,CX=1655;
+o.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>
+<radialGradient id="n1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1fb6d9" stop-opacity=".42"/><stop offset="1" stop-color="#1fb6d9" stop-opacity="0"/></radialGradient>
+<radialGradient id="n2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7c4dff" stop-opacity=".46"/><stop offset="1" stop-color="#7c4dff" stop-opacity="0"/></radialGradient>
+<radialGradient id="n3" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb54d" stop-opacity=".40"/><stop offset="1" stop-color="#ffb54d" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#5c3a12"/><stop offset=".18" stop-color="#e9b45a"/><stop offset=".36" stop-color="#fff0c4"/><stop offset=".55" stop-color="#c98a35"/><stop offset=".8" stop-color="#f0c070"/><stop offset="1" stop-color="#4d2f0e"/></linearGradient>
+<linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="#3b2409"/><stop offset=".3" stop-color="#c9924a"/><stop offset=".6" stop-color="#7d5320"/><stop offset="1" stop-color="#2d1b06"/></linearGradient>
+<linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#33485f"/><stop offset=".4" stop-color="#d4e4f2"/><stop offset="1" stop-color="#2a3b50"/></linearGradient>
+<filter id="g" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5"/></filter><filter id="g2" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<rect width="${W}" height="${H}" fill="#050d1c"/>
+<ellipse cx="${CX}" cy="560" rx="620" ry="620" fill="url(#n2)"/><ellipse cx="${CX}" cy="880" rx="430" ry="330" fill="url(#n1)"/><ellipse cx="${CX}" cy="300" rx="330" ry="330" fill="url(#n3)"/>
+<ellipse cx="300" cy="120" rx="700" ry="420" fill="url(#n1)"/><ellipse cx="620" cy="1040" rx="760" ry="430" fill="url(#n2)"/>`);
+// interference waves across the lower half
+for(let k=0;k<9;k++){let d='';for(let x=0;x<=W;x+=8){const y=800+k*24+Math.sin(x/95+k*.55)*34*Math.cos(x/410+k*.2)+Math.sin(x/43-k*.3)*7;d+=(x?'L':'M')+x+' '+y.toFixed(1)}o.push(`<path d="${d}" fill="none" stroke="${k%2?'#8f6bff':'#25c9e6'}" stroke-opacity="${.36-.025*k}" stroke-width="2"/>`)}
+// qubit lattice (heavy-hex look) left and centre
+const pts=[];for(let r=0;r<7;r++)for(let c=0;c<15;c++){const x=30+c*104+(r%2)*52,y=40+r*150;if(x<CX-250)pts.push([x,y,r,c])}
+for(const[x,y]of pts)for(const[a,b]of pts){const d=Math.hypot(a-x,b-y);if(d>10&&d<165&&(a>x||(a===x&&b>y))&&R()>.28)o.push(`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="#3aa6cf" stroke-opacity=".26" stroke-width="1.6"/>`)}
+for(const[x,y]of pts){const hot=R()>.72,col=hot?(R()>.5?'#b08cff':'#4ff0ff'):'#2f8fb8';if(hot)o.push(`<circle cx="${x}" cy="${y}" r="20" fill="${col}" opacity=".4" filter="url(#g)"/>`);o.push(`<circle cx="${x}" cy="${y}" r="${hot?8:5.5}" fill="#081a30" stroke="${col}" stroke-width="2.4" stroke-opacity=".9"/><circle cx="${x}" cy="${y}" r="2.4" fill="${col}"/>`)}
+for(let i=0;i<170;i++)o.push(`<circle cx="${(R()*W).toFixed(0)}" cy="${(R()*H).toFixed(0)}" r="${(R()*1.7+.4).toFixed(1)}" fill="#cfeaff" opacity="${(R()*.6+.15).toFixed(2)}"/>`);
+// the quantum computer: plates, rods, coax lines, cans, chip
+o.push(`<g id="machine" transform="translate(${CX*.1} 101) scale(.9)">`);
+const plates=[[128,236],[286,216],[430,190],[560,162],[676,136],[780,112]];
+for(let i=0;i<plates.length-1;i++){const[y,w]=plates[i],[y2,w2]=plates[i+1];
+ for(const s of[-.86,-.5,.5,.86])o.push(`<rect x="${CX+s*w2-5}" y="${y+10}" width="10" height="${y2-y}" fill="url(#steel)" opacity=".85"/>`);
+ const n=13-i;for(let k=0;k<n;k++){const u=(k/(n-1)-.5)*1.25,x1=CX+u*w2*1.05,x2=CX+u*w2*.95,b=(k%2?1:-1)*(10+R()*10),m=(y+y2)/2;o.push(`<path d="M${x1} ${y+12} C${x1} ${m-30} ${x1+b} ${m-34} ${x1+b} ${m} S${x2} ${m+30} ${x2} ${y2}" fill="none" stroke="${k%3===0?'#f5cf85':'#c98a3c'}" stroke-width="3.6" stroke-opacity=".95"/>`)}
+ if(i<4)for(const s of[-.28,.24])o.push(`<rect x="${CX+s*w2-17}" y="${(y+y2)/2-30}" width="34" height="62" rx="5" fill="url(#gold)" opacity=".95"/>`);}
+plates.forEach(([y,w],i)=>{const ry=w*.135;o.push(`<ellipse cx="${CX}" cy="${y+30}" rx="${w*.9}" ry="${ry}" fill="#ffb54d" opacity=".22" filter="url(#g2)"/><path d="M${CX-w} ${y} A${w} ${ry} 0 0 0 ${CX+w} ${y} v16 A${w} ${ry} 0 0 1 ${CX-w} ${y+16} Z" fill="url(#rim)"/><ellipse cx="${CX}" cy="${y}" rx="${w}" ry="${ry}" fill="url(#gold)"/><ellipse cx="${CX}" cy="${y}" rx="${w*.93}" ry="${ry*.9}" fill="none" stroke="#7a4d18" stroke-width="2" opacity=".7"/>`);
+ for(let k=0;k<18;k++){const a=k/18*6.283;o.push(`<ellipse cx="${CX+Math.cos(a)*w*.83}" cy="${y+Math.sin(a)*ry*.8}" rx="5" ry="2.4" fill="#53340f" opacity=".85"/>`)}});
+o.push(`<rect x="${CX-58}" y="20" width="116" height="104" fill="url(#steel)" opacity=".9"/>`);
+// sample can and glowing chip
+o.push(`<rect x="${CX-46}" y="794" width="92" height="66" rx="8" fill="url(#gold)"/><ellipse cx="${CX}" cy="935" rx="170" ry="80" fill="#35e6ff" opacity=".55" filter="url(#g2)"/><g transform="translate(${CX} 930) scale(1 .52) rotate(45)"><rect x="-92" y="-92" width="184" height="184" rx="12" fill="#0a2238" stroke="#59f0ff" stroke-width="5"/><rect x="-60" y="-60" width="120" height="120" rx="6" fill="#0f3350" stroke="#9c7bff" stroke-width="3"/>`);
+for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)o.push(`<circle cx="${a*36}" cy="${b*36}" r="11" fill="#7ff7ff"/><circle cx="${a*36}" cy="${b*36}" r="22" fill="#39e3ff" opacity=".5" filter="url(#g)"/>`);
+for(let k=-4;k<5;k++)for(const s of[-1,1])o.push(`<line x1="${k*20}" y1="${s*92}" x2="${k*20}" y2="${s*118}" stroke="#f0c070" stroke-width="5"/><line y1="${k*20}" x1="${s*92}" y2="${k*20}" x2="${s*118}" stroke="#f0c070" stroke-width="5"/>`);
+o.push(`</g><line x1="${CX}" y1="858" x2="${CX}" y2="905" stroke="#7ff7ff" stroke-width="5" opacity=".9"/><line x1="${CX}" y1="850" x2="${CX}" y2="930" stroke="#39e3ff" stroke-width="18" opacity=".45" filter="url(#g)"/></g></svg>`);
+document.getElementById('r').innerHTML=o.join('');
+</script></body></html>
